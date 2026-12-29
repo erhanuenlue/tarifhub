@@ -1797,7 +1797,8 @@ DESCRIPTIONS = {
     "data/": "datierte Manifeste der BAG-Dokumente mit SHA-256",
     "db/": "Datenbankschema",
     "docs/": "Dokumentation der Projektarbeit: Architektur, ADR, Nachweise, Bilder",
-    "experiments/": "Versuch neben dem Produkt: Leser, Gegenleser und Mensch suchen den Grund einer Tarifänderung",
+    "experiments/": "Versuch neben dem Produkt: Leser, Gegenleser und Mensch suchen den Grund einer Tarifänderung; "
+    "ein zweiter Versuch misst die Suche mit einer Kontextzeile",
     "notebooks/": "ausgeführtes Notebook Z6 mit seinen Eingaben",
     "scripts/": "Startskripte",
     "services/": "Dienste der Plattform",
@@ -1840,6 +1841,9 @@ PROJECT_WORK = """\
 - Der **Versuch mit zwei Agenten** ([`experiments/reason-review/`](experiments/reason-review/README.md)), nicht Teil des
   Produkts: Ein Leser sucht den Grund einer Tarifänderung, ein Gegenleser prüft ihn, ein Mensch entscheidet
   ([Regel der Messung](docs/evidence/2026-12-28-reason-review/rule.md)).
+- Der **Versuch «Suche mit Kontextzeile»** ([`experiments/context-search/`](experiments/context-search/README.md)), nicht Teil des
+  Produkts: Ein Modell schreibt vor jede Stelle der BAG-Kommentare eine Zeile, und eine Messung mit vorher festgelegter Regel
+  vergleicht die Suche mit und ohne diese Zeile ([Nachweis](docs/evidence/2026-12-29-context-search.md)).
 - Der datierte Import mehrerer Ausgaben
   ([`manifest.py`](services/ingestion/src/tarifhub_ingest/ingestion/manifest.py)) und der Ausgabenvergleich
   ([`edition_comparison.py`](services/ingestion/src/tarifhub_ingest/ingestion/edition_comparison.py)).

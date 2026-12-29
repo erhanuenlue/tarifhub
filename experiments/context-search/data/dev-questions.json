@@ -1,0 +1,893 @@
+{
+ "what": "48 questions a model wrote on 28 December 2026 over six of the nine editions, with the passages its evidence stands in. Judged by nobody: for building and for choosing between two instructions, never evidence. questions[].selections[].[sentence].[possible place].[passage id]",
+ "questions": [
+  {
+   "id": "h01",
+   "kind": "laie",
+   "question": "Zahlt die Krankenkasse den Vitamin-D-Test, wenn ich einfach so wissen will, ob ich genug davon habe?",
+   "selections": [
+    [
+     [
+      [
+       "2022-07-01/p6/s2.7/1"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "2022-07-01/p6/s2.7/1"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h02",
+   "kind": "laie",
+   "question": "Mein Krebsarzt hat ein eigenes Labor. Zahlt die Kasse, wenn er dort die jungen roten Blutzellen mit dem Gerät zählt?",
+   "selections": [
+    [
+     [
+      [
+       "2024-07-01/p4/s2.3/1"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h03",
+   "kind": "laie",
+   "question": "Findet das Labor die Bakterien auch dann noch, wenn ich schon Antibiotika nehme?",
+   "selections": [
+    [
+     [
+      [
+       "2023-07-01/p3/s2/1"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h04",
+   "kind": "laie",
+   "question": "Zahlt die Kasse nach der Behandlung von Nagelpilz noch einen Labortest, ob er wirklich weg ist?",
+   "selections": [
+    [
+     [
+      [
+       "2026-01-01/p4/s2.3/3"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h05",
+   "kind": "laie",
+   "question": "Was bringt es, wenn man Muskelschwund beim Baby schon vor den ersten Anzeichen entdeckt?",
+   "selections": [
+    [
+     [
+      [
+       "2024-07-01/p4/s2.2/1"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "2024-07-01/p3/s2.2/2"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h06",
+   "kind": "laie",
+   "question": "Zahlt die Kasse am Anfang der Schwangerschaft einen Test auf Schwangerschaftsvergiftung?",
+   "selections": [
+    [
+     [
+      [
+       "2026-07-01/p3/s2.1/1"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h07",
+   "kind": "laie",
+   "question": "Bis zu welchem Alter zahlt die Kasse die Stuhlprobe zur Vorsorge gegen Darmkrebs?",
+   "selections": [
+    [
+     [
+      [
+       "2026-01-01/p3/s2.1/1"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h08",
+   "kind": "laie",
+   "question": "Warum geht die Rechnung für den Fersenstich beim Baby an uns Eltern und nicht direkt an die Krankenkasse?",
+   "selections": [
+    [
+     [
+      [
+       "2026-07-01/p6/s2.5/4"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h09",
+   "kind": "laie",
+   "question": "Darf ich bei einem Gentest selber bestimmen, welche Ergebnisse ich erfahren will?",
+   "selections": [
+    [
+     [
+      [
+       "2026-07-01/p4/s2.3/1"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h10",
+   "kind": "laie",
+   "question": "Können auch Männer wegen der vererbten Brustkrebs-Gene Krebs bekommen, und welchen?",
+   "selections": [
+    [
+     [
+      [
+       "2024-07-01/p4/s2.4/1"
+      ]
+     ],
+     [
+      [
+       "2024-07-01/p4/s2.4/1"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h11",
+   "kind": "laie",
+   "question": "Welche Blutwerte schaut der Hausarzt normalerweise an, wenn ich ständig müde bin?",
+   "selections": [
+    [
+     [
+      [
+       "2024-07-01/p5/s3.1/1"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h12",
+   "kind": "laie",
+   "question": "Darf man bei Verdacht auf Alzheimer direkt das Hirnwasser testen oder muss zuerst eine andere Untersuchung gemacht werden?",
+   "selections": [
+    [
+     [
+      [
+       "2022-07-01/p3/s2.2/1"
+      ]
+     ],
+     [
+      [
+       "2022-07-01/p3/s2.2/1"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h13",
+   "kind": "abgelehnt",
+   "question": "Ferritin in der Hausarztpraxis messen und mit der Kasse abrechnen: bewilligt oder abgelehnt?",
+   "selections": [
+    [
+     [
+      [
+       "2024-07-01/p5/s3.1/3"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h14",
+   "kind": "abgelehnt",
+   "question": "Ein Praxisgerät misst Ferritin offenbar genau genug. Warum lässt man nicht einfach nur dieses zu?",
+   "selections": [
+    [
+     [
+      [
+       "2024-07-01/p5/s3.1/4"
+      ]
+     ],
+     [
+      [
+       "2024-07-01/p5/s3.1/4"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h15",
+   "kind": "abgelehnt",
+   "question": "Warum konnte man bei Ferritin in der Arztpraxis nicht zeigen, dass es sich finanziell rechnet?",
+   "selections": [
+    [
+     [
+      [
+       "2024-07-01/p6/s3.1/1"
+      ]
+     ],
+     [
+      [
+       "2024-07-01/p6/s3.1/1"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h16",
+   "kind": "abgelehnt",
+   "question": "Warum wurde eine Tariferhöhung für das Neugeborenen-Screening abgelehnt?",
+   "selections": [
+    [
+     [
+      [
+       "2024-07-01/p6/s3.2/2"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "2025-07-01/p3/s2.1/2"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h17",
+   "kind": "abgelehnt",
+   "question": "Warum zahlt die Kasse in der Arztpraxis CRP, aber nicht Procalcitonin?",
+   "selections": [
+    [
+     [
+      [
+       "2025-07-01/p4/s3.1/3"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "2025-07-01/p4/s3.1/3"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h18",
+   "kind": "abgelehnt",
+   "question": "Wie viel teurer als CRP wäre der abgelehnte Procalcitonin-Test in der Arztpraxis gewesen?",
+   "selections": [
+    [
+     [
+      [
+       "2025-07-01/p4/s3.1/3"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h19",
+   "kind": "abgelehnt",
+   "question": "Welche Vergleichsstudien fehlten, als Procalcitonin für die Arztpraxis abgelehnt wurde?",
+   "selections": [
+    [
+     [
+      [
+       "2025-07-01/p4/s3.1/3"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h20",
+   "kind": "abgelehnt",
+   "question": "Welcher Test zur Früherkennung von Leberkrebs wurde abgelehnt und warum?",
+   "selections": [
+    [
+     [
+      [
+       "2026-07-01/p8/s3.1/1"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h21",
+   "kind": "abgelehnt",
+   "question": "GAAD wurde abgelehnt. Welche Belege zur Wirksamkeit haben gefehlt?",
+   "selections": [
+    [
+     [
+      [
+       "2026-07-01/p7/s3.1/3"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h22",
+   "kind": "abgelehnt",
+   "question": "Könnte jedes Labor den Leberkrebs-Test GAAD anbieten oder ist man an einen Hersteller gebunden?",
+   "selections": [
+    [
+     [
+      [
+       "2026-07-01/p8/s3.1/1"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h23",
+   "kind": "abgelehnt",
+   "question": "Der Runde Tisch wollte die Auftragstaxe um 10 Franken senken. Wurde das so umgesetzt?",
+   "selections": [
+    [
+     [
+      [
+       "2026-07-01/p4/s2.4/2"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "2026-07-01/p6/s2.5/4"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h24",
+   "kind": "abgelehnt",
+   "question": "Das Labor für das Neugeborenen-Screening verlangte noch weitere Erhöhungen. Warum wurden nicht alle gewährt?",
+   "selections": [
+    [
+     [
+      [
+       "2026-07-01/p6/s2.5/3"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h25",
+   "kind": "zeit",
+   "question": "Auf welche Krankheit werden Neugeborene seit Sommer 2024 zusätzlich getestet?",
+   "selections": [
+    [
+     [
+      [
+       "2024-07-01/p4/s2.2/1"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "2024-07-01/p3/s2.2/1"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h26",
+   "kind": "zeit",
+   "question": "Wie viele Taxpunkte gibt es ab Juli 2026 für das Neugeborenen-Screening?",
+   "selections": [
+    [
+     [
+      [
+       "2026-07-01/p6/s2.5/5"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h27",
+   "kind": "zeit",
+   "question": "Wie hoch ist der Tarif für Procalcitonin ab Januar 2026?",
+   "selections": [
+    [
+     [
+      [
+       "2026-01-01/p3/s2.2/1"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h28",
+   "kind": "zeit",
+   "question": "Wie empfindlich muss die Messmethode für Procalcitonin ab Juli 2025 sein?",
+   "selections": [
+    [
+     [
+      [
+       "2025-07-01/p3/s2.2/1"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h29",
+   "kind": "zeit",
+   "question": "In welchem Abstand darf ich Vitamin D ab Juli 2022 zur Kontrolle nochmals bestimmen und abrechnen?",
+   "selections": [
+    [
+     [
+      [
+       "2022-07-01/p6/s2.7/1"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h30",
+   "kind": "zeit",
+   "question": "Ist der Test auf angeborene Immunschwäche bei Neugeborenen seit Juli 2024 noch befristet?",
+   "selections": [
+    [
+     [
+      [
+       "2024-07-01/p3/s2.1/2"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "2024-07-01/p3/s2.1/2"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h31",
+   "kind": "zeit",
+   "question": "Wofür werden BRCA-Tests seit Sommer 2024 zusätzlich bezahlt?",
+   "selections": [
+    [
+     [
+      [
+       "2024-07-01/p4/s2.4/3"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "2024-07-01/p4/s2.4/1"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h32",
+   "kind": "zeit",
+   "question": "Für welche weiteren Gene neben BRCA zahlt die Kasse ab Juli 2022 auch den vorsorglichen Brustkrebs-Test?",
+   "selections": [
+    [
+     [
+      [
+       "2022-07-01/p4/s2.4/2"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h33",
+   "kind": "zeit",
+   "question": "In welchen Fällen ist seit Juli 2023 keine Corona-Genotypisierung mehr nötig?",
+   "selections": [
+    [
+     [
+      [
+       "2023-07-01/p4/s2/4"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h34",
+   "kind": "zeit",
+   "question": "Ändert sich ab Juli 2022 der Tarif für Katecholamine und Homovanillinsäure?",
+   "selections": [
+    [
+     [
+      [
+       "2022-07-01/p4/s2.3/3"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h35",
+   "kind": "zeit",
+   "question": "Welches Studium muss man ab Januar 2026 haben, um ein Spital- oder Auftragslabor zu leiten?",
+   "selections": [
+    [
+     [
+      [
+       "2026-01-01/p5/s3.2/1"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h36",
+   "kind": "zeit",
+   "question": "Welche Fassung der Empfehlungen für transfusionsmedizinische Untersuchungen gilt für uns ab Juli 2026?",
+   "selections": [
+    [
+     [
+      [
+       "2026-07-01/p3/s2.2/1"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h37",
+   "kind": "verlauf",
+   "question": "Wie hat sich der Tarif für das Neugeborenen-Screening von 2024 bis 2026 entwickelt?",
+   "selections": [
+    [
+     [
+      [
+       "2024-07-01/p6/s3.2/2"
+      ]
+     ],
+     [
+      [
+       "2025-07-01/p3/s2.1/3"
+      ]
+     ],
+     [
+      [
+       "2026-07-01/p6/s2.5/5"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "2025-07-01/p3/s2.1/2"
+      ]
+     ],
+     [
+      [
+       "2026-07-01/p6/s2.5/2"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h38",
+   "kind": "verlauf",
+   "question": "Was hat sich bei Procalcitonin 2025 und 2026 getan?",
+   "selections": [
+    [
+     [
+      [
+       "2025-07-01/p3/s2.2/1"
+      ]
+     ],
+     [
+      [
+       "2025-07-01/p4/s3.1/3"
+      ]
+     ],
+     [
+      [
+       "2026-01-01/p3/s2.2/1"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h39",
+   "kind": "verlauf",
+   "question": "Was hat sich bei Vitamin-D-Tests zwischen 2022 und 2026 geändert?",
+   "selections": [
+    [
+     [
+      [
+       "2022-07-01/p6/s2.7/1"
+      ]
+     ],
+     [
+      [
+       "2022-07-01/p6/s2.7/1"
+      ]
+     ],
+     [
+      [
+       "2026-07-01/p5/s2.4/1",
+       "2026-07-01/p5/s2.4/2"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "2026-07-01/p5/s2.4/3"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h40",
+   "kind": "verlauf",
+   "question": "Was wurde bei Ferritin 2024 und 2026 entschieden?",
+   "selections": [
+    [
+     [
+      [
+       "2024-07-01/p5/s3.1/3"
+      ]
+     ],
+     [
+      [
+       "2026-07-01/p5/s2.4/1",
+       "2026-07-01/p5/s2.4/2"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h41",
+   "kind": "verlauf",
+   "question": "Was hat sich bei der Abrechnung von Corona-Analysen zwischen Sommer 2022 und Sommer 2023 geändert?",
+   "selections": [
+    [
+     [
+      [
+       "2022-07-01/p3/s2.1/2"
+      ]
+     ],
+     [
+      [
+       "2023-07-01/p4/s2/2"
+      ]
+     ],
+     [
+      [
+       "2023-07-01/p4/s2/4"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h42",
+   "kind": "verlauf",
+   "question": "Welche Tests sollten 2024 und 2025 neu im Praxislabor bezahlt werden, und was wurde daraus?",
+   "selections": [
+    [
+     [
+      [
+       "2024-07-01/p4/s2.3/1"
+      ]
+     ],
+     [
+      [
+       "2024-07-01/p5/s3.1/3"
+      ]
+     ],
+     [
+      [
+       "2025-07-01/p4/s3.1/3"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h43",
+   "kind": "verlauf",
+   "question": "Ferritin, Procalcitonin und GAAD wurden nicht aufgenommen. Waren es jedes Mal die gleichen Gründe?",
+   "selections": [
+    [
+     [
+      [
+       "2024-07-01/p5/s3.1/3"
+      ]
+     ],
+     [
+      [
+       "2025-07-01/p4/s3.1/3"
+      ]
+     ],
+     [
+      [
+       "2026-07-01/p8/s3.1/1"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h44",
+   "kind": "verlauf",
+   "question": "Was wurde beim Ersttrimester-Test 2022, 2024 und 2026 jeweils geändert?",
+   "selections": [
+    [
+     [
+      [
+       "2022-07-01/p5/s2.5/2"
+      ]
+     ],
+     [
+      [
+       "2024-07-01/p6/s4.1/1"
+      ]
+     ],
+     [
+      [
+       "2026-07-01/p3/s2.1/1"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "2022-07-01/p5/s2.5/1"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h45",
+   "kind": "verlauf",
+   "question": "Welche Tarife wurden 2025 und Anfang 2026 nur vorläufig angepasst, bis transAL-2 fertig ist?",
+   "selections": [
+    [
+     [
+      [
+       "2025-07-01/p3/s2.1/3"
+      ]
+     ],
+     [
+      [
+       "2026-01-01/p3/s2.2/1"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h46",
+   "kind": "verlauf",
+   "question": "Was wurde bei der Hochdurchsatz-Sequenzierung im Januar 2026 und was im Juli 2026 angepasst?",
+   "selections": [
+    [
+     [
+      [
+       "2026-01-01/p4/s3.1/2"
+      ]
+     ],
+     [
+      [
+       "2026-07-01/p4/s2.3/1"
+      ]
+     ],
+     [
+      [
+       "2026-07-01/p4/s2.3/2"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "2026-07-01/p4/s2.3/1"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h47",
+   "kind": "verlauf",
+   "question": "In welchen Positionen wurde die italienische Fassung 2025 und 2026 berichtigt?",
+   "selections": [
+    [
+     [
+      [
+       "2025-07-01/p5/s4.1/1"
+      ]
+     ],
+     [
+      [
+       "2025-07-01/p5/s4.2/1"
+      ]
+     ],
+     [
+      [
+       "2026-07-01/p8/s4.1/1"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "h48",
+   "kind": "verlauf",
+   "question": "Was hat sich 2022 und 2023 bei den Labortests rund um Transplantationen geändert?",
+   "selections": [
+    [
+     [
+      [
+       "2022-07-01/p5/s2.5/1"
+      ]
+     ],
+     [
+      [
+       "2023-07-01/p4/s2/2"
+      ]
+     ]
+    ]
+   ]
+  }
+ ]
+}

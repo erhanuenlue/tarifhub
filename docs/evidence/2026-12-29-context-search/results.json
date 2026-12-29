@@ -1,0 +1,1316 @@
+{
+ "schema": "context-search-results/1",
+ "sheet": {
+  "proposed": 45,
+  "unchanged": 34,
+  "reworded": 10,
+  "struck": 1,
+  "self_written": 15,
+  "self_written_empty_or_struck": 0,
+  "tasks": 60,
+  "counted": 59
+ },
+ "decision": {
+  "tested": true,
+  "B1_K_against_T": {
+   "fewer": 25,
+   "more": 7,
+   "same": 27,
+   "p": 0.00021416926756501198,
+   "rank_sums": [
+    451.5,
+    76.5
+   ],
+   "direction": "fewer",
+   "below_level": true,
+   "shown": true
+  },
+  "B2_K_against_U": {
+   "fewer": 19,
+   "more": 10,
+   "same": 30,
+   "p": 0.03197113424539566,
+   "rank_sums": [
+    315.0,
+    120.0
+   ],
+   "direction": "fewer",
+   "below_level": true,
+   "role": "tested",
+   "shown": true
+  }
+ },
+ "all": {
+  "arms": {
+   "T": {
+    "questions": 59,
+    "mean": 8.64,
+    "median": 4,
+    "first_5": 35,
+    "first_10": 40
+   },
+   "U": {
+    "questions": 59,
+    "mean": 6.64,
+    "median": 3,
+    "first_5": 39,
+    "first_10": 46
+   },
+   "K": {
+    "questions": 59,
+    "mean": 5.32,
+    "median": 2,
+    "first_5": 44,
+    "first_10": 50
+   }
+  },
+  "K_against_T": {
+   "fewer": 25,
+   "more": 7,
+   "same": 27
+  },
+  "K_against_U": {
+   "fewer": 19,
+   "more": 10,
+   "same": 30
+  },
+  "U_against_T": {
+   "fewer": 24,
+   "more": 9,
+   "same": 26
+  }
+ },
+ "by_kind": {
+  "alltag": {
+   "arms": {
+    "T": {
+     "questions": 15,
+     "mean": 8.87,
+     "median": 4,
+     "first_5": 9,
+     "first_10": 9
+    },
+    "U": {
+     "questions": 15,
+     "mean": 6.6,
+     "median": 3,
+     "first_5": 10,
+     "first_10": 11
+    },
+    "K": {
+     "questions": 15,
+     "mean": 3.87,
+     "median": 2,
+     "first_5": 11,
+     "first_10": 13
+    }
+   },
+   "K_against_T": {
+    "fewer": 7,
+    "more": 3,
+    "same": 5
+   },
+   "K_against_U": {
+    "fewer": 7,
+    "more": 3,
+    "same": 5
+   },
+   "U_against_T": {
+    "fewer": 5,
+    "more": 3,
+    "same": 7
+   }
+  },
+  "abgelehnt": {
+   "arms": {
+    "T": {
+     "questions": 12,
+     "mean": 3.17,
+     "median": 2.0,
+     "first_5": 10,
+     "first_10": 11
+    },
+    "U": {
+     "questions": 12,
+     "mean": 3.58,
+     "median": 2.0,
+     "first_5": 10,
+     "first_10": 11
+    },
+    "K": {
+     "questions": 12,
+     "mean": 2,
+     "median": 2.0,
+     "first_5": 11,
+     "first_10": 12
+    }
+   },
+   "K_against_T": {
+    "fewer": 4,
+    "more": 1,
+    "same": 7
+   },
+   "K_against_U": {
+    "fewer": 4,
+    "more": 1,
+    "same": 7
+   },
+   "U_against_T": {
+    "fewer": 3,
+    "more": 3,
+    "same": 6
+   }
+  },
+  "zeit": {
+   "arms": {
+    "T": {
+     "questions": 15,
+     "mean": 5.4,
+     "median": 1,
+     "first_5": 11,
+     "first_10": 12
+    },
+    "U": {
+     "questions": 15,
+     "mean": 3.07,
+     "median": 1,
+     "first_5": 11,
+     "first_10": 15
+    },
+    "K": {
+     "questions": 15,
+     "mean": 2.27,
+     "median": 1,
+     "first_5": 14,
+     "first_10": 15
+    }
+   },
+   "K_against_T": {
+    "fewer": 5,
+    "more": 0,
+    "same": 10
+   },
+   "K_against_U": {
+    "fewer": 4,
+    "more": 2,
+    "same": 9
+   },
+   "U_against_T": {
+    "fewer": 6,
+    "more": 1,
+    "same": 8
+   }
+  },
+  "verlauf": {
+   "arms": {
+    "T": {
+     "questions": 17,
+     "mean": 15.18,
+     "median": 17,
+     "first_5": 5,
+     "first_10": 8
+    },
+    "U": {
+     "questions": 17,
+     "mean": 12,
+     "median": 6,
+     "first_5": 8,
+     "first_10": 9
+    },
+    "K": {
+     "questions": 17,
+     "mean": 11.65,
+     "median": 6,
+     "first_5": 8,
+     "first_10": 10
+    }
+   },
+   "K_against_T": {
+    "fewer": 9,
+    "more": 3,
+    "same": 5
+   },
+   "K_against_U": {
+    "fewer": 4,
+    "more": 4,
+    "same": 9
+   },
+   "U_against_T": {
+    "fewer": 10,
+    "more": 2,
+    "same": 5
+   }
+  }
+ },
+ "by_origin": {
+  "proposed": {
+   "arms": {
+    "T": {
+     "questions": 44,
+     "mean": 8.57,
+     "median": 4.0,
+     "first_5": 26,
+     "first_10": 31
+    },
+    "U": {
+     "questions": 44,
+     "mean": 6.66,
+     "median": 3.0,
+     "first_5": 29,
+     "first_10": 35
+    },
+    "K": {
+     "questions": 44,
+     "mean": 5.82,
+     "median": 2.0,
+     "first_5": 33,
+     "first_10": 37
+    }
+   },
+   "K_against_T": {
+    "fewer": 18,
+    "more": 4,
+    "same": 22
+   },
+   "K_against_U": {
+    "fewer": 12,
+    "more": 7,
+    "same": 25
+   },
+   "U_against_T": {
+    "fewer": 19,
+    "more": 6,
+    "same": 19
+   }
+  },
+  "self_written": {
+   "arms": {
+    "T": {
+     "questions": 15,
+     "mean": 8.87,
+     "median": 4,
+     "first_5": 9,
+     "first_10": 9
+    },
+    "U": {
+     "questions": 15,
+     "mean": 6.6,
+     "median": 3,
+     "first_5": 10,
+     "first_10": 11
+    },
+    "K": {
+     "questions": 15,
+     "mean": 3.87,
+     "median": 2,
+     "first_5": 11,
+     "first_10": 13
+    }
+   },
+   "K_against_T": {
+    "fewer": 7,
+    "more": 3,
+    "same": 5
+   },
+   "K_against_U": {
+    "fewer": 7,
+    "more": 3,
+    "same": 5
+   },
+   "U_against_T": {
+    "fewer": 5,
+    "more": 3,
+    "same": 7
+   }
+  }
+ },
+ "without_similar": {
+  "arms": {
+   "T": {
+    "questions": 26,
+    "mean": 4.88,
+    "median": 2.0,
+    "first_5": 19,
+    "first_10": 23
+   },
+   "U": {
+    "questions": 26,
+    "mean": 4.81,
+    "median": 2.0,
+    "first_5": 21,
+    "first_10": 22
+   },
+   "K": {
+    "questions": 26,
+    "mean": 3.88,
+    "median": 2.0,
+    "first_5": 22,
+    "first_10": 23
+   }
+  },
+  "K_against_T": {
+   "fewer": 8,
+   "more": 4,
+   "same": 14
+  },
+  "K_against_U": {
+   "fewer": 7,
+   "more": 3,
+   "same": 16
+  },
+  "U_against_T": {
+   "fewer": 7,
+   "more": 4,
+   "same": 15
+  }
+ },
+ "described_only": {
+  "T-e5": {
+   "questions": 59,
+   "mean": 7.27,
+   "median": 3,
+   "first_5": 39,
+   "first_10": 46,
+   "against_T": {
+    "fewer": 20,
+    "more": 11,
+    "same": 28
+   },
+   "against_K": {
+    "fewer": 10,
+    "more": 22,
+    "same": 27
+   }
+  },
+  "U-e5": {
+   "questions": 59,
+   "mean": 4.8,
+   "median": 2,
+   "first_5": 49,
+   "first_10": 53,
+   "against_T": {
+    "fewer": 26,
+    "more": 7,
+    "same": 26
+   },
+   "against_K": {
+    "fewer": 15,
+    "more": 15,
+    "same": 29
+   }
+  },
+  "K-e5": {
+   "questions": 59,
+   "mean": 4.76,
+   "median": 2,
+   "first_5": 47,
+   "first_10": 54,
+   "against_T": {
+    "fewer": 25,
+    "more": 8,
+    "same": 26
+   },
+   "against_K": {
+    "fewer": 14,
+    "more": 10,
+    "same": 35
+   }
+  },
+  "K-other": {
+   "questions": 59,
+   "mean": 5.58,
+   "median": 3,
+   "first_5": 41,
+   "first_10": 50,
+   "against_T": {
+    "fewer": 25,
+    "more": 8,
+    "same": 26
+   },
+   "against_K": {
+    "fewer": 10,
+    "more": 20,
+    "same": 29
+   }
+  },
+  "K-local": {
+   "questions": 59,
+   "mean": 6.14,
+   "median": 3,
+   "first_5": 42,
+   "first_10": 49,
+   "against_T": {
+    "fewer": 24,
+    "more": 8,
+    "same": 27
+   },
+   "against_K": {
+    "fewer": 13,
+    "more": 17,
+    "same": 29
+   }
+  },
+  "K-swapped": {
+   "questions": 59,
+   "mean": 12.41,
+   "median": 8,
+   "first_5": 23,
+   "first_10": 35,
+   "against_T": {
+    "fewer": 7,
+    "more": 39,
+    "same": 13
+   },
+   "against_K": {
+    "fewer": 1,
+    "more": 46,
+    "same": 12
+   }
+  },
+  "T-dates": {
+   "questions": 59,
+   "mean": 8.83,
+   "median": 4,
+   "first_5": 34,
+   "first_10": 42,
+   "against_T": {
+    "fewer": 5,
+    "more": 5,
+    "same": 49
+   },
+   "against_K": {
+    "fewer": 8,
+    "more": 27,
+    "same": 24
+   }
+  }
+ },
+ "questions": {
+  "f34": {
+   "kind": "verlauf",
+   "self_written": false,
+   "T": 9,
+   "U": 16,
+   "K": 13,
+   "T-e5": 14,
+   "U-e5": 30,
+   "K-e5": 23,
+   "K-other": 15,
+   "K-local": 9,
+   "K-swapped": 28,
+   "T-dates": 9
+  },
+  "f25": {
+   "kind": "zeit",
+   "self_written": false,
+   "T": 2,
+   "U": 1,
+   "K": 1,
+   "T-e5": 6,
+   "U-e5": 2,
+   "K-e5": 2,
+   "K-other": 1,
+   "K-local": 1,
+   "K-swapped": 5,
+   "T-dates": 2
+  },
+  "l05": {
+   "kind": "alltag",
+   "self_written": true,
+   "T": 11,
+   "U": 11,
+   "K": 2,
+   "T-e5": 3,
+   "U-e5": 3,
+   "K-e5": 2,
+   "K-other": 5,
+   "K-local": 6,
+   "K-swapped": 29,
+   "T-dates": 11
+  },
+  "f11": {
+   "kind": "abgelehnt",
+   "self_written": false,
+   "T": 1,
+   "U": 2,
+   "K": 1,
+   "T-e5": 1,
+   "U-e5": 3,
+   "K-e5": 1,
+   "K-other": 2,
+   "K-local": 1,
+   "K-swapped": 3,
+   "T-dates": 4
+  },
+  "f36": {
+   "kind": "verlauf",
+   "self_written": false,
+   "T": 19,
+   "U": 14,
+   "K": 6,
+   "T-e5": 19,
+   "U-e5": 13,
+   "K-e5": 6,
+   "K-other": 11,
+   "K-local": 13,
+   "K-swapped": 29,
+   "T-dates": 19
+  },
+  "l12": {
+   "kind": "alltag",
+   "self_written": true,
+   "T": 2,
+   "U": 2,
+   "K": 3,
+   "T-e5": 6,
+   "U-e5": 3,
+   "K-e5": 8,
+   "K-other": 2,
+   "K-local": 2,
+   "K-swapped": 6,
+   "T-dates": 2
+  },
+  "f14": {
+   "kind": "zeit",
+   "self_written": false,
+   "T": 1,
+   "U": 1,
+   "K": 1,
+   "T-e5": 1,
+   "U-e5": 1,
+   "K-e5": 1,
+   "K-other": 2,
+   "K-local": 1,
+   "K-swapped": 1,
+   "T-dates": 1
+  },
+  "f01": {
+   "kind": "abgelehnt",
+   "self_written": false,
+   "T": 12,
+   "U": 19,
+   "K": 2,
+   "T-e5": 1,
+   "U-e5": 1,
+   "K-e5": 1,
+   "K-other": 14,
+   "K-local": 1,
+   "K-swapped": 8,
+   "T-dates": 12
+  },
+  "f40": {
+   "kind": "verlauf",
+   "self_written": false,
+   "T": 5,
+   "U": 3,
+   "K": 3,
+   "T-e5": 5,
+   "U-e5": 4,
+   "K-e5": 4,
+   "K-other": 5,
+   "K-local": 5,
+   "K-swapped": 8,
+   "T-dates": 5
+  },
+  "l10": {
+   "kind": "alltag",
+   "self_written": true,
+   "T": 17,
+   "U": 21,
+   "K": 12,
+   "T-e5": 1,
+   "U-e5": 1,
+   "K-e5": 1,
+   "K-other": 15,
+   "K-local": 17,
+   "K-swapped": 9,
+   "T-dates": 17
+  },
+  "f22": {
+   "kind": "zeit",
+   "self_written": false,
+   "T": 10,
+   "U": 8,
+   "K": 3,
+   "T-e5": 1,
+   "U-e5": 1,
+   "K-e5": 1,
+   "K-other": 2,
+   "K-local": 3,
+   "K-swapped": 20,
+   "T-dates": 7
+  },
+  "f44": {
+   "kind": "verlauf",
+   "self_written": false,
+   "T": 3,
+   "U": 3,
+   "K": 3,
+   "T-e5": 3,
+   "U-e5": 3,
+   "K-e5": 3,
+   "K-other": 3,
+   "K-local": 3,
+   "K-swapped": 7,
+   "T-dates": 3
+  },
+  "f12": {
+   "kind": "abgelehnt",
+   "self_written": false,
+   "T": 6,
+   "U": 4,
+   "K": 3,
+   "T-e5": 14,
+   "U-e5": 4,
+   "K-e5": 2,
+   "K-other": 4,
+   "K-local": 4,
+   "K-swapped": 19,
+   "T-dates": 30
+  },
+  "f18": {
+   "kind": "zeit",
+   "self_written": false,
+   "T": 1,
+   "U": 1,
+   "K": 1,
+   "T-e5": 1,
+   "U-e5": 1,
+   "K-e5": 1,
+   "K-other": 1,
+   "K-local": 1,
+   "K-swapped": 2,
+   "T-dates": 1
+  },
+  "l07": {
+   "kind": "alltag",
+   "self_written": true,
+   "T": 4,
+   "U": 3,
+   "K": 2,
+   "T-e5": 3,
+   "U-e5": 2,
+   "K-e5": 2,
+   "K-other": 3,
+   "K-local": 5,
+   "K-swapped": 9,
+   "T-dates": 4
+  },
+  "f29": {
+   "kind": "verlauf",
+   "self_written": false,
+   "T": 2,
+   "U": 2,
+   "K": 2,
+   "T-e5": 3,
+   "U-e5": 4,
+   "K-e5": 3,
+   "K-other": 2,
+   "K-local": 3,
+   "K-swapped": 15,
+   "T-dates": 2
+  },
+  "f03": {
+   "kind": "abgelehnt",
+   "self_written": false,
+   "T": 4,
+   "U": 2,
+   "K": 2,
+   "T-e5": 3,
+   "U-e5": 3,
+   "K-e5": 1,
+   "K-other": 4,
+   "K-local": 5,
+   "K-swapped": 2,
+   "T-dates": 4
+  },
+  "l03": {
+   "kind": "alltag",
+   "self_written": true,
+   "T": 1,
+   "U": 2,
+   "K": 2,
+   "T-e5": 3,
+   "U-e5": 1,
+   "K-e5": 1,
+   "K-other": 4,
+   "K-local": 1,
+   "K-swapped": 14,
+   "T-dates": 1
+  },
+  "f13": {
+   "kind": "zeit",
+   "self_written": false,
+   "T": 30,
+   "U": 3,
+   "K": 1,
+   "T-e5": 28,
+   "U-e5": 2,
+   "K-e5": 1,
+   "K-other": 3,
+   "K-local": 6,
+   "K-swapped": 24,
+   "T-dates": 6
+  },
+  "f32": {
+   "kind": "verlauf",
+   "self_written": false,
+   "T": 30,
+   "U": 16,
+   "K": 5,
+   "T-e5": 21,
+   "U-e5": 5,
+   "K-e5": 5,
+   "K-other": 6,
+   "K-local": 9,
+   "K-swapped": 30,
+   "T-dates": 30
+  },
+  "f28": {
+   "kind": "verlauf",
+   "self_written": false,
+   "T": 20,
+   "U": 6,
+   "K": 11,
+   "T-e5": 5,
+   "U-e5": 4,
+   "K-e5": 2,
+   "K-other": 7,
+   "K-local": 5,
+   "K-swapped": 30,
+   "T-dates": 20
+  },
+  "l06": {
+   "kind": "alltag",
+   "self_written": true,
+   "T": 1,
+   "U": 1,
+   "K": 1,
+   "T-e5": 1,
+   "U-e5": 1,
+   "K-e5": 2,
+   "K-other": 1,
+   "K-local": 1,
+   "K-swapped": 1,
+   "T-dates": 1
+  },
+  "f20": {
+   "kind": "zeit",
+   "self_written": false,
+   "T": 1,
+   "U": 1,
+   "K": 1,
+   "T-e5": 1,
+   "U-e5": 1,
+   "K-e5": 1,
+   "K-other": 1,
+   "K-local": 1,
+   "K-swapped": 2,
+   "T-dates": 30
+  },
+  "f07": {
+   "kind": "abgelehnt",
+   "self_written": false,
+   "T": 2,
+   "U": 2,
+   "K": 1,
+   "T-e5": 1,
+   "U-e5": 2,
+   "K-e5": 1,
+   "K-other": 1,
+   "K-local": 1,
+   "K-swapped": 2,
+   "T-dates": 2
+  },
+  "f41": {
+   "kind": "verlauf",
+   "self_written": false,
+   "T": 26,
+   "U": 20,
+   "K": 30,
+   "T-e5": 30,
+   "U-e5": 24,
+   "K-e5": 30,
+   "K-other": 30,
+   "K-local": 25,
+   "K-swapped": 30,
+   "T-dates": 26
+  },
+  "f15": {
+   "kind": "zeit",
+   "self_written": false,
+   "T": 1,
+   "U": 1,
+   "K": 1,
+   "T-e5": 1,
+   "U-e5": 1,
+   "K-e5": 1,
+   "K-other": 1,
+   "K-local": 1,
+   "K-swapped": 5,
+   "T-dates": 1
+  },
+  "l14": {
+   "kind": "alltag",
+   "self_written": true,
+   "T": 12,
+   "U": 9,
+   "K": 2,
+   "T-e5": 6,
+   "U-e5": 7,
+   "K-e5": 2,
+   "K-other": 7,
+   "K-local": 12,
+   "K-swapped": 8,
+   "T-dates": 12
+  },
+  "f02": {
+   "kind": "abgelehnt",
+   "self_written": false,
+   "T": 4,
+   "U": 6,
+   "K": 6,
+   "T-e5": 4,
+   "U-e5": 5,
+   "K-e5": 4,
+   "K-other": 6,
+   "K-local": 5,
+   "K-swapped": 9,
+   "T-dates": 5
+  },
+  "f39": {
+   "kind": "verlauf",
+   "self_written": false,
+   "T": 30,
+   "U": 30,
+   "K": 30,
+   "T-e5": 30,
+   "U-e5": 18,
+   "K-e5": 30,
+   "K-other": 30,
+   "K-local": 27,
+   "K-swapped": 30,
+   "T-dates": 30
+  },
+  "l08": {
+   "kind": "alltag",
+   "self_written": true,
+   "T": 30,
+   "U": 16,
+   "K": 13,
+   "T-e5": 14,
+   "U-e5": 7,
+   "K-e5": 6,
+   "K-other": 7,
+   "K-local": 16,
+   "K-swapped": 30,
+   "T-dates": 30
+  },
+  "f16": {
+   "kind": "zeit",
+   "self_written": false,
+   "T": 1,
+   "U": 7,
+   "K": 1,
+   "T-e5": 1,
+   "U-e5": 1,
+   "K-e5": 1,
+   "K-other": 6,
+   "K-local": 4,
+   "K-swapped": 7,
+   "T-dates": 1
+  },
+  "f35": {
+   "kind": "verlauf",
+   "self_written": false,
+   "T": 3,
+   "U": 3,
+   "K": 3,
+   "T-e5": 3,
+   "U-e5": 3,
+   "K-e5": 3,
+   "K-other": 3,
+   "K-local": 4,
+   "K-swapped": 5,
+   "T-dates": 3
+  },
+  "f05": {
+   "kind": "abgelehnt",
+   "self_written": false,
+   "T": 1,
+   "U": 1,
+   "K": 1,
+   "T-e5": 1,
+   "U-e5": 1,
+   "K-e5": 1,
+   "K-other": 1,
+   "K-local": 1,
+   "K-swapped": 1,
+   "T-dates": 1
+  },
+  "f17": {
+   "kind": "zeit",
+   "self_written": false,
+   "T": 13,
+   "U": 6,
+   "K": 5,
+   "T-e5": 9,
+   "U-e5": 5,
+   "K-e5": 5,
+   "K-other": 3,
+   "K-local": 5,
+   "K-swapped": 30,
+   "T-dates": 9
+  },
+  "l15": {
+   "kind": "alltag",
+   "self_written": true,
+   "T": 2,
+   "U": 2,
+   "K": 2,
+   "T-e5": 5,
+   "U-e5": 3,
+   "K-e5": 6,
+   "K-other": 2,
+   "K-local": 2,
+   "K-swapped": 9,
+   "T-dates": 2
+  },
+  "f42": {
+   "kind": "verlauf",
+   "self_written": false,
+   "T": 10,
+   "U": 3,
+   "K": 3,
+   "T-e5": 3,
+   "U-e5": 3,
+   "K-e5": 3,
+   "K-other": 3,
+   "K-local": 3,
+   "K-swapped": 15,
+   "T-dates": 10
+  },
+  "f04": {
+   "kind": "abgelehnt",
+   "self_written": false,
+   "T": 1,
+   "U": 1,
+   "K": 1,
+   "T-e5": 1,
+   "U-e5": 1,
+   "K-e5": 1,
+   "K-other": 1,
+   "K-local": 1,
+   "K-swapped": 2,
+   "T-dates": 1
+  },
+  "f23": {
+   "kind": "zeit",
+   "self_written": false,
+   "T": 1,
+   "U": 1,
+   "K": 1,
+   "T-e5": 1,
+   "U-e5": 1,
+   "K-e5": 1,
+   "K-other": 1,
+   "K-local": 1,
+   "K-swapped": 3,
+   "T-dates": 1
+  },
+  "l09": {
+   "kind": "alltag",
+   "self_written": true,
+   "T": 4,
+   "U": 4,
+   "K": 6,
+   "T-e5": 1,
+   "U-e5": 1,
+   "K-e5": 1,
+   "K-other": 2,
+   "K-local": 1,
+   "K-swapped": 12,
+   "T-dates": 4
+  },
+  "f43": {
+   "kind": "verlauf",
+   "self_written": false,
+   "T": 4,
+   "U": 2,
+   "K": 2,
+   "T-e5": 17,
+   "U-e5": 4,
+   "K-e5": 4,
+   "K-other": 2,
+   "K-local": 2,
+   "K-swapped": 8,
+   "T-dates": 4
+  },
+  "f45": {
+   "kind": "verlauf",
+   "self_written": false,
+   "T": 23,
+   "U": 19,
+   "K": 18,
+   "T-e5": 10,
+   "U-e5": 5,
+   "K-e5": 7,
+   "K-other": 20,
+   "K-local": 18,
+   "K-swapped": 20,
+   "T-dates": 23
+  },
+  "f19": {
+   "kind": "zeit",
+   "self_written": false,
+   "T": 12,
+   "U": 9,
+   "K": 10,
+   "T-e5": 10,
+   "U-e5": 8,
+   "K-e5": 8,
+   "K-other": 9,
+   "K-local": 9,
+   "K-swapped": 14,
+   "T-dates": 4
+  },
+  "l01": {
+   "kind": "alltag",
+   "self_written": true,
+   "T": 1,
+   "U": 1,
+   "K": 1,
+   "T-e5": 1,
+   "U-e5": 1,
+   "K-e5": 1,
+   "K-other": 1,
+   "K-local": 1,
+   "K-swapped": 2,
+   "T-dates": 1
+  },
+  "f09": {
+   "kind": "abgelehnt",
+   "self_written": false,
+   "T": 2,
+   "U": 2,
+   "K": 2,
+   "T-e5": 2,
+   "U-e5": 2,
+   "K-e5": 2,
+   "K-other": 2,
+   "K-local": 2,
+   "K-swapped": 2,
+   "T-dates": 2
+  },
+  "f37": {
+   "kind": "verlauf",
+   "self_written": false,
+   "T": 30,
+   "U": 30,
+   "K": 30,
+   "T-e5": 27,
+   "U-e5": 30,
+   "K-e5": 30,
+   "K-other": 30,
+   "K-local": 30,
+   "K-swapped": 30,
+   "T-dates": 30
+  },
+  "l04": {
+   "kind": "alltag",
+   "self_written": true,
+   "T": 15,
+   "U": 3,
+   "K": 7,
+   "T-e5": 4,
+   "U-e5": 2,
+   "K-e5": 2,
+   "K-other": 5,
+   "K-local": 7,
+   "K-swapped": 27,
+   "T-dates": 15
+  },
+  "f24": {
+   "kind": "zeit",
+   "self_written": false,
+   "T": 4,
+   "U": 3,
+   "K": 4,
+   "T-e5": 4,
+   "U-e5": 2,
+   "K-e5": 2,
+   "K-other": 2,
+   "K-local": 2,
+   "K-swapped": 25,
+   "T-dates": 6
+  },
+  "f06": {
+   "kind": "abgelehnt",
+   "self_written": false,
+   "T": 1,
+   "U": 1,
+   "K": 1,
+   "T-e5": 1,
+   "U-e5": 1,
+   "K-e5": 1,
+   "K-other": 1,
+   "K-local": 1,
+   "K-swapped": 1,
+   "T-dates": 1
+  },
+  "f33": {
+   "kind": "verlauf",
+   "self_written": false,
+   "T": 18,
+   "U": 2,
+   "K": 3,
+   "T-e5": 30,
+   "U-e5": 2,
+   "K-e5": 4,
+   "K-other": 4,
+   "K-local": 6,
+   "K-swapped": 5,
+   "T-dates": 9
+  },
+  "l11": {
+   "kind": "alltag",
+   "self_written": true,
+   "T": 1,
+   "U": 2,
+   "K": 1,
+   "T-e5": 1,
+   "U-e5": 1,
+   "K-e5": 1,
+   "K-other": 1,
+   "K-local": 2,
+   "K-swapped": 4,
+   "T-dates": 1
+  },
+  "f27": {
+   "kind": "zeit",
+   "self_written": false,
+   "T": 1,
+   "U": 1,
+   "K": 1,
+   "T-e5": 1,
+   "U-e5": 1,
+   "K-e5": 1,
+   "K-other": 1,
+   "K-local": 1,
+   "K-swapped": 1,
+   "T-dates": 1
+  },
+  "f30": {
+   "kind": "verlauf",
+   "self_written": false,
+   "T": 9,
+   "U": 5,
+   "K": 6,
+   "T-e5": 8,
+   "U-e5": 7,
+   "K-e5": 6,
+   "K-other": 7,
+   "K-local": 5,
+   "K-swapped": 17,
+   "T-dates": 9
+  },
+  "f08": {
+   "kind": "abgelehnt",
+   "self_written": false,
+   "T": 2,
+   "U": 2,
+   "K": 2,
+   "T-e5": 2,
+   "U-e5": 2,
+   "K-e5": 2,
+   "K-other": 2,
+   "K-local": 2,
+   "K-swapped": 3,
+   "T-dates": 2
+  },
+  "l13": {
+   "kind": "alltag",
+   "self_written": true,
+   "T": 30,
+   "U": 20,
+   "K": 2,
+   "T-e5": 30,
+   "U-e5": 2,
+   "K-e5": 2,
+   "K-other": 7,
+   "K-local": 29,
+   "K-swapped": 30,
+   "T-dates": 30
+  },
+  "f26": {
+   "kind": "zeit",
+   "self_written": false,
+   "T": 1,
+   "U": 1,
+   "K": 1,
+   "T-e5": 1,
+   "U-e5": 1,
+   "K-e5": 1,
+   "K-other": 1,
+   "K-local": 1,
+   "K-swapped": 1,
+   "T-dates": 1
+  },
+  "f10": {
+   "kind": "abgelehnt",
+   "self_written": false,
+   "T": 2,
+   "U": 1,
+   "K": 2,
+   "T-e5": 4,
+   "U-e5": 2,
+   "K-e5": 3,
+   "K-other": 2,
+   "K-local": 2,
+   "K-swapped": 3,
+   "T-dates": 2
+  },
+  "l02": {
+   "kind": "alltag",
+   "self_written": true,
+   "T": 2,
+   "U": 2,
+   "K": 2,
+   "T-e5": 2,
+   "U-e5": 2,
+   "K-e5": 2,
+   "K-other": 2,
+   "K-local": 2,
+   "K-swapped": 7,
+   "T-dates": 2
+  },
+  "f21": {
+   "kind": "zeit",
+   "self_written": false,
+   "T": 2,
+   "U": 2,
+   "K": 2,
+   "T-e5": 2,
+   "U-e5": 2,
+   "K-e5": 2,
+   "K-other": 2,
+   "K-local": 2,
+   "K-swapped": 3,
+   "T-dates": 2
+  },
+  "f38": {
+   "kind": "verlauf",
+   "self_written": false,
+   "T": 17,
+   "U": 30,
+   "K": 30,
+   "T-e5": 17,
+   "U-e5": 30,
+   "K-e5": 30,
+   "K-other": 11,
+   "K-local": 26,
+   "K-swapped": 30,
+   "T-dates": 17
+  }
+ }
+}

@@ -1443,6 +1443,15 @@ class ExperimentsFolder(unittest.TestCase):
         for link in links:  # what the entry links is in the repository, so it is in the copy
             self.assertTrue((fc.REPO / link).is_file(), link)
 
+    def test_the_experiment_with_the_context_line_stands_beside_it(self):
+        self.assertIn("Kontextzeile", fc.DESCRIPTIONS["experiments/"])
+        entry = next(part for part in fc.PROJECT_WORK.split("\n- ") if "experiments/context-search/" in part)
+        self.assertIn("nicht Teil des", entry)
+        links = re.findall(r"\]\(([^)#]+)", entry)
+        self.assertEqual(sorted(links), ["docs/evidence/2026-12-29-context-search.md", "experiments/context-search/README.md"])
+        for link in links:
+            self.assertTrue((fc.REPO / link).is_file(), link)
+
     def test_the_word_for_it_is_versuch_and_never_another_one(self):
         both = (fc.DESCRIPTIONS["experiments/"] + fc.PROJECT_WORK).lower()
         self.assertIn("versuch", both)

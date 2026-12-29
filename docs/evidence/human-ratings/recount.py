@@ -1,4 +1,4 @@
-"""Counts the committed sheets behind entries 9 to 17, 21 to 43, 46 and 47 and compares them with the page.
+"""Counts the committed sheets behind entries 9 to 17, 21 to 43 and 46 to 48 and compares them with the page.
 
     python3 docs/evidence/human-ratings/recount.py
 
@@ -25,6 +25,7 @@ sides are held to the hashes committed before the verdict.
 Entries 38 to 40 and 42 are counted by the recount of their evidence page, which holds each export to the draw, to the hashes of that round and to the numbers
 in his message. Entry 41 is counted from his answers to the sheet of sentences, entry 43 by the recount of its page, which runs the rule's own script again.
 Entry 46 is counted like entry 28, from the one line of his verdict. Entry 47 is counted from his export beside the cases of the experiment.
+Entry 48 is counted from his export alone.
 """
 
 from __future__ import annotations
@@ -63,6 +64,7 @@ FORTY = EVIDENCE / "2026-12-26-forty-sentences"
 PLAIN = EVIDENCE / "2026-12-27-plain-console"
 REVIEW = EVIDENCE / "2026-12-28-reason-review"
 CASES = EVIDENCE.parents[1] / "experiments/reason-review/data/cases.json"
+CONTEXT = EVIDENCE / "2026-12-29-context-search"
 PLACES = EVIDENCE / "2026-12-16-source-place"
 FRESH = EVIDENCE / "2026-12-17-judge-v2-evaluation/live"
 S2 = JUDGE / "erhan/facts-guard-mixed-erhan-final.md"
@@ -1250,7 +1252,27 @@ def entry_47():
     yield SECTION, f"Zu {sum(bool(a['bemerkung'].strip()) for a in answers.values())} Änderungen schrieb er eine Bemerkung"
 
 
-ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), *range(21, 44), 46, 47)}
+def entry_48():
+    """A question counts by the rule of the experiment: finished, not struck, worded, with at least one marked sentence."""
+    tasks = data(CONTEXT / "export.json")["tasks"]
+    proposed = [t for t in tasks.values() if t["vorschlag"]]
+    kept = [t for t in proposed if not t["gestrichen"]]
+    unchanged = sum(t["frage"].strip() == t["vorschlag"].strip() for t in kept)
+    counted = [t for t in tasks.values() if t["fertig"] and not t["gestrichen"] and t["frage"].strip() and any(t["auswahl"])]
+    own = [t for t in counted if not t["vorschlag"]]
+    marked = [sentence for t in counted for chosen in t["auswahl"] for sentence in chosen]
+    kinds = Counter(t["art"] for t in counted)
+    names = {"alltag": "Alltag", "abgelehnt": "abgelehnt oder mit Bedingung", "zeit": "Zeit", "verlauf": "Verlauf"}
+
+    yield BOTH, f"{len(counted)} von {len(tasks)} Fragen zählen"
+    yield BOTH, f"{len(proposed)} Vorschläge: {unchanged} unverändert, {len(kept) - unchanged} umformuliert, {len(proposed) - len(kept)} gestrichen"
+    yield ROW, f"{len(marked)} markierte Belegsätze"
+    yield SECTION, f"{len(marked)} markierten Belegsätzen in {len({s.rsplit('/', 1)[0] for s in marked})} Abschnitten"
+    yield SECTION, f"{len(own)} selbst geschrieben"
+    yield SECTION, "; ".join(f"{name} {kinds[key]}" for key, name in names.items())
+
+
+ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), *range(21, 44), 46, 47, 48)}
 
 
 # --- the comparison ----------------------------------------------------------------------------------

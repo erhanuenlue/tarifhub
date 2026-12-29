@@ -1,0 +1,2045 @@
+{
+ "what": "one line per passage, instruction «ours», qwen3:4b-instruct-2507-q4_K_M",
+ "instruction": "ours",
+ "settings": {
+  "temperature": 0,
+  "seed": 1,
+  "num_ctx": 16384,
+  "think": false
+ },
+ "lines": {
+  "2022-07-01/p3/s1/1": {
+   "line": "Gültig ab 1. Juli 2022: Die Ausgabe der Analysenliste wird ab diesem Datum angepasst, um die neuen medizinischen Empfehlungen und wissenschaftlichen Erkenntnisse zu berücksichtigen, ohne dass spezifische Positionen oder Namen genannt werden.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:50:07+00:00",
+     "seconds": 13.8,
+     "text": "Gültig ab 1. Juli 2022: Die Ausgabe der Analysenliste wird ab diesem Datum angepasst, um die neuen medizinischen Empfehlungen und wissenschaftlichen Erkenntnisse zu berücksichtigen, ohne dass spezifische Positionen oder Namen genannt werden.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 4124,
+      "output": 71
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p3/s2.1/1": {
+   "line": "Gültig ab 1. Juli 2022: Die Position 3186.10 „SARS-Coronavirus-2, zusätzlicher Keim“ wird ab diesem Datum eine Pflichtleistung der OKP, weil der Nachweis in einem Multiplex-Ansatz günstiger ist als in einem Monoplex-Ansatz.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:50:41+00:00",
+     "seconds": 14.0,
+     "text": "Gültig ab 1. Juli 2022: Die Position 3186.10 „SARS-Coronavirus-2, zusätzlicher Keim“ wird ab diesem Datum eine Pflichtleistung der OKP, weil der Nachweis in einem Multiplex-Ansatz günstiger ist als in einem Monoplex-Ansatz.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 4110,
+      "output": 78
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p3/s2.1/2": {
+   "line": "Gültig ab 1. Juli 2022: Die Position 3186.10 für den zusätzlichen Keim von SARS-CoV-2 wird zu einer Pflichtleistung der OKP, weil der Nachweis von SARS-CoV-2 bisher nur über einen einzelnen Keim möglich war.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:50:55+00:00",
+     "seconds": 2.9,
+     "text": "Gültig ab 1. Juli 2022: Die Position 3186.10 für den zusätzlichen Keim von SARS-CoV-2 wird zu einer Pflichtleistung der OKP, weil der Nachweis von SARS-CoV-2 bisher nur über einen einzelnen Keim möglich war.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 3989,
+      "output": 72
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p3/s2.2/1": {
+   "line": "Gültig ab 1. Juli 2022: Das Bundesamt für Gesundheit hebt die frühere Reihenfolge der Liquor-Biomarker-Untersuchungen (Positionen 1774, 1775, 1776) für Demenzdiagnosen auf, damit Patienten flexibler zwischen den Tests gewählt werden können.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:50:58+00:00",
+     "seconds": 3.7,
+     "text": "Gültig ab 1. Juli 2022: Das Bundesamt für Gesundheit hebt die frühere Reihenfolge der Liquor-Biomarker-Untersuchungen (Positionen 1774, 1775, 1776) für Demenzdiagnosen auf, damit Patienten flexibler zwischen den Tests gewählt werden können.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 4148,
+      "output": 85
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p4/s2.3/1": {
+   "line": "Gültig ab 1. Juli 2022: Die Positionen 1563.00 und 1564.00 werden eingeführt, um Methoxytyramin bei der Diagnose von Phäochromozytomen und Paragangliomen zu messen; die Position 1562.00 wird gestrichen, da sie veraltet ist.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:51:02+00:00",
+     "seconds": 3.8,
+     "text": "Gültig ab 1. Juli 2022: Die Positionen 1563.00 und 1564.00 werden eingeführt, um Methoxytyramin bei der Diagnose von Phäochromozytomen und Paragangliomen zu messen; die Position 1562.00 wird gestrichen, da sie veraltet ist.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 4109,
+      "output": 91
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p4/s2.3/2": {
+   "line": "Gültig ab 1. Juli 2022: Die Position 1563.00 «freie Metanephrine» wird ergänzt um Methoxytyramin, um die Diagnose von Phäochromozytomen und Paragangliomen zu verbessern; die Vergütung ist nur für hochempfindliche, teure Methoden gültig.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:51:05+00:00",
+     "seconds": 3.8,
+     "text": "Gültig ab 1. Juli 2022: Die Position 1563.00 «freie Metanephrine» wird ergänzt um Methoxytyramin, um die Diagnose von Phäochromozytomen und Paragangliomen zu verbessern; die Vergütung ist nur für hochempfindliche, teure Methoden gültig.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 4133,
+      "output": 89
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p4/s2.3/3": {
+   "line": "Gültig ab 1. Juli 2022: Die Positionen 1011.00, 1424.00, 1489.00 und 1742.00 für die Diagnose von Neuroblastomen werden ohne Tarifänderung aktualisiert.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:51:09+00:00",
+     "seconds": 2.6,
+     "text": "Gültig ab 1. Juli 2022: Die Positionen 1011.00, 1424.00, 1489.00 und 1742.00 für die Diagnose von Neuroblastomen werden ohne Tarifänderung aktualisiert.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 3931,
+      "output": 71
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p4/s2.4/1": {
+   "line": "Gültig ab 1. Juli 2022: Die Positionen 6243.55/6243.56 (TP53) und 6247.55/6247.56 (STK11, PTEN, CDH1, PALB2) werden auf präventive Indikationen erweitert, um erhöhtes Brustkrebsrisiko zu erkennen – das ist eine neue Regelung für die genetische Diagnostik.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:51:12+00:00",
+     "seconds": 4.7,
+     "text": "Gültig ab 1. Juli 2022: Die Positionen 6243.55/6243.56 (TP53) und 6247.55/6247.56 (STK11, PTEN, CDH1, PALB2) werden auf präventive Indikationen erweitert, um erhöhtes Brustkrebsrisiko zu erkennen – das ist eine neue Regelung für die genetische Diagnostik.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 4089,
+      "output": 117
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p4/s2.4/2": {
+   "line": "Gültig ab 1. Juli 2022: Die Analysenpositionen 6243.55/6243.56 (TP53-Mutation) und 6247.55/6247.56 (STK11, PTEN, CDH1, PALB2) werden auf präventive Indikationen erweitert.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:51:17+00:00",
+     "seconds": 3.5,
+     "text": "Gültig ab 1. Juli 2022: Die Analysenpositionen 6243.55/6243.56 (TP53-Mutation) und 6247.55/6247.56 (STK11, PTEN, CDH1, PALB2) werden auf präventive Indikationen erweitert.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 4016,
+      "output": 92
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p5/s2.5/1": {
+   "line": "Gültig ab 1. Juli 2022: Der Laborbereich Klinische Immunologie erhält die Positionen 1530.00 und 1531.00 für Leukozyten-Verträglichkeit, kann sie nun zu Lasten der OKP abrechnen, während 1326.00, 1369.00, 1422.00 und 6700.90/6701.90 gestrichen werden.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:51:20+00:00",
+     "seconds": 5.1,
+     "text": "Gültig ab 1. Juli 2022: Der Laborbereich Klinische Immunologie erhält die Positionen 1530.00 und 1531.00 für Leukozyten-Verträglichkeit, kann sie nun zu Lasten der OKP abrechnen, während 1326.00, 1369.00, 1422.00 und 6700.90/6701.90 gestrichen werden.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 4203,
+      "output": 119
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p5/s2.5/2": {
+   "line": "Gültig ab 1. Juli 2022: Laborbereich Klinische Immunologie kann Positionen 1636.00 und 1637.00 (Protein-Elektrophorese) neu verrechnen, Positionen 1326.00, 1369.00, 1422.00 und 6700.90/6701.90 werden gestrichen, die Rubrik «Analysetechnik» für 1530.00, 1531.00 und 1637.00 wird leicht angepasst.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:51:25+00:00",
+     "seconds": 5.6,
+     "text": "Gültig ab 1. Juli 2022: Laborbereich Klinische Immunologie kann Positionen 1636.00 und 1637.00 (Protein-Elektrophorese) neu verrechnen, Positionen 1326.00, 1369.00, 1422.00 und 6700.90/6701.90 werden gestrichen, die Rubrik «Analysetechnik» für 1530.00, 1531.00 und 1637.00 wird leicht angepasst.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 4054,
+      "output": 152
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p5/s2.6/1": {
+   "line": "Gültig ab 1. Juli 2022: Die Rubrik «Analysematerial» der Positionen 1901.00 bis 1901.40 wird angepasst, da «humanes Gewebe» und «humane Zellen» Interpretationsspielraum bieten.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:51:44+00:00",
+     "seconds": 13.4,
+     "text": "Gültig ab 1. Juli 2022: Die Rubrik «Analysematerial» der Positionen 1901.00 bis 1901.40 wird angepasst, da «humanes Gewebe» und «humane Zellen» Interpretationsspielraum bieten.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 4008,
+      "output": 71
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p5/s2.7/1": {
+   "line": "Gültig ab 1. Juli 2022: Die Position 1006.00 «Vitamin D» erhält Limitationen und wird nur bei bestimmten Erkrankungen wie Osteomalazie, Osteopenie oder Osteoporose verrechnet, sonst nicht als präventive Leistung.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:52:10+00:00",
+     "seconds": 14.1,
+     "text": "Gültig ab 1. Juli 2022: Die Position 1006.00 «Vitamin D» erhält Limitationen und wird nur bei bestimmten Erkrankungen wie Osteomalazie, Osteopenie oder Osteoporose verrechnet, sonst nicht als präventive Leistung.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 4164,
+      "output": 76
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p6/s2.7/1": {
+   "line": "Gültig ab 1. Juli 2022: Die Position 1006.00 «Vitamin D» wird nur bei bestimmten Erkrankungen oder Risikofaktoren (z. B. Osteoporose, Nierenkrankheiten, Medikamente) als Leistung anerkannt, nicht als Prävention; als Verlaufskontrolle nur einmal pro drei Monate.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:52:37+00:00",
+     "seconds": 14.5,
+     "text": "Gültig ab 1. Juli 2022: Die Position 1006.00 «Vitamin D» wird nur bei bestimmten Erkrankungen oder Risikofaktoren (z. B. Osteoporose, Nierenkrankheiten, Medikamente) als Leistung anerkannt, nicht als Prävention; als Verlaufskontrolle nur einmal pro drei Monate.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 4156,
+      "output": 92
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p6/s3.1/1": {
+   "line": "Gültig ab 1. Juli 2022: Die Position 3147.00 «Poliovirus, Ig» wird an die neue Struktur der Analysenliste (seit 1. Januar 2021) angepasst.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:53:02+00:00",
+     "seconds": 12.8,
+     "text": "Gültig ab 1. Juli 2022: Die Position 3147.00 «Poliovirus, Ig» wird an die neue Struktur der Analysenliste (seit 1. Januar 2021) angepasst.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 3940,
+      "output": 61
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p6/s3.2/1": {
+   "line": "Gültig ab 1. Juli 2022: Die Position 3422.00 «Diphtherie-Toxin» wird in Bezug auf die Bezeichnung und die Rubrik «Resultat» angepasst, wobei «positiv» durch «qualitativ» ersetzt wird.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:53:15+00:00",
+     "seconds": 2.6,
+     "text": "Gültig ab 1. Juli 2022: Die Position 3422.00 «Diphtherie-Toxin» wird in Bezug auf die Bezeichnung und die Rubrik «Resultat» angepasst, wobei «positiv» durch «qualitativ» ersetzt wird.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 3934,
+      "output": 72
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p6/s3.3/1": {
+   "line": "Gültig ab 1. Juli 2022: Die Positionen 3432.00 und 3433.00 für Helicobacter pylori werden durch eine Aktualisierung der verwendeten Epidemiengesetzversion angepasst.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:53:18+00:00",
+     "seconds": 2.3,
+     "text": "Gültig ab 1. Juli 2022: Die Positionen 3432.00 und 3433.00 für Helicobacter pylori werden durch eine Aktualisierung der verwendeten Epidemiengesetzversion angepasst.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 3943,
+      "output": 62
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-08-01/p3/s1/1": {
+   "line": "Gültig ab 1. August 2022: Eine lineare Tarifreduktion von 10 % bei allen Positionen der Analysenliste (ausgenommen Schnelle Analysen) wird durchgeführt, um schnell Einsparungen für die OKP zu erzielen; die Änderung ist bis zur vollständigen Tarifüberprüfung (transAL-2) gültig.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:53:20+00:00",
+     "seconds": 4.8,
+     "text": "Gültig ab 1. August 2022: Eine lineare Tarifreduktion von 10 % bei allen Positionen der Analysenliste (ausgenommen Schnelle Analysen) wird durchgeführt, um schnell Einsparungen für die OKP zu erzielen; die Änderung ist bis zur vollständigen Tarifüberprüfung (transAL-2) gültig.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 1353,
+      "output": 90
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-08-01/p3/s2.1/1": {
+   "line": "Gültig ab 1. August 2022: Lineare Tarifsenkung von 10 % bei allen Analysenlistenpositionen außer Schnellen Analysen, um kurzfristige Einsparungen für die OKP zu erreichen; bis 2025 wird eine vollständige Tarifüberprüfung durchgeführt.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:53:25+00:00",
+     "seconds": 2.7,
+     "text": "Gültig ab 1. August 2022: Lineare Tarifsenkung von 10 % bei allen Analysenlistenpositionen außer Schnellen Analysen, um kurzfristige Einsparungen für die OKP zu erreichen; bis 2025 wird eine vollständige Tarifüberprüfung durchgeführt.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 1351,
+      "output": 78
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-08-01/p3/s2.1/2": {
+   "line": "Gültig ab 1. August 2022: Einheitliche Tarifreduktion von 10% bei allen Analysenlistenpositionen (ausgenommen Schnelle Analysen) durch das EDI, um Einsparungen für OKP und Prämienzahler zu erreichen; Übergangstarif bis zum Abschluss von transAL-2.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:53:28+00:00",
+     "seconds": 2.7,
+     "text": "Gültig ab 1. August 2022: Einheitliche Tarifreduktion von 10% bei allen Analysenlistenpositionen (ausgenommen Schnelle Analysen) durch das EDI, um Einsparungen für OKP und Prämienzahler zu erreichen; Übergangstarif bis zum Abschluss von transAL-2.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 1307,
+      "output": 84
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-03-01/p3/s1/1": {
+   "line": "Gültig ab 1. März 2023: Die neuen Positionen 3191.00 und 3191.10 für Affenpocken werden in der KLV-Anlage 3 eingeführt und umfassen diagnostische PCR-Tests, aber nicht epidemiologische oder hygienische Untersuchungen.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:53:31+00:00",
+     "seconds": 4.4,
+     "text": "Gültig ab 1. März 2023: Die neuen Positionen 3191.00 und 3191.10 für Affenpocken werden in der KLV-Anlage 3 eingeführt und umfassen diagnostische PCR-Tests, aber nicht epidemiologische oder hygienische Untersuchungen.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 1318,
+      "output": 79
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-03-01/p3/s2/1": {
+   "line": "Gültig ab 1. März 2023: Neue Positionen 3191.00 und 3101.10 für Affenpocken, die auf diagnostische Analysen beschränkt sind, nicht für Kontaktfälle – die OKP übernimmt nur bei Symptomen, Risikofaktoren: Immunschwäche, Kleinkinder, Schwangerschaft.",
+   "foreign_numbers": [
+    "3101.10"
+   ],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:53:35+00:00",
+     "seconds": 3.1,
+     "text": "Gültig ab 1. März 2023: Neue Positionen 3191.00 und 3101.10 für Affenpocken, die auf diagnostische Analysen beschränkt sind, nicht für Kontaktfälle – die OKP übernimmt nur bei Symptomen, Risikofaktoren: Immunschwäche, Kleinkinder, Schwangerschaft.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 1325,
+      "output": 94
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-03-01/p3/s2/2": {
+   "line": "Gültig ab 1. März 2023: Die OKP zahlt nur für diagnostische PCR-Tests bei kranken Patienten, nicht für symptomfreie Kontaktfälle oder Spitalhygienemaßnahmen; die Kostenbeteiligung gilt, neue Positionen 3191.00 und 3191.10 (Affenpocken) werden neu regelt.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:53:38+00:00",
+     "seconds": 2.9,
+     "text": "Gültig ab 1. März 2023: Die OKP zahlt nur für diagnostische PCR-Tests bei kranken Patienten, nicht für symptomfreie Kontaktfälle oder Spitalhygienemaßnahmen; die Kostenbeteiligung gilt, neue Positionen 3191.00 und 3191.10 (Affenpocken) werden neu regelt.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 1240,
+      "output": 95
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-07-01/p3/s1/1": {
+   "line": "Gültig ab 1. Juli 2023: Die Position 3188.00 für SARS-CoV-2-Genotypisierung wird auf Reinfektion oder Infektion nach Impfung beschränkt, da diese Situationen zur Norm geworden sind, und neue Therapiemodalitäten werden berücksichtigt.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:53:41+00:00",
+     "seconds": 7.9,
+     "text": "Gültig ab 1. Juli 2023: Die Position 3188.00 für SARS-CoV-2-Genotypisierung wird auf Reinfektion oder Infektion nach Impfung beschränkt, da diese Situationen zur Norm geworden sind, und neue Therapiemodalitäten werden berücksichtigt.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 2620,
+      "output": 80
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-07-01/p3/s2/1": {
+   "line": "Gültig ab 1. Juli 2023: Die neuen Positionen 3565.00 und 3566.00 (Bakterielle DNA 16S rRNA Gen) werden neu aufgenommen, um bei schweren Infektionen Erreger zu identifizieren, besonders wenn die Kultur negativ ist – sie ergänzen die Kultur, nicht ersetzen.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:54:03+00:00",
+     "seconds": 9.9,
+     "text": "Gültig ab 1. Juli 2023: Die neuen Positionen 3565.00 und 3566.00 (Bakterielle DNA 16S rRNA Gen) werden neu aufgenommen, um bei schweren Infektionen Erreger zu identifizieren, besonders wenn die Kultur negativ ist – sie ergänzen die Kultur, nicht ersetzen.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 2674,
+      "output": 95
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-07-01/p3/s2/2": {
+   "line": "Gültig ab 1. Juli 2023: Die Analyse Bakterielle DNA (16S rRNA Gen) ergänzt die Bakterienkultur, wird nur bei Kultur-negativen Proben aus sterilen Körperkompartimenten angewendet und auf einen negativen Kulturnachweis nach zwei Tagen beschränkt; sie kann ab dem 1. Juli 2023 im ambulanten Bereich zu Lasten der OKP verrechnet werden.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:54:24+00:00",
+     "seconds": 10.5,
+     "text": "Gültig ab 1. Juli 2023: Die Analyse Bakterielle DNA (16S rRNA Gen) ergänzt die Bakterienkultur, wird nur bei Kultur-negativen Proben aus sterilen Körperkompartimenten angewendet und auf einen negativen Kulturnachweis nach zwei Tagen beschränkt; sie kann ab dem 1. Juli 2023 im ambulanten Bereich zu Lasten der OKP verrechnet werden.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 2665,
+      "output": 112
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-07-01/p3/s2/3": {
+   "line": "Gültig ab 1. Juli 2023: Die Position 6605.64 (molekulare HLA-Typisierung) wird endgültig in die Analysenliste aufgenommen und ist nicht mehr kumulierbar mit den serologischen Positionen 1419.00 und 1420.00.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:54:48+00:00",
+     "seconds": 9.3,
+     "text": "Gültig ab 1. Juli 2023: Die Position 6605.64 (molekulare HLA-Typisierung) wird endgültig in die Analysenliste aufgenommen und ist nicht mehr kumulierbar mit den serologischen Positionen 1419.00 und 1420.00.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 2542,
+      "output": 85
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-07-01/p4/s2/1": {
+   "line": "Gültig ab 1. Juli 2023: Die Position 6605.64 (molekulare HLA-Typisierung) ersetzt die serologische HLA-Typisierung (1419.00 und 1420.00) und wird bei Transplantationen eingesetzt, um Kompatibilität zu verbessern und Komplikationen zu reduzieren.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:55:07+00:00",
+     "seconds": 9.9,
+     "text": "Gültig ab 1. Juli 2023: Die Position 6605.64 (molekulare HLA-Typisierung) ersetzt die serologische HLA-Typisierung (1419.00 und 1420.00) und wird bei Transplantationen eingesetzt, um Kompatibilität zu verbessern und Komplikationen zu reduzieren.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 2613,
+      "output": 98
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-07-01/p4/s2/2": {
+   "line": "Gültig ab 1. Juli 2023: Die Position 6605.64 (HLA-Typisierung) wird nicht mehr mit 1419.00 und 1420.00 kumulierbar und hat unterschiedliche Maximalanzahl für Auflösung (9 bei niedrig bis mittel, 14 bei hoch); die Position 3188.00 (SARS-CoV-2-Genotypisierung) wird für Reinfektion oder Infektion nach Impfung nicht mehr benötigt, die Änderungen tritt am 1. Juli 2023 in Kraft.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:55:31+00:00",
+     "seconds": 11.5,
+     "text": "Gültig ab 1. Juli 2023: Die Position 6605.64 (HLA-Typisierung) wird nicht mehr mit 1419.00 und 1420.00 kumulierbar und hat unterschiedliche Maximalanzahl für Auflösung (9 bei niedrig bis mittel, 14 bei hoch); die Position 3188.00 (SARS-CoV-2-Genotypisierung) wird für Reinfektion oder Infektion nach Impfung nicht mehr benötigt, die Änderungen tritt am 1. Juli 2023 in Kraft.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 2682,
+      "output": 147
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-07-01/p4/s2/3": {
+   "line": "Gültig ab 1. Juli 2023: Die Position 3188.00 für SARS-CoV-2-Genotypisierung wird abgesenkt, da Reinfektionen und Infektionen nach Impfung zur Norm geworden sind und neue Therapien verfügbar sind.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:55:52+00:00",
+     "seconds": 8.6,
+     "text": "Gültig ab 1. Juli 2023: Die Position 3188.00 für SARS-CoV-2-Genotypisierung wird abgesenkt, da Reinfektionen und Infektionen nach Impfung zur Norm geworden sind und neue Therapien verfügbar sind.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 2449,
+      "output": 70
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-07-01/p4/s2/4": {
+   "line": "Gültig ab 1. Juli 2023: Die Position 3188.00 (SARS-CoV-2-Genotypisierung) wird geändert, sodass bei Reinfektion oder Infektion nach Impfung keine Genotypisierung mehr erforderlich ist und neue Therapiemodalitäten berücksichtigt werden – die Befristung bis 31. Dezember 2023 bleibt.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:56:15+00:00",
+     "seconds": 10.0,
+     "text": "Gültig ab 1. Juli 2023: Die Position 3188.00 (SARS-CoV-2-Genotypisierung) wird geändert, sodass bei Reinfektion oder Infektion nach Impfung keine Genotypisierung mehr erforderlich ist und neue Therapiemodalitäten berücksichtigt werden – die Befristung bis 31. Dezember 2023 bleibt.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 2611,
+      "output": 101
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-11-01/p3/s1/1": {
+   "line": "Gültig ab 1. November 2023: Die Position 1778.01 für sensitive Troponin-Messmethoden wird eingeführt (43.7 Taxpunkte), während 1734.01 bis 31. Dezember 2024 für akute Infarktverdachtsfälle mit mehr als 6 Stunden Symptomen und normalem EKG weiter verrechnet wird.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:56:35+00:00",
+     "seconds": 8.2,
+     "text": "Gültig ab 1. November 2023: Die Position 1778.01 für sensitive Troponin-Messmethoden wird eingeführt (43.7 Taxpunkte), während 1734.01 bis 31. Dezember 2024 für akute Infarktverdachtsfälle mit mehr als 6 Stunden Symptomen und normalem EKG weiter verrechnet wird.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 2007,
+      "output": 100
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-11-01/p3/s2.1/1": {
+   "line": "Gültig ab 1. November 2023: Die Position 1734.01 bleibt bis 31. Dezember 2024 für den Ausschluss eines Myokardinfarkts ohne ST-Streckenhebung bei Symptomen über 6 Stunden verrechenbar mit 29.1 Taxpunkten; ab 1. November 2023 wird eine neue Position 1778.01 für sensitive Troponin-Messmethoden mit 43.7 Taxpunkten eingeführt.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:56:43+00:00",
+     "seconds": 4.1,
+     "text": "Gültig ab 1. November 2023: Die Position 1734.01 bleibt bis 31. Dezember 2024 für den Ausschluss eines Myokardinfarkts ohne ST-Streckenhebung bei Symptomen über 6 Stunden verrechenbar mit 29.1 Taxpunkten; ab 1. November 2023 wird eine neue Position 1778.01 für sensitive Troponin-Messmethoden mit 43.7 Taxpunkten eingeführt.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 2024,
+      "output": 123
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-11-01/p3/s2.1/2": {
+   "line": "Gültig ab 1. November 2023: Die Position 1734.01 bleibt bis 31. Dezember 2024 für Ausschluss von Myokardinfarkten ohne ST-Streckenhebung bei Symptomen über 6 Stunden verrechenbar, mit reduziertem Tarif; neue Position 1778.01 für sensitive Methoden ab 1. November 2023.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:56:47+00:00",
+     "seconds": 3.7,
+     "text": "Gültig ab 1. November 2023: Die Position 1734.01 bleibt bis 31. Dezember 2024 für Ausschluss von Myokardinfarkten ohne ST-Streckenhebung bei Symptomen über 6 Stunden verrechenbar, mit reduziertem Tarif; neue Position 1778.01 für sensitive Methoden ab 1. November 2023.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 2087,
+      "output": 101
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-11-01/p3/s2.1/3": {
+   "line": "Gültig ab 1. November 2023: Die Position 1778.01 für sensitive Troponin-Messmethoden wird eingeführt, während die Position 1734.01 bis 31. Dezember 2024 mit reduziertem Tarif für konventionelle Methoden verrechnet wird, um die Versorgung nicht zu gefährden.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:56:51+00:00",
+     "seconds": 3.4,
+     "text": "Gültig ab 1. November 2023: Die Position 1778.01 für sensitive Troponin-Messmethoden wird eingeführt, während die Position 1734.01 bis 31. Dezember 2024 mit reduziertem Tarif für konventionelle Methoden verrechnet wird, um die Versorgung nicht zu gefährden.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 2055,
+      "output": 93
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-11-01/p4/s2.1/1": {
+   "line": "Gültig ab 1. November 2023: Für sensitive Troponin-Messmethoden wird ab dann Position 1778.01 mit 43,7 Taxpunkten eingeführt, während Position 1734.01 bis 31. Dezember 2024 nur bei langfristigen Symptomen und normalen EKG-Werten mit 29,1 Taxpunkten verrechnet wird.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:56:54+00:00",
+     "seconds": 3.3,
+     "text": "Gültig ab 1. November 2023: Für sensitive Troponin-Messmethoden wird ab dann Position 1778.01 mit 43,7 Taxpunkten eingeführt, während Position 1734.01 bis 31. Dezember 2024 nur bei langfristigen Symptomen und normalen EKG-Werten mit 29,1 Taxpunkten verrechnet wird.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 1946,
+      "output": 103
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p3/s1/1": {
+   "line": "Gültig ab 1. Juli 2024: Die Position 1368.00 wird erweitert auf Spinale Muskelatrophie (SMA) und Neugeborenen-Screening auf SCID, die frühere Beschränkung auf 31. Dez. 2024 wird aufgehoben; Position 1649.00 wird auf Praxislaboratorien der Hämatologie und medizinischen Onkologie erweitert; Positionen 6241.55, 6241.56, 6241.60 werden auf zielgerichtete Therapien erweitert.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:56:58+00:00",
+     "seconds": 17.3,
+     "text": "Gültig ab 1. Juli 2024: Die Position 1368.00 wird erweitert auf Spinale Muskelatrophie (SMA) und Neugeborenen-Screening auf SCID, die frühere Beschränkung auf 31. Dez. 2024 wird aufgehoben; Position 1649.00 wird auf Praxislaboratorien der Hämatologie und medizinischen Onkologie erweitert; Positionen 6241.55, 6241.56, 6241.60 werden auf zielgerichtete Therapien erweitert.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 4722,
+      "output": 154
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p3/s2.1/1": {
+   "line": "Gültig ab 1. Juli 2024: Die Position 1368.00 wird erweitert, um Schwere kombinierte Immundefekte (SCID) einzubeziehen, was eine frühere Diagnose und verbesserte Prognose ermöglicht.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:57:15+00:00",
+     "seconds": 3.1,
+     "text": "Gültig ab 1. Juli 2024: Die Position 1368.00 wird erweitert, um Schwere kombinierte Immundefekte (SCID) einzubeziehen, was eine frühere Diagnose und verbesserte Prognose ermöglicht.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 4725,
+      "output": 64
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p3/s2.1/2": {
+   "line": "Gültig ab 1. Juli 2024: Die Position 1368.00 erweitert das Neugeborenen-Screening auf Schwere kombinierte Immundefekte (SCID), die bisher nur zeitlich beschränkt vergütet waren, nun dauerhaft; dies verbessert die Prognose durch frühere Diagnose und Therapie.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:57:32+00:00",
+     "seconds": 16.1,
+     "text": "Gültig ab 1. Juli 2024: Die Position 1368.00 erweitert das Neugeborenen-Screening auf Schwere kombinierte Immundefekte (SCID), die bisher nur zeitlich beschränkt vergütet waren, nun dauerhaft; dies verbessert die Prognose durch frühere Diagnose und Therapie.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 4678,
+      "output": 87
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p3/s2.2/1": {
+   "line": "Gültig ab 1. Juli 2024: Die Position 1368.00 wird erweitert, um Spinale Muskelatrophie (SMA) einzubeziehen, da das Neugeborenen-Screening eine frühe Diagnose ermöglicht und damit zu verbesserten Entwicklungsergebnissen und funktioneller Unabhängigkeit führt.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:57:58+00:00",
+     "seconds": 16.2,
+     "text": "Gültig ab 1. Juli 2024: Die Position 1368.00 wird erweitert, um Spinale Muskelatrophie (SMA) einzubeziehen, da das Neugeborenen-Screening eine frühe Diagnose ermöglicht und damit zu verbesserten Entwicklungsergebnissen und funktioneller Unabhängigkeit führt.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 4715,
+      "output": 83
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p3/s2.2/2": {
+   "line": "Gültig ab 1. Juli 2024: Die Position 1368.00 wird erweitert auf Spinale Muskelatrophie (SMA), um eine frühe Diagnose und präsymptomatische Therapie zu ermöglichen, was zu besseren Entwicklungsergebnissen und funktioneller Unabhängigkeit führt.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:58:30+00:00",
+     "seconds": 15.3,
+     "text": "Gültig ab 1. Juli 2024: Die Position 1368.00 wird erweitert auf Spinale Muskelatrophie (SMA), um eine frühe Diagnose und präsymptomatische Therapie zu ermöglichen, was zu besseren Entwicklungsergebnissen und funktioneller Unabhängigkeit führt.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 4560,
+      "output": 79
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p4/s2.2/1": {
+   "line": "Gültig ab 1. Juli 2024: Die Position 1368.00 wird erweitert, um Spinale Muskelatrophie (SMA) einzuschließen, damit Kinder früher diagnostiziert und mit medikamentöser Therapie behandelt werden können, was zu besseren Entwicklungsergebnissen und mehr Unabhängigkeit führt.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:58:56+00:00",
+     "seconds": 16.1,
+     "text": "Gültig ab 1. Juli 2024: Die Position 1368.00 wird erweitert, um Spinale Muskelatrophie (SMA) einzuschließen, damit Kinder früher diagnostiziert und mit medikamentöser Therapie behandelt werden können, was zu besseren Entwicklungsergebnissen und mehr Unabhängigkeit führt.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 4596,
+      "output": 87
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p4/s2.3/1": {
+   "line": "Gültig ab 1. Juli 2024: Die Vergütung der Position 1649.00 «Retikulozyten, automatisiert» wird auf Praxislaboratorien der Hämatologie und medizinischen Onkologie erweitert, da die Methode etabliert ist und kostengünstiger ist als die manuelle Methode.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:59:12+00:00",
+     "seconds": 4.0,
+     "text": "Gültig ab 1. Juli 2024: Die Vergütung der Position 1649.00 «Retikulozyten, automatisiert» wird auf Praxislaboratorien der Hämatologie und medizinischen Onkologie erweitert, da die Methode etabliert ist und kostengünstiger ist als die manuelle Methode.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 4785,
+      "output": 85
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p4/s2.3/2": {
+   "line": "Gültig ab 1. Juli 2024: Die Vergütung der automatisierten Retikulozytenzählung wird auf Praxislaboratorien der Hämatologie und medizinischen Onkologie erweitert, was zur Kosteneinsparung gegenüber der manuellen Methode führt.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:59:16+00:00",
+     "seconds": 2.6,
+     "text": "Gültig ab 1. Juli 2024: Die Vergütung der automatisierten Retikulozytenzählung wird auf Praxislaboratorien der Hämatologie und medizinischen Onkologie erweitert, was zur Kosteneinsparung gegenüber der manuellen Methode führt.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 4511,
+      "output": 70
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p4/s2.4/1": {
+   "line": "Gültig ab 1. Juli 2024: Die Positionen 6241.55, 6241.56 und 6241.60 werden erweitert, um zielgerichtete Therapien bei BRCA-Genveränderungen zu vergüten, was eine frühere Diagnose und Behandlung ermöglicht.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:59:18+00:00",
+     "seconds": 3.8,
+     "text": "Gültig ab 1. Juli 2024: Die Positionen 6241.55, 6241.56 und 6241.60 werden erweitert, um zielgerichtete Therapien bei BRCA-Genveränderungen zu vergüten, was eine frühere Diagnose und Behandlung ermöglicht.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 4727,
+      "output": 85
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p4/s2.4/2": {
+   "line": "Gültig ab 1. Juli 2024: Die Positionen 6241.55, 6241.56 und 6241.60 werden erweitert, um den Nachweis von Keimbahnmutationen bei Verdacht auf eine familiäre Krebserkrankung zu ermöglichen, damit zielgerichtete Therapien mit PARP-Inhibitoren von der OKP vergütet werden können.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:59:22+00:00",
+     "seconds": 4.3,
+     "text": "Gültig ab 1. Juli 2024: Die Positionen 6241.55, 6241.56 und 6241.60 werden erweitert, um den Nachweis von Keimbahnmutationen bei Verdacht auf eine familiäre Krebserkrankung zu ermöglichen, damit zielgerichtete Therapien mit PARP-Inhibitoren von der OKP vergütet werden können.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 4698,
+      "output": 102
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p4/s2.4/3": {
+   "line": "Gültig ab 1. Juli 2024: Die OKP erweitert die Kostenübernahme auf zielgerichtete medikamentöse Therapien bei Keimbahnmutationen der BRCA-Gene, was die Behandlung von familiären Krebserkrankungen unterstützt.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:59:27+00:00",
+     "seconds": 2.6,
+     "text": "Gültig ab 1. Juli 2024: Die OKP erweitert die Kostenübernahme auf zielgerichtete medikamentöse Therapien bei Keimbahnmutationen der BRCA-Gene, was die Behandlung von familiären Krebserkrankungen unterstützt.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 4534,
+      "output": 68
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p5/s3.1/1": {
+   "line": "Gültig ab 1. Juli 2024: Der Antrag auf Ferritin-Bestimmung im Praxislaboratorium der Grundversorgung wird abgelehnt, weil die Methode nicht vergleichbar ist, die Präzision bei niedrigen Werten ungenügend ist und keine Studien die Gleichwertigkeit mit Auftragslaboratorien belegen.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:59:29+00:00",
+     "seconds": 4.0,
+     "text": "Gültig ab 1. Juli 2024: Der Antrag auf Ferritin-Bestimmung im Praxislaboratorium der Grundversorgung wird abgelehnt, weil die Methode nicht vergleichbar ist, die Präzision bei niedrigen Werten ungenügend ist und keine Studien die Gleichwertigkeit mit Auftragslaboratorien belegen.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 4756,
+      "output": 87
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p5/s3.1/2": {
+   "line": "Gültig ab 1. Juli 2024: Der Antrag auf Ferritin-Bestimmung im Praxislaboratorium der Grundversorgung wird abgelehnt, weil die Methode nicht vergleichbar ist, die Präzision bei niedrigen Werten ungenügend ist und keine Studien die Gleichwertigkeit mit Auftragslaboratorien belegen.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:59:33+00:00",
+     "seconds": 3.6,
+     "text": "Gültig ab 1. Juli 2024: Der Antrag auf Ferritin-Bestimmung im Praxislaboratorium der Grundversorgung wird abgelehnt, weil die Methode nicht vergleichbar ist, die Präzision bei niedrigen Werten ungenügend ist und keine Studien die Gleichwertigkeit mit Auftragslaboratorien belegen.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 4659,
+      "output": 87
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p5/s3.1/3": {
+   "line": "Gültig ab 1. Juli 2024: Der Antrag auf Ferritin-Bestimmung in Praxislaboratorien wurde abgelehnt, weil die Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit nicht erfüllt sind – die Ergebnisse hängen von der Methode ab und können nicht mit WHO-Werten verglichen werden.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:59:37+00:00",
+     "seconds": 3.7,
+     "text": "Gültig ab 1. Juli 2024: Der Antrag auf Ferritin-Bestimmung in Praxislaboratorien wurde abgelehnt, weil die Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit nicht erfüllt sind – die Ergebnisse hängen von der Methode ab und können nicht mit WHO-Werten verglichen werden.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 4700,
+      "output": 83
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p5/s3.1/4": {
+   "line": "Gültig ab 1. Juli 2024: Der Antrag auf Ferritin-Bestimmung im Praxislaboratorium der Grundversorgung wird abgelehnt, weil die Methode nicht vergleichbar ist, keine Studien vorliegen, die Präzision bei niedrigen Werten unzureichend ist und eine Beschränkung auf einen Hersteller wettbewerbswidrig wäre.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:59:41+00:00",
+     "seconds": 4.2,
+     "text": "Gültig ab 1. Juli 2024: Der Antrag auf Ferritin-Bestimmung im Praxislaboratorium der Grundversorgung wird abgelehnt, weil die Methode nicht vergleichbar ist, keine Studien vorliegen, die Präzision bei niedrigen Werten unzureichend ist und eine Beschränkung auf einen Hersteller wettbewerbswidrig wäre.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 4759,
+      "output": 94
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p5/s3.1/5": {
+   "line": "Gültig ab 1. Juli 2024: Der Antrag auf Ferritin-Bestimmung im Praxislaboratorium wird abgelehnt, weil keine klaren Leistungs- und Qualitätskriterien für alle Messgeräte existieren und Ferritin nur ein Parameter in komplexen Laboruntersuchungen ist.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:59:45+00:00",
+     "seconds": 3.1,
+     "text": "Gültig ab 1. Juli 2024: Der Antrag auf Ferritin-Bestimmung im Praxislaboratorium wird abgelehnt, weil keine klaren Leistungs- und Qualitätskriterien für alle Messgeräte existieren und Ferritin nur ein Parameter in komplexen Laboruntersuchungen ist.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 4587,
+      "output": 77
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p6/s3.1/1": {
+   "line": "Gültig ab 1. Juli 2024: Der Antrag auf Ferritin-Bestimmung im Praxislaboratorium wird abgelehnt, weil die Wirtschaftlichkeit nicht nachgewiesen ist und der diagnostische Prozess nicht zeitlich/administrativ gerechtfertigt ist.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:59:48+00:00",
+     "seconds": 2.8,
+     "text": "Gültig ab 1. Juli 2024: Der Antrag auf Ferritin-Bestimmung im Praxislaboratorium wird abgelehnt, weil die Wirtschaftlichkeit nicht nachgewiesen ist und der diagnostische Prozess nicht zeitlich/administrativ gerechtfertigt ist.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 4599,
+      "output": 68
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p6/s3.2/1": {
+   "line": "Gültig ab 1. Juli 2024: Der BAG lehnt die Reevaluation des Tarifs für Position 1368.00 (Neugeborenen-Screening) ab, da alle Analysenliste-Tarife im Rahmen des Projekts transAL-2 revidiert werden.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:59:51+00:00",
+     "seconds": 3.4,
+     "text": "Gültig ab 1. Juli 2024: Der BAG lehnt die Reevaluation des Tarifs für Position 1368.00 (Neugeborenen-Screening) ab, da alle Analysenliste-Tarife im Rahmen des Projekts transAL-2 revidiert werden.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 4732,
+      "output": 73
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p6/s3.2/2": {
+   "line": "Gültig ab 1. Juli 2024: Die Reevaluation des Tarifs für Position 1368.00 wurde abgelehnt, da alle Tarife der Analysenliste, inklusive dieser, im Rahmen des Projekts transAL-2 revidiert werden.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:59:54+00:00",
+     "seconds": 2.6,
+     "text": "Gültig ab 1. Juli 2024: Die Reevaluation des Tarifs für Position 1368.00 wurde abgelehnt, da alle Tarife der Analysenliste, inklusive dieser, im Rahmen des Projekts transAL-2 revidiert werden.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 4569,
+      "output": 66
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p6/s4.1/1": {
+   "line": "Gültig ab 1. Juli 2024: In der Analysenliste wird der Begriff «Biochemische Dosierung» in den Positionen 6700.90 und 6701.90 durch «Biochemische Bestimmung» ersetzt, da der erste nicht gebräuchlich ist.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T23:59:57+00:00",
+     "seconds": 3.2,
+     "text": "Gültig ab 1. Juli 2024: In der Analysenliste wird der Begriff «Biochemische Dosierung» in den Positionen 6700.90 und 6701.90 durch «Biochemische Bestimmung» ersetzt, da der erste nicht gebräuchlich ist.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 4622,
+      "output": 78
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2025-07-01/p3/s1/1": {
+   "line": "Gültig ab 1. Juli 2025: Der Tarif für Position 1368.00 «Neugeborenen-Screening» wird auf 59.4 TP erhöht, um die Finanzierung bis 2028 zu sichern, nachdem der Antrag vorher abgelehnt wurde.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:00:00+00:00",
+     "seconds": 8.7,
+     "text": "Gültig ab 1. Juli 2025: Der Tarif für Position 1368.00 «Neugeborenen-Screening» wird auf 59.4 TP erhöht, um die Finanzierung bis 2028 zu sichern, nachdem der Antrag vorher abgelehnt wurde.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 2864,
+      "output": 78
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2025-07-01/p3/s2.1/1": {
+   "line": "Gültig ab 1. Juli 2025: Der Tarif für Position 1368.00 «Neugeborenen-Screening» wird auf 59.4 TP erhöht, um die Finanzierung bis Juni 2028 zu sichern, da das Screening nur im Universitäts-Kinderspital Zürich angeboten wird und ohne kostendeckenden Tarif nicht weitergeführt werden könnte.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:00:09+00:00",
+     "seconds": 3.7,
+     "text": "Gültig ab 1. Juli 2025: Der Tarif für Position 1368.00 «Neugeborenen-Screening» wird auf 59.4 TP erhöht, um die Finanzierung bis Juni 2028 zu sichern, da das Screening nur im Universitäts-Kinderspital Zürich angeboten wird und ohne kostendeckenden Tarif nicht weitergeführt werden könnte.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 2863,
+      "output": 100
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2025-07-01/p3/s2.1/2": {
+   "line": "Gültig ab 1. Juli 2025: Der Tarif für Position 1368.00 «Neugeborenen-Screening» wird auf 59.4 TP erhöht, weil das Screening ohne diesen Tarif nicht mehr durchführbar wäre, und die Kostenübernahme bis Juni 2028 in Evaluation gesetzt wird.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:00:13+00:00",
+     "seconds": 3.3,
+     "text": "Gültig ab 1. Juli 2025: Der Tarif für Position 1368.00 «Neugeborenen-Screening» wird auf 59.4 TP erhöht, weil das Screening ohne diesen Tarif nicht mehr durchführbar wäre, und die Kostenübernahme bis Juni 2028 in Evaluation gesetzt wird.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 2882,
+      "output": 82
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2025-07-01/p3/s2.1/3": {
+   "line": "Gültig ab 1. Juli 2025: Der Tarif der Position 1368.00 «Neugeborenen-Screening» wird auf 59.4 TP erhöht und die Kostenübernahme bis 30. Juni 2028 in Evaluation gesetzt, weil eine Querfinanzierung oder Mengenausweitung nicht möglich ist.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:00:16+00:00",
+     "seconds": 3.0,
+     "text": "Gültig ab 1. Juli 2025: Der Tarif der Position 1368.00 «Neugeborenen-Screening» wird auf 59.4 TP erhöht und die Kostenübernahme bis 30. Juni 2028 in Evaluation gesetzt, weil eine Querfinanzierung oder Mengenausweitung nicht möglich ist.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 2750,
+      "output": 87
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2025-07-01/p3/s2.2/1": {
+   "line": "Gültig ab 1. Juli 2025: Die Analysetechnik in Position 1619.00 «Procalcitonin» wird präzisiert, von «Sensitive Methode (<0.1μg/l)» auf «Sensitive Methode mit einer Quantifizierungsgrenze (LoQ) < 0.1μg/l» geändert, um den Bezug zur Schweizerischen Gesellschaft für Klinische Chemie (SGKC) zu klären.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:00:19+00:00",
+     "seconds": 3.7,
+     "text": "Gültig ab 1. Juli 2025: Die Analysetechnik in Position 1619.00 «Procalcitonin» wird präzisiert, von «Sensitive Methode (<0.1μg/l)» auf «Sensitive Methode mit einer Quantifizierungsgrenze (LoQ) < 0.1μg/l» geändert, um den Bezug zur Schweizerischen Gesellschaft für Klinische Chemie (SGKC) zu klären.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 2774,
+      "output": 112
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2025-07-01/p4/s3.1/1": {
+   "line": "Gültig ab 1. Juli 2025: Der Antrag, Procalcitonin (PCT) in Praxislaboratorien der Grundversorgung aufzunehmen, wird abgelehnt, weil es keine Studien gibt, die PCT und CRP im Praxislaboratorium vergleichen und weil PCT keine Vorteile gegenüber CRP hat – der Tarif wäre dreimal höher.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:00:23+00:00",
+     "seconds": 3.6,
+     "text": "Gültig ab 1. Juli 2025: Der Antrag, Procalcitonin (PCT) in Praxislaboratorien der Grundversorgung aufzunehmen, wird abgelehnt, weil es keine Studien gibt, die PCT und CRP im Praxislaboratorium vergleichen und weil PCT keine Vorteile gegenüber CRP hat – der Tarif wäre dreimal höher.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 2882,
+      "output": 94
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2025-07-01/p4/s3.1/2": {
+   "line": "Gültig ab 1. Juli 2025: Der Antrag, Procalcitonin im Praxislaboratorium zulasten der OKP zu verrechnen, wird abgelehnt, weil die Analyse noch wenig untersucht ist und keine Vorteile gegenüber CRP zeigt. Position 1619.00 (PCT) bleibt nur im medizinischen Auftragslaboratorium erlaubt.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:00:27+00:00",
+     "seconds": 3.7,
+     "text": "Gültig ab 1. Juli 2025: Der Antrag, Procalcitonin im Praxislaboratorium zulasten der OKP zu verrechnen, wird abgelehnt, weil die Analyse noch wenig untersucht ist und keine Vorteile gegenüber CRP zeigt. Position 1619.00 (PCT) bleibt nur im medizinischen Auftragslaboratorium erlaubt.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 2918,
+      "output": 97
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2025-07-01/p4/s3.1/3": {
+   "line": "Gültig ab 1. Juli 2025: Der Antrag auf Verrechnung von Procalcitonin im Praxislaboratorium zulasten der OKP wird abgelehnt, weil es keine Studien gibt, die die Effizienz oder Wirtschaftlichkeit gegenüber CRP vergleichen, und der Tarif ist dreimal höher als bei CRP (Position 1245.01).",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:00:31+00:00",
+     "seconds": 3.5,
+     "text": "Gültig ab 1. Juli 2025: Der Antrag auf Verrechnung von Procalcitonin im Praxislaboratorium zulasten der OKP wird abgelehnt, weil es keine Studien gibt, die die Effizienz oder Wirtschaftlichkeit gegenüber CRP vergleichen, und der Tarif ist dreimal höher als bei CRP (Position 1245.01).",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 2866,
+      "output": 94
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2025-07-01/p5/s4.1/1": {
+   "line": "Gültig ab 1. Juli 2025: Redaktionelle Anpassung der italienischen Fassung von Positionen 3340.00 und 3341.00, wo «una altra cultura bacteriologica» durch «un’altra cultura batteriologica» korrigiert wird.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:00:34+00:00",
+     "seconds": 2.7,
+     "text": "Gültig ab 1. Juli 2025: Redaktionelle Anpassung der italienischen Fassung von Positionen 3340.00 und 3341.00, wo «una altra cultura bacteriologica» durch «un’altra cultura batteriologica» korrigiert wird.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 2745,
+      "output": 77
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2025-07-01/p5/s4.2/1": {
+   "line": "Gültig ab 1. Juli 2025: In der italienischen Version der Position 1690.00 «Sulfhämoglobin» wird der fehlerhafte Ausdruck «una avvelenamento» durch «un avvelenamento» korrigiert, eine redaktionelle Anpassung.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:00:37+00:00",
+     "seconds": 2.5,
+     "text": "Gültig ab 1. Juli 2025: In der italienischen Version der Position 1690.00 «Sulfhämoglobin» wird der fehlerhafte Ausdruck «una avvelenamento» durch «un avvelenamento» korrigiert, eine redaktionelle Anpassung.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 2702,
+      "output": 76
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-01-01/p3/s1/1": {
+   "line": "Gültig ab 1. Januar 2026: Die Positionen 1583.00 und 1583.01 werden angepasst, das Höchstalter für Darmkrebsvorsorge von 69 auf 74 Jahre erhöht; Position 1619.00 wird mit neuem Tarif von 63,3 TP verrechnet; Position 3489.00 wird eingeführt und darf bei Onychomykose nicht zur Therapieerfolgskontrolle verwendet werden.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:00:39+00:00",
+     "seconds": 11.1,
+     "text": "Gültig ab 1. Januar 2026: Die Positionen 1583.00 und 1583.01 werden angepasst, das Höchstalter für Darmkrebsvorsorge von 69 auf 74 Jahre erhöht; Position 1619.00 wird mit neuem Tarif von 63,3 TP verrechnet; Position 3489.00 wird eingeführt und darf bei Onychomykose nicht zur Therapieerfolgskontrolle verwendet werden.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 3183,
+      "output": 131
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-01-01/p3/s2.1/1": {
+   "line": "Gültig ab 1. Januar 2026: Die Limitationen für die Positionen 1583.00 und 1583.01 (Okkultes Blut) werden angepasst, weil das Höchstalter für Darmkrebsvorsorge von 69 auf 74 Jahre erhöht wird.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:00:51+00:00",
+     "seconds": 3.3,
+     "text": "Gültig ab 1. Januar 2026: Die Limitationen für die Positionen 1583.00 und 1583.01 (Okkultes Blut) werden angepasst, weil das Höchstalter für Darmkrebsvorsorge von 69 auf 74 Jahre erhöht wird.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 3211,
+      "output": 82
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-01-01/p3/s2.2/1": {
+   "line": "Gültig ab 1. Januar 2026: Die Position 1619.00 «Procalcitonin» wird von 75,6 TP auf 63,3 TP angepasst, als Übergangslösung bis zur vollständigen Tarifüberarbeitung im transAL-2-Projekt, um eine übertarifische Abrechnung zu vermeiden.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:00:54+00:00",
+     "seconds": 3.7,
+     "text": "Gültig ab 1. Januar 2026: Die Position 1619.00 «Procalcitonin» wird von 75,6 TP auf 63,3 TP angepasst, als Übergangslösung bis zur vollständigen Tarifüberarbeitung im transAL-2-Projekt, um eine übertarifische Abrechnung zu vermeiden.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 3237,
+      "output": 93
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-01-01/p3/s2.3/1": {
+   "line": "Gültig ab 1. Januar 2026: Die Position 3489.00 Dermatophyten wird neu eingeführt, kann bei Kopfhaut- und Haarinfektionen zur Therapieerfolgskontrolle verrechnet werden, aber nicht bei Nagelpilzen – dies ist eine Redaktionseinleitung zur Änderung der Analysenliste.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:00:58+00:00",
+     "seconds": 3.3,
+     "text": "Gültig ab 1. Januar 2026: Die Position 3489.00 Dermatophyten wird neu eingeführt, kann bei Kopfhaut- und Haarinfektionen zur Therapieerfolgskontrolle verrechnet werden, aber nicht bei Nagelpilzen – dies ist eine Redaktionseinleitung zur Änderung der Analysenliste.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 3084,
+      "output": 93
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-01-01/p4/s2.3/1": {
+   "line": "Gültig ab 1. Januar 2026: Die Position 3489.00 (Dermatophyten-PCR) wird für Pilzinfektionen der Haut und Haare eingeführt, ersetzt die Kultur bei häufigem Nachweis, und kann nur bei Tinea capitis zur Therapieerfolgskontrolle verrechnet werden.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:01:01+00:00",
+     "seconds": 3.6,
+     "text": "Gültig ab 1. Januar 2026: Die Position 3489.00 (Dermatophyten-PCR) wird für Pilzinfektionen der Haut und Haare eingeführt, ersetzt die Kultur bei häufigem Nachweis, und kann nur bei Tinea capitis zur Therapieerfolgskontrolle verrechnet werden.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 3199,
+      "output": 91
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-01-01/p4/s2.3/2": {
+   "line": "Gültig ab 1. Januar 2026: Die Position 3489.00 (Dermatophyten-PCR) wird bei Pilzinfektionen der Haut und Haare für den Therapieerfolg zulasten der OKP verrechnet, bei Nagelpilzen nicht – dies ist eine neue Regelung, die den klinischen und laborseitigen Nachweis des Erfolgs ermöglicht.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:01:05+00:00",
+     "seconds": 4.0,
+     "text": "Gültig ab 1. Januar 2026: Die Position 3489.00 (Dermatophyten-PCR) wird bei Pilzinfektionen der Haut und Haare für den Therapieerfolg zulasten der OKP verrechnet, bei Nagelpilzen nicht – dies ist eine neue Regelung, die den klinischen und laborseitigen Nachweis des Erfolgs ermöglicht.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 3229,
+      "output": 102
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-01-01/p4/s2.3/3": {
+   "line": "Gültig ab 1. Januar 2026: Die neue Position 3489.00 für Dermatophyten-PCR darf nicht bei Onychomykose zur Therapieerfolgskontrolle verrechnet werden.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:01:09+00:00",
+     "seconds": 2.0,
+     "text": "Gültig ab 1. Januar 2026: Die neue Position 3489.00 für Dermatophyten-PCR darf nicht bei Onychomykose zur Therapieerfolgskontrolle verrechnet werden.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 2988,
+      "output": 60
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-01-01/p4/s3.1/1": {
+   "line": "Gültig ab 1. Januar 2026: Redaktionelle Anpassung der Analysenliste, inkl. Korrektur des Verweises auf die GUMV und Anpassung der Regelung für ausländische Laboratorien bei Position 6604.50.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:01:11+00:00",
+     "seconds": 2.8,
+     "text": "Gültig ab 1. Januar 2026: Redaktionelle Anpassung der Analysenliste, inkl. Korrektur des Verweises auf die GUMV und Anpassung der Regelung für ausländische Laboratorien bei Position 6604.50.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 3182,
+      "output": 69
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-01-01/p4/s3.1/2": {
+   "line": "Gültig ab 1. Januar 2026: Redaktionelle Anpassung der Position 6206.60 und weiterer Analysen, inkl. Vereinheitlichung von Facharzttiteln, Rechtszitaten, Krankheitsbezeichnungen und Links, sowie Korrekturen in Rechtschreibung und Formatierung.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:01:14+00:00",
+     "seconds": 3.1,
+     "text": "Gültig ab 1. Januar 2026: Redaktionelle Anpassung der Position 6206.60 und weiterer Analysen, inkl. Vereinheitlichung von Facharzttiteln, Rechtszitaten, Krankheitsbezeichnungen und Links, sowie Korrekturen in Rechtschreibung und Formatierung.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 3118,
+      "output": 83
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-01-01/p5/s3.2/1": {
+   "line": "Gültig ab 1. Januar 2026: Die KLV wird geändert, damit Spitallaboratorien und Laboratorien, die für andere Leistungserbringer arbeiten, nur unter Leitung einer spezialisierter Hochschulabschluss (Master) in Medizin oder einem gleichwertigen Fach im Bereich Life Sciences zulasten der OKP verrechnet werden können.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:01:17+00:00",
+     "seconds": 3.6,
+     "text": "Gültig ab 1. Januar 2026: Die KLV wird geändert, damit Spitallaboratorien und Laboratorien, die für andere Leistungserbringer arbeiten, nur unter Leitung einer spezialisierter Hochschulabschluss (Master) in Medizin oder einem gleichwertigen Fach im Bereich Life Sciences zulasten der OKP verrechnet werden können.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 3216,
+      "output": 91
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-01-01/p5/s3.2/2": {
+   "line": "Gültig ab 1. Januar 2026: Die KLV wird anpassung, Artikel 42 Absatz 1 und ein neuer Absatz 1bis hinzugefügt, um die Anforderungen an die Hochschulausbildung für Labormedizin zu klären, mit Fokus auf Master-Abschlüsse in Life Sciences.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:01:21+00:00",
+     "seconds": 2.8,
+     "text": "Gültig ab 1. Januar 2026: Die KLV wird anpassung, Artikel 42 Absatz 1 und ein neuer Absatz 1bis hinzugefügt, um die Anforderungen an die Hochschulausbildung für Labormedizin zu klären, mit Fokus auf Master-Abschlüsse in Life Sciences.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 3023,
+      "output": 83
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p3/s1/1": {
+   "line": "Gültig ab 1. Juli 2026: Die Position 1779.00 «Placental Growth Factor (PlGF)» wird in die Analysenliste aufgenommen und ist auf den Ersttrimestertest auf Präeklampsie beschränkt, nicht kumulierbar mit 1777.00 oder 1474.10; die Position 1474.10 kann nicht mehr für PlGF verrechnet werden.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:01:23+00:00",
+     "seconds": 27.9,
+     "text": "Gültig ab 1. Juli 2026: Die Position 1779.00 «Placental Growth Factor (PlGF)» wird in die Analysenliste aufgenommen und ist auf den Ersttrimestertest auf Präeklampsie beschränkt, nicht kumulierbar mit 1777.00 oder 1474.10; die Position 1474.10 kann nicht mehr für PlGF verrechnet werden.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 7910,
+      "output": 113
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p3/s2.1/1": {
+   "line": "Gültig ab 1. Juli 2026: Die Position 1779.00 «Placental Growth Factor (PlGF)» wird in die Analysenliste aufgenommen, um den Ersttrimestertest auf Präeklampsie zu ermöglichen, der von der OKP übernommen wird und nur bei asymptomatischen Schwangeren im ersten Trimester durchgeführt werden darf.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:01:51+00:00",
+     "seconds": 5.0,
+     "text": "Gültig ab 1. Juli 2026: Die Position 1779.00 «Placental Growth Factor (PlGF)» wird in die Analysenliste aufgenommen, um den Ersttrimestertest auf Präeklampsie zu ermöglichen, der von der OKP übernommen wird und nur bei asymptomatischen Schwangeren im ersten Trimester durchgeführt werden darf.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 7921,
+      "output": 93
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p3/s2.1/2": {
+   "line": "Gültig ab 1. Juli 2026: Die Position 1779.00 «Placental Growth Factor (PlGF)» wird in die Analysenliste aufgenommen und ist auf Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt, muss nach Artikel 13 bquater KLV verordnet werden, ist nicht kumulierbar mit 1777.00 oder 1474.10 und erfordert jährliche Qualitätskontrollen.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:01:56+00:00",
+     "seconds": 6.6,
+     "text": "Gültig ab 1. Juli 2026: Die Position 1779.00 «Placental Growth Factor (PlGF)» wird in die Analysenliste aufgenommen und ist auf Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt, muss nach Artikel 13 bquater KLV verordnet werden, ist nicht kumulierbar mit 1777.00 oder 1474.10 und erfordert jährliche Qualitätskontrollen.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 7950,
+      "output": 129
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p3/s2.1/3": {
+   "line": "Gültig ab 1. Juli 2026: Die Position 1474.10 kann nicht mehr für PlGF verrechnet werden, die Risikoberechnung für Präeklampsie erfolgt im Rahmen der medizinischen Leistung der Gynäkologin oder Gynäkologen und darf nicht über eine AL-Position erfolgen.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:02:03+00:00",
+     "seconds": 4.0,
+     "text": "Gültig ab 1. Juli 2026: Die Position 1474.10 kann nicht mehr für PlGF verrechnet werden, die Risikoberechnung für Präeklampsie erfolgt im Rahmen der medizinischen Leistung der Gynäkologin oder Gynäkologen und darf nicht über eine AL-Position erfolgen.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 7750,
+      "output": 85
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p3/s2.2/1": {
+   "line": "Gültig ab 1. Juli 2026: Die Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 werden durch Aktualisierung des Referenzdokuments für immunhämatologische Untersuchungen neu regelt.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:02:07+00:00",
+     "seconds": 5.5,
+     "text": "Gültig ab 1. Juli 2026: Die Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 werden durch Aktualisierung des Referenzdokuments für immunhämatologische Untersuchungen neu regelt.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 7896,
+      "output": 105
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p4/s2.2/1": {
+   "line": "Gültig ab 1. Juli 2026: Die Analysenliste wird aktualisiert, Position 1779.00 (PlGF-Test) aufgenommen und mit 1474.10 nicht kumulierbar gemacht, Tarif für 10 umsatzstärkste Positionen um 10–20 % reduziert, Auftragstaxe um 5 TP gekürzt, Position 1368.00 auf 64.4 TP erhöht, GAAD-Antrag abgelehnt.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:02:13+00:00",
+     "seconds": 5.4,
+     "text": "Gültig ab 1. Juli 2026: Die Analysenliste wird aktualisiert, Position 1779.00 (PlGF-Test) aufgenommen und mit 1474.10 nicht kumulierbar gemacht, Tarif für 10 umsatzstärkste Positionen um 10–20 % reduziert, Auftragstaxe um 5 TP gekürzt, Position 1368.00 auf 64.4 TP erhöht, GAAD-Antrag abgelehnt.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 7662,
+      "output": 128
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p4/s2.3/1": {
+   "line": "Gültig ab 1. Juli 2026: Die Position 1 mittels Hochdurchsatz-Sequenzierung wird durch Aktualisierung des Referenzdokuments «Bonnes Pratiques» von der SGMG verbessert, mit höheren Qualitätsstandards, strengeren Dokumentationspflichten und verstärktem Datenschutz, um die Genauigkeit und Patientenversorgung zu erhöhen.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:02:18+00:00",
+     "seconds": 5.4,
+     "text": "Gültig ab 1. Juli 2026: Die Position 1 mittels Hochdurchsatz-Sequenzierung wird durch Aktualisierung des Referenzdokuments «Bonnes Pratiques» von der SGMG verbessert, mit höheren Qualitätsstandards, strengeren Dokumentationspflichten und verstärktem Datenschutz, um die Genauigkeit und Patientenversorgung zu erhöhen.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 7951,
+      "output": 99
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p4/s2.3/2": {
+   "line": "Gültig ab 1. Juli 2026: Die Positionen zur konstitutionellen genetischen Analyse (1 mittels Hochdurchsatz-Sequenzierung) erhalten präzisiertere Vorgaben zum Umgang mit Varianten von unklarer klinischer Bedeutung und an Datenschutzgesetze angepasste Anforderungen an Datenspeicherung, -löschung und -schutz.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:02:24+00:00",
+     "seconds": 4.4,
+     "text": "Gültig ab 1. Juli 2026: Die Positionen zur konstitutionellen genetischen Analyse (1 mittels Hochdurchsatz-Sequenzierung) erhalten präzisiertere Vorgaben zum Umgang mit Varianten von unklarer klinischer Bedeutung und an Datenschutzgesetze angepasste Anforderungen an Datenspeicherung, -löschung und -schutz.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 7739,
+      "output": 97
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p4/s2.4/1": {
+   "line": "Gültig ab 1. Juli 2026: Der Runde Tisch Kostendämpfung und der Verband der medizinischen Laboratorien der Schweiz (FAMH) empfehlen, den Tarif der Auftragstaxe um CHF 10.- zu reduzieren, um potenzielle Fehlanreize zu beseitigen und jährlich rund CHF 85 Millionen einzusparen.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:02:28+00:00",
+     "seconds": 5.4,
+     "text": "Gültig ab 1. Juli 2026: Der Runde Tisch Kostendämpfung und der Verband der medizinischen Laboratorien der Schweiz (FAMH) empfehlen, den Tarif der Auftragstaxe um CHF 10.- zu reduzieren, um potenzielle Fehlanreize zu beseitigen und jährlich rund CHF 85 Millionen einzusparen.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 7960,
+      "output": 98
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p4/s2.4/2": {
+   "line": "Gültig ab 1. Juli 2026: Das EDI nimmt den Vorschlag des Runden Tisches zur Kostendämpfung auf, kürzt den Tarif der Auftragstaxe um CHF 5.- und die Tarife der 10 umsatzstärksten Analysepositionen um 10–20 %, um die Kosten zu senken und verursachergerecht zu gestalten.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:02:34+00:00",
+     "seconds": 4.7,
+     "text": "Gültig ab 1. Juli 2026: Das EDI nimmt den Vorschlag des Runden Tisches zur Kostendämpfung auf, kürzt den Tarif der Auftragstaxe um CHF 5.- und die Tarife der 10 umsatzstärksten Analysepositionen um 10–20 %, um die Kosten zu senken und verursachergerecht zu gestalten.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 7783,
+      "output": 98
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p4/s2.4/3": {
+   "line": "Gültig ab 1. Juli 2026: Die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 wird von 18 auf 13 Taxpunkte pro Tag reduziert und 28 Analysepositionen (z. B. 6203.56 bis 6233.60) betroffen.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:02:38+00:00",
+     "seconds": 5.9,
+     "text": "Gültig ab 1. Juli 2026: Die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 wird von 18 auf 13 Taxpunkte pro Tag reduziert und 28 Analysepositionen (z. B. 6203.56 bis 6233.60) betroffen.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 8095,
+      "output": 97
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p4/s2.4/4": {
+   "line": "",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:02:44+00:00",
+     "seconds": 23.0,
+     "text": "Gültig ab 1. Juli 2026: Die Tarife für die Analysepositionen 6234.56, 6234.60, 6235.56, 6235.61, 6236.56, 6236.60, 6237.56, 6237.60, 6238.61, 6238.62, 6241.56, 6241.60, 6242.56, 6242.60, 6243.56, 6243.60, 6244.56, 6244.60, 6245.56, 6245.60, 6246.56, 6246.60, 6247.56, 6247.60, 6248.61, 6248.62, 6252.56, 6252.60, 6253.56, 6253.61, 6255.56, 6255.60, 6256.56, 6256.60, 6258.56, 6258.60, 6259.56, 6259.60, 6260.56, 6260.61, 6261.62, 6262.56, 6262.60, 6263.56, 6263.60, 6264.56, 6264.60, 6265.61, 6265.62, 6268.56 werden um 10 % gekürzt, um die Wirtschaftlichkeit und Billigkeit der Laboranalysen zu gewährleisten.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 8092,
+      "output": 502
+     },
+     "problems": [
+      "line and passage together 541 tokens"
+     ]
+    },
+    {
+     "asked": "2026-12-29T00:03:08+00:00",
+     "seconds": 20.9,
+     "text": "Gültig ab 1. Juli 2026: Die Tarife für die Analysepositionen 6234.56, 6234.60, 6235.56, 6235.61, 6236.56, 6236.60, 6237.56, 6237.60, 6238.61, 6238.62, 6241.56, 6241.60, 6242.56, 6242.60, 6243.56, 6243.60, 6244.56, 6244.60, 6245.56, 6245.60, 6246.56, 6246.60, 6247.56, 6247.60, 6248.61, 6248.62, 6252.56, 6252.60, 6253.56, 6253.61, 6255.56, 6255.60, 6256.56, 6256.60, 6258.56, 6258.60, 6259.56, 6259.60, 6260.56, 6260.61, 6261.62, 6262.56, 6262.60, 6263.56, 6263.60, 6264.56, 6264.60, 6265.61, 6265.62, 6268.56 werden um 10 % gekürzt, um die Wirtschaftlichkeit und die Kosten zu senken.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 8092,
+      "output": 495
+     },
+     "problems": [
+      "line and passage together 538 tokens"
+     ]
+    }
+   ]
+  },
+  "2026-07-01/p4/s2.4/5": {
+   "line": "Gültig ab 1. Juli 2026: Die Positionen 6268.60 bis 6501.60 werden im Rahmen der Tarifkürzung der Auftragstaxe und der umsatzstärksten Analysepositionen neu regelt, um die Wirtschaftlichkeit und die Kostenübernahme im Gesundheitswesen zu stärken.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:03:28+00:00",
+     "seconds": 5.2,
+     "text": "Gültig ab 1. Juli 2026: Die Positionen 6268.60 bis 6501.60 werden im Rahmen der Tarifkürzung der Auftragstaxe und der umsatzstärksten Analysepositionen neu regelt, um die Wirtschaftlichkeit und die Kostenübernahme im Gesundheitswesen zu stärken.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 8028,
+      "output": 85
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p5/s2.4/1": {
+   "line": "Gültig ab 1. Juli 2026: Die Positionen 1006.00 (Vitamin D), 1727.10 (Holo TC), 1749.00 (Vitamin B12), 1245.00 (CRP), 1314.00 (Ferritin), 1374.00 (Hämatogramm), 1446.10 (IgE/IgG), 1718.10 (TSH) und 3333.00 (Chlamydia) werden um 10–20 % gekürzt, um die Wirtschaftlichkeit zu verbessern und die Kosten für Laboranalysen zu senken.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:03:34+00:00",
+     "seconds": 8.6,
+     "text": "Gültig ab 1. Juli 2026: Die Positionen 1006.00 (Vitamin D), 1727.10 (Holo TC), 1749.00 (Vitamin B12), 1245.00 (CRP), 1314.00 (Ferritin), 1374.00 (Hämatogramm), 1446.10 (IgE/IgG), 1718.10 (TSH) und 3333.00 (Chlamydia) werden um 10–20 % gekürzt, um die Wirtschaftlichkeit zu verbessern und die Kosten für Laboranalysen zu senken.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 7969,
+      "output": 175
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p5/s2.4/2": {
+   "line": "Gültig ab 1. Juli 2026: Der Tarif der Auftragstaxe wird um CHF 5.- gekürzt, um die Wirtschaftlichkeit und Billigkeit zu gewährleisten, und die Kürzung wird verursachergerecht bei den umsatzstärksten automatisierten Analysen angewendet.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:03:42+00:00",
+     "seconds": 4.4,
+     "text": "Gültig ab 1. Juli 2026: Der Tarif der Auftragstaxe wird um CHF 5.- gekürzt, um die Wirtschaftlichkeit und Billigkeit zu gewährleisten, und die Kürzung wird verursachergerecht bei den umsatzstärksten automatisierten Analysen angewendet.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 7900,
+      "output": 78
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p5/s2.4/3": {
+   "line": "Gültig ab 1. Juli 2026: Tarifsenkungen in der Analysenliste, insbesondere für Vitamin D, Holo TC, B12, CRP, Ferritin, Hämatogramm und andere Positionen, werden umgesetzt, um Kosteneinsparungen von rund CHF 85 Millionen zu erzielen, als Vorbereitung auf die umfassende Tarifrevision transAL-2.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:03:47+00:00",
+     "seconds": 5.5,
+     "text": "Gültig ab 1. Juli 2026: Tarifsenkungen in der Analysenliste, insbesondere für Vitamin D, Holo TC, B12, CRP, Ferritin, Hämatogramm und andere Positionen, werden umgesetzt, um Kosteneinsparungen von rund CHF 85 Millionen zu erzielen, als Vorbereitung auf die umfassende Tarifrevision transAL-2.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 7952,
+      "output": 101
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p6/s2.5/1": {
+   "line": "Gültig ab 1. Juli 2026: Der Tarif für Position 1368.00 (Neugeborenen-Screening) wird von 59.4 auf 64.4 Taxpunkte erhöht, weil die Auftragstaxe um 5 TP auf 16.6 TP reduziert wird, um die kostendeckende Durchführung des Screenings sicherzustellen.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:03:52+00:00",
+     "seconds": 5.0,
+     "text": "Gültig ab 1. Juli 2026: Der Tarif für Position 1368.00 (Neugeborenen-Screening) wird von 59.4 auf 64.4 Taxpunkte erhöht, weil die Auftragstaxe um 5 TP auf 16.6 TP reduziert wird, um die kostendeckende Durchführung des Screenings sicherzustellen.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 7890,
+      "output": 96
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p6/s2.5/2": {
+   "line": "Gültig ab 1. Juli 2026: Das Neugeborenen-Screening Labor in Zürich beantragt eine Tariferhöhung für Position 1368.00, da der damalige Tarif nicht kostendeckend ist; der Tarif wird auf 64.4 TP erhöht, während die Auftragstaxe um 5 TP reduziert wird, um die flächendeckende Durchführung des Screenings zu sichern.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:03:57+00:00",
+     "seconds": 5.8,
+     "text": "Gültig ab 1. Juli 2026: Das Neugeborenen-Screening Labor in Zürich beantragt eine Tariferhöhung für Position 1368.00, da der damalige Tarif nicht kostendeckend ist; der Tarif wird auf 64.4 TP erhöht, während die Auftragstaxe um 5 TP reduziert wird, um die flächendeckende Durchführung des Screenings zu sichern.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 7954,
+      "output": 109
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p6/s2.5/3": {
+   "line": "Gültig ab 1. Juli 2026: Der Antrag auf Tariferhöhung der Position 1368.00 (Neugeborenen-Screening) wird abgelehnt, da die Auftragstaxe um 10 TP reduziert wird und der Fehlbetrag nicht gedeckt wird; der Tarif bleibt bis 30. Juni 2028 in Evaluation.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:04:03+00:00",
+     "seconds": 5.3,
+     "text": "Gültig ab 1. Juli 2026: Der Antrag auf Tariferhöhung der Position 1368.00 (Neugeborenen-Screening) wird abgelehnt, da die Auftragstaxe um 10 TP reduziert wird und der Fehlbetrag nicht gedeckt wird; der Tarif bleibt bis 30. Juni 2028 in Evaluation.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 7951,
+      "output": 96
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p6/s2.5/4": {
+   "line": "Gültig ab 1. Juli 2026: Aufgrund sinkender Geburtenzahlen und hohen Papierrechnungen beim Neugeborenen-Screening wird der Tarif der Auftragstaxe um 5 TP und der von 10 bis 20 % der 10 umsatzstärksten Analysepositionen reduziert, nach Anhörung des Ausschusses EAMGK-AL.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:04:09+00:00",
+     "seconds": 5.1,
+     "text": "Gültig ab 1. Juli 2026: Aufgrund sinkender Geburtenzahlen und hohen Papierrechnungen beim Neugeborenen-Screening wird der Tarif der Auftragstaxe um 5 TP und der von 10 bis 20 % der 10 umsatzstärksten Analysepositionen reduziert, nach Anhörung des Ausschusses EAMGK-AL.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 7883,
+      "output": 97
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p6/s2.5/5": {
+   "line": "Gültig ab 1. Juli 2026: Der Tarif für die Position 1368.00 «Neugeborenen-Screening» wird von 59.4 auf 64.4 TP erhöht, während die Auftragstaxe von 21.6 auf 16.6 TP reduziert wird, weil spezifische Argumente für die Kürzung nicht zutreffen.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:04:14+00:00",
+     "seconds": 5.2,
+     "text": "Gültig ab 1. Juli 2026: Der Tarif für die Position 1368.00 «Neugeborenen-Screening» wird von 59.4 auf 64.4 TP erhöht, während die Auftragstaxe von 21.6 auf 16.6 TP reduziert wird, weil spezifische Argumente für die Kürzung nicht zutreffen.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 7902,
+      "output": 98
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p7/s2.5/1": {
+   "line": "Gültig ab 1. Juli 2026: Der Tarif für Position 1368.00 «Neugeborenen-Screening» bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision transAL-2 neu berechnet werden, weil das Labor das einzige Anbieter ist und keine «fees for service» entrichtet.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:04:19+00:00",
+     "seconds": 4.5,
+     "text": "Gültig ab 1. Juli 2026: Der Tarif für Position 1368.00 «Neugeborenen-Screening» bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision transAL-2 neu berechnet werden, weil das Labor das einzige Anbieter ist und keine «fees for service» entrichtet.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 7798,
+      "output": 92
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p7/s2.6/1": {
+   "line": "Gültig ab 1. Juli 2026: Das Handbuch zur Analysenliste wird aktualisiert (Version 2.0), um gesetzliche Vorgaben und Verwaltungspraxis zu berücksichtigen.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:04:24+00:00",
+     "seconds": 2.9,
+     "text": "Gültig ab 1. Juli 2026: Das Handbuch zur Analysenliste wird aktualisiert (Version 2.0), um gesetzliche Vorgaben und Verwaltungspraxis zu berücksichtigen.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 7783,
+      "output": 54
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p7/s3.1/1": {
+   "line": "Gültig ab 1. Juli 2026: Der Antrag auf Neuaufnahme von GAAD (Gender, Age, AFP, DCP) zur Früherkennung von Hepatozellulärem Karzinom wird abgelehnt, weil die Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit nicht nachgewiesen sind.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:04:27+00:00",
+     "seconds": 4.5,
+     "text": "Gültig ab 1. Juli 2026: Der Antrag auf Neuaufnahme von GAAD (Gender, Age, AFP, DCP) zur Früherkennung von Hepatozellulärem Karzinom wird abgelehnt, weil die Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit nicht nachgewiesen sind.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 7910,
+      "output": 81
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p7/s3.1/2": {
+   "line": "Gültig ab 1. Juli 2026: Der Antrag auf Aufnahme von GAAD zur Früherkennung von Hepatozellulärem Karzinom (HCC) wird abgelehnt, weil die Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit nicht nachgewiesen sind.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:04:31+00:00",
+     "seconds": 4.3,
+     "text": "Gültig ab 1. Juli 2026: Der Antrag auf Aufnahme von GAAD zur Früherkennung von Hepatozellulärem Karzinom (HCC) wird abgelehnt, weil die Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit nicht nachgewiesen sind.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 7913,
+      "output": 73
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p7/s3.1/3": {
+   "line": "Gültig ab 1. Juli 2026: Der Antrag auf Neuaufnahme von GAAD zur Früherkennung von Hepatozellulärem Karzinom wird abgelehnt, weil die Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit nicht erfüllt sind – insbesondere fehlt evidenzbasierte Empfehlung und DCP ist nicht auf der AL gelistet.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:04:35+00:00",
+     "seconds": 5.2,
+     "text": "Gültig ab 1. Juli 2026: Der Antrag auf Neuaufnahme von GAAD zur Früherkennung von Hepatozellulärem Karzinom wird abgelehnt, weil die Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit nicht erfüllt sind – insbesondere fehlt evidenzbasierte Empfehlung und DCP ist nicht auf der AL gelistet.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 7901,
+      "output": 99
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p8/s3.1/1": {
+   "line": "Gültig ab 1. Juli 2026: Der Antrag auf Neuaufnahme von GAAD zur Früherkennung von Hepatozellulärem Karzinom wird abgelehnt, weil die Kriterien Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit nicht erfüllt sind.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:04:41+00:00",
+     "seconds": 3.9,
+     "text": "Gültig ab 1. Juli 2026: Der Antrag auf Neuaufnahme von GAAD zur Früherkennung von Hepatozellulärem Karzinom wird abgelehnt, weil die Kriterien Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit nicht erfüllt sind.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 7846,
+      "output": 75
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p8/s4.1/1": {
+   "line": "Gültig ab 1. Juli 2026: In der Analysenliste werden in der deutschen Fassung fehlende Ziffer 8 im Verweis auf das Medizinalberufegesetz (MedBG) ergänzt, die Bezeichnung der Position 1653.00 in deutschen und italienischer Fassung vereinheitlicht und das Wort „und“ bei den Limitationen der Positionen 6500.50, 6500.51, 6500.53, 6500.56 im PDF- und Excel-Format korrigiert.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:04:45+00:00",
+     "seconds": 7.0,
+     "text": "Gültig ab 1. Juli 2026: In der Analysenliste werden in der deutschen Fassung fehlende Ziffer 8 im Verweis auf das Medizinalberufegesetz (MedBG) ergänzt, die Bezeichnung der Position 1653.00 in deutschen und italienischer Fassung vereinheitlicht und das Wort „und“ bei den Limitationen der Positionen 6500.50, 6500.51, 6500.53, 6500.56 im PDF- und Excel-Format korrigiert.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 7900,
+      "output": 143
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p8/s4.2/1": {
+   "line": "Gültig ab 1. Juli 2026: Der Verweis in Artikel 28 Absatz 3 KLV und in der Analysenliste muss angepasst werden, da Artikel 48 KVG aufgehoben wurde, nachdem die Kostendämpfungsmaßnahmen seit 1. Januar 2026 in Kraft sind.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-29T00:04:52+00:00",
+     "seconds": 4.0,
+     "text": "Gültig ab 1. Juli 2026: Der Verweis in Artikel 28 Absatz 3 KLV und in der Analysenliste muss angepasst werden, da Artikel 48 KVG aufgehoben wurde, nachdem die Kostendämpfungsmaßnahmen seit 1. Januar 2026 in Kraft sind.",
+     "stopped": "stop",
+     "finished": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M",
+     "tokens": {
+      "input": 7780,
+      "output": 83
+     },
+     "problems": []
+    }
+   ]
+  }
+ }
+}
