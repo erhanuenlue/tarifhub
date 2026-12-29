@@ -34,6 +34,7 @@ def test_a_stored_run_is_marked_as_stored_and_cannot_be_decided(tab):
     tab.goto(PAGE)
     assert "gespeichert" in tab.inner_text(".herkunft") and not tab.query_selector(".herkunft.live")
     assert not tab.query_selector(".wahl")
+    tab.select_option("select", "A06")  # a stored run in which the critic struck a sentence
     tab.click("#start")
     assert "Du entscheidest" in tab.inner_text(".wahl") and "wartet noch auf einen Menschen" in tab.inner_text(".wahl")
     assert all(b.is_disabled() for b in tab.query_selector_all(".wahl button"))
