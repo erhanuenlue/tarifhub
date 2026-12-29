@@ -13,9 +13,9 @@ What each step was measured to do, each on a path of its own:
 - **Search:** all the evidence among the first five passages for 73 of 76 easy test questions. This is the hybrid search of the product, not the choice of the first passages on the main page.
 - **Agent:** 18 of 19 test cases solved, as many as one fixed search with ten passages (the pilot, an earlier program on the command line).
 - **Draft:** 36 of 71 statements fully supported that had passed every check (the comparison arm, the path on which a model writes; the main page runs it too).
-- **Check:** on whole answers one of four judge models, `gpt-6.2-astra`, agreed closely enough with the author (kappa 0.69, where 0.6 was required; 0.36 against a specialist). He had rated five further answers wrong, and it called none of these five wrong; neither did `gpt-6.3-astra`, the version in use today.
+- **Check:** on 20 whole answers one of four judge models, `gpt-6.2-astra`, agreed closely enough with the author (kappa, the agreement beyond chance, 0.69, where 0.6 was required; 0.36 against a specialist). He had rated five other answers wrong, and neither this judge nor `gpt-6.3-astra`, the version in use today, recognised one of them as wrong.
 
-So a statement that passed the checks can still go further than its source. Most often the cited passage left open whether the sentence holds for the position asked about. The valid answer is therefore built by code, from official values and from sentences of the commentary that the author approved ([ADR-037](../adr/037-evidence-answer.md)).
+So a statement that passed the checks is not always fully supported. Most often the cited passage left open whether the sentence holds for the position asked about. The valid answer is therefore built by code, from official values and from sentences of the commentary that the author approved ([ADR-037](../adr/037-evidence-answer.md)).
 
 This chapter says what a user gets from it, which qualities drive the design and which goals the project work set itself. It also shows in which phases the work was done and where the topics of the module appear in it. Every later chapter builds on the words introduced here; [chapter 12](12-glossary.md) explains each of them.
 
