@@ -1,0 +1,597 @@
+{
+ "schema": "reason-review-answers/1",
+ "sheet": "gruende-fedf2f4377b5",
+ "cases_sha256": "5d40801a499fe27f71a93edd1b206f774a9d72b1bd5c085a3dabcbb20de06481",
+ "judge": "Erhan",
+ "exported": "2026-12-28T21:37:53.542Z",
+ "tasks": {
+  "c008": {
+   "grund": [
+    "S1",
+    "S3"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:07:59.055Z"
+  },
+  "c009": {
+   "grund": [
+    "S1",
+    "S3"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:08:05.438Z"
+  },
+  "c041": {
+   "grund": [
+    "S7",
+    "S8",
+    "S9"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:08:11.839Z"
+  },
+  "c017": {
+   "grund": [
+    "S1",
+    "S2",
+    "S4"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:08:18.976Z"
+  },
+  "c014": {
+   "grund": [
+    "S4",
+    "S5",
+    "S6"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "Sätze 4 und 5 erklären den Ersatz der veralteten Position. Satz 6 nennt einen zusätzlichen Nutzen speziell für 1563.00. Satz 7 betrifft die Methodenbeschränkung.",
+   "zeit": "2026-12-28T20:08:24.991Z"
+  },
+  "c015": {
+   "grund": [
+    "S2"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "Satz 2 nennt den aktuellen Stand von Wissenschaft und Labortechnik als Massstab der Aktualisierung. Für die Beibehaltung des Tarifs wird kein eigener Grund genannt.",
+   "zeit": "2026-12-28T20:08:29.192Z"
+  },
+  "c016": {
+   "grund": [
+    "S4",
+    "S5"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:08:33.612Z"
+  },
+  "c024": {
+   "grund": [
+    "S1"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:08:39.748Z"
+  },
+  "c030": {
+   "grund": [
+    "S4",
+    "S7",
+    "S8",
+    "S12",
+    "S14"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "Für die Aufnahme zählen die diagnostische Lücke, der konkrete Nutzen und der ambulante Bedarf samt Abrechnung über die OKP. Sätze 10 und 11 betreffen die Eingrenzung der Anwendung.",
+   "zeit": "2026-12-28T20:08:46.759Z"
+  },
+  "c021": {
+   "grund": [
+    "S1"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:09:11.469Z"
+  },
+  "c007": {
+   "grund": [
+    "S1",
+    "S2"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:09:16.310Z"
+  },
+  "c044": {
+   "grund": [
+    "S1"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:09:21.049Z"
+  },
+  "c034": {
+   "grund": [
+    "S3",
+    "S4",
+    "S5"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:09:27.365Z"
+  },
+  "c005": {
+   "grund": [
+    "S4",
+    "S5"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "Satz 2 begründet die frühere Praxis. Auslöser der jetzigen Anpassung sind die neue Einschränkung und die klinisch begründeten Fälle.",
+   "zeit": "2026-12-28T20:09:32.782Z"
+  },
+  "c006": {
+   "grund": [
+    "S4",
+    "S5"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:09:38.842Z"
+  },
+  "c028": {
+   "grund": [
+    "S6",
+    "S7"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "Die Dauer der Tarifprüfung und das Ziel rascher Einsparungen erklären die Übergangslösung. Warum die Senkung genau 10 % beträgt, bleibt offen.",
+   "zeit": "2026-12-28T20:09:44.070Z"
+  },
+  "c029": {
+   "grund": [
+    "S2"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "Der aussergewöhnliche Ausbruch ist der erkennbare Anlass. Satz 8 beschreibt das Diagnoseverfahren, Sätze 9 bis 11 regeln die Kostenübernahme.",
+   "zeit": "2026-12-28T20:09:54.767Z"
+  },
+  "c018": {
+   "grund": [
+    "S1"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "Satz 1 begründet die Ergänzung für 1530.00 und 1531.00. Für 1636.00 und 1637.00 nennt Satz 2 nur die neue Abrechnungsmöglichkeit.",
+   "zeit": "2026-12-28T20:10:04.948Z"
+  },
+  "c019": {
+   "grund": [
+    "S3"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:10:12.543Z"
+  },
+  "c020": {
+   "grund": [],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "Satz 4 bezeichnet die Anpassung als redaktionell. Welches Problem in der Rubrik behoben werden soll, bleibt offen. Die Gründe in Satz 1 und 3 betreffen den Laborbereich.",
+   "zeit": "2026-12-28T20:10:21.138Z"
+  },
+  "c031": {
+   "grund": [
+    "S4",
+    "S5"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "Der Nutzen ergibt sich aus der besseren Kompatibilität durch die molekulare Typisierung und den damit verminderten Risiken. Satz 1 erklärt ausschliesslich die frühere Befristung.",
+   "zeit": "2026-12-28T20:10:34.443Z"
+  },
+  "c032": {
+   "grund": [
+    "S5"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:10:41.728Z"
+  },
+  "c033": {
+   "grund": [
+    "S6"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "Satz 6 erklärt, warum nach Auflösungsgrad unterschieden wird. Satz 9 gibt die Höchstzahlen vor, ohne die Werte 9 und 14 herzuleiten.",
+   "zeit": "2026-12-28T20:10:50.284Z"
+  },
+  "c003": {
+   "grund": [
+    "S3",
+    "S4"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "Sätze 3 und 4 nennen den konkreten Nutzen. «Deshalb» in Satz 5 verweist darauf und leitet den Entscheid ein.",
+   "zeit": "2026-12-28T20:10:59.340Z"
+  },
+  "c035": {
+   "grund": [],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "Sätze 3 bis 5 erklären die Vorteile sensitiver Methoden. Diese waren nach Satz 9 bereits über 1734.01 verrechenbar. Weshalb dafür eine eigene Position 1778.01 mit 43.7 Taxpunkten eingeführt wird, bleibt offen.",
+   "zeit": "2026-12-28T20:11:31.404Z"
+  },
+  "c036": {
+   "grund": [
+    "S11",
+    "S15",
+    "S16"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "Satz 11 nennt die befürchteten Versorgungsrisiken. Die Lieferfähigkeit ist umstritten. Ausschlaggebend sind die noch ausstehende Umstellung vieler Praxen und die knappe Frist in den Sätzen 15 und 16.",
+   "zeit": "2026-12-28T20:11:38.109Z"
+  },
+  "c037": {
+   "grund": [
+    "S17"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "Die gesunkenen Reagenzienpreise begründen den tieferen Tarif. Die Verlängerung im selben Satz hat andere Gründe.",
+   "zeit": "2026-12-28T20:11:43.218Z"
+  },
+  "c040": {
+   "grund": [
+    "S7"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "Die Methode ist in vielen der betroffenen Praxislaboratorien bereits eingeführt. Satz 8 nennt die Kosteneinsparung als Folge der Erweiterung.",
+   "zeit": "2026-12-28T20:11:48.344Z"
+  },
+  "c025": {
+   "grund": [],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:11:51.991Z"
+  },
+  "c026": {
+   "grund": [],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:11:58.145Z"
+  },
+  "c011": {
+   "grund": [
+    "S2"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:12:05.358Z"
+  },
+  "c022": {
+   "grund": [
+    "S2",
+    "S4"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "Satz 2 nennt den Mengenanstieg ohne erkennbaren Mehrbedarf, Satz 4 die fachliche Grundlage der Positivliste. Satz 1 betrifft allgemein die Prävention. Satz 3 meldet den Start der Prüfung, kein Ergebnis.",
+   "zeit": "2026-12-28T20:12:15.954Z"
+  },
+  "c023": {
+   "grund": [],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "Der allgemeine Mengenanstieg in Satz 2 wird nicht speziell auf Verlaufskontrollen zurückgeführt. Satz 7 legt den Abstand von drei Monaten fest, ohne ihn zu begründen.",
+   "zeit": "2026-12-28T20:12:24.260Z"
+  },
+  "c038": {
+   "grund": [
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S8"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "Sätze 3 bis 6 beschreiben die konkreten Vorteile des Screenings. Satz 8 stützt die Aufhebung der Befristung ausdrücklich auf die positiven Ergebnisse der Pilotphase.",
+   "zeit": "2026-12-28T20:12:39.111Z"
+  },
+  "c027": {
+   "grund": [],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:12:46.755Z"
+  },
+  "c010": {
+   "grund": [
+    "S1"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:12:56.012Z"
+  },
+  "c039": {
+   "grund": [
+    "S5",
+    "S6",
+    "S7"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "Die bisherige Erkennung erfolgt meist erst bei klinischen Zeichen. Die Sätze 5 und 7 erklären den Vorteil eines Therapiebeginns vor Symptomen.",
+   "zeit": "2026-12-28T20:13:06.615Z"
+  },
+  "c001": {
+   "grund": [
+    "S3",
+    "S4"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "Entscheidend ist, dass der Bund neu auch Antigen-Analysen bezahlt. Satz 2 betrifft den allgemeinen Anlass der Verordnungsänderung, Satz 5 die Verschiebung des Absatzes.",
+   "zeit": "2026-12-28T20:13:17.817Z"
+  },
+  "c002": {
+   "grund": [
+    "S5"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:13:25.088Z"
+  },
+  "c004": {
+   "grund": [
+    "S2",
+    "S3"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:13:32.872Z"
+  },
+  "c012": {
+   "grund": [
+    "S2",
+    "S3",
+    "S4"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:13:41.498Z"
+  },
+  "c013": {
+   "grund": [],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "Satz 5 begründet das schrittweise Vorgehen. Warum die Reihenfolge der Untersuchungen nicht mehr vorgegeben wird, erklären auch die Sätze 6 und 7 nicht.",
+   "zeit": "2026-12-28T20:13:49.445Z"
+  },
+  "c050": {
+   "grund": [
+    "S1"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:14:00.682Z"
+  },
+  "c049": {
+   "grund": [
+    "S1"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:14:08.122Z"
+  },
+  "c054": {
+   "grund": [
+    "S1"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "Satz 1 benennt das Ziel der Überarbeitung, die Übereinstimmung mit den geltenden gesetzlichen Bestimmungen.",
+   "zeit": "2026-12-28T20:14:18.152Z"
+  },
+  "c055": {
+   "grund": [],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "Satz 2 meldet die Korrektur. Was am bisherigen Verweis falsch war oder sich geändert hat, wird nicht erläutert. Satz 1 betrifft die einleitenden Bemerkungen.",
+   "zeit": "2026-12-28T20:14:26.151Z"
+  },
+  "c056": {
+   "grund": [
+    "S3"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "Das konkrete Ziel ist eine einheitliche Regelung mit den anderen genetischen Positionen der Analysenliste.",
+   "zeit": "2026-12-28T20:14:36.900Z"
+  },
+  "c057": {
+   "grund": [
+    "S4"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:14:44.773Z"
+  },
+  "c058": {
+   "grund": [],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "Satz 5 zählt die redaktionellen Arbeiten auf. Ein konkreter Anlass oder ein zusätzlicher Zweck für diese Arbeiten fehlt.",
+   "zeit": "2026-12-28T20:14:51.787Z"
+  },
+  "c047": {
+   "grund": [
+    "S1",
+    "S2"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:15:02.650Z"
+  },
+  "c051": {
+   "grund": [
+    "S2",
+    "S3",
+    "S6"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "Die höhere Altersgrenze und die Änderung von Art. 12e Bst. d KLV erklären die Anpassung der Limitationen. Weshalb auch der Rhythmus aus dem Wortlaut entfällt, wird nicht separat erklärt. Satz 4 nennt weiterhin zwei Jahre.",
+   "zeit": "2026-12-28T20:15:13.885Z"
+  },
+  "c053": {
+   "grund": [
+    "S6",
+    "S8",
+    "S9"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "Die Nachweisleistung, die kürzere Wartezeit und der daraus folgende Nutzen sprechen für die Aufnahme. Die Sätze 11 bis 14 regeln ergänzende Tests und die Kontrolle des Therapieerfolgs.",
+   "zeit": "2026-12-28T20:15:23.940Z"
+  },
+  "c052": {
+   "grund": [
+    "S3",
+    "S4"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:15:32.659Z"
+  },
+  "c059": {
+   "grund": [
+    "S3",
+    "S4",
+    "S5"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:15:41.115Z"
+  },
+  "c045": {
+   "grund": [
+    "S4",
+    "S6",
+    "S7",
+    "S8",
+    "S9"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "Satz 4 nennt die von den Antragstellenden geltend gemachte Unterdeckung, Satz 6 das Risiko für die Weiterführung. Sätze 7 bis 9 erklären Kalkulation und fehlende Ausweichmöglichkeiten. Satz 5 begründet die frühere Ablehnung.",
+   "zeit": "2026-12-28T20:16:00.481Z"
+  },
+  "c046": {
+   "grund": [
+    "S10"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "Satz 10 nennt als Zweck die Überbrückung bis zum Abschluss von transAL-2. Damit ist der vorläufige Charakter erklärt. Weshalb gerade der 30. Juni 2028 gewählt wurde, bleibt offen.",
+   "zeit": "2026-12-28T20:16:16.846Z"
+  }
+ }
+}

@@ -3,7 +3,7 @@
 Diese Seite zeigt die Bewertungen, Prüfungen und Freigaben von Erhan Ünlü, auf die sich das Produkt und seine Auswertung
 stützen. Zu jedem Eintrag steht, was er beurteilte, in welcher Datei, in welchem Umfang, nach welchen Kriterien, mit welchem
 Ergebnis und Nenner, was daraus folgte und wo die Grenzen sind. Erhan ist der Autor des Projekts. Jedes Urteil in diesem
-Inventar ist von ihm, ausser in Eintrag 45: Dort urteilt eine Fachperson mit Tariferfahrung. Stand: 27. Dezember 2026.
+Inventar ist von ihm, ausser in Eintrag 45: Dort urteilt eine Fachperson mit Tariferfahrung. Stand: 29. Dezember 2026.
 
 ## Was die Bewertungen zeigen
 
@@ -48,6 +48,11 @@ die Schwelle erfüllt, erfüllt sie gemessen an der Fachperson nicht ([Vergleich
 **Bei zehn geprüften Änderungen ordnete das lokale Modell mehr falsche als richtige Gründe zu.** Es verbindet beim Import Sätze des
 Kommentars mit den Änderungen. Am 24. Dezember bestätigte Erhan 3 von 8 als Grund gezeigten Sätzen, und von seinen Gründen zeigt der Leser
 3 von 10 (Eintrag 30). Das betrifft die Vergleichsseite, nicht die Antworten der Produktseite.
+
+**An 30 weiteren Änderungen fand ein grösseres Modell die Gründe häufiger.** Am 28. Dezember markierte Erhan zu 56 Änderungen aus zehn Kommentaren die Sätze,
+die den Grund nennen (Eintrag 47). In einem Versuch neben dem Produkt zeigte das grosse Modell bei 23 von 30 Änderungen genau diese Sätze, das kleine bei 7 und das
+kleine mit einem Gegenleser bei 13. Ein Programm, das die Anweisung des Lesers umschreibt, fand keine bessere als die von Hand. Am Produkt ändert sich dadurch
+nichts ([Evidenzseite](2026-12-28-reason-review.md)).
 
 **Auf der lokalen Route verfehlt die zweite Prüfung eine ihrer Regeln.** Am 24. Dezember beurteilte Erhan 45 Aussagen des neuen lokalen
 Modells, ohne zu sehen, welches Modell sie schrieb und was die Prüfungen sagten. Unter 36 freigegebenen fand er 7 nur teilweise belegt.
@@ -195,6 +200,7 @@ belegt», die Stufe ist dieselbe. Die Zahlen der Einträge lassen sich nicht add
 | 44 | 26. Dez. | 20 weitere Antworten aus Z4 | 20 Antworten | 13 ja, 2 teilweise, 5 nein | Test |
 | 45 | 26. Dez. | nicht Erhan, sondern eine Fachperson mit Tariferfahrung: die Antworten der Einträge 6, 7 und 44 | 60 Antworten | die 40 gewöhnlichen: 21 ja, 9 teilweise, 10 nein; die 20 mit eingebautem Fehler: 20 nein | Test |
 | 46 | 27. Dez. | das Paar 4700.00 mit 1368.00 mit denselben Sätzen, die Sätze zu jeder Position eingeklappt, neu beurteilt | 1 Antwort | 1 von 1 Antwort brauchbar, 1 von 1 vollständig | Entwicklung |
+| 47 | 28. Dez. | Gründe im Kommentar zu Änderungen aus zehn Fassungen, als Massstab für den Versuch mit Leser und Gegenleser | 56 Änderungen, 404 Paare aus Satz und Änderung | 93 Gründe; zu 47 von 56 Änderungen mindestens einer; 0 nicht entscheidbar | Entwicklung und, bei 30 Änderungen, Messung |
 
 ## Antworten lesen während der Entwicklung
 
@@ -1029,6 +1035,20 @@ Erhan.
   Er gibt an, den Bogen ohne Blick auf die Ergebnisse des Modells ausgefüllt zu haben. Beides steht mit Zeiten auf der
   [Evidenzseite](2026-12-24-section-reader.md#limits).
 
+## Der Versuch mit Leser und Gegenleser
+
+### 47 · Gründe zu 56 Änderungen (28. Dezember 2026)
+
+- **Datei:** [sein Export, unverändert](2026-12-28-reason-review/judgement.json), [die Regel](2026-12-28-reason-review/rule.md) und die [Evidenzseite](2026-12-28-reason-review.md).
+- **Umfang:** 56 Änderungen, 404 Paare aus Satz und Änderung, 255 verschiedene Sätze aus 38 Abschnitten. 30 der Änderungen dienen der Messung, 26 dem Schreiben und Auswählen einer Anweisung.
+- **Kriterien:** Nennt der Satz den Grund, warum genau diese Änderung kam? Ein Satz, der die Änderung nur wiederholt, ist kein Grund. Der Bogen zeigte die Sätze eines Abschnitts mit Nummern und daneben die gedruckte
+  Seite, aber keine Antwort eines Modells.
+- **Ergebnis:** 93 Gründe. Zu 47 von 56 Änderungen fand er mindestens einen Grund, 0 waren nicht entscheidbar. Bei den 30 Änderungen der Messung sind es 49 Gründe zu 26 von 30 Änderungen. Zu 29 Änderungen schrieb er eine
+  Bemerkung.
+- **Folge:** Der Versuch misst an den 30 Änderungen der Messung, wie oft ein Modell genau die markierten Sätze zeigt: das grosse Modell bei 23 von 30 Änderungen, das kleine bei 7, das kleine mit einem Gegenleser bei 13. Am Produkt ändert sich nichts.
+- **Grenzen:** Ein Urteil, vom Autor. Die Änderungen hat ein Modell aus den Kommentaren entworfen, im Produkt kommen sie aus der amtlichen Liste. Er sah die gedruckte Seite, die Modelle nur die Sätze. Die Zeitangaben
+  des Exports, eine je Änderung, liegen alle innerhalb von neun Minuten. Was der Bogen damit festhält, ist nicht geklärt.
+
 ## Das Modell der lokalen Route
 
 ### 31 · 45 Aussagen des neuen lokalen Modells, Blatt 45 (24. Dezember 2026)
@@ -1391,6 +1411,7 @@ Die Zahlen der Einträge dürfen nicht zusammengezählt werden:
 - 2 der 11 Kontrollen aus Eintrag 16 stehen mit denselben Worten und Zitaten schon auf dem Bogen von Eintrag 12. Beide haben in beiden Einträgen das Urteil «belegt».
 - Eintrag 30 betrifft andere Änderungen als der Freigabebogen aus Eintrag 17. Ein Abschnitt kommt in beiden vor: 2.4, dort für 4700.00,
   hier für zehn andere Tarifsenkungen und für 4707.10 und 4707.20.
+- Eintrag 47 betrifft andere Änderungen als Eintrag 30. Der Versuch braucht beide: die zehn aus Eintrag 30 nur zum Lernen, nicht zum Messen.
 - Eintrag 31 enthält keine Aussage, die mit denselben Worten und Zitaten schon in den Einträgen 9 bis 16, 24 oder 25 steht. Gefragt wurde teils nach denselben
   Positionen, und die Passagen stammen aus demselben Kommentar.
 - Eintrag 33 stellt fünf Fragen aus Eintrag 32 noch einmal. Mit N8 entscheidet er auch zwei Zeilen aus Eintrag 17 neu, Z26 und Z28, nur in der Rolle.
@@ -1432,6 +1453,7 @@ hat nur die Antworten in Eintrag 45 beurteilt.
 | 18 | richtig, korrigieren, verwerfen | dem Satz; auch die Stellen der Regeln mussten stimmen |
 | 29 | bestätigt, korrigiert, verworfen | dem Satz; die Stellen zählten nicht, er markierte sie selbst |
 | 30 | Grund, Beschreibung, beides oder keines | allen Sätzen eines Abschnitts des BAG-Kommentars |
+| 47 | Grund oder nicht | allen Sätzen eines Abschnitts des BAG-Kommentars, mit der gedruckten Seite daneben |
 | 32 und 33 | ja, nein, unsicher | dem Satz, seiner Rolle und den Positionen, bei denen er erscheinen soll |
 | 34 | ja, nein, unsicher, oder eine von zwei Fassungen | dem genauen Wortlaut, seiner Stelle und den Positionen |
 | 35 und 36 | übernommen, umformuliert oder gestrichen, dazu die markierten Sätze | dem Abschnitt des BAG-Kommentars, aus dem die Frage stammt |
@@ -1441,13 +1463,13 @@ hat nur die Antworten in Eintrag 45 beurteilt.
 | 43 | dieselben Stufen wie 14, auf dem Bogen erklärt | den gezeigten Belegen, mit Frage, Position und aufklappbarer ganzer Seite |
 
 **Kleine, verwandte Mengen.** Die Einträge 9 bis 17, 21 bis 28, 30 bis 34, 37 bis 43 und 46 betreffen alle dieselbe Änderung vom 1. Januar zum 1. Juli 2026.
-Die Zahlen beschreiben die gelesenen Fälle und lassen sich nicht auf andere Fragen übertragen. Die Einträge 35 und 36 betreffen sechs Kommentare von 2022 bis 2026.
+Die Zahlen beschreiben die gelesenen Fälle und lassen sich nicht auf andere Fragen übertragen. Die Einträge 35 und 36 betreffen sechs Kommentare von 2022 bis 2026. Eintrag 47 betrifft zehn Kommentare von 2021 bis 2026.
 
 ## Nachzählen
 
 Das Skript zählt die eingecheckten Bögen der Einträge 9 bis 17 und 21 bis 28, zu Eintrag 16 auch das Protokoll der drei Durchgänge vom
 25. Dezember samt der [Evidenzseite](2026-12-25-causal-judges.md), die Markendatei zu Eintrag 29, die Antworten zu Eintrag 30, die
-Urteile zu Eintrag 31 mit den Antworten der zweiten Prüfung, die drei Bögen der Einträge 32 bis 34, die zwei Exporte der Einträge 35 und 36, das Ergebnis zu Eintrag 37, die vier Exporte der Einträge 38 bis 40 und 42, die Antworten zu Eintrag 41, den Export zu Eintrag 43 und den Wortlaut zu Eintrag 46, und vergleicht das Ergebnis mit dieser Seite. Es braucht nur Python ab 3.10. Weicht ein Kreuz oder eine gezählte Zahl ab, endet es mit 1. Was nicht in
+Urteile zu Eintrag 31 mit den Antworten der zweiten Prüfung, die drei Bögen der Einträge 32 bis 34, die zwei Exporte der Einträge 35 und 36, das Ergebnis zu Eintrag 37, die vier Exporte der Einträge 38 bis 40 und 42, die Antworten zu Eintrag 41, den Export zu Eintrag 43, den Wortlaut zu Eintrag 46 und den Export zu Eintrag 47, und vergleicht das Ergebnis mit dieser Seite. Es braucht nur Python ab 3.10. Weicht ein Kreuz oder eine gezählte Zahl ab, endet es mit 1. Was nicht in
 diesen Dateien steht, zählt es nicht, zum Beispiel die Annahmen der Prüfmodelle zu den Einträgen 7 bis 14.
 
 ```bash

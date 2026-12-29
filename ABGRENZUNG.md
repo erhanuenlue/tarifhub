@@ -40,6 +40,9 @@ Wartung oder kleine Ergänzungen zeigen.
 - Das getrennte **Experiment zum Fine-Tuning** (LoRA, Z3), nicht Teil des Produkts
   ([`change_extractor.py`](tools/commentary_rag/change_extractor.py),
   [Nachweis](docs/evidence/2026-12-03-z3-change-extractor.md)).
+- Der **Versuch mit zwei Agenten** ([`experiments/reason-review/`](experiments/reason-review/README.md)), nicht Teil des
+  Produkts: Ein Leser sucht den Grund einer Tarifänderung, ein Gegenleser prüft ihn, ein Mensch entscheidet
+  ([Regel der Messung](docs/evidence/2026-12-28-reason-review/rule.md)).
 - Der datierte Import mehrerer Ausgaben
   ([`manifest.py`](services/ingestion/src/tarifhub_ingest/ingestion/manifest.py)) und der Ausgabenvergleich
   ([`edition_comparison.py`](services/ingestion/src/tarifhub_ingest/ingestion/edition_comparison.py)).
@@ -62,18 +65,19 @@ von sieben Dokumenten des BAG und `QUELLE.md` mit ihrer Herkunft; sie sind Fremd
 | Ordner | Einordnung | Dateien | übernommen, unverändert | übernommen, geändert | neu | Zeilen hinzu | Zeilen weg | Inhalt |
 |---|---|---:|---:|---:|---:|---:|---:|---|
 | `.claude/` | übernommen, angepasst | 4 | 0 | 4 | 0 | 65 | 22 | Agenten-Einrichtung der Entwicklungssitzungen (Vorbereitung und Wartung) |
-| `.github/` | erweitert | 3 | 1 | 1 | 1 | 286 | 30 | CI |
+| `.github/` | erweitert | 4 | 1 | 1 | 2 | 324 | 30 | CI |
 | `apps/` | erweitert | 312 | 51 | 32 | 229 | 150929 | 1128 | Konsole TarifGuard und zwei Platzhalter |
 | `data/` | neu | 8 | 0 | 0 | 8 | 805 | 0 | datierte Manifeste der BAG-Dokumente mit SHA-256 |
 | `db/` | übernommen, angepasst | 3 | 0 | 3 | 0 | 8 | 10 | Datenbankschema |
-| `docs/` | erweitert | 1211 | 4 | 2 | 1205 | 1270274 | 65 | Dokumentation der Projektarbeit: Architektur, ADR, Nachweise, Bilder |
+| `docs/` | erweitert | 1250 | 4 | 2 | 1244 | 1276252 | 65 | Dokumentation der Projektarbeit: Architektur, ADR, Nachweise, Bilder |
+| `experiments/` | neu | 46 | 0 | 0 | 46 | 8522 | 0 | Versuch neben dem Produkt: Leser, Gegenleser und Mensch suchen den Grund einer Tarifänderung |
 | `notebooks/` | neu | 175 | 0 | 0 | 175 | 122250 | 0 | ausgeführtes Notebook Z6 mit seinen Eingaben |
 | `praesentation/` | neu | 18 | 0 | 0 | 18 | 7646 | 0 |  |
 | `scripts/` | erweitert | 4 | 1 | 2 | 1 | 105 | 6 | Startskripte |
 | `services/` | erweitert | 157 | 114 | 30 | 13 | 6694 | 237 | Dienste der Plattform |
 | `tools/` | erweitert | 410 | 2 | 3 | 405 | 271296 | 3 | Werkzeuge; darin der Change Analyst |
-| Dateien im Wurzelverzeichnis | erweitert | 12 | 1 | 6 | 5 | 677 | 146 |  |
-| **Summe** | | 2317 | 174 | 83 | 2060 | 1831035 | 1647 | |
+| Dateien im Wurzelverzeichnis | erweitert | 12 | 1 | 6 | 5 | 681 | 146 |  |
+| **Summe** | | 2403 | 174 | 83 | 2146 | 1845577 | 1647 | |
 
 ## Module unter `tools/`, `services/` und `apps/`
 

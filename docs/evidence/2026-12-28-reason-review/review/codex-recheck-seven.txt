@@ -1,0 +1,15 @@
+1. Freeze nach Digestabruf: korrigiert
+2. Sperre an Antwortablage gebunden: korrigiert
+3. GEPA-Gleichstand ohne S: korrigiert
+4. Vollständigkeit ohne zählbare Urteile: korrigiert
+5. Keine neuen send()-Aufrufe nach dem Abbruchsignal: korrigiert
+6. Kostengrenze nach dem Warten: korrigiert
+7. Unterbrechungsansicht mit vorhandener Aufnahme: korrigiert
+Neuer Defekt: Ja, die A3-Aussage bei vorhandenem SG ohne S ist falsch.
+Zählungen: Keine Abweichung ausser der beabsichtigten Verweigerung, bestätigt mit 132 In-Memory-Vergleichen.
+Unverändert: cases.json, alle drei Anweisungen, request.py und rule.md haben identische Git-Blobs.
+
+Review comment:
+
+- [P2] Melde bei gemessenem SG den fehlenden Vergleichsarm S — docs/evidence/2026-12-28-reason-review/score.py:230-233
+  Neu in diesem Bereich, Kriterium 4: Mit 30 gepinnten Änderungen, künstlichen vollständigen Urteilen, `winner: 1` und 90 SG-Antworten ohne S zählt `count()` alle 30 Änderungen für SG, meldet aber gleichzeitig «Die Anweisung vom Programm ist noch nicht gemessen.» Vorher fehlte diese falsche Aussage. Nicht die Messung von SG fehlt, sondern der Vergleich mit S. Unterscheide diese beiden Fälle gemäss [rule.md:92](docs/evidence/2026-12-28-reason-review/rule.md#L92).

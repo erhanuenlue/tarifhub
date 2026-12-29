@@ -1,0 +1,2723 @@
+{
+ "schema": "reason-review-cases/1",
+ "documents": {
+  "2021-02-01": {
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/wSAkNxpS90s5/KLV-Aenderungen_Anh_3_Erlaeuterungen_01.02.2021_Publikation_DE_DEF.pdf",
+   "sha256": "a7c96207da387cb0ce640c72c4042d7a55d18cb8e8ac2405b60e2f4c6bfc5891",
+   "path": "data/raw/bag/al/2021-02-01/KLV-Aenderungen_Anh_3_Erlaeuterungen_01.02.2021_Publikation_DE_DEF.pdf",
+   "manifest": "bag-al-commentaries-2021-2023.json"
+  },
+  "2021-07-01": {
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/M7xIXAXqhTFl/kommentar-zu-den-aenderungen-per-01.07.2021-des-anhangs-3-der-klv.pdf",
+   "sha256": "c76525fc43e0c66778f053ace314941c6ef0cb7cb6c67fe9579046f0557ac62f",
+   "path": "data/raw/bag/al/2021-07-01/kommentar-zu-den-aenderungen-per-01.07.2021-des-anhangs-3-der-klv.pdf",
+   "manifest": "bag-al-commentaries-2021-2023.json"
+  },
+  "2022-07-01": {
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/eGN04VvYS3vy/kommentar-aenderungen-al-01072022.PDF",
+   "sha256": "2e659780506876cde7bcf2265f4b15089d6ba6239b98ab8ffc197e236c40d0a6",
+   "path": "data/raw/bag/al/2022-07-01/kommentar-aenderungen-al-01072022.PDF",
+   "manifest": "bag-al-commentaries-2021-2023.json"
+  },
+  "2022-08-01": {
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/RlJy7aAqUU6f/kommentar_aenderungen_al_010822.pdf",
+   "sha256": "54035bcea99d3b345f2de8727e5b4d6a402ec8bcf607d67bc1e3a10348e7bbc3",
+   "path": "data/raw/bag/al/2022-08-01/kommentar_aenderungen_al_010822.pdf",
+   "manifest": "bag-al-commentaries-2021-2023.json"
+  },
+  "2023-03-01": {
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/GGUmWtf3tYik/klv_anh3_kommentar_aenderungen_010323.pdf",
+   "sha256": "46df5eae462b28e4352f2694cf9fe5b5c1b75deaa290eec23a50648872e240e7",
+   "path": "data/raw/bag/al/2023-03-01/klv_anh3_kommentar_aenderungen_010323.pdf",
+   "manifest": "bag-al-commentaries-2021-2023.json"
+  },
+  "2023-07-01": {
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/kTgiv8VUDAIm/kommentar_aenderungen_anh3_010723.pdf",
+   "sha256": "3757f895997a631b7d342d0c8e276054acb0eb8331fa9eacf1b05d20da91c0dd",
+   "path": "data/raw/bag/al/2023-07-01/kommentar_aenderungen_anh3_010723.pdf",
+   "manifest": "bag-al-commentaries-2021-2023.json"
+  },
+  "2023-11-01": {
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/ugLbCOyBn6Rt/kommentar-aenderungen-al-01112023.pdf",
+   "sha256": "23247baa8e6ec00a339945913eb79aa33239a2a5a97954ecaf59f6fb67ad33b0",
+   "path": "data/raw/bag/al/2023-11-01/kommentar-aenderungen-al-01112023.pdf",
+   "manifest": "bag-al-commentaries-2021-2023.json"
+  },
+  "2024-07-01": {
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/ZgI8A0wqAPPC/al-kommentar-01072024.pdf",
+   "sha256": "3e3e9017c4ae6459656d4c5a799d196918d5a1a8e66d54047ac49b33076454cc",
+   "path": "data/raw/bag/al/2024-07-01/al-kommentar-01072024.pdf",
+   "manifest": "bag-al-2024-2025.json"
+  },
+  "2025-07-01": {
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/8dMJK4PMfF-t/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%201.7.2025.pdf",
+   "sha256": "ae9e480c177c6e81605bb946320be91a7944c7fb189a09a91edcccce5c5c5a0c",
+   "path": "data/raw/bag/al/2025-07-01/Kommentar zu den Änderungen des Anh. 3 KLV per 1.7.2025.pdf",
+   "manifest": "bag-al-2024-2025.json"
+  },
+  "2026-01-01": {
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/0qHwQnPwQLSf/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.01.26.pdf",
+   "sha256": "0d335bd46adec0254a91e260cebe976f86fd0cfb54bb97ea8ecf98cadfd7e4fc",
+   "path": "data/raw/bag/al/2026-01-01/Kommentar zu den Änderungen des Anh. 3 KLV per 01.01.26.pdf",
+   "manifest": "bag-al.json"
+  },
+  "2026-07-01": {
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+   "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "path": "data/raw/bag/al/2026-07-01/Kommentar zu den Änderungen des Anh. 3 KLV per 01.07.26_final.pdf",
+   "manifest": "bag-al.json"
+  }
+ },
+ "changes": [
+  {
+   "id": "c001",
+   "edition": "2021-02-01",
+   "section": "1",
+   "group": "select",
+   "certainty": "borderline",
+   "positions": "4700.00, 4707.00",
+   "title": "Taxen 4700.00 und 4707.00: Limitation gilt neu auch für Antigen-Analysen",
+   "change": "Die Limitation, nach der die Taxen nicht verrechnet werden dürfen, wird auf Analysen auf SARS-CoV-2-Antigene ausgeweitet."
+  },
+  {
+   "id": "c002",
+   "edition": "2021-02-01",
+   "section": "1",
+   "group": "select",
+   "certainty": "clear",
+   "positions": "4700.00, 4707.00",
+   "title": "Taxen 4700.00 und 4707.00: Verweis auf Artikel 26 angepasst",
+   "change": "Die Verweise auf Artikel 26 der Covid-19-Verordnung 3 werden aktualisiert."
+  },
+  {
+   "id": "c003",
+   "edition": "2021-07-01",
+   "section": "1",
+   "group": "untouched",
+   "certainty": "clear",
+   "positions": "6605.64",
+   "title": "6605.64 ist neu in der Analysenliste",
+   "change": "Die Position 6605.64 Molekulare Genotypisierung HLA wird in die Analysenliste aufgenommen."
+  },
+  {
+   "id": "c004",
+   "edition": "2021-07-01",
+   "section": "2",
+   "group": "select",
+   "certainty": "clear",
+   "positions": "Positionen zu Arzneimitteln",
+   "title": "Positionen zu Arzneimitteln: mehrfach pro Primärprobe verrechenbar",
+   "change": "Die Positionen zu Arzneimitteln werden so angepasst, dass sie mehrfach pro Primärprobe verrechnet werden können."
+  },
+  {
+   "id": "c005",
+   "edition": "2021-07-01",
+   "section": "3",
+   "group": "untouched",
+   "certainty": "clear",
+   "positions": "1527.00, 1528.00, 1418.00",
+   "title": "1527.00, 1528.00 und 1418.00: mehrfach pro Primärprobe verrechenbar",
+   "change": "Die Positionen werden so angepasst, dass sie mehrfach pro Primärprobe verrechnet werden können."
+  },
+  {
+   "id": "c006",
+   "edition": "2021-07-01",
+   "section": "3",
+   "group": "untouched",
+   "certainty": "clear",
+   "positions": "1523.00, 1524.00, 1192.00, 1193.00, 1194.00, 1195.00",
+   "title": "Sechs Positionen: auch an anderen Körperflüssigkeiten als Blut verrechenbar",
+   "change": "Die Positionen werden so angepasst, dass auch Bestimmungen an anderen Körperflüssigkeiten als Blut verrechnet werden können."
+  },
+  {
+   "id": "c007",
+   "edition": "2021-07-01",
+   "section": "4",
+   "group": "untouched",
+   "certainty": "clear",
+   "positions": "1734.00, 1734.01",
+   "title": "Troponin 1734.00 und 1734.01: Evaluation um ein Jahr verlängert",
+   "change": "Die Evaluation der Positionen wird vom 30. Juni 2021 bis zum 30. Juni 2022 verlängert."
+  },
+  {
+   "id": "c008",
+   "edition": "2021-07-01",
+   "section": "5",
+   "group": "untouched",
+   "certainty": "clear",
+   "positions": "3186.00",
+   "title": "3186.00 SARS-CoV-2: neue Limitation",
+   "change": "Die in der Covid-19-Verordnung 3 enthaltene Limitation wird in die Position aufgenommen."
+  },
+  {
+   "id": "c009",
+   "edition": "2021-07-01",
+   "section": "5",
+   "group": "untouched",
+   "certainty": "clear",
+   "positions": "3186.00",
+   "title": "3186.00 SARS-CoV-2: Tarif auf 0 Taxpunkte gesetzt",
+   "change": "Der Tarif der Position wird auf 0 Taxpunkte gesetzt."
+  },
+  {
+   "id": "c010",
+   "edition": "2021-07-01",
+   "section": "6",
+   "group": "select",
+   "certainty": "clear",
+   "positions": "bestimmte Positionen des Kapitels B2",
+   "title": "Kapitel B2: Nummern in der Rubrik «Kumulierbarkeit» gestrichen",
+   "change": "In der Rubrik «Kumulierbarkeit» bestimmter Positionen des Kapitels B2 werden einzelne Positionsnummern gestrichen."
+  },
+  {
+   "id": "c011",
+   "edition": "2021-07-01",
+   "section": "7",
+   "group": "select",
+   "certainty": "clear",
+   "positions": "mikrobiologische Positionen mit Multiplex-PCR",
+   "title": "Multiplex-PCR: Limitation angepasst",
+   "change": "Die Limitation zur maximalen Anzahl verrechenbarer Analysen pro Reaktionsansatz (Multiplex-PCR) wird angepasst."
+  },
+  {
+   "id": "c012",
+   "edition": "2022-07-01",
+   "section": "2.1",
+   "group": "select",
+   "certainty": "clear",
+   "positions": "3186.10",
+   "title": "3186.10 ist neu in der Analysenliste",
+   "change": "Die Position 3186.10 «SARS-Coronavirus-2 (SARS-CoV-2), zusätzlicher Keim» wird neu aufgenommen."
+  },
+  {
+   "id": "c013",
+   "edition": "2022-07-01",
+   "section": "2.2",
+   "group": "select",
+   "certainty": "clear",
+   "positions": "1774, 1775, 1776",
+   "title": "1774, 1775 und 1776: Limitation aufgehoben",
+   "change": "Die Limitation, welche die Reihenfolge der Untersuchungen festlegt, wird aufgehoben."
+  },
+  {
+   "id": "c014",
+   "edition": "2022-07-01",
+   "section": "2.3",
+   "group": "untouched",
+   "certainty": "borderline",
+   "positions": "1563.00, 1564.00",
+   "title": "1563.00 und 1564.00 sind neu in der Analysenliste",
+   "change": "Die Positionen 1563.00 «freie Metanephrine» und 1564.00 «Metanephrine gesamt» werden neu aufgenommen."
+  },
+  {
+   "id": "c015",
+   "edition": "2022-07-01",
+   "section": "2.3",
+   "group": "untouched",
+   "certainty": "borderline",
+   "positions": "1011.00, 1424.00, 1489.00, 1742.00",
+   "title": "Vier Positionen ohne Tarifänderung aktualisiert",
+   "change": "Die vier Positionen werden ohne Tarifänderung aktualisiert."
+  },
+  {
+   "id": "c016",
+   "edition": "2022-07-01",
+   "section": "2.3",
+   "group": "untouched",
+   "certainty": "clear",
+   "positions": "1562.00",
+   "title": "1562.00 gestrichen",
+   "change": "Die Position 1562.00 «Metanephrin plus Normetanephrin, frei und konjugiert» wird gestrichen."
+  },
+  {
+   "id": "c017",
+   "edition": "2022-07-01",
+   "section": "2.4",
+   "group": "untouched",
+   "certainty": "clear",
+   "positions": "6243.55, 6243.56, 6247.55, 6247.56",
+   "title": "Vier genetische Positionen: neu auch für präventive Indikationen",
+   "change": "Die Positionen werden auf präventive Indikationen ausgeweitet."
+  },
+  {
+   "id": "c018",
+   "edition": "2022-07-01",
+   "section": "2.5",
+   "group": "untouched",
+   "certainty": "borderline",
+   "positions": "1530.00, 1531.00, 1636.00, 1637.00",
+   "title": "Vier Positionen: Laborbereich Klinische Immunologie ergänzt",
+   "change": "Der Laborbereich Klinische Immunologie wird bei den Positionen ergänzt."
+  },
+  {
+   "id": "c019",
+   "edition": "2022-07-01",
+   "section": "2.5",
+   "group": "untouched",
+   "certainty": "clear",
+   "positions": "1326.00, 1369.00, 1422.00, 6700.90, 6701.90",
+   "title": "Fünf Positionen: Laborbereich Klinische Immunologie gestrichen",
+   "change": "Die Positionen werden aus dem Laborbereich Klinische Immunologie gestrichen."
+  },
+  {
+   "id": "c020",
+   "edition": "2022-07-01",
+   "section": "2.5",
+   "group": "untouched",
+   "certainty": "clear",
+   "positions": "1530.00, 1531.00, 1637.00",
+   "title": "Drei Positionen: Rubrik «Analysetechnik» angepasst",
+   "change": "Die Rubrik «Analysetechnik» der Positionen wird angepasst."
+  },
+  {
+   "id": "c021",
+   "edition": "2022-07-01",
+   "section": "2.6",
+   "group": "untouched",
+   "certainty": "clear",
+   "positions": "1901.00 - 1901.40",
+   "title": "1901.00 bis 1901.40: Rubrik «Analysematerial» angepasst",
+   "change": "Der Wortlaut der Rubrik «Analysematerial» der Positionen wird angepasst."
+  },
+  {
+   "id": "c022",
+   "edition": "2022-07-01",
+   "section": "2.7",
+   "group": "select",
+   "certainty": "clear",
+   "positions": "1006.00",
+   "title": "Vitamin D 1006.00: Vergütung nur noch bei bestimmten Indikationen",
+   "change": "Die OKP vergütet die Position nur noch bei den Indikationen einer Positivliste."
+  },
+  {
+   "id": "c023",
+   "edition": "2022-07-01",
+   "section": "2.7",
+   "group": "select",
+   "certainty": "borderline",
+   "positions": "1006.00",
+   "title": "Vitamin D 1006.00: Verlaufskontrolle höchstens einmal pro drei Monate",
+   "change": "Als Verlaufskontrolle darf die Position maximal einmal pro drei Monate verrechnet werden."
+  },
+  {
+   "id": "c024",
+   "edition": "2022-07-01",
+   "section": "3.1",
+   "group": "untouched",
+   "certainty": "clear",
+   "positions": "3147.00",
+   "title": "3147.00: Bezeichnung angepasst",
+   "change": "Die Bezeichnung der Position wird angepasst."
+  },
+  {
+   "id": "c025",
+   "edition": "2022-07-01",
+   "section": "3.2",
+   "group": "untouched",
+   "certainty": "clear",
+   "positions": "3422.00",
+   "title": "3422.00: Bezeichnung angepasst",
+   "change": "Die Bezeichnung der Position wird angepasst."
+  },
+  {
+   "id": "c026",
+   "edition": "2022-07-01",
+   "section": "3.2",
+   "group": "untouched",
+   "certainty": "borderline",
+   "positions": "3422.00",
+   "title": "3422.00: ein Wort in der Rubrik «Resultat» ersetzt",
+   "change": "In der Rubrik «Resultat» wird der Begriff «positiv» durch «qualitativ» ersetzt."
+  },
+  {
+   "id": "c027",
+   "edition": "2022-07-01",
+   "section": "3.3",
+   "group": "select",
+   "certainty": "borderline",
+   "positions": "3432.00, 3433.00",
+   "title": "3432.00 und 3433.00: Version des Epidemiengesetzes aktualisiert",
+   "change": "Die Version des Epidemiengesetzes, auf die sich die Positionen beziehen, wird aktualisiert."
+  },
+  {
+   "id": "c028",
+   "edition": "2022-08-01",
+   "section": "2.1",
+   "group": "untouched",
+   "certainty": "clear",
+   "positions": "alle Positionen ausser den Schnellen Analysen",
+   "title": "Fast alle Positionen: Tarife um 10 % gesenkt",
+   "change": "Die Tarife aller Positionen mit Ausnahme der Schnellen Analysen werden linear um 10 % gesenkt."
+  },
+  {
+   "id": "c029",
+   "edition": "2023-03-01",
+   "section": "2.1",
+   "group": "untouched",
+   "certainty": "borderline",
+   "positions": "3191.00, 3191.10",
+   "title": "3191.00 und 3191.10 sind neu in der Analysenliste",
+   "change": "Die Positionen 3191.00 und 3191.10 Affenpockenvirus (Monkeypox virus) werden neu aufgenommen."
+  },
+  {
+   "id": "c030",
+   "edition": "2023-07-01",
+   "section": "2.1",
+   "group": "untouched",
+   "certainty": "clear",
+   "positions": "3565.00, 3566.00",
+   "title": "3565.00 und 3566.00 sind neu in der Analysenliste",
+   "change": "Die Positionen 3565.00 und 3566.00 Bakterielle DNA (16S rRNA Gen) werden neu aufgenommen."
+  },
+  {
+   "id": "c031",
+   "edition": "2023-07-01",
+   "section": "2.2",
+   "group": "untouched",
+   "certainty": "borderline",
+   "positions": "6605.64",
+   "title": "6605.64: bleibt nach Ablauf der Befristung in der Analysenliste",
+   "change": "Die bis zum 30. Juni 2023 befristete Position bleibt ab dem 1. Juli 2023 in der Analysenliste."
+  },
+  {
+   "id": "c032",
+   "edition": "2023-07-01",
+   "section": "2.2",
+   "group": "untouched",
+   "certainty": "clear",
+   "positions": "6605.64",
+   "title": "6605.64: nicht mehr mit 1419.00 und 1420.00 kumulierbar",
+   "change": "Die Position ist nicht mehr mit den Positionen 1419.00 und 1420.00 zur serologischen HLA-Typisierung kumulierbar."
+  },
+  {
+   "id": "c033",
+   "edition": "2023-07-01",
+   "section": "2.2",
+   "group": "untouched",
+   "certainty": "clear",
+   "positions": "6605.64",
+   "title": "6605.64: andere Höchstzahl pro Primärprobe",
+   "change": "Die maximale Anzahl Verrechnungen pro Primärprobe richtet sich neu nach dem Auflösungsgrad (max. 9 bei niedriger bis mittlerer, max. 14 bei hoher Auflösung)."
+  },
+  {
+   "id": "c034",
+   "edition": "2023-07-01",
+   "section": "2.3",
+   "group": "untouched",
+   "certainty": "borderline",
+   "positions": "3188.00",
+   "title": "3188.00: andere klinische Situationen",
+   "change": "Die klinischen Situationen, in denen die Position zulasten der OKP verrechnet werden darf, werden angepasst."
+  },
+  {
+   "id": "c035",
+   "edition": "2023-11-01",
+   "section": "2.1",
+   "group": "untouched",
+   "certainty": "borderline",
+   "positions": "1778.01",
+   "title": "1778.01 ist neu in der Analysenliste",
+   "change": "Für sensitive Troponin-Messmethoden wird die Position 1778.01 mit einem Tarif von 43.7 Taxpunkten neu aufgenommen."
+  },
+  {
+   "id": "c036",
+   "edition": "2023-11-01",
+   "section": "2.1",
+   "group": "untouched",
+   "certainty": "borderline",
+   "positions": "1734.01",
+   "title": "1734.01: konventionelle Methoden ein Jahr länger verrechenbar",
+   "change": "Konventionelle Methoden bleiben bis zum 31. Dezember 2024 statt bis zum 31. Dezember 2023 eingeschränkt verrechenbar."
+  },
+  {
+   "id": "c037",
+   "edition": "2023-11-01",
+   "section": "2.1",
+   "group": "untouched",
+   "certainty": "clear",
+   "positions": "1734.01",
+   "title": "1734.01: Tarif für konventionelle Methoden gesenkt",
+   "change": "Der Tarif für konventionelle Methoden wird auf 29.1 Taxpunkte gesenkt."
+  },
+  {
+   "id": "c038",
+   "edition": "2024-07-01",
+   "section": "2.1",
+   "group": "select",
+   "certainty": "clear",
+   "positions": "1368.00",
+   "title": "1368.00: Screening auf SCID neu unbefristet",
+   "change": "Das Screening von Neugeborenen auf schwere kombinierte Immundefekte (SCID) war zeitlich befristet. Neu ist es unbefristet."
+  },
+  {
+   "id": "c039",
+   "edition": "2024-07-01",
+   "section": "2.2",
+   "group": "select",
+   "certainty": "clear",
+   "positions": "1368.00",
+   "title": "1368.00: Neugeborenen-Screening neu auch auf SMA",
+   "change": "Das Neugeborenen-Screening wird auf Spinale Muskelatrophie (SMA) erweitert."
+  },
+  {
+   "id": "c040",
+   "edition": "2024-07-01",
+   "section": "2.3",
+   "group": "untouched",
+   "certainty": "clear",
+   "positions": "1649.00",
+   "title": "1649.00: weitere Praxislaboratorien dürfen verrechnen",
+   "change": "Die Vergütung wird auf die Praxislaboratorien der Ärztinnen und Ärzte mit Weiterbildungstitel Hämatologie und medizinische Onkologie erweitert."
+  },
+  {
+   "id": "c041",
+   "edition": "2024-07-01",
+   "section": "2.4",
+   "group": "untouched",
+   "certainty": "clear",
+   "positions": "6241.55, 6241.56, 6241.60",
+   "title": "Drei Positionen zu BRCA: Kostenübernahme erweitert",
+   "change": "Die Kostenübernahme der Analysen wird auf zielgerichtete medikamentöse Therapien erweitert, die bei einer Keimbahnmutation der BRCA-Gene eingesetzt und von der OKP vergütet werden."
+  },
+  {
+   "id": "c044",
+   "edition": "2024-07-01",
+   "section": "4.1",
+   "group": "untouched",
+   "certainty": "clear",
+   "positions": "6700.90, 6701.90",
+   "title": "6700.90 und 6701.90: ein Wort in der deutschen Fassung ersetzt",
+   "change": "In der deutschen Version der Analysentechnik wird «Biochemische Dosierung» durch «Biochemische Bestimmung» ersetzt."
+  },
+  {
+   "id": "c045",
+   "edition": "2025-07-01",
+   "section": "2.1",
+   "group": "learn",
+   "certainty": "clear",
+   "positions": "1368.00",
+   "title": "1368.00: Tarif erhöht",
+   "change": "Der Tarif der Position wird auf 59.4 Taxpunkte erhöht."
+  },
+  {
+   "id": "c046",
+   "edition": "2025-07-01",
+   "section": "2.1",
+   "group": "learn",
+   "certainty": "clear",
+   "positions": "1368.00",
+   "title": "1368.00: Kostenübernahme in Evaluation",
+   "change": "Die Kostenübernahme wird bis am 30. Juni 2028 in Evaluation gesetzt."
+  },
+  {
+   "id": "c047",
+   "edition": "2025-07-01",
+   "section": "2.2",
+   "group": "learn",
+   "certainty": "clear",
+   "positions": "1619.00",
+   "title": "1619.00 Procalcitonin: Analysetechnik anders beschrieben",
+   "change": "Die Analysetechnik lautet neu «Sensitive Methode mit einer Quantifizierungsgrenze (LoQ) < 0.1μg/l» statt «Sensitive Methode (<0.1μg/l)»."
+  },
+  {
+   "id": "c049",
+   "edition": "2025-07-01",
+   "section": "4.1",
+   "group": "learn",
+   "certainty": "clear",
+   "positions": "3340.00, 3341.00",
+   "title": "3340.00 und 3341.00: italienische Fassung angepasst",
+   "change": "In der italienischen Fassung wird «una altra cultura bacteriologica» durch «un’altra cultura batteriologica» ersetzt."
+  },
+  {
+   "id": "c050",
+   "edition": "2025-07-01",
+   "section": "4.2",
+   "group": "learn",
+   "certainty": "clear",
+   "positions": "1690.00",
+   "title": "1690.00: italienische Fassung angepasst",
+   "change": "In der italienischen Fassung der Limitation wird «una avvelenamento» durch «un avvelenamento» ersetzt."
+  },
+  {
+   "id": "c051",
+   "edition": "2026-01-01",
+   "section": "2.1",
+   "group": "learn",
+   "certainty": "clear",
+   "positions": "1583.00, 1583.01",
+   "title": "1583.00 und 1583.01: Rhythmus und Alter fallen in den Limitationen weg",
+   "change": "In den Limitationen fallen Rhythmus und Alter weg («alle 2 Jahre im Alter von 50 bis 69 Jahren»)."
+  },
+  {
+   "id": "c052",
+   "edition": "2026-01-01",
+   "section": "2.2",
+   "group": "learn",
+   "certainty": "clear",
+   "positions": "1619.00",
+   "title": "1619.00 Procalcitonin: Tarif gesenkt",
+   "change": "Der Tarif der Position wird von 75.6 auf 63.3 Taxpunkte gesenkt."
+  },
+  {
+   "id": "c053",
+   "edition": "2026-01-01",
+   "section": "2.3",
+   "group": "learn",
+   "certainty": "borderline",
+   "positions": "3489.00",
+   "title": "3489.00 ist neu in der Analysenliste",
+   "change": "Die Position 3489.00 für den molekularbiologischen Nachweis von Dermatophyten (Dermatophyten-PCR) wird neu aufgenommen."
+  },
+  {
+   "id": "c054",
+   "edition": "2026-01-01",
+   "section": "3.1",
+   "group": "learn",
+   "certainty": "borderline",
+   "positions": "Einleitende Bemerkungen zur Analysenliste",
+   "title": "Einleitende Bemerkungen überarbeitet",
+   "change": "Die einleitenden Bemerkungen zur Analysenliste werden überarbeitet."
+  },
+  {
+   "id": "c055",
+   "edition": "2026-01-01",
+   "section": "3.1",
+   "group": "learn",
+   "certainty": "clear",
+   "positions": "Positionen zu seltenen genetischen Krankheiten",
+   "title": "Seltene genetische Krankheiten: Verweis auf die GUMV angepasst",
+   "change": "In den Positionen zu seltenen genetischen Krankheiten wird der Verweis auf die GUMV (SR 810.122.1) angepasst."
+  },
+  {
+   "id": "c056",
+   "edition": "2026-01-01",
+   "section": "3.1",
+   "group": "learn",
+   "certainty": "borderline",
+   "positions": "6604.50",
+   "title": "6604.50: Regelung zu ausländischen Laboratorien angepasst",
+   "change": "Die Regelung zu ausländischen Laboratorien wird angepasst."
+  },
+  {
+   "id": "c057",
+   "edition": "2026-01-01",
+   "section": "3.1",
+   "group": "learn",
+   "certainty": "borderline",
+   "positions": "6206.60",
+   "title": "6206.60: Anmerkungen angepasst",
+   "change": "Die Anmerkungen zur Position werden angepasst."
+  },
+  {
+   "id": "c058",
+   "edition": "2026-01-01",
+   "section": "3.1",
+   "group": "learn",
+   "certainty": "borderline",
+   "positions": "Analysenliste allgemein",
+   "title": "Analysenliste allgemein: Vereinheitlichungen und Korrekturen",
+   "change": "Facharzttitel, Rechtszitate, Krankheitsbezeichnungen, Links zu Referenzdokumenten, Inhaltsverzeichnis sowie Rechtschreibung, Grammatik und Formatierung werden vereinheitlicht, aktualisiert oder korrigiert."
+  },
+  {
+   "id": "c059",
+   "edition": "2026-01-01",
+   "section": "3.2",
+   "group": "learn",
+   "certainty": "borderline",
+   "positions": "keine Position, Artikel 42 KLV",
+   "title": "Artikel 42 KLV: anerkannte Abschlüsse für die Laborleitung",
+   "change": "Artikel 42 Absatz 1 KLV wird angepasst und ein neuer Absatz 1bis eingefügt (anerkannte Master-Abschlüsse für die Laborleitung)."
+  },
+  {
+   "id": "A01",
+   "edition": "2026-07-01",
+   "section": "2.1",
+   "group": "learn",
+   "certainty": "clear",
+   "judged_on": "2026-12-24",
+   "positions": "1779.00",
+   "title": "1779.00 ist neu in der Analysenliste",
+   "change": "Die Position 1779.00 «Placental Growth Factor (PlGF)» wird neu in die Analysenliste aufgenommen."
+  },
+  {
+   "id": "A02",
+   "edition": "2026-07-01",
+   "section": "2.1",
+   "group": "learn",
+   "certainty": "clear",
+   "judged_on": "2026-12-24",
+   "positions": "1777.00",
+   "title": "1777.00: neue Regel in der Spalte Kumulierbarkeit",
+   "change": "In der Spalte Kumulierbarkeit steht neu «Nicht kumulierbar mit 1779.00»."
+  },
+  {
+   "id": "A03",
+   "edition": "2026-07-01",
+   "section": "2.1",
+   "group": "learn",
+   "certainty": "clear",
+   "judged_on": "2026-12-24",
+   "positions": "1474.10",
+   "title": "1474.10: ergänzte Regel in der Spalte Kumulierbarkeit",
+   "change": "In der Spalte Kumulierbarkeit kommt 1779.00 zu den Positionen dazu, mit denen 1474.10 nicht kumulierbar ist."
+  },
+  {
+   "id": "A04",
+   "edition": "2026-07-01",
+   "section": "2.1",
+   "group": "learn",
+   "certainty": "clear",
+   "judged_on": "2026-12-24",
+   "positions": "1474.10",
+   "title": "1474.10: neuer Text in der Spalte Limitationen",
+   "change": "In der Spalte Limitationen steht neu: «Nicht zur Bestimmung des Placental Growth Factors (PlGF) zum Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren.»"
+  },
+  {
+   "id": "A05",
+   "edition": "2026-07-01",
+   "section": "2.3",
+   "group": "learn",
+   "certainty": "clear",
+   "judged_on": "2026-12-24",
+   "positions": "132 genetische Positionen",
+   "title": "132 genetische Positionen: anderes Referenzdokument",
+   "change": "In der Spalte Bemerkungen verweisen die Positionen neu auf die «Bonnes Pratiques» der SGMG in Version 2 vom Januar 2026 statt vom Dezember 2014."
+  },
+  {
+   "id": "A06",
+   "edition": "2026-07-01",
+   "section": "2.4",
+   "group": "learn",
+   "certainty": "clear",
+   "judged_on": "2026-12-24",
+   "positions": "1006.00, 1245.00, 1314.00, 1374.00, 1446.10, 1718.10, 1727.10, 1749.00, 3333.00, 3396.00",
+   "title": "Zehn Analysen haben weniger Taxpunkte",
+   "change": "Die zehn Positionen haben neu weniger Taxpunkte."
+  },
+  {
+   "id": "A07",
+   "edition": "2026-07-01",
+   "section": "2.4",
+   "group": "learn",
+   "certainty": "clear",
+   "judged_on": "2026-12-24",
+   "positions": "4707.10, 4707.20",
+   "title": "4707.10 und 4707.20: anderes Maximum pro Tag",
+   "change": "Das Maximum pro Tag sinkt von 18 auf 13 Taxpunkte."
+  },
+  {
+   "id": "A08",
+   "edition": "2026-07-01",
+   "section": "4.1",
+   "group": "learn",
+   "certainty": "clear",
+   "judged_on": "2026-12-24",
+   "positions": "1762.00",
+   "title": "1762.00: «Oui» wurde zu «Ja»",
+   "change": "In der Spalte Gynäkologie und Geburtshilfe steht neu «Ja» statt «Oui»."
+  },
+  {
+   "id": "A09",
+   "edition": "2026-07-01",
+   "section": "4.1",
+   "group": "learn",
+   "certainty": "clear",
+   "judged_on": "2026-12-24",
+   "positions": "25 Positionen",
+   "title": "25 Positionen: andere SR-Nummer beim MedBG",
+   "change": "In der Spalte Limitationen steht beim Medizinalberufegesetz neu «SR 811.11» statt «SR 11.11»."
+  },
+  {
+   "id": "A10",
+   "edition": "2026-07-01",
+   "section": "4.1",
+   "group": "learn",
+   "certainty": "clear",
+   "judged_on": "2026-12-24",
+   "positions": "6500.50, 6500.51, 6500.53, 6500.56",
+   "title": "Vier Positionen: ein Wort gestrichen",
+   "change": "In Punkt 4 der Spalte Limitationen fällt ein doppeltes «und» weg."
+  }
+ ],
+ "sections": [
+  {
+   "edition": "2021-02-01",
+   "section": "1",
+   "title": "Position 4700.00 \"Auftragstaxe\" und Position 4707.00 \"Präsenztaxe\": Änderungen der Limitation",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 3,
+     "text": "Seit dem 1. Dezember 2020 dürfen die Positionen 4700.00 «Auftragstaxe» et 4707.00 «Präsenztaxe» von den Laboratorien nicht verrechnet werden, wenn für die gleiche versicherte Person am gleichen Tag eine molekularbiologische Analyse auf SARS-CoV-2 und/oder eine serologische Analyse auf SARS-CoV-2 nach der Covid-19-Verordnung 3 verrechnet wird."
+    },
+    {
+     "sid": "S2",
+     "page": 3,
+     "text": "Aufgrund der Beschleunigung der Pandemie wurde die Covid-19-Verordnung 3 geändert."
+    },
+    {
+     "sid": "S3",
+     "page": 3,
+     "text": "Die Kostenübernahme durch den Bund beschränkt sich nicht mehr auf molekularbiologische Analysen auf SARS-CoV-2 und serologische Analysen auf SARS-CoV-2."
+    },
+    {
+     "sid": "S4",
+     "page": 3,
+     "text": "Neu umfasst sie auch Analysen auf SARS-CoV-2-Antigene."
+    },
+    {
+     "sid": "S5",
+     "page": 3,
+     "text": "Ausserdem ist die Kostenübernahme der Analysen auf SARS-CoV-2 durch den Bund neu in Absatz 1 und nicht mehr in Absatz 3 von Artikel 26 der Covid-19-Verordnung 3 geregelt."
+    },
+    {
+     "sid": "S6",
+     "page": 3,
+     "text": "Die Limitationen der Positionen 4700.00 und 4707.00 wurden folglich auf die Analysen auf SARS-CoV-2-Antigene ausgeweitet, und die Verweise auf Artikel 26 der Covid-19-Verordnung 3 wurden aktualisiert."
+    },
+    {
+     "sid": "S7",
+     "page": 3,
+     "text": "Diese Limitationen der Positionen 4700.00 und 4707.00 gelten auch dann, wenn die molekularbiologischen Analysen auf SARS-CoV-2 oder die Analysen auf SARS-CoV-2-Antigene mittels Schnelltests durchgeführt werden."
+    }
+   ]
+  },
+  {
+   "edition": "2021-07-01",
+   "section": "1",
+   "title": "Position 6605.64 «Molekulare Genotypisierung humaner leukozytärer Antigene (human leucocyte antigen, HLA), locus A, B, C, DRB1, DRB3/4/5, DQA1, DQB1 DPA1 und DPB1»",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 3,
+     "text": "Die Typisierung humaner leukozytärer Antigene (HLA-Typisierung) wird bei allogenen hämatopoetischen Stammzelltransplantationen und bei Transplantationen solider Organe durchgeführt."
+    },
+    {
+     "sid": "S2",
+     "page": 3,
+     "text": "Der Erfolg einer Transplantation hängt unter anderem vom Grad der Kompatibilität zwischen Spender/in und Empfänger/in ab."
+    },
+    {
+     "sid": "S3",
+     "page": 3,
+     "text": "Ein hoher Grad an Kompatibilität ermöglicht eine Reduzierung der mit der Transplantation verbundenen Komplikationen, der Transplantatabstossungen und der Rezidive."
+    },
+    {
+     "sid": "S4",
+     "page": 3,
+     "text": "Neben der Serologie gibt es mittlerweile verschiedene molekularbiologische Techniken, die einen wichtigen Beitrag zur Erhöhung des Kompatibilitätsgrades zwischen Spender/in und Empfänger/in leisten."
+    },
+    {
+     "sid": "S5",
+     "page": 3,
+     "text": "Das EDI hat deshalb beschlossen, die Position 6605.64 Molekulare Genotypisierung HLA in die AL aufzunehmen, deren Tarif demjenigen der anderen ähnlichen Gewebe-Genotypisierungen in der AL entspricht."
+    }
+   ]
+  },
+  {
+   "edition": "2021-07-01",
+   "section": "2",
+   "title": "Änderungen der Positionen der AL zu Arzneimittel",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 3,
+     "text": "Bis zum 31. Dezember 2020 konnten die Laboratorien die Positionen zu Arzneimittel mehrfach auf derselben Primärprobe verrechnen, da es in der AL keine explizite Grenze gab."
+    },
+    {
+     "sid": "S2",
+     "page": 3,
+     "text": "Die neue Regelung der AL, die am 1. Januar 2021 in Kraft getreten ist, gestattet diese Praxis nicht mehr."
+    },
+    {
+     "sid": "S3",
+     "page": 3,
+     "text": "Da es in einigen Fällen notwendig ist, mehrere Arzneimittel derselben therapeutischen Klasse gleichzeitig in der gleichen Primärprobe zu messen, hat das EDI beschlossen, diese Positionen entsprechend anzupassen."
+    }
+   ]
+  },
+  {
+   "edition": "2021-07-01",
+   "section": "3",
+   "title": "Änderungen bestimmter immunallergologischer Positionen",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 3,
+     "text": "Bis zum 31. Dezember 2020 galt folgendes für die Laboratorien:"
+    },
+    {
+     "sid": "S2",
+     "page": 3,
+     "text": "Sie konnten die Suche nach Leukozyten-Alloantikörpern, anti-HLA der Klasse I und/oder II (1527.00), und nach Leukozyten-Alloantikörpern (1528.00) sowie die Bestimmung spezifischer HLA-Antigene (1418.00) mehrfach pro Primärprobe verrechnen, da es in der AL keine explizite Grenze gab."
+    },
+    {
+     "sid": "S3",
+     "page": 3,
+     "text": "Sie verrechneten auch mit einer expliziten Grenze in der AL die Bestimmungen von Leukozyten-Subpopulationen (1523.00 und 1524.00) und von seltenen Autoantikörpern (1192.00,1193.00,1194.00 und 1195.00), wenn sie an anderen Körperflüssigkeiten als Blut erfolgten."
+    },
+    {
+     "sid": "S4",
+     "page": 3,
+     "text": "Die neue Regelung der AL, die am 1. Januar 2021 in Kraft getreten ist, gestattet diese beiden Praktiken nicht mehr."
+    },
+    {
+     "sid": "S5",
+     "page": 3,
+     "text": "In Fällen, in denen dies klinisch begründet ist, werden diese Praktiken jedoch nicht beanstandet, so dass das EDI beschlossen hat, diese Positionen per 1. Juli 2021 entsprechend anzupassen."
+    }
+   ]
+  },
+  {
+   "edition": "2021-07-01",
+   "section": "4",
+   "title": "Positionen 1734.00 und 1734.01 «Troponin, T oder I»: Verlängerung der Evaluation bis zum 30. Juni 2022",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 4,
+     "text": "Da die Sektion Analysen mittel und Gegenstände in der COVID-19-Pandemiebewältigung sehr stark eingebunden war, mussten gewisse Arbeiten posteriorisiert werden."
+    },
+    {
+     "sid": "S2",
+     "page": 4,
+     "text": "Somit konnte die Zweckmässigkeit der Positionen 1734.00 und 1734.01 nicht wie ursprünglich geplant bis zum 30. Juni 2021 evaluiert werden und das EDI hat beschlossen, die Evaluation bis zum 30. Juni 2022 zu verlängern."
+    }
+   ]
+  },
+  {
+   "edition": "2021-07-01",
+   "section": "5",
+   "title": "Anpassung der Position 3186.00 «SARS-Coronavirus-2 (SARS-CoV-2)»",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 4,
+     "text": "Gemäss der Covid-19-Verordnung 3 dürfen für die Dauer ihrer Gültigkeit die Leistungserbringer die Position 3186.00 nicht für Analysen auf SARS-CoV-2 verrechnen."
+    },
+    {
+     "sid": "S2",
+     "page": 4,
+     "text": "Es ist vorgesehen, dass diese Position nach Ablauf der Covid-19-Verordnung 3 wieder verrechnet werden kann."
+    },
+    {
+     "sid": "S3",
+     "page": 4,
+     "text": "Um eine unangemessene Verrechnung der Position 3186.00 zu verhindern, hat das EDI beschlossen, die in der Covid-19-Verordnung 3 enthaltene Limitation darin aufzunehmen und den entsprechenden Tarif auf 0 Taxpunkte zu setzen."
+    }
+   ]
+  },
+  {
+   "edition": "2021-07-01",
+   "section": "6",
+   "title": "Redaktionelle Änderungen bestimmter molekularbiologischer Positionen",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 4,
+     "text": "Unter der Rubrik «Kumulierbarkeit» bestimmter Positionen des Kapitels B2 «Konstitutionelle molekulargenetische Untersuchungen» stand eine Positionsnummer, die mit den Dezimalstellen .55 endete und keiner Position der AL entsprach."
+    },
+    {
+     "sid": "S2",
+     "page": 4,
+     "text": "Diese Nummern wurden aus diesen Positionen gestrichen."
+    }
+   ]
+  },
+  {
+   "edition": "2021-07-01",
+   "section": "7",
+   "title": "Anpassung der Limitation bei den Analysen, die die Verrechnung der gleichzeitigen Amplifikation von Nukleinsäuren mehrerer Keime, Resistenzgene oder Pathogenitätsfaktoren regeln",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 4,
+     "text": "Bei den molekularen, mikrobiologischen Positionen der Analysenliste, welche die Verrechnung der gleichzeitigen Amplifikation der Nukleinsäuren mehrerer Keime, Resistenzgene oder Pathogenitätsfaktoren (Multiplex-PCR) regeln, ist in einer Limitation die maximale Anzahl an Analysen festgelegt, die pro Reaktionsansatz verrechnet werden können."
+    },
+    {
+     "sid": "S2",
+     "page": 4,
+     "text": "Da es sich herausgestellt hat, dass die Formulierung der Limitation nicht eindeutig war und sie unterschiedlich interpretiert wurden, wurden sie entsprechend angepasst."
+    }
+   ]
+  },
+  {
+   "edition": "2022-07-01",
+   "section": "2.1",
+   "title": "Position 3186.10 SARS-Coronavirus-2 (SARS-CoV-2), zusätzlicher Keim",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 3,
+     "text": "Der Nachweis von Infektionserregern mittels Nukleinsäure-Amplifikation kann sowohl in einem Monoplex-Ansatz erfolgen, d.h. pro Reaktionsansatz wird ein einzelner Erreger nachgewiesen, als auch in einem Multiplex-Ansatz, wobei mehrere Erreger in einem Reaktions-Ansatz nachgewiesen werden."
+    },
+    {
+     "sid": "S2",
+     "page": 3,
+     "text": "Da der Aufwand für den Nachweis eines Erregers innerhalb eines Multiplex-Ansatzes geringer ist als derjenige in einem Monoplex-Ansatz, wird der Erregernachweis, je nach Art des Reaktionsansatzes, unterschiedlich vergütet."
+    },
+    {
+     "sid": "S3",
+     "page": 3,
+     "text": "In der Analysenliste sind deshalb zu jedem Keim die beiden Positionen xxxx.00 «Erreger Y, 1 Keim oder 1. Keim» und xxxx.10 Erreger Y, zusätzlicher Keim» aufgeführt."
+    },
+    {
+     "sid": "S4",
+     "page": 3,
+     "text": "Eine Ausnahme war bisher der Nachweis von SARS-CoV-2 mittels Nukleinsäureamplifikation zu dem es in der Analysenliste nur die Position «3186.00 SARS-Coronavirus-2 (SARS-CoV-2), 1 Keim oder 1. Keim» gab."
+    },
+    {
+     "sid": "S5",
+     "page": 3,
+     "text": "Das EDI hat entschieden, dass die Position «3186.10 SARS-Coronavirus-2 (SARS-CoV-2), zusätzlicher Keim» ab dem 1. Juli 2022 eine Pflichtleistung der OKP ist."
+    }
+   ]
+  },
+  {
+   "edition": "2022-07-01",
+   "section": "2.2",
+   "title": "Änderung der Positionen 1774 Amyloid Beta 1-42 (Aβ42) im Liquor, 1775 Gesamt Tau-Protein (T-Tau) im Liquor, 1776 Hyperphosphoryliertes Tau-Protein (P-Tau) im Liquor",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 3,
+     "text": "In der Schweiz sind derzeit etwa 148'000 Menschen an Demenz erkrankt."
+    },
+    {
+     "sid": "S2",
+     "page": 3,
+     "text": "Neben der Alzheimer-Demenz gibt es weitere Formen der Demenz, mit z.T. unterschiedlichen Behandlungsmöglichkeiten und einer unterschiedlichen Prognose."
+    },
+    {
+     "sid": "S3",
+     "page": 3,
+     "text": "Nicht immer können die verschiedenen Demenzerkrankungen aufgrund klinischer Diagnosekriterien und struktureller Bildgebung diagnostiziert werden."
+    },
+    {
+     "sid": "S4",
+     "page": 3,
+     "text": "Deshalb stehen als weitere diagnostische Mittel u. a. die Bestimmung der Liquor-Biomarker und das FDG-PET zur Verfügung."
+    },
+    {
+     "sid": "S5",
+     "page": 3,
+     "text": "Da die Aussagen von Liquormarkern und FDG-PET teilweise überlappend und teilweise ergänzend sind, ist ein schrittweises Vorgehen vorgesehen."
+    },
+    {
+     "sid": "S6",
+     "page": 3,
+     "text": "Durch Limitationen in der Analysenliste war die Reihenfolge der Untersuchungen bisher festgelegt."
+    },
+    {
+     "sid": "S7",
+     "page": 3,
+     "text": "Das EDI hat entschieden diese Limitation ab dem 1. Juli 2022 aufzuheben."
+    }
+   ]
+  },
+  {
+   "edition": "2022-07-01",
+   "section": "2.3",
+   "title": "Ergänzung von Methoxytyramin zur Bestimmung von Metanephrinen für die Diagnose und die Behandlung von Phäochromozytomen, Paragangliomen und Neuroblastomen:",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 4,
+     "text": "Neue Positionen 1563.00 «freie Metanephrine» und 1564.00 «Metanephrine gesamt»,"
+    },
+    {
+     "sid": "S2",
+     "page": 4,
+     "text": "Anpassung der Positionen 1011.00 «5-Hydroxyindolacetat (HIA), 1424.00 «Homovanillinsäure (HVA)», 1489.00 «Katecholamine» und 1742.00 «Vanillinmandelsäure (VMA)» an den aktuellen Stand der Wissenschaft und der Labortechnik."
+    },
+    {
+     "sid": "S3",
+     "page": 4,
+     "text": "Streichung der Position 1562.00 «Metanephrin plus Normetanephrin, frei und konjugiert»."
+    },
+    {
+     "sid": "S4",
+     "page": 4,
+     "text": "Die Position 1562.00 «Metanephrin plus Normetanephrin, frei und konjugiert» ist veraltet."
+    },
+    {
+     "sid": "S5",
+     "page": 4,
+     "text": "Auf der Grundlage der Leitlinien für die klinische Praxis der Gesellschaft für Endokrinologie und in Absprache mit den betroffenen Fachgesellschaften wird sie gestrichen und durch die Positionen 1563.00 «freie Metanephrine» im Plasma als Erstlinienanalyse und 1564.00 «Metanephrine, gesamt» im Plasma oder Urin als Bestätigungstest oder Erstlinienanalyse, wenn die freien Metanephrine im Plasma nicht bestimmt werden können, ersetzt."
+    },
+    {
+     "sid": "S6",
+     "page": 4,
+     "text": "Die Ergänzung von Methoxytyramin, einem Metaboliten von Dopamin, zu den freien Metanephrinen im Plasma (Position 1563.00) verbessert deren Leistung bei der Diagnose und Überwachung von Phäochromozytomen und Paragangliomen leicht."
+    },
+    {
+     "sid": "S7",
+     "page": 4,
+     "text": "Da es sich um einen Biomarker handelt, der in sehr geringen Mengen im Blut zirkuliert, ist die Vergütung der Position 1563.00 beschränkt auf Quantifizierungsmethoden von Methoxytyramin, die hochempfindlich, aber teurer sind."
+    },
+    {
+     "sid": "S8",
+     "page": 4,
+     "text": "Die Positionen 1011.00, 1424.00, 1489.00 und 1742.00 für die Diagnose von Neuroblastomen werden parallel dazu ohne Tarifänderung aktualisiert."
+    },
+    {
+     "sid": "S9",
+     "page": 4,
+     "text": "Diese Änderungen treten per 1. Juli 2022 in Kraft."
+    }
+   ]
+  },
+  {
+   "edition": "2022-07-01",
+   "section": "2.4",
+   "title": "Erweiterung der Indikation der genetischen Positionen, die von der Regelungsänderung der Brustkrebsvorsorge durch bildgebende Untersuchungen gemäss Artikel 12d Buchstabe d KLV betroffen sind, auf präventive Analysen",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 4,
+     "text": "Per 1. Januar 2021 hat das EDI das Referenzdokument zur Brustkrebsvorsorge in Artikel 12d Buchstabe d Punkt 1 der KLV aktualisiert."
+    },
+    {
+     "sid": "S2",
+     "page": 4,
+     "text": "Demnach gelten die Genmutationen STK11, TP53, PTEN, CDH1 und PALB2 ebenso wie die Genmutationen BRCA 1 und 2 als erhöhte Risikofaktoren für Brustkrebs."
+    },
+    {
+     "sid": "S3",
+     "page": 4,
+     "text": "Die Positionen der Analysenliste (AL) zur Bestimmung von familiären BRCA1/2-Mutationen (6241.55 und 6241.56) können in den präventiven Indikationen verrechnet werden."
+    },
+    {
+     "sid": "S4",
+     "page": 4,
+     "text": "Entsprechend dem neuen Referenzdokument zu Artikel 12d Buchstabe d Punkt 1 KLV werden die folgenden AL-Positionen auf präventive Indikationen ausgeweitet: - 6243.55 und 6243.56 für die Mutation TP53, die für das Li-Fraumeni-Syndrom verantwortlich ist, - 6247.55 und 6247.56 für seltene hereditäre Neoplasien, zu denen die Mutationen STK11, PTEN, CDH1 und PALB2 gehören."
+    },
+    {
+     "sid": "S5",
+     "page": 4,
+     "text": "Diese Änderungen treten per 1. Juli 2022 in Kraft."
+    }
+   ]
+  },
+  {
+   "edition": "2022-07-01",
+   "section": "2.5",
+   "title": "Ergänzung des Laborbereichs Klinische Immunologie zu den Positionen 1530.00 «Leukozyten-Verträglichkeit, jeder weitere Spender», 1531.00 «Leukozyten-Verträglichkeit, erster Spender», 1636.00 «Protein-Elektrophorese», 1637.00 «Protein-Elektrophorese nach Anreicherung», Korrekturen in der Rubrik «Analysetechnik» der Positionen 1530.00 «Leukozyten-Verträglichkeit, jeder weitere Spender», 1531.00 «Leukozyten-Verträglichkeit, erster Spender», 1637.00 «Protein-Elektrophorese nach Anreicherung» und Streichung der Positionen 1326.00 «Fibronectin», 1369.00 «Haemopexin», 1422.00 «Homocystein» und 6700.90/6701.90 «Ersttrimester-Test» aus dem Laborbereich Klinische Immunologie",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 5,
+     "text": "Da die Laboratorien für klinische Immunologie in der Regel die Verträglichkeitsproben für feste Organe durchführen, können sie neu die Positionen 1530.00 und 1531.00 zu Lasten der OKP abrechnen."
+    },
+    {
+     "sid": "S2",
+     "page": 5,
+     "text": "Diese Laboratorien können neu auch die Protein-Elektrophoresen in Rechnung stellen (Positionen 1636.00 und 1637.00)."
+    },
+    {
+     "sid": "S3",
+     "page": 5,
+     "text": "Da die Positionen 1326.00 «Fibronectin», 1369.00 «Haemopexin», 1422.00 «Homocystein» und 6700.90/6701.90 «Ersttrimester-Test» nicht von diesem Laborbereich durchgeführt werden, werden sie daraus gestrichen."
+    },
+    {
+     "sid": "S4",
+     "page": 5,
+     "text": "Die Rubrik «Analysetechnik» der Positionen 1530.00, 1531.00 und 1637.00 wird redaktionell leicht angepasst."
+    },
+    {
+     "sid": "S5",
+     "page": 5,
+     "text": "Diese Änderungen treten per 1. Juli 2022 in Kraft."
+    }
+   ]
+  },
+  {
+   "edition": "2022-07-01",
+   "section": "2.6",
+   "title": "Änderung des Analysematerials der Positionen 1901.00 - 1901.40 « Hochspezialisierte biochemische Protein-/Enzymaktivitätsbestimmung für seltene angeborene Stoffwechselkrankheit (Orphan Disease) ».",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 5,
+     "text": "Der Wortlaut der Rubrik «Analysematerial» der Positionen 1901.00 - 1901.40 wird angepasst, da die Begriffe «humanes Gewebe» und «humane Zellen» Interpretationsspielraum bieten."
+    },
+    {
+     "sid": "S2",
+     "page": 5,
+     "text": "Die Änderungen treten per 1. Juli 2022 in Kraft."
+    }
+   ]
+  },
+  {
+   "edition": "2022-07-01",
+   "section": "2.7",
+   "title": "Position 1006.00 «Vitamin D»: Einführung von Limitationen",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 5,
+     "text": "Grundsätzlich gelten Laboranalysen, die der Prävention (Artikel 26 des Bundesgesetzes über die Krankenversicherung [KVG]) dienen, nur dann als Pflichtleistung der OKP, wenn sie in der Analysenliste ausdrücklich als Massnahme der Prävention und in Artikel 12d oder 12e der KLV aufgeführt sind."
+    },
+    {
+     "sid": "S2",
+     "page": 5,
+     "text": "Die Anzahl der zu Lasten der OKP verrechneten Position 1006.00 ist in den letzten zehn Jahren, ohne klar erkennbare Änderung der medizinischen Notwendigkeit, stark angestiegen."
+    },
+    {
+     "sid": "S3",
+     "page": 5,
+     "text": "Deshalb wurde ein Health Technology Assessment (HTA) zur Überprüfung des klinischen Nutzens und der Wirtschaftlichkeit gestartet."
+    },
+    {
+     "sid": "S4",
+     "page": 5,
+     "text": "Basierend auf nationalen und internationalen Erfahrungen, Richtlinien und Empfehlungen und in Zusammenarbeit mit den zur Indikationsstellung des Vitamin D Spiegels kompetenten Fachgesellschaften sind folgende Indikationen neu als Positivliste in der Position 1006.00 aufgeführt: - eine der folgenden Erkrankungen oder Verdacht auf eine der folgenden Erkrankungen: o Osteomalazie, Rachitis o Osteopenie o Osteoporose o nicht traumatische Fraktur o nach unklarem Sturzereignis bei Patienten ≥ 65 Jahre o bei anamnestisch erhöhtem Frakturrisiko bei Patienten ≥ 65 Jahre - eine der folgenden Erkrankungen oder Verdacht auf eine der folgenden Erkrankungen, die den Vitamin D Stoffwechsel oder dessen Absorption beeinflussen: o Nierenerkrankungen, inkl. Urolithiasis o Störungen des Parathormons, der Kalzämie und/oder der Phosphatämie o Gastrointestinale Erkrankungen o Malabsorptionssyndrome o Lebererkrankungen - Medikamente die den Vitamin D Stoffwechsel oder dessen Absorption beeinflussen"
+    },
+    {
+     "sid": "S5",
+     "page": 6,
+     "text": "Die Durchführung der Position 1006.00 ausserhalb dieser positiv gelisteten medizinischen Indikationen wird von der OKP nicht übernommen."
+    },
+    {
+     "sid": "S6",
+     "page": 6,
+     "text": "Insbesondere wird die Position 1006.00 als präventive Leistung nicht von der OKP übernommen."
+    },
+    {
+     "sid": "S7",
+     "page": 6,
+     "text": "Zudem darf die Position 1006.00 bei diesen Indikationen als Verlaufskontrolle maximal einmal pro drei Monate verrechnet werden."
+    },
+    {
+     "sid": "S8",
+     "page": 6,
+     "text": "Diese Änderung tritt am 1. Juli 2022 in Kraft."
+    }
+   ]
+  },
+  {
+   "edition": "2022-07-01",
+   "section": "3.1",
+   "title": "Position 3147.00 «Poliovirus, Ig»",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 6,
+     "text": "Die Bezeichnung der Position wird an die neue Struktur der Analysenliste, die seit dem 1. Januar 2021 in Kraft ist, angepasst."
+    },
+    {
+     "sid": "S2",
+     "page": 6,
+     "text": "Die Änderungen treten per 1. Juli 2022 in Kraft."
+    }
+   ]
+  },
+  {
+   "edition": "2022-07-01",
+   "section": "3.2",
+   "title": "Position 3422.00 «Diphtherie-Toxin»",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 6,
+     "text": "Die Bezeichnung der Position wird angepasst."
+    },
+    {
+     "sid": "S2",
+     "page": 6,
+     "text": "Ebenso die Rubrik «Resultat», wo der Begriff «positiv» durch «qualitativ» ersetzt wird."
+    },
+    {
+     "sid": "S3",
+     "page": 6,
+     "text": "Die Änderungen treten per 1. Juli 2022 in Kraft."
+    }
+   ]
+  },
+  {
+   "edition": "2022-07-01",
+   "section": "3.3",
+   "title": "Position 3432.00 «Helicobacter pylori» und 3433.00 «Helicobacter pylori, inkl. 13C-Harnstoff»",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 6,
+     "text": "Die Version des Epidemiengesetzes, auf die sich diese Positionen beziehen, wurde aktualisiert."
+    },
+    {
+     "sid": "S2",
+     "page": 6,
+     "text": "Die Änderungen treten per 1. Juli 2022 in Kraft."
+    }
+   ]
+  },
+  {
+   "edition": "2022-08-01",
+   "section": "2.1",
+   "title": "Lineare Tarifsenkung bei allen Positionen der Analysenliste mit Ausnahme der Schnellen Analysen",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 3,
+     "text": "Ende 2017 hat das Bundesamt für Gesundheit (BAG) aufgrund der schnellen Entwicklung der medizinischen Labordiagnostik eine Revision der Analysenliste (Projekt transAL) unter engem Einbezug der Stakeholder begonnen."
+    },
+    {
+     "sid": "S2",
+     "page": 3,
+     "text": "Das BAG entschied sich die Revision in zwei Phasen durchzuführen."
+    },
+    {
+     "sid": "S3",
+     "page": 3,
+     "text": "In der ersten Phase wurde die Analysenliste (AL) inhaltlich überarbeitet."
+    },
+    {
+     "sid": "S4",
+     "page": 3,
+     "text": "Diese Phase konnte mit der Publikation der revidierten und neu strukturierten AL Version 2021 im Sommer 2020 abgeschlossen werden."
+    },
+    {
+     "sid": "S5",
+     "page": 3,
+     "text": "In der zweiten Phase (Projekt transAL-2) sollen die Tarife aller Positionen überprüft werden."
+    },
+    {
+     "sid": "S6",
+     "page": 3,
+     "text": "Aufgrund der Komplexität der Tarifüberprüfung muss davon ausgegangen werden, dass ein neuer sachgerechter und betriebswirtschaftlich bemessener Tarif für alle rund 1'260 Positionen der AL nicht vor 2025 in Kraft treten kann."
+    },
+    {
+     "sid": "S7",
+     "page": 3,
+     "text": "Damit rasch Einsparungen bei den Laboranalysen zugunsten der OKP und somit zugunsten der Prämienzahlerinnen und Prämienzahler realisiert werden können, hat das EDI beschlossen, transAL-2 zu etappieren."
+    },
+    {
+     "sid": "S8",
+     "page": 3,
+     "text": "In der ersten Etappe wird eine lineare Tarifreduktion von 10% bei allen Positionen mit Ausnahme der Schnellen Analysen per 1. August 2022 vorgenommen."
+    },
+    {
+     "sid": "S9",
+     "page": 3,
+     "text": "Von dieser Tarifreduktion sind die Schnellen Analysen ausgenommen."
+    },
+    {
+     "sid": "S10",
+     "page": 3,
+     "text": "Somit ist die überwiegende Mehrheit der von den Hausärztinnen und Hausärzten durchgeführten Analysen nicht betroffen."
+    },
+    {
+     "sid": "S11",
+     "page": 3,
+     "text": "Dieser Übergangstarif ist bis zum Abschluss von transAL-2 gültig."
+    },
+    {
+     "sid": "S12",
+     "page": 3,
+     "text": "Parallel dazu wird die detaillierte Tarifüberprüfung aller Analysen basierend auf einer betriebswirtschaftlichen Bemessung und einer sachgerechten Struktur vorangetrieben."
+    }
+   ]
+  },
+  {
+   "edition": "2023-03-01",
+   "section": "2.1",
+   "title": "Neue Positionen 3191.00 und 3191.10 Affenpockenvirus (Monkeypox virus)",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 3,
+     "text": "Die Affenpocken sind eine Krankheit, die normalerweise von Tieren auf Menschen übertragen wird und für Einzelfälle und kleine Epidemien in Afrika verantwortlich ist."
+    },
+    {
+     "sid": "S2",
+     "page": 3,
+     "text": "Seit Anfang Mai 2022 gibt es in vielen Ländern ausserhalb Afrikas einen aussergewöhnlichen Ausbruch mit Übertragung von Mensch zu Mensch, den die WHO zu einer gesundheitlichen Notlage von internationaler Tragweite erklärt hat."
+    },
+    {
+     "sid": "S3",
+     "page": 3,
+     "text": "Bisher sind in der Schweiz keine Todesfälle bekannt."
+    },
+    {
+     "sid": "S4",
+     "page": 3,
+     "text": "Die Affenpocken sind eine fieberhafte Erkrankung mit mehr oder weniger ausgedehntem und lokalisiertem Hautausschlag."
+    },
+    {
+     "sid": "S5",
+     "page": 3,
+     "text": "Betroffen ist vor allem die Gemeinschaft der Männer, die Sex mit Männern haben."
+    },
+    {
+     "sid": "S6",
+     "page": 3,
+     "text": "Der Verlauf ist schmerzhaft und langwierig, aber in der Regel harmlos."
+    },
+    {
+     "sid": "S7",
+     "page": 3,
+     "text": "Risikofaktoren für einen schweren Verlauf sind Immunschwäche, niedriges Alter und Schwangerschaft."
+    },
+    {
+     "sid": "S8",
+     "page": 3,
+     "text": "Die Diagnose erfolgt durch den molekularbiologischen Nachweis des Affenpockenvirus mittels einer Echtzeit-Polymerase-Kettenreaktion (PCR)."
+    },
+    {
+     "sid": "S9",
+     "page": 3,
+     "text": "Die Kostenübernahme der Analysen durch die obligatorische Krankenpflegeversicherung (OKP) ist auf diagnostische Analysen und Nachuntersuchungen bei symptomatischen Patientinnen und Patienten beschränkt."
+    },
+    {
+     "sid": "S10",
+     "page": 3,
+     "text": "Sie umfasst keine Analysen, die aus epidemiologischen Gründen (z. B. symptomfreie Kontaktfälle) oder aus Spitalhygienischen Gründen durchgeführt werden."
+    },
+    {
+     "sid": "S11",
+     "page": 3,
+     "text": "Im Hinblick auf die Kostenübernahme durch die OKP ist zu beachten, dass die Kostenbeteiligung (Franchise und Selbstbehalt) gilt."
+    },
+    {
+     "sid": "S12",
+     "page": 3,
+     "text": "Diese neuen Positionen treten am 1. März 2023 in Kraft."
+    }
+   ]
+  },
+  {
+   "edition": "2023-07-01",
+   "section": "2.1",
+   "title": "Neuaufnahme der Positionen 3565.00 und 3566.00 Bakterielle DNA (16S rRNA Gen)",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 3,
+     "text": "Die Identifikation des Erregers ist besonders bei schweren Infektionen (wie zum Beispiel Infektionen von Herzklappen oder Prothesen) von grosser Wichtigkeit für den Therapieentscheid und den Therapieerfolg."
+    },
+    {
+     "sid": "S2",
+     "page": 3,
+     "text": "Die Bakterienkultur ist die Basis für die Identifikation der Bakterien und für die Resistenzprüfung."
+    },
+    {
+     "sid": "S3",
+     "page": 3,
+     "text": "Beide sind für eine gezielte Behandlung notwendig."
+    },
+    {
+     "sid": "S4",
+     "page": 3,
+     "text": "Eine besondere Herausforderung besteht, wenn in der Kultur keine Bakterien nachgewiesen werden können."
+    },
+    {
+     "sid": "S5",
+     "page": 3,
+     "text": "Die bakterielle Breitspektrum-PCR (Bakterielle DNA (16S rRNA Gen)) amplifiziert die DNA von bakteriellen Krankheitserregern."
+    },
+    {
+     "sid": "S6",
+     "page": 3,
+     "text": "Bei positivem Resultat können anschliessend mittels Sequenzierung die Bakterien identifiziert werden."
+    },
+    {
+     "sid": "S7",
+     "page": 3,
+     "text": "Im Gegensatz zur Bakterienkultur, welche nur lebende Bakterien nachweisen kann, können mit diesem Verfahren auch Bakterien nachgewiesen werden, die durch eine Antibiotika-Behandlung abgestorben sind oder aus anderen Gründen mit den üblichen Kulturmethoden nicht nachweisbar sind."
+    },
+    {
+     "sid": "S8",
+     "page": 3,
+     "text": "Die Breitspektrum-PCR liefert zwar keine Resistenzprüfung, jedoch ermöglicht die Kenntnis der Identität der Erreger Rückschlüsse auf deren Antibiotika-Empfindlichkeit und kann so zur Verbesserung von Therapie und Therapieerfolg beitragen."
+    },
+    {
+     "sid": "S9",
+     "page": 3,
+     "text": "Die bakterielle Breitspektrum-PCR ersetzt die bakterielle Kultur nicht, sondern sie ergänzt diese."
+    },
+    {
+     "sid": "S10",
+     "page": 3,
+     "text": "Gemäss dem aktuellen Stand des Wissens ist die Analyse nur bei Kultur negativen Proben aus primär sterilen Körperkompartimenten gerechtfertigt."
+    },
+    {
+     "sid": "S11",
+     "page": 3,
+     "text": "Um die Anwendung dieser Analyse auf die relevantesten klinischen Situationen zu beschränken, wird sie auf einen negativen Bakterienkulturnachweis nach zwei Tagen eingeschränkt."
+    },
+    {
+     "sid": "S12",
+     "page": 3,
+     "text": "Die Analyse Bakterielle DNA (16S rRNA Gen) kommt meistens im stationären Setting zur Anwendung, kann aber manchmal auch im ambulanten Bereich notwendig sein."
+    },
+    {
+     "sid": "S13",
+     "page": 3,
+     "text": "In der Schweiz wird sie bereits seit vielen Jahren im stationären Bereich eingesetzt, wo sie unter die DRG-Fallpauschale fällt."
+    },
+    {
+     "sid": "S14",
+     "page": 3,
+     "text": "Mit der Aufnahme auf die Analysenliste kann die Bakterielle DNA (16S rRNA Gen) auch im ambulanten Bereich zu Lasten der obligatorischen Krankenpflegeversicherung verrechnet werden."
+    },
+    {
+     "sid": "S15",
+     "page": 3,
+     "text": "Die beiden neuen Positionen treten per 1. Juli 2023 in Kraft."
+    }
+   ]
+  },
+  {
+   "edition": "2023-07-01",
+   "section": "2.2",
+   "title": "Position 6605.64 Molekulare Genotypisierung humaner leukozytärer Antigene (human leucocyte antigen, HLA), Lokus A, B, C, DRB1, DRB3/4/5, DQA1, DQB1, DPA1 und DPB1: endgültige Evaluation der Aufnahme in die AL",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 3,
+     "text": "Am 1. Juli 2021 wurde die Position 6605.64 befristet bis zum 30. Juni 2023 in die AL aufgenommen, da aufgrund der Covid-19-Pandemie bestimmte Informationen, die für einen endgültigen Entscheid erforderlich sind, nicht gesammelt werden konnten."
+    },
+    {
+     "sid": "S2",
+     "page": 4,
+     "text": "Die Typisierung humaner leukozytärer Antigene (HLA-Typisierung) wird hauptsächlich bei allogenen hämatopoetischen Stammzelltransplantationen und bei Transplantationen solider Organe durchgeführt."
+    },
+    {
+     "sid": "S3",
+     "page": 4,
+     "text": "Der Erfolg einer Transplantation hängt unter anderem vom Grad der Kompatibilität zwischen Spender/-in und Empfänger/-in ab."
+    },
+    {
+     "sid": "S4",
+     "page": 4,
+     "text": "Ein hoher Kompatibilitätsgrad ermöglicht eine Reduzierung der mit der Transplantation verbundenen Komplikationen, der Transplantatabstossungen und der Rezidive."
+    },
+    {
+     "sid": "S5",
+     "page": 4,
+     "text": "Die molekulare HLA-Typisierung (Position 6605.64) leistet einen wichtigen Beitrag zur Erhöhung des Kompatibilitätsgrades zwischen Spender/-in und Empfänger/-in und ersetzt tendenziell die serologische HLA-Typisierung (Positionen 1419.00 und 1420.00)."
+    },
+    {
+     "sid": "S6",
+     "page": 4,
+     "text": "Ausserdem bestimmt der Transplantationskontext den Grad der Auflösung der HLA-Typisierung (niedrig bis mittel versus hoch)."
+    },
+    {
+     "sid": "S7",
+     "page": 4,
+     "text": "Die Position 6605.64 wird wie folgt geändert:"
+    },
+    {
+     "sid": "S8",
+     "page": 4,
+     "text": "Sie ist nicht mehr mit den Positionen zur serologischen HLA-Typisierung (1419.00 und 1420.00) kumulierbar, und"
+    },
+    {
+     "sid": "S9",
+     "page": 4,
+     "text": "Der Auflösungsgrad wird bei der maximalen Anzahl der Male berücksichtigt, die die Position 6605.64 pro Primärprobe verrechnet werden kann (max. 9 bei niedriger bis mittlerer Auflösung bzw. 14 bei hoher Auflösung)."
+    },
+    {
+     "sid": "S10",
+     "page": 4,
+     "text": "Die so geänderte Position 6605.64 tritt am 1. Juli 2023 in Kraft."
+    }
+   ]
+  },
+  {
+   "edition": "2023-07-01",
+   "section": "2.3",
+   "title": "Position 3188.00 SARS-Coronavirus-2 (SARS-CoV-2), Genotypisierung: Änderung betreffend die klinischen Situationen, in denen zu Lasten der OKP verrechnet werden darf",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 4,
+     "text": "Da die Kosten der Analysen auf SARS-CoV-2 bis zum 31. Dezember 2022 im Rahmen der Covid-19-Verordnung 3 vom Bund übernommen wurden, traten die am 1. Januar 2022 in die AL aufgenommenen Positionen zu SARS-CoV-2 de facto am 1. Januar 2023 (Datum der Aufhebung der Kostenübernahme durch den Bund) in Kraft."
+    },
+    {
+     "sid": "S2",
+     "page": 4,
+     "text": "Die Übernahme der Position 3188.00 durch die obligatorische Krankenpflegeversicherung (OKP) war bisher bei Reinfektion oder SARS-CoV2-Infektion nach Impfung, schwerem oder ungewöhnlichem klinischen Verlauf der SARS-CoV-2-Infektion und/oder Verdacht auf Resistenz auf ein antivirales Medikament indiziert."
+    },
+    {
+     "sid": "S3",
+     "page": 4,
+     "text": "Im Zeitraum vom 1. Januar 2022 bis zum 1. Januar 2023 haben sich die Epidemiologie und die Behandlung (Analysen, Therapien) der SARS-CoV-2-Infektion stark verändert, so dass es notwendig wurde, die klinischen Situationen zu anzupassen, in denen die Position 3188.00 von den Laboratorien verrechnet werden darf:"
+    },
+    {
+     "sid": "S4",
+     "page": 4,
+     "text": "Bei SARS-CoV2-Reinfektion oder SARS-CoV2-Infektion nach Impfung ist keine Genotypisierung mehr erforderlich, da diese Situationen zur Norm geworden sind."
+    },
+    {
+     "sid": "S5",
+     "page": 4,
+     "text": "Es gibt neue Therapiemodalitäten gegen SARS-CoV-2"
+    },
+    {
+     "sid": "S6",
+     "page": 4,
+     "text": "Diese Änderungen tangieren den Umstand nicht, dass die Position 3188.00 bis zum 31. Dezember 2023 befristet ist, damit dann entschieden werden kann, ob sie nach diesem Datum weiterhin in der AL stehen soll."
+    },
+    {
+     "sid": "S7",
+     "page": 4,
+     "text": "Diese Änderungen der Position 3188.00 treten am 1. Juli 2023 in Kraft."
+    }
+   ]
+  },
+  {
+   "edition": "2023-11-01",
+   "section": "2.1",
+   "title": "Anpassungen der Position 1734.01 Troponin, T oder I und Einführung einer neuen Position 1778.01 Troponin, T oder I für sensitive Troponin-Messmethoden",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 3,
+     "text": "Troponin trägt hauptsächlich zur Diagnose eines akuten Myokardinfarkts bei, der eine angemessene und rasche Behandlung erfordert, um Leid und Sterblichkeit zu verringern."
+    },
+    {
+     "sid": "S2",
+     "page": 3,
+     "text": "Troponin kann heute mit konventionellen wie auch mit sensitiven Methoden gemessen werden."
+    },
+    {
+     "sid": "S3",
+     "page": 3,
+     "text": "Mit konventionellen Methoden werden etwa 20 bis 40 Prozent der Infarktdiagnosen ohne elektrokardiografische Veränderungen verfehlt."
+    },
+    {
+     "sid": "S4",
+     "page": 3,
+     "text": "Sensitive Methoden ermöglichen in diesen Fällen die Diagnose eines akuten Infarkts und stellen somit eine Verbesserung der Patientenversorgung dar."
+    },
+    {
+     "sid": "S5",
+     "page": 3,
+     "text": "Die Richtlinien der Europäischen Gesellschaft für Kardiologie (ESC) und die Empfehlungen von Schweizer Gremien sehen die Messung von Troponin mit diesen sensitiven Methoden vor."
+    },
+    {
+     "sid": "S6",
+     "page": 3,
+     "text": "Die Schweizer Spitallaboratorien wenden diese sensitiven Methoden seit vielen Jahren an."
+    },
+    {
+     "sid": "S7",
+     "page": 3,
+     "text": "Die Position 1734.01 Troponin, T oder I ist eine schnelle Analyse, die die Praxislaboratorien seit 2015 im Rahmen der Präsenzdiagnostik verrechnen können."
+    },
+    {
+     "sid": "S8",
+     "page": 3,
+     "text": "Von 2019 bis 2021 wurde sie aufgrund der Entwicklung sensitiver Methoden einer Evaluation unterzogen."
+    },
+    {
+     "sid": "S9",
+     "page": 3,
+     "text": "Seit dem 1. Januar 2022 ist die Position 1734.01 auf sensitive Methoden limitiert, allerdings mit einer zweijährigen Übergangsphase, die noch bis zum 31. Dezember 2023 die Verrechnung konventioneller Methoden zulasten der obligatorischen Krankenpflegeversicherung (OKP) beschränkt zulässt."
+    },
+    {
+     "sid": "S10",
+     "page": 3,
+     "text": "Die Übergangsphase soll Praxislaboratorien ermöglichen, diese Methoden zu erwerben und sich damit vertraut zu machen, und Unternehmen die Möglichkeit geben, konforme Geräte auf den Schweizer Markt zu bringen."
+    },
+    {
+     "sid": "S11",
+     "page": 3,
+     "text": "Mitte 2023 forderten medizinische Fachgesellschaften eine Verlängerung der Übergangsphase mit der Begründung, dass die Industrie nicht in der Lage sei, ihren Bedarf zu decken, und dass die Nichtübernahme der konventionellen Methoden durch die OKP ab dem 1. Januar 2024 zu einer Überlastung der Notfallstationen und der kardiologischen Praxen führen würde, was die medizinische Versorgung der Bevölkerung verschlechtern würde."
+    },
+    {
+     "sid": "S12",
+     "page": 3,
+     "text": "Diesen Argumenten widersprechen die Informationen von Unternehmen, die sensitive Methoden vertreiben."
+    },
+    {
+     "sid": "S13",
+     "page": 3,
+     "text": "Diese lassen den Schluss zu, dass es auf dem Schweizer Markt sensitive Methoden gibt, die sich für Praxislaboratorien eignen."
+    },
+    {
+     "sid": "S14",
+     "page": 3,
+     "text": "Die Unternehmen geben an, dass sie in der Lage sind, die Schweizer Praxislaboratorien zu beliefern."
+    },
+    {
+     "sid": "S15",
+     "page": 3,
+     "text": "Obwohl die sensitiven Methoden eine bessere und sicherere Patientenversorgung ermöglichen, liegen stichhaltige Informationen vor, wonach die grosse Mehrheit der Praxislaboratorien wenige Monate vor Ende der Übergangsphase noch nicht umgestellt hat, so dass die Aussagen der Fachgesellschaften bezüglich Versorgungsrisiken ernst genommen werden müssen."
+    },
+    {
+     "sid": "S16",
+     "page": 3,
+     "text": "Es scheint tatsächlich kaum möglich, dass alle diese Praxislaboratorien bis zum 31. Dezember 2023 sensitive Methoden implementieren."
+    },
+    {
+     "sid": "S17",
+     "page": 3,
+     "text": "Das EDI hat deshalb beschlossen, dass konventionelle Methoden noch bis zum 31. Dezember 2024 eingeschränkt zulasten der OKP abgerechnet werden können, allerdings zu einem reduzierten Tarif, da der grösste Hersteller von konventionellen Methoden die Preise für Reagenzien stark gesenkt hat."
+    },
+    {
+     "sid": "S18",
+     "page": 3,
+     "text": "Das EDI ruft die betroffenen Fachgesellschaften auf, dafür zu sorgen, dass die Praxislaboratorien die sensitiven Troponin-Messmethoden möglichst schnell implementieren, um eine angemessene und sichere Patientenversorgung innerhalb kürzester Zeit zu gewährleisten."
+    },
+    {
+     "sid": "S19",
+     "page": 4,
+     "text": "Für sensitive Troponin-Messmethoden kann ab dem 1. November 2023 eine neue Position 1778.01 zu einem Tarif von 43.7 Taxpunkten verrechnet werden."
+    },
+    {
+     "sid": "S20",
+     "page": 4,
+     "text": "Die Position 1734.01 bleibt noch bis zum 31. Dezember 2024 für den Ausschluss eines Myokardinfarkts ohne ST-Streckenhebung zu 29.1 Taxpunkten verrechenbar, jedoch nur bei Symptomen, die seit mehr als 6 Stunden auftreten, dies in Verbindung mit einem völlig normalen Elektrokardiogramm (EKG) und einem schwachen Verdacht auf einen akuten Myokardinfarkt."
+    }
+   ]
+  },
+  {
+   "edition": "2024-07-01",
+   "section": "2.1",
+   "title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1) und die schweren angeborenen Immundefekte »: Definitive Aufnahme der schweren angeborenen Immundefekte",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 3,
+     "text": "Schwere kombinierte Immundefekte (SCID) sind genetisch bedingte schwere Immunschwächekrankheiten."
+    },
+    {
+     "sid": "S2",
+     "page": 3,
+     "text": "Nahezu alle betroffenen Kinder sterben unbehandelt in den ersten Lebensjahren an Infektionen oder schweren Autoimmunkrankheiten."
+    },
+    {
+     "sid": "S3",
+     "page": 3,
+     "text": "Das Neugeborenen-Screening (NGS) auf SCID führt dank eines klar definierten Screening-Ablaufs zu früheren, zuverlässigen Diagnosen von schweren angeborenen Immundefekten."
+    },
+    {
+     "sid": "S4",
+     "page": 3,
+     "text": "Die Anzahl falschpositiver Resultate wird tief gehalten, Bestätigungstests werden rasch durchgeführt und Betroffene beziehungsweise deren Familien eng begleitet."
+    },
+    {
+     "sid": "S5",
+     "page": 3,
+     "text": "Aufgrund der früheren Erkennung der Betroffenen können vorbeugende Massnahmen sowie Therapien früher gestartet werden."
+    },
+    {
+     "sid": "S6",
+     "page": 3,
+     "text": "Im Vergleich mit der Zeit vor dem Neugeborenen-Screening auf SCID wird die Prognose durch eine niedrigere Mortalität und Morbidität verbessert."
+    },
+    {
+     "sid": "S7",
+     "page": 3,
+     "text": "Das NGS SCID wurde im Rahmen einer 5-jährigen Pilotstudie zeitlich beschränkt bis am 31. Dezember 2024 durch die OKP vergütet."
+    },
+    {
+     "sid": "S8",
+     "page": 3,
+     "text": "Basierend auf den positiven Ergebnissen dieser Pilotphase wird die zeitliche Beschränkung aufgehoben."
+    },
+    {
+     "sid": "S9",
+     "page": 3,
+     "text": "Das NGS auf SCID steht ab dem 1. Juli 2024 zeitlich unbeschränkt in der Position 1368.00."
+    }
+   ]
+  },
+  {
+   "edition": "2024-07-01",
+   "section": "2.2",
+   "title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1) und die schweren angeborenen Immundefekte »: Erweiterung auf Spinale Muskelatrophien",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 3,
+     "text": "Die Spinale Muskelatrophie (SMA) ist eine seltene, fortschreitende neuromuskuläre Krankheit, die durch fehlende Muskelkontrolle und fortschreitenden Muskelschwund charakterisiert ist."
+    },
+    {
+     "sid": "S2",
+     "page": 3,
+     "text": "Sie äussert sich in einem progredienten Spektrum von motorischen und funktionellen Behinderungen wie Schwierigkeiten beim Atmen, Schlucken, Sitzen, Gehen und Sprechen und führt bei den schwersten Formen bereits im frühen Säuglingsalter durch Atemversagen zum Tod."
+    },
+    {
+     "sid": "S3",
+     "page": 3,
+     "text": "In den letzten Jahren haben die ersten spezifischen Behandlungen zu einem Paradigmenwechsel in der Therapie und Betreuung dieser Personen geführt."
+    },
+    {
+     "sid": "S4",
+     "page": 3,
+     "text": "Diese krankheitsmodifizierenden Medikamente werden von der OKP übernommen."
+    },
+    {
+     "sid": "S5",
+     "page": 3,
+     "text": "Sie führen vor allem bei einer sehr frühen Identifizierung der Krankheit und präsymptomatischen Verabreichung zu deutlich verbesserten Entwicklungsergebnissen und grösserer funktioneller Unabhängigkeit."
+    },
+    {
+     "sid": "S6",
+     "page": 4,
+     "text": "Der Grossteil der Neugeborenen und Säuglinge wird heute aufgrund von klinischen Zeichen wie progressiver Muskelschwäche oder motorischer Regression identifiziert."
+    },
+    {
+     "sid": "S7",
+     "page": 4,
+     "text": "Das Neugeborenen-Screening auf SMA ermöglicht eine frühe Identifizierung der Krankheit und ein frühzeitiger präsymptomatischer medikamentöser Therapiebeginn, was zu deutlich verbesserten Entwicklungsergebnissen und grösserer funktioneller Unabhängigkeit führt."
+    },
+    {
+     "sid": "S8",
+     "page": 4,
+     "text": "Die Erweiterung der Position 1368.00 auf SMA tritt per 1. Juli 2024 in Kraft."
+    }
+   ]
+  },
+  {
+   "edition": "2024-07-01",
+   "section": "2.3",
+   "title": "Position 1649.00 «Retikulozyten, automatisiert»: Erweiterung auf Praxislaboratorien der Hämatologie und medizinischen Onkologie",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 4,
+     "text": "Retikulozyten sind frisch gebildete rote Blutkörperchen."
+    },
+    {
+     "sid": "S2",
+     "page": 4,
+     "text": "Die Menge der Retikulozyten im Blut gibt Aufschlüsse darüber, ob genügend rote Blutkörperchen gebildet werden."
+    },
+    {
+     "sid": "S3",
+     "page": 4,
+     "text": "Eine Einschätzung zur Ursache einer Blutarmut erlaubt die Zahl der Retikulozyten im Blut."
+    },
+    {
+     "sid": "S4",
+     "page": 4,
+     "text": "Die Retikulozytenzählung kann entweder automatisiert (Position 1649.00 «Retikulozyten, automatisiert») oder manuell (1648.00 «Retikulozyten, manuell») erfolgen."
+    },
+    {
+     "sid": "S5",
+     "page": 4,
+     "text": "Beide Methoden sind anerkannte und etablierte Verfahren und seit Jahren in der Analysenliste aufgeführt."
+    },
+    {
+     "sid": "S6",
+     "page": 4,
+     "text": "Die automatisierte Methode ersetzt tendenziell die manuelle, letztere muss jedoch bei unklaren Resultaten mit der automatisierten Methode weiterhin durchgeführt werden können."
+    },
+    {
+     "sid": "S7",
+     "page": 4,
+     "text": "Die Vergütung der automatisierten Methode wird auf die Praxislaboratorien der Ärztinnen und Ärzte mit dem Weiterbildungstitel Hämatologie und medizinische Onkologie erweitert, da bereits viele diese anerkannte und etablierte Methode in ihrem Praxislaboratorium implementiert haben."
+    },
+    {
+     "sid": "S8",
+     "page": 4,
+     "text": "Damit kommt es für die OKP zu einer geringen Kosteneinsparung, da die automatisierte Methode kostengünstiger ist als die manuelle."
+    },
+    {
+     "sid": "S9",
+     "page": 4,
+     "text": "Diese Änderungen treten per 1. Juli 2024 in Kraft."
+    }
+   ]
+  },
+  {
+   "edition": "2024-07-01",
+   "section": "2.4",
+   "title": "Positionen 6241.55, 6241.56, 6241.60 «Hereditärer Brust- und Eierstockkrebs, Gene BRCA1 und BRCA2»: Erweiterung auf zielgerichtete Therapien",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 4,
+     "text": "Die häufigste vorkommende Erbkrankheit in Zusammenhang mit Brust- und Eierstockkrebs ist das Brust- und Eierstockkrebssyndrom welches bei Frauen ein erhöhtes Risiko für Brust- und Eierstockkrebs, sowie bei Männern ein erhöhtes Risiko für Prostata- und Brustkrebs verursacht."
+    },
+    {
+     "sid": "S2",
+     "page": 4,
+     "text": "Unabhängig vom Geschlecht wird zudem ein häufigeres Vorkommen von Bauchspeicheldrüsenkrebs und schwarzem Hautkrebs beschrieben."
+    },
+    {
+     "sid": "S3",
+     "page": 4,
+     "text": "Diesem Syndrom liegen Veränderungen in den Brustkrebs Genen BRCA1 und BRCA2 (BReast CAncer) zugrunde."
+    },
+    {
+     "sid": "S4",
+     "page": 4,
+     "text": "Funktionieren diese Gene fehlerfrei, können sie die Entstehung von Krebs verhindern."
+    },
+    {
+     "sid": "S5",
+     "page": 4,
+     "text": "Sind diese Gene durch eine Genveränderung gestört, kann häufiger Krebs entstehen."
+    },
+    {
+     "sid": "S6",
+     "page": 4,
+     "text": "Seit ein paar Jahren stehen Medikamente, die Poly(ADP-Ribose)-Polymerasen (PARP) Inhibitoren, zur Verfügung, die zum Absterben von Krebszellen führen."
+    },
+    {
+     "sid": "S7",
+     "page": 4,
+     "text": "PARP Inhibitoren wirken besonders gut, wenn eine BRCA Genveränderung vorliegt."
+    },
+    {
+     "sid": "S8",
+     "page": 4,
+     "text": "Aus diesem Grund ist bei einigen Tumorerkrankungen für den wirksamen Einsatz dieser Medikamente der Nachweis einer BRCA Genveränderung in der Keimbahn oder im Tumor eine Vorbedingung."
+    },
+    {
+     "sid": "S9",
+     "page": 4,
+     "text": "In der Schweiz werden zwei PARP Inhibitoren von der OKP vergütet."
+    },
+    {
+     "sid": "S10",
+     "page": 4,
+     "text": "In der Analysenliste fungieren die Positionen 6241.55, 6241.56 und 6241.60 «Hereditärer Brust- und Eierstockkrebs, Gene BRCA1 und BRCA2» zum Nachweis von Keimbahnmutationen bei Verdacht auf das Vorliegen einer Prädisposition für eine familiäre Krebserkrankung bei Patienten und Patientinnen und deren Angehörigen ersten Grades."
+    },
+    {
+     "sid": "S11",
+     "page": 4,
+     "text": "Die Kostenübernahme der Analysen durch die OKP wird neu erweitert auf zielgerichtete medikamentöse Therapien, welche bei Vorliegen einer Keimbahnmutation der BRCA Gene eingesetzt werden und von der OKP vergütet werden."
+    },
+    {
+     "sid": "S12",
+     "page": 4,
+     "text": "Diese Änderungen treten per 1. Juli 2024 in Kraft."
+    }
+   ]
+  },
+  {
+   "edition": "2024-07-01",
+   "section": "4.1",
+   "title": "Positionen 6700.90 und 6701.90 «Ersttrimester-Test als pränatale Risikoabklärung für Trisomie 21, 18 und 13»: Umformulierung der Analysentechnik in der deutschen Version",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 6,
+     "text": "Der Begriff «Biochemische Dosierung» für die Analysentechnik der Positionen 6700.90 und 6701.90 ist nicht gebräuchlich."
+    },
+    {
+     "sid": "S2",
+     "page": 6,
+     "text": "Folglich wird er durch den Ausdruck «Biochemische Bestimmung» ersetzt."
+    },
+    {
+     "sid": "S3",
+     "page": 6,
+     "text": "Diese Änderung tritt per 1. Juli 2024 in Kraft."
+    }
+   ]
+  },
+  {
+   "edition": "2025-07-01",
+   "section": "2.1",
+   "title": "Position 1368.00 «Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien»: Erhöhung des Tarifes",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 3,
+     "text": "Seit über 50 Jahren besteht in der Schweiz ein Neugeborenen-Screening auf verschiedene angeborene Krankheiten."
+    },
+    {
+     "sid": "S2",
+     "page": 3,
+     "text": "Je früher die Erkrankungen erkannt werden, desto früher kann gezielt therapiert werden."
+    },
+    {
+     "sid": "S3",
+     "page": 3,
+     "text": "Dank des Neugeborenen-Screenings können zurzeit 11 Krankheiten bereits kurz nach der Geburt diagnostiziert und entsprechende Massnahmen frühzeitig eingeleitet werden, was zu deutlich reduzierter Krankheitslast und Sterblichkeit führt."
+    },
+    {
+     "sid": "S4",
+     "page": 3,
+     "text": "Gemäss Antragsteller sind die Kosten für das Neugeborenen-Screening seit der linearen Kürzung des Tarifes der Positionen der Analysenliste um 10 % per 1. August 2022 nicht mehr gedeckt, weshalb eine Erhöhung des Tarifs der Position 1368.00 «Neugeborenen-Screening» beantragt wurde."
+    },
+    {
+     "sid": "S5",
+     "page": 3,
+     "text": "Im Juni 2024 wurde die Tariferhöhung durch das EDI abgelehnt, da die Tarife aller Positionen im Rahmen des Projekts transAL-2 überarbeitet werden."
+    },
+    {
+     "sid": "S6",
+     "page": 3,
+     "text": "Die Antragstellenden haben erneut eine Erhöhung des Tarifs beantragt und dargelegt, dass das Neugeborenen-Screening in der Schweiz ohne einen kostendeckenden Tarif von 59.4 TP nicht weitergeführt werden könne."
+    },
+    {
+     "sid": "S7",
+     "page": 3,
+     "text": "Das Neugeborenen-Screening wird in der Schweiz nur im Neugeborenen-Screening Labor am Universitäts-Kinderspital in Zürich angeboten, welches nur diese Analyse durchführt."
+    },
+    {
+     "sid": "S8",
+     "page": 3,
+     "text": "Diese Eigenheiten ermöglichen es, anhand der Gesamtkosten des Laboratoriums einen transparenten und sachgerechten Tarif zu kalkulieren."
+    },
+    {
+     "sid": "S9",
+     "page": 3,
+     "text": "Sie führen aber auch dazu, dass zur Überbrückung der Finanzierung bis zum Abschluss des Projektes transAL-2 eine Querfinanzierung durch andere Analysen oder eine Mengenausweitung, da die Analysenmenge an die Geburtenzahl gebunden ist, nicht möglich ist."
+    },
+    {
+     "sid": "S10",
+     "page": 3,
+     "text": "Als Übergangslösung bis zum Abschluss des Projekts transAL-2 wird der Tarif der Position 1368.00 auf 59.4 TP erhöht und die Kostenübernahme bis am 30. Juni 2028 in Evaluation gesetzt."
+    },
+    {
+     "sid": "S11",
+     "page": 3,
+     "text": "Diese Änderungen treten am 1. Juli 2025 in Kraft."
+    }
+   ]
+  },
+  {
+   "edition": "2025-07-01",
+   "section": "2.2",
+   "title": "Position 1619.00 «Procalcitonin»: Anpassung Analysentechnik",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 3,
+     "text": "Die Beschränkung der Analysetechnik in Position 1619.00 ist unklar, da der Bezug der sensitiven Methode nicht eindeutig ist."
+    },
+    {
+     "sid": "S2",
+     "page": 3,
+     "text": "Gemäss der Schweizerischen Gesellschaft für Klinische Chemie (SGKC) basiert sie auf der Quantifizierungsgrenze (LoQ)."
+    },
+    {
+     "sid": "S3",
+     "page": 3,
+     "text": "Daher wird die Formulierung von «Sensitive Methode (<0.1μg/l)» auf «Sensitive Methode mit einer Quantifizierungsgrenze (LoQ) < 0.1μg/l» präzisiert."
+    },
+    {
+     "sid": "S4",
+     "page": 3,
+     "text": "Diese Änderung tritt am 1. Juli 2025 in Kraft."
+    }
+   ]
+  },
+  {
+   "edition": "2025-07-01",
+   "section": "4.1",
+   "title": "Positionen 3340.00 und 3341.00 «Nachweis eines bestimmten Bakteriums»: sprachliche Korrektur der Kumulierbarkeit in der italienischen Version",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 5,
+     "text": "In der italienischen Fassung der Positionen 3340.00 und 3341.00 ist der Teil «una altra cultura bacteriologica» orthographisch nicht korrekt."
+    },
+    {
+     "sid": "S2",
+     "page": 5,
+     "text": "Er wird durch «un’altra cultura batteriologica» ersetzt."
+    },
+    {
+     "sid": "S3",
+     "page": 5,
+     "text": "Diese Änderungen treten per 1. Juli 2025 in Kraft."
+    }
+   ]
+  },
+  {
+   "edition": "2025-07-01",
+   "section": "4.2",
+   "title": "Position 1690.00 « Sulfhämoglobin » : sprachliche Korrektur der Limitation in der italienischen Version",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 5,
+     "text": "In der italienischen Fassung der Position 1690.00 ist der Teil «una avvelenamento» orthographisch nicht korrekt."
+    },
+    {
+     "sid": "S2",
+     "page": 5,
+     "text": "Er wird durch «un avvelenamento» ersetzt."
+    },
+    {
+     "sid": "S3",
+     "page": 5,
+     "text": "Diese Änderung tritt per 1. Juli 2025 in Kraft."
+    }
+   ]
+  },
+  {
+   "edition": "2026-01-01",
+   "section": "2.1",
+   "title": "Positionen 1583.00 und 1583.01 Okkultes Blut: Änderung der Limitationen nach Artikel 12e Buchstabe d KLV",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 3,
+     "text": "Das Alter ist ein wichtiger Risikofaktor für Darmkrebs."
+    },
+    {
+     "sid": "S2",
+     "page": 3,
+     "text": "Aus diesem Grund hat das EDI beschlossen, das Höchstalter für die Darmkrebsvorsorge von 69 auf 74 Jahre anzuheben."
+    },
+    {
+     "sid": "S3",
+     "page": 3,
+     "text": "Die entsprechende Änderung von Artikel 12e Buchstabe d KLV ist am 1. Juli 2025 in Kraft getreten."
+    },
+    {
+     "sid": "S4",
+     "page": 3,
+     "text": "Eine der Methoden zur Früherkennung von Darmkrebs ist die Untersuchung auf okkultes Blut im Stuhl alle zwei Jahre."
+    },
+    {
+     "sid": "S5",
+     "page": 3,
+     "text": "Diese Untersuchung kann von medizinischen Laboratorien über die Position 1583.00 und von Praxislaboratorien über die Position 1583.01 zu Lasten der OKP abgerechnet werden."
+    },
+    {
+     "sid": "S6",
+     "page": 3,
+     "text": "Die Limitationen der Positionen werden gemäss der Änderung von Artikel 12e Buchstabe d KLV angepasst."
+    },
+    {
+     "sid": "S7",
+     "page": 3,
+     "text": "Diese Änderungen treten per 1. Januar 2026 in Kraft."
+    }
+   ]
+  },
+  {
+   "edition": "2026-01-01",
+   "section": "2.2",
+   "title": "Position 1619.00 «Procalcitonin»: Tarifrevision",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 3,
+     "text": "Die Position 1619.00 «Procalcitonin» findet sich seit vielen Jahren auf der Analysenliste (AL) und kann unter anderem zur Unterscheidung von bakteriellen und viralen Infekten bei Verdacht auf untere Atemwegsinfektionen, Blutvergiftungen oder andere schwergradige Infektionen zulasten der OKP verrechnet werden."
+    },
+    {
+     "sid": "S2",
+     "page": 3,
+     "text": "Der Tarif der Position 1619.00 wurde zuletzt per 1. August 2022 im Rahmen der linearen Senkung um 10% von 84 Taxpunkten (TP) auf 75.6 TP reduziert."
+    },
+    {
+     "sid": "S3",
+     "page": 3,
+     "text": "Aufgrund von Anhaltspunkten, dass die Position 1619.00 übertarifiert ist, hat die Schweizerische Gesellschaft für Klinische Chemie die detaillierten Kosten transparent ausgewiesen."
+    },
+    {
+     "sid": "S4",
+     "page": 3,
+     "text": "Diese wurden plausibilisiert und resultieren in einem neu berechneten Tarif von 63.3 TP."
+    },
+    {
+     "sid": "S5",
+     "page": 3,
+     "text": "Bei dieser Tarifanpassung handelt sich um eine Übergangslösung bis zum Zeitpunkt des Inkrafttretens der im Rahmen des Projekts transAL-2 überarbeiteten Tarife aller Positionen der AL."
+    },
+    {
+     "sid": "S6",
+     "page": 3,
+     "text": "Diese Änderung tritt per 1. Januar 2026 in Kraft."
+    }
+   ]
+  },
+  {
+   "edition": "2026-01-01",
+   "section": "2.3",
+   "title": "Position 3489.00 Dermatophyten",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 3,
+     "text": "Dermatophyten sind Pilze, welche Haut, Haare und Nägel von Menschen und Tieren befallen können."
+    },
+    {
+     "sid": "S2",
+     "page": 3,
+     "text": "Die Krankheitslast ist abhängig von den betroffenen Körperstellen: während es bei der häufig vorkommenden Onychomykose (Nagelpilz) vordergründig um ästhetische Veränderungen geht, sind bei der Tinea capitis (Pilzinfektion der Kopfhaut) Haarausfall, Juckreiz und Abszesse bis hin zu Narbenbildung nach Abheilung möglich."
+    },
+    {
+     "sid": "S3",
+     "page": 3,
+     "text": "Grundsätzlich ist bei Infektionen mit Dermatophyten keine erhöhte Mortalität zu erwarten."
+    },
+    {
+     "sid": "S4",
+     "page": 4,
+     "text": "Wenn die Kopfhaut und Haare betroffen sind, erfolgt die Therapie primär oral, was mit entsprechenden Risiken und Nebenwirkungen einher geht."
+    },
+    {
+     "sid": "S5",
+     "page": 4,
+     "text": "Das zurzeit zu Lasten der OKP verrechenbare diagnostische Verfahren besteht aus der Kombination von Mikroskopie und Kultur: bei einem negativen Resultat kann die AL-Position 3417.00 Dermatophyten mit 78.3 TP verrechnet werden, bei einem positiven Resultat die Position 3418.00 Dermatophyten mit 90 TP."
+    },
+    {
+     "sid": "S6",
+     "page": 4,
+     "text": "Im Vergleich mit diesem Verfahren weist der beantragte molekularbiologische Nachweis von Dermatophyten (sogenannte Dermatophyten-PCR, Position 3489.00) vergleichbar häufig oder häufiger Dermatophyten nach."
+    },
+    {
+     "sid": "S7",
+     "page": 4,
+     "text": "Die verwendeten Test-Kits für die Dermatophyten-PCR sind als Ganzes einsetzbar und weisen 5 oder mehr Dermatophytenspezies nach."
+    },
+    {
+     "sid": "S8",
+     "page": 4,
+     "text": "Die Dermatophyten-PCR liefert innert 24-48h Resultate, ungleich schneller zur Kultur, welche 4-6 Wochen dauern kann."
+    },
+    {
+     "sid": "S9",
+     "page": 4,
+     "text": "Der diagnostische Prozess ist deutlich beschleunigt, was einen raschen und gezielten Therapiebeginn, reduzierten Leidensdruck, verringerte Nebenwirkungen, sowie eine frühe Identifikation von Erreger-Reservoirs ermöglicht und so zur schnellen Unterbrechung von Übertragungsketten führen kann."
+    },
+    {
+     "sid": "S10",
+     "page": 4,
+     "text": "Es ist zu erwarten, dass die Dermatophyten-PCR die Kultur in einer grossen Anzahl von Fällen ersetzen wird."
+    },
+    {
+     "sid": "S11",
+     "page": 4,
+     "text": "Da PCR und Kultur zum Teil ergänzend wirken, ist in den Positionen definiert, dass bei unklaren und negativen Resultaten die jeweils andere Analysentechnik auf derselben Probe zu Lasten der OKP verrechnet werden kann."
+    },
+    {
+     "sid": "S12",
+     "page": 4,
+     "text": "Aufgrund der grösseren Krankheitslast und der Notwendigkeit einer oralen Therapie, welche entsprechende Risiken und Nebenwirkungen mit sich zieht, kann bei Pilzinfektionen der Haut und Haare der Therapieerfolg nach Abschluss der Behandlung nicht nur klinisch, sondern auch laborseitig bestätigt werden und mittels der Position 3489.00 zulasten der OKP verrechnet werden."
+    },
+    {
+     "sid": "S13",
+     "page": 4,
+     "text": "Bei Nagelpilzen wird der klinische Nachweis des Therapieerfolgs als zweckmässig angesehen."
+    },
+    {
+     "sid": "S14",
+     "page": 4,
+     "text": "Die Position 3489.00 darf somit bei einer Onychomykose nicht zur Therapieerfolgskontrolle zulasten der OKP verrechnet werden."
+    },
+    {
+     "sid": "S15",
+     "page": 4,
+     "text": "Die neue Position 3489.00 tritt per 1. Januar 2026 in Kraft."
+    }
+   ]
+  },
+  {
+   "edition": "2026-01-01",
+   "section": "3.1",
+   "title": "Anpassung der Referenzierung auf die Verordnung über genetische Untersuchungen beim Menschen (GUMV) und redaktionelle Anpassungen",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 4,
+     "text": "Die einleitenden Bemerkungen zur Analysenliste wurden redaktionell überarbeitet und an die geltenden gesetzlichen Bestimmungen angepasst."
+    },
+    {
+     "sid": "S2",
+     "page": 4,
+     "text": "In den Positionen zu seltenen genetischen Krankheiten wird der Verweis auf die Verordnung über genetische Untersuchungen beim Menschen (GUMV; SR 810.122.1) korrigiert."
+    },
+    {
+     "sid": "S3",
+     "page": 4,
+     "text": "Die Regelung zu ausländischen Laboratorien der Position 6604.50 Molekulare Genotypisierung der foetalen erythrozytären Antigene (HEA) RH1 (D), KEL1 (K), RH2 (C), Rh3 (E), Rh4 (c), JK1 (Jka), der foetalen thrombozytären Antigene HPA-1a, HPA-5b und anderer foetalen Antigene wird an die diesbezügliche Regelung der anderen genetischen Positionen der AL angeglichen."
+    },
+    {
+     "sid": "S4",
+     "page": 4,
+     "text": "Die Anmerkungen zur Hochdurchsatz-Sequenzierungsposition 6206.60 Seltene Krankheiten von Blut, Gerinnung, Immunsystem … werden auf diejenigen der Hochdurchsatz-Sequenzierungspositionen für seltene genetische Krankheiten anderer Gewebe abgestimmt."
+    },
+    {
+     "sid": "S5",
+     "page": 4,
+     "text": "Weitere redaktionelle Änderungen werden vorgenommen, darunter eine Vereinheitlichung der Facharzttitel, die Angleichung von Rechtszitaten, die Aktualisierung von Krankheitsbezeichnungen, die Aktualisierung und Vereinheitlichung der Links zu Referenzdokumenten, die Vereinheitlichung des Inhaltsverzeichnisses sowie Korrekturen an Rechtschreibung, Grammatik und Formatierung."
+    },
+    {
+     "sid": "S6",
+     "page": 4,
+     "text": "Diese Änderungen treten per 1. Januar 2026 in Kraft."
+    }
+   ]
+  },
+  {
+   "edition": "2026-01-01",
+   "section": "3.2",
+   "title": "Änderung von Artikel 42 KLV aufgrund BAG-Kriterien",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 5,
+     "text": "Spitallaboratorien, die für den Eigenbedarf des Spitals Analysen durchführen und Laboratorien, die im Auftrag eines anderen zugelassenen Leistungserbringers neben den Analysen der Grundversorgung weitere Analysen durchführen, sind nur zugelassen, wenn sie unter der Leitung einer spezifisch ausgebildeten Person stehen (Art. 54 Abs. 2 und 3 Bst. a der Verordnung über die Krankenversicherung [KVV; SR 832.102])."
+    },
+    {
+     "sid": "S2",
+     "page": 5,
+     "text": "Die Anforderungen an diese Hochschulausbildung sind in Artikel 42 Absatz 1 KLV zu finden."
+    },
+    {
+     "sid": "S3",
+     "page": 5,
+     "text": "Sie basieren unter anderem auf dem Reglement und Weiterbildungsprogramm zur Spezialistin/zum Spezialisten für Labormedizin der FAMH."
+    },
+    {
+     "sid": "S4",
+     "page": 5,
+     "text": "Neu wird im Weiterbildungsreglement präzisiert (Anpassung per 1. Juli 2024), dass die Hochschulausbildung einen konsekutiven Master-Abschluss in Medizin, Zahnmedizin, Veterinärmedizin, Pharmazie, Chemie, Biologie, Mikrobiologie, Biochemie oder einem gleichwertigen Fach im Bereich der Life Sciences umfassen muss."
+    },
+    {
+     "sid": "S5",
+     "page": 5,
+     "text": "Die Ausweitung dieser Aufzählung betreffend Master-Abschlüsse bedingt eine Anpassung von Artikel 42 Absatz 1 und das Einfügen eines neuen Absatzes 1bis in der KLV."
+    },
+    {
+     "sid": "S6",
+     "page": 5,
+     "text": "Diese Änderungen treten per 1. Januar 2026 in Kraft."
+    }
+   ]
+  },
+  {
+   "edition": "2026-07-01",
+   "section": "2.1",
+   "title": "Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf Präeklampsie",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 3,
+     "text": "Präeklampsie Präeklampsie ist eine häufige Schwangerschaftskomplikation, welche zwischen 2 und 4 Prozent der schwangeren Frauen in der Schweiz betrifft."
+    },
+    {
+     "sid": "S2",
+     "page": 3,
+     "text": "Insbesondere die Frühform der Präeklampsie ist mit einem erhöhten Risiko für fetomaternale Morbidität und Mortalität verbunden."
+    },
+    {
+     "sid": "S3",
+     "page": 3,
+     "text": "Dank der Früherkennung von Schwangeren mit Präeklampsie-Risiko kann der Schwangerschaftsverlauf für Mutter und Fötus verbessert werden."
+    },
+    {
+     "sid": "S4",
+     "page": 3,
+     "text": "Prophylaktische therapeutische Massnahmen wie die Verabreichung von niedrig dosiertem Aspirin können die Krankheits- und Sterblichkeitslast senken."
+    },
+    {
+     "sid": "S5",
+     "page": 3,
+     "text": "Das EDI hat entschieden, dass die Kosten für den Ersttrimestertest auf Präeklampsie von der obligatorischen Krankenpflegeversicherung (OKP) übernommen werden, weshalb der Test nun in Artikel 13 Buchstabe bquater KLV aufgeführt ist."
+    },
+    {
+     "sid": "S6",
+     "page": 3,
+     "text": "Da dieses Screening unter anderem den Blutspiegel des plazentaren Wachstumshormons (Placental Growth Factor, PlGF) umfasst, wird die Position 1779.00 «Placental Growth Factor (PlGF)» in die Analysenliste (AL) aufgenommen."
+    },
+    {
+     "sid": "S7",
+     "page": 3,
+     "text": "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt."
+    },
+    {
+     "sid": "S8",
+     "page": 3,
+     "text": "Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden."
+    },
+    {
+     "sid": "S9",
+     "page": 3,
+     "text": "Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen."
+    },
+    {
+     "sid": "S10",
+     "page": 3,
+     "text": "Die Position 1779.00 ist nicht kumulierbar mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)», die bei klinischem Verdacht auf Präeklampsie und zur Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche vorgesehen ist."
+    },
+    {
+     "sid": "S11",
+     "page": 3,
+     "text": "Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar."
+    },
+    {
+     "sid": "S12",
+     "page": 3,
+     "text": "Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden."
+    },
+    {
+     "sid": "S13",
+     "page": 3,
+     "text": "Die Risikoberechnung für die Präeklampsie wird im Rahmen der medizinischen Leistung der Gynäkologin oder des Gynäkologen durchgeführt und kann nicht über eine Position der AL zu Lasten der OKP verrechnet werden."
+    },
+    {
+     "sid": "S14",
+     "page": 3,
+     "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft."
+    }
+   ]
+  },
+  {
+   "edition": "2026-07-01",
+   "section": "2.3",
+   "title": "Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 4,
+     "text": "Aktualisierung des Referenzdokumentes «Bonnes Pratiques» Die «Bonnes Pratiques - Für die klinische Anwendung der Hochdurchsatz-Sequenzierung (HDS)» werden von der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) erstellt."
+    },
+    {
+     "sid": "S2",
+     "page": 4,
+     "text": "Eine Aktualisierung war notwendig, um den technologischen Fortschritten und gestiegenen Anforderungen seit 2014 gerecht zu werden."
+    },
+    {
+     "sid": "S3",
+     "page": 4,
+     "text": "Die aktualisierten Abschnitte legen erhöhte Qualitätsstandards, strengere Dokumentationspflichten, verbesserte Validierungsprozesse und einen verstärkten Datenschutz fest."
+    },
+    {
+     "sid": "S4",
+     "page": 4,
+     "text": "Dies gewährleistet eine höhere Genauigkeit und Zuverlässigkeit der genetischen Diagnostik, fördert die Einhaltung internationaler Standards und verbessert die Patientenversorgung."
+    },
+    {
+     "sid": "S5",
+     "page": 4,
+     "text": "Neu sind unter anderem klarere Vorgaben zu gesetzlichen Rahmenbedingungen, Labororganisation, Qualitätssicherung sowie einheitliche Berichtsformate mit strengeren Anforderungen an Rückverfolgbarkeit und Transparenz."
+    },
+    {
+     "sid": "S6",
+     "page": 4,
+     "text": "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+    },
+    {
+     "sid": "S7",
+     "page": 4,
+     "text": "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+    },
+    {
+     "sid": "S8",
+     "page": 4,
+     "text": "In der AL wird die Referenzierung in den entsprechenden Positionen1 angepasst."
+    },
+    {
+     "sid": "S9",
+     "page": 4,
+     "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft."
+    }
+   ]
+  },
+  {
+   "edition": "2026-07-01",
+   "section": "2.4",
+   "title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 4,
+     "text": "Mit Blick auf die Einhaltung der Vorgaben des Bundesgesetzes über die Krankenversicherung haben sich die Mitglieder des auf Initiative von Bundesrätin Elisabeth Baume-Schneider durchgeführten Runden Tisches zur Kostendämpfung im Gesundheitswesen 2 und der Verband der medizinischen Laboratorien der Schweiz (FAMH) darauf geeinigt, dass ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird."
+    },
+    {
+     "sid": "S2",
+     "page": 4,
+     "text": "Damit sollen potenzielle Fehlanreize, welche durch solche Gegenleistungen bestanden haben könnten, beseitigt werden."
+    },
+    {
+     "sid": "S3",
+     "page": 4,
+     "text": "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt."
+    },
+    {
+     "sid": "S4",
+     "page": 4,
+     "text": "Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden."
+    },
+    {
+     "sid": "S5",
+     "page": 4,
+     "text": "Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt."
+    },
+    {
+     "sid": "S6",
+     "page": 4,
+     "text": "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst."
+    },
+    {
+     "sid": "S7",
+     "page": 5,
+     "text": "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen: Bezeichnung Pos.-Nr. Kürzung um (in %) Vitamin D 1006.00 20 Holotranscobalamin (Holo TC) 1727.10 20 Vitamin B12 bzw. Cobalamin 1749.00 20 C-reaktives Protein (CRP) 1245.00 10 Ferritin 1314.00 10 Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten 1374.00 10 Spezifisches IgE oder IgG, Einzelallergene oder Allergenmischungen ohne Unterscheidung einzelner spezifischer IgE/IgG 1446.10 10 Thyreotropin (TSH) 1718.10 10 Urin, nativ oder konserviert inkl. Keimzählung 3333.00 10 Chlamydia trachomatis, 1 Keim oder 1. Keim 3396.00 10 Die Gründe für die Tarifsenkungen sind folgende:"
+    },
+    {
+     "sid": "S8",
+     "page": 5,
+     "text": "Vorsichtig geschätzt wird, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde."
+    },
+    {
+     "sid": "S9",
+     "page": 5,
+     "text": "Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint diesbezüglich eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht."
+    },
+    {
+     "sid": "S10",
+     "page": 5,
+     "text": "Von 2019 3 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu."
+    },
+    {
+     "sid": "S11",
+     "page": 5,
+     "text": "Die Skaleneffekte, welche sich durch diese Mengenausweitung bei den Laboranalysen ergeben, werden möglichst verursachergerecht bei den umsatzstärksten automatisierten Analysen abgebildet."
+    },
+    {
+     "sid": "S12",
+     "page": 5,
+     "text": "Nebst den Skaleneffekten profitieren diese Analysen am stärksten von der fortgeschrittenen Automatisation und der zunehmenden Zentralisierung der Laborlandschaft."
+    },
+    {
+     "sid": "S13",
+     "page": 5,
+     "text": "In den letzten Jahren wurden bei den Laboranalysen bereits mehrere tarifsenkende Massnahmen umgesetzt (Senkung des Tarifs für PCR-Analysen, Limitierung der Kostenübernahme bei den Vitamin-DAnalysen, lineare Senkung sämtlicher Tarifpositionen um 10 % mit Ausnahme der Schnellen Analysen), welche allein im Jahr 2023 bei einem Kostenvolumen der Analysenliste von knapp CHF 2 Milliarden zu Einsparungen von rund CHF 320 Millionen geführt haben."
+    },
+    {
+     "sid": "S14",
+     "page": 5,
+     "text": "Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert werden."
+    },
+    {
+     "sid": "S15",
+     "page": 5,
+     "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft."
+    },
+    {
+     "sid": "S16",
+     "page": 5,
+     "text": "Gleichzeitig läuft das Projekt transAL-2, bei den sämtlichen Positionen der Analysenliste (mit Ausnahme der Schnellen Analysen) neu tarifiert werden, planmässig weiter."
+    }
+   ]
+  },
+  {
+   "edition": "2026-07-01",
+   "section": "4.1",
+   "title": "Diverse Änderungen",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 8,
+     "text": "In der AL wurden verschiedene redaktionelle Änderungen vorgenommen:"
+    },
+    {
+     "sid": "S2",
+     "page": 8,
+     "text": "In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8 in den Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11)."
+    },
+    {
+     "sid": "S3",
+     "page": 8,
+     "text": "In der deutschen und italienischen Fassung der AL weicht die Bezeichnung der Position 1653.00 im Inhaltsverzeichnis von der Bezeichnung der Position selbst ab."
+    },
+    {
+     "sid": "S4",
+     "page": 8,
+     "text": "Sie wurde vereinheitlicht."
+    },
+    {
+     "sid": "S5",
+     "page": 8,
+     "text": "In der deutschen Fassung der AL steht unter Punkt 4 der Limitationen der Positionen 6500.50, 6500.51, 6500.53, 6500.56 das Wort «und» zweimal."
+    },
+    {
+     "sid": "S6",
+     "page": 8,
+     "text": "Der Fehler wird im PDF- und im ExcelFormat der AL behoben."
+    },
+    {
+     "sid": "S7",
+     "page": 8,
+     "text": "Die Änderungen treten per 1. Juli 2026 in Kraft."
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "edition": "2024-07-01",
+   "section": "2.1",
+   "correction": "rest of the printed heading moved from the first sentence to the title"
+  },
+  {
+   "edition": "2024-07-01",
+   "section": "2.2",
+   "correction": "rest of the printed heading moved from the first sentence to the title"
+  },
+  {
+   "edition": "2024-07-01",
+   "section": "2.4",
+   "correction": "rest of the printed heading moved from the first sentence to the title"
+  },
+  {
+   "edition": "2024-07-01",
+   "section": "4.1",
+   "correction": "rest of the printed heading moved from the first sentence to the title"
+  },
+  {
+   "edition": "2025-07-01",
+   "section": "2.1",
+   "correction": "rest of the printed heading moved from the first sentence to the title"
+  },
+  {
+   "edition": "2025-07-01",
+   "section": "4.1",
+   "correction": "rest of the printed heading moved from the first sentence to the title"
+  },
+  {
+   "edition": "2025-07-01",
+   "section": "4.2",
+   "correction": "rest of the printed heading moved from the first sentence to the title"
+  },
+  {
+   "edition": "2026-01-01",
+   "section": "2.1",
+   "correction": "rest of the printed heading moved from the first sentence to the title"
+  },
+  {
+   "edition": "2022-07-01",
+   "section": "2.2",
+   "correction": "rest of the printed heading moved from the first sentence to the title"
+  },
+  {
+   "edition": "2022-07-01",
+   "section": "2.5",
+   "correction": "the first \"sentence\" of the cut is the rest of the printed heading"
+  },
+  {
+   "edition": "2022-07-01",
+   "section": "2.7",
+   "correction": "list joined across the page break, the sentence after it stands on its own"
+  },
+  {
+   "edition": "2022-07-01",
+   "section": "3.3",
+   "correction": "rest of the printed heading moved from the first sentence to the title"
+  },
+  {
+   "edition": "2022-08-01",
+   "section": "2.1",
+   "correction": "rest of the printed heading moved from the first sentence to the title"
+  },
+  {
+   "edition": "2023-03-01",
+   "section": "2.1",
+   "correction": "subsection 2.1 separated, a cut inside «z. B.» joined"
+  },
+  {
+   "edition": "2023-07-01",
+   "section": "2.1",
+   "correction": "the project's cut joins 2.1 to 2.3, separated here as printed"
+  },
+  {
+   "edition": "2023-07-01",
+   "section": "2.2",
+   "correction": "separated as printed, list items are sentences of their own"
+  },
+  {
+   "edition": "2023-07-01",
+   "section": "2.3",
+   "correction": "separated as printed, list items are sentences of their own"
+  },
+  {
+   "edition": "2023-11-01",
+   "section": "2.1",
+   "correction": "rest of the printed heading moved to the title, a sentence joined across the page break"
+  },
+  {
+   "edition": "2022-07-01",
+   "section": "2.3",
+   "correction": "the three printed list points below the heading are sentences of their own"
+  },
+  {
+   "edition": "2022-07-01",
+   "section": "2.7",
+   "sentence": "S4",
+   "correction": "a list dash lost at the page break restored"
+  },
+  {
+   "edition": "2022-07-01",
+   "section": "2.7",
+   "sentence": "S4",
+   "correction": "a list dash lost by the text extraction restored"
+  },
+  {
+   "edition": "2022-07-01",
+   "section": "2.1",
+   "sentence": "S1",
+   "correction": "a hyphen lost at the line break restored"
+  },
+  {
+   "edition": "2022-07-01",
+   "section": "2.1",
+   "sentence": "S4",
+   "correction": "a hyphen lost at the line break restored"
+  },
+  {
+   "edition": "2023-07-01",
+   "section": "2.3",
+   "sentence": "S1",
+   "correction": "a hyphen lost at the line break restored"
+  },
+  {
+   "edition": "2022-08-01",
+   "section": "2.1",
+   "sentence": "S5",
+   "correction": "a hyphen lost at the line break restored"
+  },
+  {
+   "edition": "2026-01-01",
+   "section": "3.2",
+   "sentence": "S3",
+   "correction": "a footnote number removed from the sentence"
+  },
+  {
+   "edition": "2021-02-01",
+   "section": "1",
+   "correction": "cut by hand, the project's parser does not read this edition (headings without numbers); section numbers are the order of the headings"
+  },
+  {
+   "edition": "2021-07-01",
+   "section": "1",
+   "correction": "cut by hand, the project's parser does not read this edition (headings without numbers); section numbers are the order of the headings"
+  },
+  {
+   "edition": "2021-07-01",
+   "section": "2",
+   "correction": "cut by hand, the project's parser does not read this edition (headings without numbers); section numbers are the order of the headings"
+  },
+  {
+   "edition": "2021-07-01",
+   "section": "3",
+   "correction": "cut by hand, the project's parser does not read this edition (headings without numbers); section numbers are the order of the headings"
+  },
+  {
+   "edition": "2021-07-01",
+   "section": "4",
+   "correction": "cut by hand, the project's parser does not read this edition (headings without numbers); section numbers are the order of the headings"
+  },
+  {
+   "edition": "2021-07-01",
+   "section": "5",
+   "correction": "cut by hand, the project's parser does not read this edition (headings without numbers); section numbers are the order of the headings"
+  },
+  {
+   "edition": "2021-07-01",
+   "section": "6",
+   "correction": "cut by hand, the project's parser does not read this edition (headings without numbers); section numbers are the order of the headings"
+  },
+  {
+   "edition": "2021-07-01",
+   "section": "7",
+   "correction": "cut by hand, the project's parser does not read this edition (headings without numbers); section numbers are the order of the headings"
+  }
+ ]
+}

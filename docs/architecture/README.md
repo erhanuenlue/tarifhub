@@ -93,6 +93,7 @@ This folder holds the architecture of the project work after the arc42 template,
     - [Simple search and agent on the product page](10-quality-and-evaluation.md#simple-search-and-agent-on-the-product-page)
     - [Release gate of the comparison arm](10-quality-and-evaluation.md#release-gate-of-the-comparison-arm)
     - [Section reader of the import](10-quality-and-evaluation.md#section-reader-of-the-import)
+    - [Reader, critic and a rewritten instruction](10-quality-and-evaluation.md#reader-critic-and-a-rewritten-instruction)
     - [Local models](10-quality-and-evaluation.md#local-models)
     - [Cost, tokens and latency](10-quality-and-evaluation.md#cost-tokens-and-latency)
     - [Human ratings](10-quality-and-evaluation.md#human-ratings)

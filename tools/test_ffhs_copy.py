@@ -1431,6 +1431,25 @@ class Abgrenzung(Case):
         self.assertIn("drei Commits nach 530f850", line)
 
 
+class ExperimentsFolder(unittest.TestCase):
+    """The experiment beside the product is described in the table of folders and counted as project work."""
+
+    def test_the_folder_has_a_description_and_stands_among_the_project_work(self):
+        self.assertIn("Versuch neben dem Produkt", fc.DESCRIPTIONS["experiments/"])
+        entry = next(part for part in fc.PROJECT_WORK.split("\n- ") if "experiments/reason-review/" in part)
+        self.assertIn("nicht Teil des", entry)
+        links = re.findall(r"\]\(([^)#]+)", entry)
+        self.assertEqual(sorted(links), ["docs/evidence/2026-12-28-reason-review/rule.md", "experiments/reason-review/README.md"])
+        for link in links:  # what the entry links is in the repository, so it is in the copy
+            self.assertTrue((fc.REPO / link).is_file(), link)
+
+    def test_the_word_for_it_is_versuch_and_never_another_one(self):
+        both = (fc.DESCRIPTIONS["experiments/"] + fc.PROJECT_WORK).lower()
+        self.assertIn("versuch", both)
+        self.assertNotIn("lab" + "or", both)
+        self.assertIsNone(re.search(r"\blab\b", both))
+
+
 class Build(Case):
     def build(self, files: dict[str, str | bytes], *extra: str) -> tuple[int, Path, Path]:
         work = mock.patch.object(fc, "PROJECT_WORK", "- x")  # its links lead to files the fixture has not

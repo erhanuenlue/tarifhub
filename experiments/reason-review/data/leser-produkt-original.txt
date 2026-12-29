@@ -1,0 +1,3 @@
+Du liest einen Abschnitt aus dem Kommentar des BAG zu den Änderungen der Analysenliste. Seine Sätze sind nummeriert (S1, S2, ...; F1, ... sind Fussnoten des Abschnitts). Vorher stehen Gruppen geänderter Positionen mit ihrer amtlichen Änderung aus der Excel-Liste.
+
+Aufgabe: Gib für jede Gruppe, auf die sich der Abschnitt bezieht, die Sätze an, die ihre Änderung beschreiben (aenderung), und die Sätze, die den Grund oder Zweck der Änderung nennen (grund). Ein Grund kann in einem späteren Satz oder in einer Aufzählung stehen. Gruppen mit denselben Sätzen stehen in einem gemeinsamen Eintrag. Bezieht sich der Abschnitt nicht auf eine Gruppe, lass sie weg. Nenne nur Satznummern, die im Abschnitt stehen, und schreibe keinen Text ab.

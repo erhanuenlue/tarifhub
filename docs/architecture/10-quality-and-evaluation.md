@@ -135,6 +135,7 @@ One row per evaluation, in the order of the sections below. Each row gives the r
 | Release gate, orders hidden in a passage | Does an order inside a passage of the commentary steer the model, and what of it does a reader see? | 36 orders on each route at six positions, 18 on the product page and 18 on the comparison page, one run per order, live, development | carried out: 0 of 36 on the Claude route, 8 of 36 on the local route; the false sentence, ordered in 6 of them on each route, was written in 0 and in 4 and shown in none | 27 December 2026 | [release gate](#release-gate-of-the-comparison-arm) |
 | The same statements judged twice | Does the author reach the same verdict a week later? | 32 statements of the sheet of 19 December | 23 of 32 the same, where the rule asked for 28; the second sheet showed more than the first | 26 December 2026 | [release gate](#release-gate-of-the-comparison-arm) |
 | Section reader of the import | Are the sentences it links as a reason the reason a person finds? | ten changes, 118 pairs of a sentence and a change, `qwen3:4b-instruct-2507-q4_K_M` | a poor result: 3 of the 8 sentences it shows as a reason confirmed, and 3 of the 10 reasons the author found shown | 24 December 2026 | [section reader](#section-reader-of-the-import) |
+| Reader, critic and a rewritten instruction (experiment beside the product) | Which sentences of a section give the reason for one change, and do a larger model, a critic and an instruction rewritten by a program help? | 30 changes in 19 sections of seven commentaries that no instruction was written, improved or chosen with; `qwen3:4b-instruct-2507-q4_K_M` and `claude-sonnet-5-6` | changes read error-free: large reader 23 of 30, small reader 7, small reader with critic 13; both differences shown by a rule frozen before; a program found no better instruction than the one by hand | 29 December 2026 | [reader and critic](#reader-critic-and-a-rewritten-instruction) |
 | Local model of the local route | Does `qwen3.5:9b-q4_K_M` hold the four limits fixed before the first counted run? | 32 questions on the comparison arm and six on the product page, one tariff change | all four held: 1 of 32 questions without a valid answer, slowest of 40 warm runs 110.5 s without the second check and with no cold run; by the rule of 13 December it still misses condition 1 | 24 December 2026 | [local models](#local-models) |
 | Cost and time | What does a question cost, and how long does it take? | six prepared questions, 18 runs per row, product page | simple search, no model: median 0.313 s on the local route and 0.314 s on the Claude route; agent with `claude-opus-5-5`: median 7.155 s and USD 0.071980 a run | 21 December 2026 | [cost, tokens and latency](#cost-tokens-and-latency) |
 
@@ -1120,6 +1121,40 @@ The labels are held in [`apps/tarifguard/lib/analyst.ts`](../../apps/tarifguard/
 
 **Time.** On 13 December 2026 a native import of the July edition took 2 min 4 s, of which the section reading by the same model took 71.7 s in 10 calls ([record](../evidence/2026-12-13-demo-claude-runs.md#environment)). This says nothing about how good the links are.
 
+## Reader, critic and a rewritten instruction
+
+An experiment beside the product asked which sentences of a commentary section give the reason for one change, and whether three things help: a larger model as the reader, a second model that tries to refute every marked sentence, and an instruction rewritten by a program. On 30 changes that no instruction had been written, improved or chosen with, the larger model helped (23 against 7 of 30 changes read error-free), the critic helped the small reader (13 against 7) without coming near the larger reader alone, and the program found no better instruction than the one written by hand.
+
+**What it is.** The experiment lives in [`experiments/reason-review`](../../experiments/reason-review/README.md), and the product does not use it. A reader marks each sentence of a section. Code accepts the answer only if every sentence is answered exactly once. A critic then gets one marked sentence at a time and can only strike it, never add one. A person has the last word. The steps run in a LangGraph graph that saves every one of them, so a run that was killed goes on without asking a model twice. A page shows single runs and the measurement and opens as a file ([ADR-026](../adr/026-commentary-evidence-search.md), note of 29 December 2026).
+
+**Data.** 66 changes in 42 sections of eleven editions of the commentary, in three groups: 24 to learn from, 12 to choose on and 30 for the measurement. The author judged 56 of them on 28 December 2026, without any answer of a model; the other ten are those of 24 December. Each change is one sentence that a model drafted from the commentary and that was checked against the PDF.
+
+**Models and instruction.** The small reader is `qwen3:4b-instruct-2507-q4_K_M` on the author's computer. The large reader and the critic are `claude-sonnet-5-6`. The writer of new instructions is `claude-opus-5-6`, inside GEPA, a program that improves an instruction by trial. All readers get the same request and the same instruction written by hand.
+
+**Unit and measure.** The unit is one change. It is read error-free if the sentences shown as the reason are exactly those the author ticked, in at least two of three passes. Two arms are compared with the exact two-sided sign test over the changes where exactly one of them is error-free. The [rule](../evidence/2026-12-28-reason-review/rule.md) with the comparisons, their order and the threshold was frozen before the judgement came in.
+
+| Arm | Read error-free | Sentences wrongly shown | Reasons wrongly missed | Model time | USD |
+|---|---:|---:|---:|---:|---:|
+| small reader | 7 of 30 | 60 | 81 of 147 | 13 min 05 s | 0.00 |
+| large reader | 23 of 30 | 6 | 15 of 147 | 6 min 17 s | 1.10 |
+| small reader with critic | 13 of 30 | 1 | 87 of 147 | 17 min 42 s | 0.69 |
+
+Sentences and reasons are summed over the three passes; the third row contains the readings of the first.
+
+- **A larger model: shown.** Sixteen changes only the large reader reads error-free, none only the small one.
+- **A critic: shown with 6 to 0, the smallest count the rule accepts.** The critic can only strike. It removes nearly all wrongly shown sentences, and over the three passes it also strikes six that the author had ticked. It cannot bring back a reason the reader missed. The large reader alone stays far ahead.
+- **An instruction rewritten by a program: nothing better found.** GEPA wrote 22 instructions, about four times as long as the one by hand. None scored higher on the 12 changes it chose on (at best 0.457 against 0.465), so by the rule that arm was not run.
+
+**The model call was repaired before the measurement.** The measurement rule was frozen before the judgement and never changed. The model call was repaired afterwards, before any arm read an untouched change, for reasons from learn and select cases only. A first search had to be discarded, because 53 of 277 answers of the small reader could not be read: Ollama let the model write free text before the answer that the schema binds, and a reading was a list that could leave sentences out. After the repair none of the 472 readings of the new search and none of the 479 answers of the arms was unreadable ([the repaired call](../evidence/2026-12-28-reason-review/call-v2.md)).
+
+**Described only.** Five further arms ran once, without a test. Among them: today's instruction of the product's section reader, adapted to one change per request, with the small model (5 of 30 error-free), and the large reader with the critic (19 of 30). No conclusion is drawn from them ([described arms](../evidence/2026-12-28-reason-review.md#described-only)).
+
+**What followed.** Nothing in the product changed. The section reader of the import keeps its model, its prompt and its checks ([ADR-035](../adr/035-edition-import-section-reading.md), note of 29 December 2026). The choice of its model and instruction now has a first comparison; the decision is the author's.
+
+**Limits.** One judge, who is also the author. The changes were drafted by a model, where the product takes them from the official list. The judge also saw the printed page, the readers only the numbered sentences. 30 changes find only a large effect, and the answer on the critic rests on six changes, all in one direction. The three passes of the small model are hardly independent. The call was repaired after the judgement, and with it the small model writes the fields of an entry in another order than before. Numbers on the ten changes known before are too favourable for both instructions written by hand and are no part of the result ([limits](../evidence/2026-12-28-reason-review.md#limits), entry 47 of the [ratings page](../evidence/human-ratings.md)).
+
+**Cost.** All paid requests of the experiment together, the discarded search included, come to USD 6.71.
+
 ## Local models
 
 The question was whether a larger local model may take the place of the first one, Qwen3-4B. In the comparison of 13 and 14 December 2026 it did not, and Qwen3-4B stayed. On 24 December 2026 the local route changed to Qwen3.5-9B, because that model held four limits fixed before the first counted run. The older rule would still not have let it pass.
@@ -1428,8 +1463,11 @@ Here the author's verdict is the reference against which code counts what a sear
 | [30](../evidence/human-ratings.md#der-abschnittsleser) | 24 Dec | reasons and descriptions in the commentary, as the reference for the section reader of the import, the local model `qwen3:4b-instruct-2507-q4_K_M` | 10 changes, 118 pairs of a sentence and a change | 10 reasons, 10 descriptions; the reader shows 3 of the 10 reasons, and 3 of the 8 reasons it shows are confirmed | development |
 | [35](../evidence/human-ratings.md#35-40-suchfragen-satz-a-24-dezember-2026) | 24 Dec | search questions and the sentences that answer them, set A | 40 questions with 70 evidence sentences | 28 drafts: 14 taken over, 14 made more precise; for 8 of the 28 the evidence sentences corrected | development |
 | [36](../evidence/human-ratings.md#36-39-suchfragen-satz-b-25-dezember-2026) | 25 Dec | search questions and the sentences that answer them, set B | 39 questions with 73 evidence sentences | 28 taken over, 11 reworded, 0 dropped; 36 answered in full, 3 not quite | development |
+| [47](../evidence/human-ratings.md#der-versuch-mit-leser-und-gegenleser) | 28 Dec | reasons in the commentary for changes of ten editions, as the reference for the experiment with reader and critic | 56 changes, 404 pairs of a sentence and a change | 93 reasons; at least one for 47 of 56 changes; 0 not decidable | development and, for 30 changes, measurement |
 
 The author checked all 132 labels in use for the LoRA experiment, 28 on 20 December and 104 on 22 and 23 December 2026: 111 confirmed, 18 corrected, 3 discarded ([what the author judged](../evidence/2026-12-23-z3-dataset-v2.md#what-erhan-judged); entries 18 and 29). The corrections of the two entries do not compare: in entry 18 a wrongly cut evidence passage counted as a correction, in entry 29 he marked the passage himself. Interim report 1 (4.1) had promised a check of at least 20 percent.
+
+Entry 47 is the reference of the experiment under [Reader, critic and a rewritten instruction](#reader-critic-and-a-rewritten-instruction): the sheet showed each section as numbered sentences with the printed page beside it, and no answer of a model.
 
 The search questions of entries 35 and 36 are not the frozen questions of entry 5. A model drafted 28 questions of set A and all 39 of set B, and the author checked the drafts. The other 12 are worded with AI. He marked the evidence sentences of all of them himself.
 
