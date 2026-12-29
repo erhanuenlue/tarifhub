@@ -9,7 +9,7 @@ import { AGENT_UNREADABLE, type AgentFacts, parseAgentFacts, SEARCH_WAYS, type S
 import { EvidenceSourceViewer } from "@/components/analyst/EvidenceSourceViewer";
 import { GeneralChangeView } from "@/components/analyst/GeneralChangeView";
 import { ListNotices } from "@/components/analyst/ListNotices";
-import { OrderView } from "@/components/analyst/OrderView";
+import { OrderLine, OrderView } from "@/components/analyst/OrderView";
 import { QuestionPicker } from "@/components/analyst/QuestionPicker";
 import { ReadingNotesView } from "@/components/analyst/ReadingNotesView";
 import { WhoWrites } from "@/components/analyst/WhoWrites";
@@ -484,10 +484,10 @@ export default function ChangeAnalystPage() {
       ) : null}
 
       {answer ? (
-        // after the jump the order of a model, which arrives later up here, does not move the answer; for someone who scrolled back up it does
+        // what arrives after the jump keeps its height up here, so the answer never moves while it is read
         <div ref={result} className="scroll-mt-1 space-y-2 [overflow-anchor:none]">
           <WhoWrites answer={answer} agent={asked !== "agent" ? null : (facts ?? (phase === "searching" ? "waiting" : "none"))} />
-          <OrderView facts={order} />
+          <OrderLine facts={order} />
         </div>
       ) : null}
       {answer ? <EvidenceAnswerView answer={answer} onOpen={setOpen} /> : null}
@@ -509,6 +509,7 @@ export default function ChangeAnalystPage() {
           Reihenfolge: {orderFailure}
         </p>
       ) : null}
+      {order ? <OrderView facts={order} /> : null}
       {facts ? <AgentSearchView facts={facts} /> : null}
       {searchFailure ? (
         <p className="rounded-md bg-warning/10 px-3 py-2 text-sm text-body" data-testid="search-failure" role="alert">

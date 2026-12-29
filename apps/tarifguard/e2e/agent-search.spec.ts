@@ -179,8 +179,12 @@ async function held(page: Page, step: "agent" | "order", status?: number): Promi
 }
 
 for (const width of [1280, 320]) {
-  for (const [name, step, status] of [["the decision", "agent"], ["a failed search", "agent", 503], ["the order", "order"]] as const) {
-    test(`the answer stays where it is read when ${name} arrives, at ${width} px`, async ({ page }) => {
+  for (const [name, step, status, up] of [
+    ["the decision", "agent"], ["a failed search", "agent", 503], ["the order", "order"],
+    // someone who scrolled back up past the start of the answer: the window no longer holds it in place
+    ["the decision", "agent", undefined, 200], ["the order", "order", undefined, 200], ["a failed order", "order", 503, 200],
+  ] as const) {
+    test(`the answer stays where it is read when ${name} arrives, at ${width} px${up ? ", scrolled up" : ""}`, async ({ page }) => {
       await page.setViewportSize({ width, height: 720 });
       const go = await held(page, step, status);
       await page.goto("/change-analyst/alle-aenderungen");
@@ -192,6 +196,7 @@ for (const width of [1280, 320]) {
       const answer = page.getByTestId("evidence-answer");
       await expect(page.getByTestId("answer-phase")).toHaveAttribute("data-phase", step === "agent" ? "searching" : "ordering");
       await expect(page.getByTestId("reading-notes-phase")).toHaveAttribute("data-phase", "done");
+      if (up) await page.evaluate((by) => window.scrollBy(0, -by), up);
       const top = () => answer.evaluate((e) => Math.round(e.getBoundingClientRect().top));
       const before = await top();
       expect(before).toBeGreaterThan(0); // the page went to it
@@ -228,6 +233,10 @@ test("asked to order, the page shows the order's origin and facts on the labelle
   await expect(page.getByTestId("answer-phase")).toHaveAttribute("data-phase", "done");
   const facts = page.getByTestId("order-facts");
   await expect(facts).toHaveAttribute("data-status", "nothing_to_order");
+  // the line above the answer leads to the facts below it
+  await expect(page.getByTestId("order-line")).toHaveText("Feste Reihenfolge (Code) · Einzelheiten");
+  await page.getByTestId("order-line").getByRole("link").click();
+  await expect(facts).toBeInViewport();
   await expect(facts.getByTestId("order-origin")).toHaveText("Feste Reihenfolge (Code)");
   await expect(facts.getByTestId("order-status")).toHaveText("Nichts zu ordnen: feste Reihenfolge");
   await expect(facts.getByTestId("order-evaluation")).toHaveText(

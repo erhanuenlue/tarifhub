@@ -4,7 +4,7 @@ import path from "node:path";
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 
 import ChangeAnalystPage from "@/app/change-analyst/alle-aenderungen/page";
-import { OrderView } from "@/components/analyst/OrderView";
+import { OrderLine, OrderView } from "@/components/analyst/OrderView";
 import type { EvidenceAnswer } from "@/lib/evidence";
 import { ORDER_EVALUATION, ORDER_STATUS, ORDER_UNREADABLE, type OrderFacts, parseOrderFacts, sameContent } from "@/lib/evidence-order";
 
@@ -98,6 +98,15 @@ describe("the order's facts and content", () => {
     expect(screen.getByTestId("order-status").textContent).toBe(text);
     expect(screen.getByTestId("order-origin").textContent).toBe("Feste Reihenfolge (Code)");
     expect(screen.queryByTestId("order-step")).toBeNull();
+  });
+
+  it("one line above the answer names the origin before the order arrives and after, and leads to the facts", () => {
+    const { rerender } = render(<OrderLine facts={null} />);
+    expect(screen.getByTestId("order-origin").textContent).toBe("Feste Reihenfolge (Code)");
+    const parsed = parseOrderFacts(facts(swapped(second)));
+    rerender(<OrderLine facts={parsed} />);
+    expect(screen.getByTestId("order-line").textContent).toBe("Reihenfolge vom Modell geordnet · Einzelheiten");
+    expect(screen.getByRole("link").getAttribute("href")).toBe("#reihenfolge");
   });
 
   // review recheck point 4: the total is the step's cost to the micro-dollar, in whole micro-dollars
