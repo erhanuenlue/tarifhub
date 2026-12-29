@@ -66,34 +66,34 @@ NEW, EXTENDED and INHERITED compare with the inherited base (commit 530f850). A 
 
 ## How the AI works
 
-The Analysenliste, the official Swiss list of laboratory analyses, says what a laboratory may charge, and new editions change it several times a year. The reasons stand in a separate PDF. TarifHub answers, for example: *what changed on 1 July 2026 for 4700.00 (order fee) and 1368.00 (newborn screening), and why?*
+The Analysenliste, the official Swiss list of laboratory analyses, says what a laboratory may charge, and new editions change it several times a year. The reasons stand in a separate PDF, the commentary. For example: *what changed on 1 July 2026 for 4700.00 (order fee) and 1368.00 (newborn screening), and why?*
 
-A search model, which turns text into numbers and writes nothing, makes the PDF searchable. A language model, an AI that reads and writes text, reads the passages found, decides whether to search again and writes a draft, and other models check the draft against its sources. The answer that counts is then built by code, and the draft stands apart, labelled as AI text: of 71 statements that had passed every check, the author found 35 not fully supported (step 7).
+A search model, which turns text into numbers and writes nothing, makes the PDF searchable. A language model, an AI that reads and writes text, reads the passages found, decides whether to search again and writes a draft, and other models check the draft against its sources. The answer that counts is then built by code, and the draft stands apart, labelled as AI text. Why code: of 71 statements that had passed every check, the author found 35 not fully supported (step 7).
 
 [![One stored run of 20 December 2026 on tariff positions 4700.00 and 1368.00. Code picks 5 of the 31 passages of the commentary. The model finds them not enough, searches by word and meaning in its own words and gets 5 more. It writes 15 statements, each tied to passages. Code and two judge models let 12 pass and hold 3 back. The answer does not use this draft: code takes the official values and quotes sentences that a person approved.](docs/diagrams/ai-pipeline.svg)](docs/diagrams/ai-pipeline.svg)
 
-*One stored run with Claude Opus 5.5, 20 December 2026. Filled boxes are code alone; in the dashed ones a language model works. Right of the vertical line: the answer, as code builds it since then.*
+*One stored run with Claude Opus 5.5, 20 December 2026. Filled boxes are code alone; in the dashed ones a language model works. Right of the vertical line: the answer code builds today.*
 
 | Step | What happens, and who does it | What was measured |
 |---|---|---|
 | 1 **PDF** (parsing) | Code reads only the PDF with the pinned fingerprint (SHA-256). | no measurement of its own |
-| 2 **Passages** (chunking) | Code cuts at sections and sentences, running text to 256 tokens (pieces of words) at most. | only through the search: better cuts raised Recall@5, the share of the evidence among the first five passages, from 0.667 to 0.833 on six development cases, the same that had shown the fault ([evidence](docs/evidence/2026-11-14-commentary-retrieval.md)) |
+| 2 **Passages** (chunking) | Code cuts at sections and sentences, running text to 256 tokens (pieces of words) at most. | only through the search: better cuts raised Recall@5, the share of the evidence among the first five passages, from 0.667 to 0.833 on six development cases, the same that had led to the correction ([evidence](docs/evidence/2026-11-14-commentary-retrieval.md)) |
 | 3 **Vectors** (embedding) | The search model `multilingual-e5-large`, on your computer, turns each text into [1024 numbers](notebooks/ai-pipeline/TarifHub_AI_Pipeline.ipynb): similar meaning, similar numbers. | only with the search; no other model compared |
-| 4 **Index** (vector index and BM25) | Code stores them in SQLite, searching only the editions asked about. | development index: the pilot's first ten passages in 63 of 63 rankings; without that limit, across 16 commentaries, 22 of the product ranking's 40 first passages came from a wrong edition ([evidence](docs/evidence/2026-12-03-z1-passage-index.md)) |
+| 4 **Index** (vector index and BM25) | Code stores them in SQLite, searching only the editions asked about. | in a test index, the same first ten passages as the pilot (an earlier command-line program) in 63 of 63 rankings; without the limit to an edition, the product's ranking took 22 of 40 first passages from a wrong one (16 commentaries) ([evidence](docs/evidence/2026-12-03-z1-passage-index.md)) |
 | 5 **Search** (hybrid retrieval) | Code and the search model rank passages by words (BM25) and meaning; code joins both. | all marked evidence among the first five for 73 of 76 easy questions ([evidence](docs/evidence/2026-12-25-search-questions/README.md)). The main page's first passages (step 6) were not measured |
-| 6 **Agent** (tool use) | A language model gets the question and up to five passages chosen by code (position, date), decides whether something is missing and searches in its own words; code allows two searches, ten passages per attempt. | pilot (an earlier command-line program), one run, first passages by the ranking: 18 of 19 cases solved, as many as a fixed search with ten passages; no advantage shown ([chapter 10](docs/architecture/10-quality-and-evaluation.md#phase-4-extension)) |
-| 7 **Draft** (generation) | The same model writes single statements, each with its passages. | comparison arm, where a model writes (the main page too), Claude and the then local model: 36 of 71 statements that passed every check fully supported, 35 not; six selections, 19 December 2026 ([entry 14, in German](docs/evidence/human-ratings.md), [chapter 10](docs/architecture/10-quality-and-evaluation.md#release-gate-of-the-comparison-arm)) |
-| 8 **Check** (LLM-as-a-judge) | Code compares numbers, dates and positions; models of another provider read the statements beside their passages. A statement code cannot confirm is shown only if those models do; a withheld one is shown without its wording. Without their key only what code confirms is shown. | none of 40 made-up reasons passed; 2 of 11 statements with the real reason withheld ([evidence](docs/evidence/2026-12-25-causal-judges.md)). Passing is no proof (step 7) |
-| 9 **Answer** | Code builds it from official values and from sentences of the Federal Office of Public Health (BAG) that the author approved; no model writes it. | a second program sharing no code agreed with 174 of 174 answers on values, wording and places ([evidence](docs/evidence/2026-12-25-second-round-fixes.md)); the author judged whole answers on samples, nobody the main page's excerpt |
+| 6 **Agent** (tool use) | A language model gets the question and up to five passages chosen by code (position, date), decides whether something is missing and searches in its own words; code allows two searches, ten passages per attempt. | in the pilot, one run, the ranking choosing the first passages: 18 of 19 cases solved, as many as a fixed search with ten passages; no advantage shown ([chapter 10](docs/architecture/10-quality-and-evaluation.md#phase-4-extension)) |
+| 7 **Draft** (generation) | The same model writes single statements, each with its passages. | on the comparison arm (a model writes the answer there; the main page runs it too), with Claude and the local model of that time: 36 of 71 statements that passed every check were fully supported, 35 not; six selections, 19 December 2026 ([entry 14, in German](docs/evidence/human-ratings.md), [chapter 10](docs/architecture/10-quality-and-evaluation.md#release-gate-of-the-comparison-arm)) |
+| 8 **Check** (LLM-as-a-judge) | Code compares numbers, dates and positions; models of another provider read the statements beside their passages. If code cannot confirm a statement, those models must, or it is withheld and its wording hidden. Without a key for them only code's confirmations are shown. | none of 40 made-up reasons passed; but 2 of 11 true reasons were withheld too ([evidence](docs/evidence/2026-12-25-causal-judges.md)). Passing is no proof (step 7) |
+| 9 **Answer** | Code builds it from official values and from sentences of the Federal Office of Public Health (BAG) that the author approved; no model writes it. | a second program sharing no code agreed with 174 of 174 answers on values, wording and places ([evidence](docs/evidence/2026-12-25-second-round-fixes.md)); the author judged whole answers on samples; nobody judged the main page's shorter excerpt |
 | 10 **Measurement** (evaluation) | Code counts, people and judge models rate, judges are measured against people. | of four judge models one, `gpt-6.2-astra`, agrees closely enough with the author on 20 whole answers: kappa (agreement beyond chance, 1 is full) 0.69, but 0.36 against a second person ([first run](docs/evidence/2026-12-11-z4-primary-run.md), [second rating](docs/evidence/2026-12-26-second-rating/README.md)). Of five further answers the author rated wrong, it called none wrong ([evidence](docs/evidence/2026-12-28-judge-remeasure/README.md)) |
 
 Numbers as in the [pipeline notebook](notebooks/ai-pipeline/TarifHub_AI_Pipeline.ipynb). File, decision and measurement per step: [chapter 6](docs/architecture/06-runtime-view.md#the-steps-at-a-glance); figures with limits: [Evaluation](#evaluation).
 
 **Fine-tuning** and an OCR diagnostic were tried beside the pipeline and are not part of it. A small model with a LoRA adapter, an add-on learned from examples, should list the changes in a sentence: on the corrected data set its three runs found 0, 7 and 10 of 17, which by the rule fixed before is not decidable ([evidence](docs/evidence/2026-12-23-z3-dataset-v2.md), ADR-034).
 
-**A reader and a critic** ([`experiments/reason-review/`](experiments/reason-review/README.md)) were tried too: a small local model marks the sentences that give a change's reason, a larger one, the critic, tries to refute them, a person decides. On 30 changes kept apart the larger model alone read 23 error-free, the small one 7, with the critic 13 ([evidence](docs/evidence/2026-12-28-reason-review.md)).
+**A reader and a critic** ([`experiments/reason-review/`](experiments/reason-review/README.md)) were tried too: a small local model marks the sentences that give a change's reason, a larger one, the critic, tries to refute them, a person decides. Of 30 changes kept apart, the larger model alone read 23 without error, the small one 7, the small one with the critic 13 ([evidence](docs/evidence/2026-12-28-reason-review.md)).
 
-**A line of context** that a model writes before each passage ([`experiments/context-search/`](experiments/context-search/README.md)) was tried for the search (Contextual Retrieval): on 59 questions across nine commentaries, fewer passages had to be read than with today's search in 25, more in 7; not measured within one edition, as the product asks ([evidence](docs/evidence/2026-12-29-context-search.md)).
+**A line of context** that a model writes before each passage ([`experiments/context-search/`](experiments/context-search/README.md)) was tried for the search: on 59 questions across nine commentaries, fewer passages had to be read than with today's search in 25, more in 7; not measured within one edition, as the product asks ([evidence](docs/evidence/2026-12-29-context-search.md)).
 
 ### Read the code in five files
 
@@ -113,13 +113,13 @@ All in [`tools/commentary_rag/`](tools/commentary_rag/), in this order:
 
 | | Notebook | Mock mode | Local route | Claude API route |
 |---|---|---|---|---|
-| Shows | the ten steps | recorded data, one stored real AI run | the whole application, no key | the same, with Claude |
+| Shows | the ten steps | recorded data, one stored AI run on the main page | the whole application, no key | the same, with Claude |
 | You need | uv | Node.js 22 | uv, Node.js 22, poppler, Ollama with two models | the same with one model, and a key |
 | Download, about | 3 GB (Linux 5.5 GB) | 0.5 GB | 12.5 GB | 6 GB |
 | Cost | none; your keys: about USD 0.15 a run, AI checks USD 0.50 to 0.60 more | none | none; with a key for the AI checks these are paid | each «Fragen» on the main page: USD 0.22 to 0.91 in six runs, mostly AI checks |
-| Computed now | steps 1 to 5, 9, 10; with a model 6 to 8 (AI checks: OpenAI key) | nothing | import, search, answers, models | the same |
-| Stored or invented | steps 6 to 8 without a model, labelled | every answer | only stored runs and measurements, labelled | the same |
-| Tried on | macOS, Windows Server 2025 and Ubuntu 26.04 (no real model there) | macOS, Ubuntu 24.04 | macOS (Apple silicon, 32 GB); parts on Ubuntu 24.04 | macOS |
+| Computed now | steps 1 to 5, 9, 10; with a model (Ollama or a key) 6 to 8, AI checks with an OpenAI key | nothing | import, search, answers, models | the same |
+| Stored or invented | without a model, steps 6 to 8 from a stored real run, labelled | every answer | only stored runs and measurements, labelled | the same |
+| Tried on | macOS; Windows Server 2025 and Ubuntu 26.04 servers, not a laptop (no real model) | macOS, Ubuntu 24.04 | macOS (Apple silicon, 32 GB); parts on Ubuntu 24.04 | macOS |
 
 **Run every command in the folder that holds this README** (on the university's server: `projektarbeit/`, not the clone's root).
 
@@ -136,18 +136,18 @@ You need [Node.js](https://nodejs.org/) 22 with npm 10.
 (cd apps/tarifguard && npm run dev:mock)
 ```
 
-1. Open <http://localhost:3000/change-analyst>, the first stop: «Vorbereitung» and «Messung» show committed data, and at 4700.00 with 1368.00 «Früheren Lauf ansehen, ohne Modellaufruf» opens a stored real run with Claude Opus 5.5 of 20 December 2026.
+1. Open <http://localhost:3000/change-analyst>: «Vorbereitung» and «Messung» show committed data, and at 4700.00 with 1368.00 «Früheren Lauf ansehen, ohne Modellaufruf» opens a stored real run with Claude Opus 5.5 of 20 December 2026.
 2. The main page says «Noch kein vorbereiteter Vergleich gespeichert.» At <http://localhost:3000/change-analyst/vergleichsarm> choose «Fassung 1. Juli 2026 importieren»: a recorded import plays back in a few seconds.
 3. On the main page choose «Fragen»: the answer by code appears, with the reason the author approved; the four tiles before it say «nicht gelaufen».
 
-A «Mock-Modus:» banner stands above every page; nothing you see was made just now. The six prepared questions and 19 other changed positions (1779.00, 1762.00) show answers recorded from the real API with the author's approvals. On the product page the rest of the list answers «Antwort unbekannt»; of numbers outside the 174 it knows a few (1021.00, 1999.00), others it says it could not check. `/change-analyst/gespeichert` lists twelve stored runs; four open (P04, P05, V01, V02). `/search`, `/explain`, `/coding-check` and `/review` show invented records. Ctrl-C stops it.
+A «Mock-Modus:» banner stands above every page; nothing you see was made just now. The six prepared questions and 19 other changed positions (1779.00, 1762.00) show answers recorded from the real API with the author's approvals. On the product page the rest of the list answers «Antwort unbekannt»; of numbers outside the 174 changed ones it knows a few (1021.00, 1999.00), others it says it could not check. `/change-analyst/gespeichert` lists twelve stored runs; four open (P04, P05, V01, V02). `/search`, `/explain`, `/coding-check` and `/review` show invented records. Ctrl-C stops it.
 
 ### Before a real start
 
 Both real routes need, once:
 
 1. **[uv](https://docs.astral.sh/uv/getting-started/installation/) 0.11 or newer and Node.js 22 with npm 10.**
-2. **Ollama, running** (Mac commands below, or the app from [ollama.com](https://ollama.com)). The check has to print a version, else an import ends as «teilweise».
+2. **Ollama** (it runs models locally), running (or the app from [ollama.com](https://ollama.com)). The check has to print a version, else an import ends as «teilweise».
 
    ```bash
    brew install ollama
@@ -167,7 +167,7 @@ Both real routes need, once:
 
 3. **poppler**, which reads the PDFs. Tested is 26.02.0; a newer one (`brew install poppler`) gives the same answers, but the simple search then reads «nicht ermittelt». [How to get 26.02.0](docs/agents/change-analyst.md#before-you-start).
 
-**Memory and download.** The API holds about 3.8 GB for its search model, the local language model needs its own (measured on an M1 Pro, 32 GB). Download: about 2.5 and 6.6 GB (Ollama), 2.1 GB (search model), plus packages.
+**Memory and download.** The API holds about 3.8 GB for its search model, the local language model needs its own (M1 Pro, 32 GB). Download: about 2.5 and 6.6 GB (Ollama), 2.1 GB (search model), plus packages.
 
 **Other systems.** The console was not tried on Windows: mock mode needs only Node.js (in PowerShell change into `apps/tarifguard` first), the API needs WSL 2. The LoRA experiment needs a Mac with Apple silicon.
 
@@ -187,7 +187,7 @@ Second terminal:
 ```
 
 1. Open <http://127.0.0.1:3000/change-analyst/vergleichsarm> and choose «Fassung 1. Juli 2026 importieren»: about two minutes on an M1 Pro.
-2. Open <http://127.0.0.1:3000/change-analyst>, choose a question and «Fragen». The answer by code is there at once; beside it one run of the model starts, at most 870 seconds (recorded runs: 84 local, 31 to 75 Claude). Here the model costs nothing and nothing leaves the computer unless a key for the AI checks is set. Without `OPENAI_API_KEY` this page and the comparison page show only what code confirms (2 of 15 statements in a recorded Claude run): no fault.
+2. Open <http://127.0.0.1:3000/change-analyst>, choose a question and «Fragen». The answer by code is there at once; beside it one run of the model starts, at most 870 seconds (recorded runs: 84 seconds with the local model, 31 to 75 with Claude). Here the model costs nothing and nothing leaves the computer unless a key for the AI checks is set. Without `OPENAI_API_KEY` this page and the comparison page show only what code confirms (2 of 15 statements in a recorded Claude run): no fault.
 3. On the [product page](http://127.0.0.1:3000/change-analyst/alle-aenderungen) «Agent» (search again) and «Modell ordnet» (reorder sentences) add a model; by default it asks none. Or ask on the comparison page.
 
 **Without any model:** <http://127.0.0.1:3000/change-analyst/gespeichert> opens twelve real runs of 20 December 2026 from stored files. It needs the console and the API, which starts only after `provision` has run once; no July import, key or Ollama.
@@ -210,13 +210,13 @@ TARIFHUB_ANALYST_PROVIDER=claude TARIFHUB_ANALYST_LIMIT_USD=25 scripts/analyst -
 
 Each «Fragen» on the main page is then paid (single runs, no forecast): with both keys USD 0.65 to 0.91 for 4700.00 with 1368.00, USD 0.22 and 0.27 for 1012.00 with 1745.00 ([28 December, in German](docs/evidence/2026-12-28-ai-engineering-console.md), [29 December](docs/evidence/2026-12-29-known-faults-repaired.md#real-runs-on-29-december)), mostly for the OpenAI checks, which the limit does not cover.
 
-- **25 is a ceiling, not a price,** for this route's Claude calls together. Four runs, two with Claude, cost USD 1.0041 ([evidence, in German](docs/evidence/2026-12-26-model-traces/README.md)).
+- **25 is a ceiling, not a price,** for this route's Claude calls together.
 - **Do not set it much lower.** Before asking, the comparison arm sets aside one attempt's worst case, USD 4.4352; with less left it refuses every question.
 - **Keep the value.** The cost books remember the first limit; with another, no model is asked («Kostengrenze geändert, die Kostenbücher gelten noch für die alte»). A new limit needs a new folder: `TARIFHUB_ANALYST_BOOKS=$HOME/.local/share/tarifhub/books-2`.
 
 For AI checks on the local route use `scripts/analyst --env-file .env start`. Without the Claude key, or with a limit of 0, the comparison arm answers «Claude nicht freigegeben»; code's answer still works.
 
-Details: [commands of the Change Analyst](docs/agents/change-analyst.md#start) and [environment variables](docs/agents/environment.md).
+Details: [commands](docs/agents/change-analyst.md#start) and [variables](docs/agents/environment.md).
 
 ## What TarifHub does
 
@@ -278,7 +278,7 @@ The providers called are Anthropic (the Claude API route and the Z4 answers), Op
 | Console | search, record detail, review, rule explanation, coding check, the Change Analyst's pages | `apps/tarifguard/` | inherited, extended |
 | Change Analyst | change brief, answer, search, agent, checks, API and evaluation | `tools/commentary_rag/` | **new** |
 
-A frozen record carries a SHA-256 hash over its content, and each change adds a version. A test in CI fails as soon as code on the path of a value can import a client for a language model. Each part: [building blocks](docs/architecture/05-building-block-view.md).
+A frozen record carries a SHA-256 hash over its content, and each change adds a version. A test in CI fails as soon as code on the path of a value can import a client for a language model.
 
 ### How the Change Analyst answers
 
@@ -306,7 +306,7 @@ In Z4 a model answered 20 frozen questions in three variants; four other models 
 - **Answer by code:** a second program agreed on all 174; weakest, completeness was judged by the author on samples, so read the original.
 - **Judges:** one of four agrees closely enough with the author; weakest, not with a second person, and it missed all five wrong answers.
 
-Rows are never added up. luna, astra, jev, carbon: judge models under [Models used](#models-used). Many evidence pages are German.
+Rows are never added up. Judge names: [Models used](#models-used). Evidence is often German.
 
 | What | Measured on | Result | Limit | Page |
 |---|---|---|---|---|
@@ -342,7 +342,7 @@ Neither check is told which position the question is about. A third check that a
 | «Modell ordnet» | three blind comparisons with the fixed order | model's order read better in 2 of 3, fixed in 1; usable in 4 of 6 requests (Claude 3 of 3, local 1 of 3) | one rater, one version familiar in 2 of 3; each of the three orders parted sentences that belong together, which the product [no longer allows](docs/evidence/2026-12-29-known-faults-repaired.md); fixed order stays default | [evidence](docs/evidence/2026-12-26-model-order/README.md) |
 | **Judges, step 10** |
 | The same rater twice | 32 statements judged again a week later | 23 of 32 the same, 28 asked: smaller differences between judge models are not interpreted | the second sheet showed more | [evidence](docs/evidence/2026-12-26-forty-sentences/README.md) |
-| Z4 and Z5, judges | 3 answer variants, 20 frozen questions, 4 judges against a human reference | run on 9 to 11 December 2026: only `gpt-6.2-astra` meets the thresholds (kappa 0.69 against the human reference, 0.36 against the second person, no `ja` to 20 planted errors); its verdicts: B 19, A 18, C 16 `ja` of 20 | no difference demonstrated (one rater, five families; the second person agreed on 14 of 20, kappa 0.45) | [evidence](docs/evidence/2026-12-11-z4-primary-run.md), [second rating](docs/evidence/2026-12-26-second-rating/README.md), [re-measurement](docs/evidence/2026-12-28-judge-remeasure/README.md), [plan](tools/commentary_rag/z4/README.md), ADR-036 |
+| Z4 and Z5, judges | 3 answer variants, 20 frozen questions, 4 judges against a human reference | run on 9 to 11 December 2026: only `gpt-6.2-astra` meets the thresholds (kappa 0.69 against the human reference, 0.36 against the second person, no `ja` to 20 planted errors); its verdicts: B 19, A 18, C 16 `ja` of 20 | no difference demonstrated (one rater, five families) | [evidence](docs/evidence/2026-12-11-z4-primary-run.md), [second rating](docs/evidence/2026-12-26-second-rating/README.md), [re-measurement](docs/evidence/2026-12-28-judge-remeasure/README.md), [plan](tools/commentary_rag/z4/README.md), ADR-036 |
 | **Research runs, not the product** |
 | Z3, LoRA extractor | 3 LoRA seeds against the base model (exploratory), 17 development gold entries; data V1 (132 derived labels), V2 (129 the author kept after checking all) | V1 seeds 2, 0, 1 of 17; V2 0, 7, 10; base 0 (frozen contract); by the rule frozen before training V2 against V1 is not decidable (one seed got worse); H2 is not decidable on this material | development sentences; H2: an adapter beats the base model | [V1](docs/evidence/2026-12-03-z3-change-extractor.md), [V2](docs/evidence/2026-12-23-z3-dataset-v2.md), ADR-034 |
 | A reader and a critic for reasons | 30 changes of seven older commentaries, used for no instruction; 3 passes; error-free: the author's ticked sentences, in two of three | larger model 23 of 30, small 7, small with critic 13; both gains shown by the rule fixed before (16 changes to 0, 6 to 0); a program rewriting the instruction (GEPA) found none better | one judge, the builder; changes drafted by a model; critic's gain rests on 6 changes; call repaired after the judgement, before any of the 30 was read | [evidence](docs/evidence/2026-12-28-reason-review.md) |
@@ -388,7 +388,7 @@ The skipped Python tests need a PostgreSQL server; the skipped browser tests tak
 ## Documentation
 
 - **Start here:** [`docs/index.md`](docs/index.md), the page to open in a file view
-- **[Architecture](docs/architecture/README.md):** twelve chapters, [introduction](docs/architecture/01-introduction-and-goals.md) to [glossary](docs/architecture/12-glossary.md); concepts of the module used: [chapter 1](docs/architecture/01-introduction-and-goals.md#concepts-of-the-module-in-this-project)
+- **[Architecture](docs/architecture/README.md):** twelve chapters, [introduction](docs/architecture/01-introduction-and-goals.md) to [glossary](docs/architecture/12-glossary.md)
 - **Decisions:** the [register](docs/adr/README.md) of ADR-020, ADR-021 and ADR-023 to ADR-037 (by step: [chapter 9](docs/architecture/09-architecture-decisions.md)); ADR-001 to ADR-019 of the inherited base and ADR-022 are only on GitHub
 - **Evidence:** [records](docs/evidence/README.md), one page per run or check; some dated commands no longer run
 - **Commands and reference:** [`docs/agents/change-analyst.md`](docs/agents/change-analyst.md) and [`tools/commentary_rag/README.md`](tools/commentary_rag/README.md); working rules: [`AGENTS.md`](AGENTS.md)

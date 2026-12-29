@@ -193,7 +193,8 @@ ends the run with the outcome `invalid_answer` and its failing checks by kind (`
 ### Route B: Claude through the API (your key, a dollar limit)
 
 Start the API of step 3 with `TARIFHUB_ANALYST_PROVIDER=claude`, `TARIFHUB_ANALYST_LIMIT_USD=25` and
-`ANTHROPIC_API_KEY`, the key only from your local, git-ignored env file through `scripts/analyst --env-file .env start` (passed to uv). Without the
+`ANTHROPIC_API_KEY`, the key only from your local, git-ignored env file through `scripts/analyst --env-file .env start` (passed to uv). The 25 is a ceiling, not a price:
+four recorded runs, two of them with Claude, cost USD 1.0041 in all ([measured](../evidence/2026-12-26-model-traces/README.md)). Without the
 key or with a limit of 0 an agent run answers 503 "Claude nicht freigegeben". The route's cost books keep the limit they
 were opened with: when the setting differs from it, no model is called and the product page says «Kostengrenze geändert, die
 Kostenbücher gelten noch für die alte». When the books cannot be written (a full disk, a folder without the right to write), no model
