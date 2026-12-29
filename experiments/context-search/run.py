@@ -99,27 +99,34 @@ def refuse_other(wanted: dict[str, str], found: dict[str, str]) -> None:
         raise SystemExit(f"refused: not as rule.md froze it: {', '.join(other)}")
 
 
+def module_name(file: str) -> str:
+    """The name under which Python imports a frozen file; only the product's embedder lies in a package."""
+    package = "services/ingestion/src/"
+    return file.removeprefix(package).removesuffix(".py").replace("/", ".") if file.startswith(package) else Path(file).stem
+
+
 class Checked(importlib.machinery.SourceFileLoader):
     """Runs a module from the bytes that were checked."""
 
     held: dict[Path, bytes] = {}
+    files: dict[str, Path] = {}  # name of a frozen module: its file
 
     def get_code(self, fullname):
         """Compiled anew: a stored .pyc could hold something else."""
-        return compile(self.held[Path(self.path).resolve()], self.path, "exec", dont_inherit=True)
+        return compile(self.held[Path(self.path)], self.path, "exec", dont_inherit=True)
 
     @classmethod
     def find_spec(cls, name, path=None, target=None):
-        """Python asks here first; every module that is not frozen it finds in its usual way."""
-        spec = importlib.machinery.PathFinder.find_spec(name, path, target)
-        if spec is None or not spec.origin or Path(spec.origin).resolve() not in cls.held:
+        """Python asks here first and gets a frozen module without a look at the disk; any other it finds in its usual way."""
+        if name not in cls.files:
             return None
-        return importlib.util.spec_from_file_location(name, spec.origin, loader=cls(name, spec.origin))
+        return importlib.util.spec_from_file_location(name, cls.files[name], loader=cls(name, str(cls.files[name])))
 
 
 def compute_only_from(held: dict[str, bytes]) -> None:
     """From here on the frozen modules and their data come from these bytes."""
-    Checked.held = {(ROOT / name).resolve(): data for name, data in held.items()}
+    Checked.held = {ROOT / name: data for name, data in held.items()}
+    Checked.files = {module_name(name): ROOT / name for name in held if name.endswith(".py")}
     sys.meta_path.insert(0, Checked)
     sys.path[:0] = [str(ROOT / EVIDENCE), str(ROOT / HERE)]
     import common  # noqa: PLC0415
@@ -160,7 +167,9 @@ def state() -> tuple[str, str]:
 
 def addresses() -> list[str]:
     """Where git really reads from and writes to: origin after its rules insteadOf and pushInsteadOf."""
-    return [url for way in ([], ["--push"]) for url in git("remote", "get-url", *way, "--all", "origin", check=False).splitlines() or [""]]
+    calls = [["git", "remote", "get-url", *way, "--all", "origin"] for way in ([], ["--push"])]
+    said = [subprocess.run(call, cwd=ROOT, capture_output=True, text=True, check=False).stdout for call in calls]
+    return [url for urls in said for url in urls.removesuffix("\n").split("\n")]  # as they are: a blank belongs to an address
 
 
 def refuse_unless_on_github(commit: str) -> None:
@@ -259,9 +268,9 @@ def run() -> None:
     if (ROOT / RANKINGS).exists():
         raise SystemExit("refused: a run is stored already, no run is repeated")
     commit_and_tree = state()
+    held = read_once(EXPORT)  # first of all it names what is missing
     if commit_and_tree[1]:
         raise SystemExit("refused: the working tree is not clean, commit first")
-    held = read_once(EXPORT)
     wanted, inputs = listed(held[RULE]), {name: sha256(data) for name, data in held.items()}
     refuse_other({n: h for n, h in wanted.items() if not n.startswith("e5/")}, {n: h for n, h in inputs.items() if n not in (RULE, EXPORT)})
     commit = freeze_commit(held[RULE])

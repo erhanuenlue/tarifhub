@@ -20,9 +20,10 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 WILCOXON, PLACES = "experiments/context-search/wilcoxon.py", "experiments/context-search/data/places.json"
 COUNTED_WITH = ("docs/evidence/2026-12-29-context-search/score.py", WILCOXON, PLACES)  # what decides a number after the run
-if missing := [name for name in COUNTED_WITH if not (ROOT / name).is_file()]:
+_held = getattr(getattr(__spec__, "loader", None), "held", {})  # loaded by run.py: the bytes it has checked, never the disk
+if missing := [name for name in COUNTED_WITH if ROOT / name not in _held and not (ROOT / name).is_file()]:
     raise SystemExit(f"refused: missing, and nothing works without it: {', '.join(missing)}")
-READ = {name: (ROOT / name).read_bytes() for name in COUNTED_WITH}  # read once: compared with rule.md and computed from
+READ = {name: _held.get(ROOT / name) or (ROOT / name).read_bytes() for name in COUNTED_WITH}  # read once, compared with rule.md, computed from
 
 _test = types.ModuleType("wilcoxon")
 exec(compile(READ[WILCOXON], WILCOXON, "exec"), _test.__dict__)  # from these bytes, not from a stored .pyc

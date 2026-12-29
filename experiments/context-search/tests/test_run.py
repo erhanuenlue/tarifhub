@@ -76,11 +76,9 @@ def test_what_is_refused_in_a_sheet(raw, message):
 # --- whole runs in a copy --------------------------------------------------------------------------------
 
 LETTERS = '''"""In place of the product's e5. DURING is Python that runs at every passage; ``call`` counts them, 106 to an arm's text."""
-import json
 import os
-from pathlib import Path
 
-CHOICE = Path(__file__).resolve().parents[2] / "experiments/context-search/data/choice.json"
+from common import DATA, load
 
 
 class Letters:
@@ -108,7 +106,7 @@ def _counter(model, kind):
 
 
 def _environment(model):
-    return json.loads(CHOICE.read_text(encoding="utf-8"))["environment"]
+    return load(DATA / "choice.json")["environment"]
 '''
 START = """import sys
 sys.path.insert(0, "experiments/context-search")
@@ -172,8 +170,8 @@ class Copy:
 
     def github(self, answer):
         """What `gh` says when it is asked for a commit."""
-        gh = self.bin / "gh"
-        gh.write_text(f"#!/bin/sh\n{GH[answer]}\n", encoding="utf-8")
+        gh = self.bin / "gh"  # asked after everything was read and before anything is loaded
+        gh.write_text(f"#!/bin/sh\n{GH.get(answer, answer)}\n", encoding="utf-8")
         gh.chmod(0o755)
 
     def start(self, *words, during="", addresses=(GITHUB,), path=None):
@@ -244,6 +242,25 @@ if call == 150:
     assert copy.rows() == quiet.rows()
 
 
+def test_the_run_needs_no_frozen_file_from_the_disk_once_all_were_read(copy, quiet):
+    """All of them are gone from the moment `gh` is asked until the last passage is embedded."""
+    names = " ".join([run.RULE, run.EXPORT, *(n for n in run.listed((copy.root / run.RULE).read_bytes()) if not n.startswith("e5/"))])
+    copy.github(f"tar -cf ../away.tar {names} && rm {names}\n{GH['there']}")
+    back = "import subprocess\nif call == 636:\n    subprocess.run(['tar', '-xf', '../away.tar'], check=True)"
+    done = copy.start("run", during=back)
+    assert done.returncode == 0, done.stderr
+    assert copy.rows() == quiet.rows()
+
+
+def test_the_run_takes_the_test_from_the_checked_bytes_too(copy):
+    test = "experiments/context-search/wilcoxon.py"
+    copy.github(f"cp {test} ../kept.py && sed 's/^CAP = 30/CAP = 25/' ../kept.py > {test}\n{GH['there']}")
+    look = f"import score, shutil\nfrom pathlib import Path\nif call == 300:\n    Path('../cap').write_text(str(score.CAP))\n    shutil.copy('../kept.py', {test!r})"
+    done = copy.start("run", during=look)
+    assert done.returncode == 0, done.stderr
+    assert (copy.root.parent / "cap").read_text(encoding="utf-8") == "30"
+
+
 def test_a_stored_compiled_file_decides_nothing(copy, quiet):
     """Python takes a .pyc for the source if size and second agree, and Git does not see it."""
     file = copy.root / ARMS
@@ -305,9 +322,10 @@ def test_a_changed_frozen_file_is_refused_by_name(copy):
 @pytest.mark.parametrize("name", [n for n in run.FROZEN if n.endswith(".py") and not n.endswith("/run.py")] + [HEADINGS, "experiments/context-search/data/lines-ours.json"])
 def test_a_missing_file_is_named_before_anything_is_loaded(copy, name):
     (copy.root / name).unlink()
+    asked = [copy.refused("run"), copy.refused("check", run.EXPORT)]
     copy.commit("one file less")
-    for words in (("run",), ("check", run.EXPORT)):
-        assert copy.refused(*words) == f"refused: missing, and nothing works without it: {name}"
+    asked += [copy.refused("run"), copy.refused("check", run.EXPORT)]
+    assert set(asked) == {f"refused: missing, and nothing works without it: {name}"}
 
 
 def test_a_changed_or_missing_file_of_e5_is_refused_before_it_is_loaded(copy):
@@ -359,6 +377,7 @@ def test_a_rule_that_git_is_told_not_to_look_at_is_refused(copy):
         ({"remote.origin.url": GITHUB, "url.../.insteadOf": "https://github.com/erhanuenlue/"}, "read somewhere else"),
         ({"remote.origin.url": GITHUB, "url.../.pushInsteadOf": "https://github.com/erhanuenlue/"}, "written somewhere else"),
         ({"remote.origin.url": GITHUB, "remote.origin.pushurl": "../remote.git"}, "written somewhere else"),
+        ({"remote.origin.url": GITHUB, "url.git@github.com:erhanuenlue/tarifhub.git .pushInsteadOf": GITHUB}, "a blank at the end"),
         ({"remote.origin.url": "git@github.com/erhanuenlue/tarifhub.git"}, "a slash: a folder of this name"),
         ({"remote.origin.url": "https://github.com/erhanuenlue/another.git"}, "another repository"),
         ({"remote.origin.url": "https://github.com.example.org/erhanuenlue/tarifhub.git"}, "another host"),
