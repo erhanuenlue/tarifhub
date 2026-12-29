@@ -2409,7 +2409,7 @@ def _agent_run(
                 if (result.outcome, result.detail) != LOST_TO_THINKING:
                     break
         except ValueError as exc:
-            raise _Refusal(409, "Lauf verweigert", str(exc)) from None
+            raise _Refusal(409, "Lauf verweigert", _books_say(str(exc))) from None
         finally:
             if index is not None:
                 index.close()
@@ -3844,11 +3844,12 @@ def _route(books: evidence_agent.ProductBooks, route: str) -> agent_search.Route
         product=lambda: agent_search.product_books(books),
     )
     ledger = kept.ledgers[_HOLD]
-    ended = {case for held, case in _NOT_GIVEN_BACK if held == ledger}
+    ended = {case for held, case in tuple(_NOT_GIVEN_BACK) if held == ledger}  # a copy: another run may add one meanwhile
     ended |= agent_search.unsettled(ledger, older_than_s=2 * QUESTION_S)  # of a process that is gone
     for case in ended:
-        if kept.settle(_HOLD, case, 0, 0.0, "freigegeben", None):
-            _NOT_GIVEN_BACK.discard((ledger, case))
+        if not kept.settle(_HOLD, case, 0, 0.0, "freigegeben", None):
+            break  # each one would wait for the books' lock again
+        _NOT_GIVEN_BACK.discard((ledger, case))
     return kept
 
 
@@ -3856,6 +3857,22 @@ def _step_books(books: evidence_agent.ProductBooks, route: str, step: str) -> ag
     """One model step's ledger in its route: a reservation fits the route's one limit beside what
     the product ledger, the other step's ledger and a running comparison's hold commit."""
     return _route(books, route).books(step)
+
+
+# why the books refuse a comparison run, by the word its refusal opens with, as the product page's model steps say it
+_BOOKS_REFUSE = {
+    "books_unwritable": "books_unwritable", "books_unreadable": "books_unreadable",
+    "ledger_damaged": "books_unreadable", "budget_changed": "books_other_limit",
+}
+
+
+def _books_say(refused: str) -> str:
+    """The fixed German sentence for books that refuse a run, else ``refused`` as it is; the server's log keeps the cause."""
+    outcome = _BOOKS_REFUSE.get(refused.partition(":")[0])
+    if outcome is None:
+        return refused
+    _TERMINAL.warning("The run was refused: %s", refused)
+    return agent_search.OUTCOMES[outcome] + "."
 
 
 @contextlib.contextmanager

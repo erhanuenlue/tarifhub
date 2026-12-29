@@ -465,6 +465,12 @@ class Route:
             return self._read()
         except OSError as exc:
             raise ValueError("books_unreadable: the route's books cannot be read") from exc
+        except _OtherLimit:
+            raise
+        except (ValueError, KeyError, TypeError) as exc:  # a cut line, an event without its amount: damaged as well
+            said = str(exc)
+            raise ValueError(said if said.startswith(("ledger_damaged", "books_unreadable"))
+                             else "ledger_damaged: the route's books hold a line that cannot be read") from exc
 
     def _read(self) -> tuple[bool, dict[str, float]]:
         recorded = self._recorded()

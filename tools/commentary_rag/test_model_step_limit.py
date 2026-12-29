@@ -11,6 +11,7 @@ cache write, 20 per million output tokens, times 1.1 for US inference).
 
 from __future__ import annotations
 
+import fcntl
 import json
 import sys
 import threading
@@ -137,7 +138,8 @@ def test_a_comparison_refused_under_a_wrong_limit_leaves_the_route_open_under_th
     right = api.post("/api/v1/agent-runs", json=ASKED)
     assert (right.status_code, right.json()["detail"]) == (409, "the stand-in sends nothing")
     assert seen == [(10.0, STEP)]  # only the run under the right limit reached its loop
-    assert wrong.status_code == 409 and "budget_changed" in wrong.json()["detail"]
+    assert (wrong.status_code, wrong.json()["title"]) == (409, "Lauf verweigert")
+    assert wrong.json()["detail"] == "Kostengrenze geändert, die Kostenbücher gelten noch für die alte: kein weiterer Modellaufruf."
     assert after_wrong == before
 
 
@@ -176,8 +178,9 @@ def test_on_the_free_route_the_comparison_reads_the_step_ledgers_only_once_a_ste
 
 @pytest.mark.parametrize("cause", ["lock", "ledger", "folder"])
 def test_a_comparison_whose_books_cannot_be_written_is_refused_before_anything_is_sent(
-    api, claude, monkeypatch, cause,  # noqa: F811 - the fixture imported above
+    api, claude, monkeypatch, caplog, cause,  # noqa: F811 - the fixture imported above
 ):
+    """The reader gets the sentence of the product page, the server's log the cause."""
     asked: list[str] = []
     monkeypatch.setattr(analyst_api.evidence_agent, "run_case", lambda task, **_: asked.append(task.case_id))
     before = books_of(claude)
@@ -190,11 +193,25 @@ def test_a_comparison_whose_books_cannot_be_written_is_refused_before_anything_i
     else:  # the folder the books are configured in is a file
         (claude.parent / "a-file").write_text("")
         monkeypatch.setenv("TARIFHUB_ANALYST_BOOKS", str(claude.parent / "a-file"))
-    refused = api.post("/api/v1/agent-runs", json=ASKED)
+    with caplog.at_level("WARNING", logger="uvicorn.error"):
+        refused = api.post("/api/v1/agent-runs", json=ASKED)
     assert (refused.status_code, refused.json()["title"]) == (409, "Lauf verweigert")
-    assert refused.json()["detail"] == "books_unwritable: the route's books cannot be written"
+    assert refused.json()["detail"] == "Kostenbücher nicht beschreibbar: kein weiterer Modellaufruf."
+    assert "books_unwritable: the route's books cannot be written" in caplog.text
     assert asked == []
     assert {k: v for k, v in books_of(claude).items() if k in before} == before
+
+
+@pytest.mark.parametrize("damage", [
+    '{"event": "reserve", "run": "as-1", "st', '{"event": "settle", "run": "as-1", "step": 1}', '{"event": "other"}', "",
+], ids=["cut", "no amount", "unknown", "emptied"])
+def test_a_comparison_whose_books_are_damaged_is_refused_in_the_words_of_the_product_page(
+    api, claude, monkeypatch, damage,  # noqa: F811 - the fixture imported above
+):
+    monkeypatch.setattr(analyst_api.evidence_agent, "run_case", lambda *_, **__: pytest.fail("nothing may be sent"))
+    (claude / "analyst-claude-agent-search-ledger.jsonl").write_text(damage + "\n")
+    refused = api.post("/api/v1/agent-runs", json=ASKED)
+    assert (refused.status_code, refused.json()["detail"]) == (409, "Kostenbücher nicht lesbar: kein weiterer Modellaufruf.")
 
 
 def test_a_comparison_that_has_its_answer_keeps_it_when_its_hold_cannot_be_given_back(api, claude, monkeypatch, caplog):  # noqa: F811 - the fixture imported above
@@ -234,6 +251,39 @@ def test_a_hold_whose_service_ended_is_given_back_once_no_attempt_can_still_run(
     line["at"] = (datetime.fromisoformat(line["at"]) - timedelta(hours=hours)).isoformat()
     ledger.write_text(json.dumps(line) + "\n")
     assert analyst_api._route(product, "claude").committed(["comparison-hold"]) == held
+
+
+def test_holds_that_wait_to_be_given_back_keep_a_question_no_longer_than_one_wait_for_the_books(api, claude, monkeypatch):  # noqa: F811 - the fixture imported above
+    product = analyst_api._provider()[3]
+    kept = analyst_api._route(product, "claude")
+    for case in ("c1", "c2", "c3", "c4"):
+        kept.hold("comparison-hold", case, 0, 0.5, [])
+    monkeypatch.setattr(analyst_api, "_NOT_GIVEN_BACK", {(kept.ledgers["comparison-hold"], f"c{n}") for n in (1, 2, 3, 4)})
+    monkeypatch.setattr(analyst_api.agent_search, "LOCK_WAIT_S", 0.3)
+    with kept.lock.open("a") as other:
+        fcntl.flock(other.fileno(), fcntl.LOCK_EX)  # another process holds the books
+        began = time.monotonic()
+        analyst_api._route(product, "claude")
+        assert time.monotonic() - began < 0.6
+    assert analyst_api._route(product, "claude").committed(["comparison-hold"]) == 0.0
+
+
+def test_a_run_that_ends_while_another_reads_the_open_holds_does_not_stop_it(api, claude, monkeypatch):  # noqa: F811 - the fixture imported above
+    product = analyst_api._provider()[3]
+    holds: set = set()
+
+    class Elsewhere:
+        """The books of another route: while they are compared, one more run ends without giving its hold back."""
+
+        def __eq__(self, other):
+            holds.add((claude, f"later-{len(holds)}"))
+            return False
+
+        __hash__ = object.__hash__
+
+    holds |= {(Elsewhere(), "c1"), (Elsewhere(), "c2")}
+    monkeypatch.setattr(analyst_api, "_NOT_GIVEN_BACK", holds)
+    assert analyst_api._route(product, "claude").committed(["comparison-hold"]) == 0.0
 
 
 def test_books_that_carry_two_limits_admit_nothing_under_either(api, claude, monkeypatch):  # noqa: F811 - the fixture imported above

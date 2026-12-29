@@ -171,10 +171,11 @@ ends the run with the outcome `invalid_answer` and its failing checks by kind (`
 Start the API of step 3 with `TARIFHUB_ANALYST_PROVIDER=claude`, `TARIFHUB_ANALYST_LIMIT_USD=25` and
 `ANTHROPIC_API_KEY`, the key only from your local, git-ignored env file through `scripts/analyst --env-file .env start` (passed to uv). Without the
 key or with a limit of 0 an agent run answers 503 "Claude nicht freigegeben". The route's cost books keep the limit they
-were opened with: when the setting differs from it, no model is called, the product page says «Kostengrenze geändert, die
-Kostenbücher gelten noch für die alte», and the comparison page answers 409 with `budget_changed`. When the books cannot be
-written (a full disk, a folder without the right to write), no model is called either: the product page says «Kostenbücher nicht
-beschreibbar», the comparison page answers 409 with `books_unwritable`, and a call already sent stays booked at its reservation. The
+were opened with: when the setting differs from it, no model is called and the product page says «Kostengrenze geändert, die
+Kostenbücher gelten noch für die alte». When the books cannot be written (a full disk, a folder without the right to write), no model
+is called either: the product page says «Kostenbücher nicht beschreibbar», and a call already sent stays booked at its reservation.
+The main page and the comparison page say the same sentences under «Lauf verweigert» (status 409); the API's terminal names the cause
+(`budget_changed`, `books_unwritable`, `books_unreadable` or `ledger_damaged`). The
 import's section reading still uses
 the local section reader (`_reader()` in `analyst_api.py` always asks Ollama), so route B needs Ollama, the model
 `qwen3:4b-instruct-2507-q4_K_M` and the network.
