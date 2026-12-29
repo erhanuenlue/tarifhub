@@ -51,6 +51,9 @@ allowed). Never add `--disable-socket` to a shared configuration: the ingestion 
   Both fonts lie in `tools/drawings/fonts/` with their licences.
 - **Figures:** `evidence.py` reads every figure and quotation of a picture again from its evidence file. A figure
   without evidence, or one that differs, is a finding, and nothing is written.
+  The finished picture is read back as well: the order of its texts, so that no two figures change places, and
+  what its points, boxes and curves show (`readback.py`). `layouts.json` holds a checksum of each layout that was
+  looked at: a text or a mark at another place is a finding until somebody has looked at the picture again.
 - **Commands,** from the repository root; uv fetches fonttools and brotli for the run, no service depends on them:
 
   ```bash

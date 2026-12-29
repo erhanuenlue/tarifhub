@@ -4,11 +4,14 @@
     uv run --python 3.12 --no-project --with-requirements tools/drawings/requirements.txt python tools/drawings/draw.py --check    # write nothing, exit 1 on a finding
 
 Each script beside this file draws one picture. evidence.py reads every figure and quotation of it again from the evidence
-files; when one differs, nothing is written. Only the bytes of the embedded fonts are left out of the comparison: they
-depend on the version of the font library.
+files; when one differs, nothing is written. layouts.json holds the layout of each picture that was looked at: when a text,
+a mark or a curve stands somewhere else, that is a finding too. Only the bytes of the embedded fonts are left out of the
+comparison: they depend on the version of the font library.
 """
 
 import argparse
+import hashlib
+import json
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -40,6 +43,18 @@ def without_fonts(svg: str) -> str:
     return re.sub(r"base64,[A-Za-z0-9+/=]+", "base64,", svg)
 
 
+def layout(svg: str) -> str:
+    """A checksum of a drawing without its words and its fonts: every place, form and colour in it."""
+    bare = re.sub(r"(<(?:title|desc|text)\b[^>]*>)[^<]*", r"\1", without_fonts(svg))
+    return hashlib.sha256(bare.encode()).hexdigest()[:16]
+
+
+def moved(rel: str, svg: str) -> list[str]:
+    """The layout, compared with the one that was looked at. The order of the texts and what the marks show is in evidence.py."""
+    seen, now = json.loads((ROOT / "tools/drawings/layouts.json").read_text(encoding="utf-8")).get(rel), layout(svg)
+    return [] if now == seen else [f"another layout: put {now} into layouts.json, draw, and look at the picture"]
+
+
 def refused(svg: str) -> list[str]:
     """What keeps a drawing from showing whole and still wherever it is shown as an image."""
     body = without_fonts(svg)
@@ -66,6 +81,7 @@ def drawing(rel: str) -> tuple[str, list[str]]:
     return svg, [
         *evidence.FACTS[Path(rel).stem](script).faults(fig),
         *(f"too wide: {line}" for line in fig.wide),
+        *moved(rel, svg),
         *refused(svg),
     ]
 

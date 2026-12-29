@@ -5,7 +5,8 @@ A drawing keeps its figures beside its layout. Here the same figures come from t
 2. every sentence with a figure stands in the drawing as the evidence gives it (says);
 3. no figure is left over: a digit or a number word that no sentence of 2 explains is a fault (faults).
 A claim without a figure ("none", "at once") is checked with claim().
-Where two figures could change places, or a count is drawn as marks, the drawing itself is read as well (follows, marks).
+So that no two figures change places, every figure is also bound to the words around it (follows), and what a point, a curve,
+a box or a mark shows is read back from the drawing itself (marks, readback.py).
 """
 
 import json
@@ -15,6 +16,8 @@ import sys
 from collections import Counter
 from datetime import date
 from pathlib import Path
+
+import readback
 
 ROOT = Path(__file__).resolve().parents[2]
 RUNS = "docs/evidence/2026-12-20-agent-live/stored/runs"
@@ -29,6 +32,10 @@ WORDS = re.compile(r"\b(?:" + "|".join(EN[2:] + DE[2:]) + r"|both)\b", re.IGNORE
 MONTHS = {
     "en": "January February March April May June July August September October November December".split(),
     "de": "Januar Februar März April Mai Juni Juli August September Oktober November Dezember".split(),
+}
+TOPICS = {
+    "en": {"4700.00": "order fee", "1368.00": "newborn screening"},
+    "de": {"4700.00": "Auftragstaxe", "1368.00": "Neugeborenen- Screening"},
 }
 MODELS = {"claude-opus-5-5": "Claude Opus 5.5"}
 
@@ -78,6 +85,12 @@ def once(pattern, where):
     return [int(n) for n in (found[0] if isinstance(found[0], tuple) else (found[0],))]
 
 
+def texts(fig):
+    """Every text of a drawing, in drawing order."""
+    found = re.findall(r"<text[^>]*>(.*?)</text>", "\n".join(fig.b))
+    return [t.replace("&lt;", "<").replace("&amp;", "&") for t in found]
+
+
 class Evidence:
     def __init__(self):
         self.wrong, self.sentences, self.whole, self.groups, self.drawn = [], [], set(), [], []
@@ -99,20 +112,26 @@ class Evidence:
     def follows(self, *texts):
         self.groups.append([str(text) for text in texts])  # text elements drawn one after the other, in this order
 
-    def marks(self, what, pattern, expected):
-        self.drawn.append((what, pattern, expected))  # every mark the pattern finds in the drawing, in drawing order
+    def marks(self, what, how, expected):
+        """What a pattern finds in the drawing, or a function of readback.py reads from it."""
+        self.drawn.append((what, how, expected))
+
+    def misplaced(self, units):
+        """The groups of follows() that these texts, in drawing order, do not hold."""
+        lost = lambda group: not any(units[i : i + len(group)] == group for i in range(len(units)))
+        return [group for group in self.groups if lost(group)]
 
     def faults(self, fig):
-        svg = "\n".join(fig.b)
-        units = [t.replace("&lt;", "<").replace("&amp;", "&") for t in re.findall(r"<text[^>]*>(.*?)</text>", svg)]
+        svg, units = "\n".join(fig.b), texts(fig)
         said, out = [fig.t, fig.d, *units], list(self.wrong)
         for label in sorted(self.whole - set(units)):
             out.append(f"not in the drawing: {label!r}")
-        for group in self.groups:
-            if not any(units[i : i + len(group)] == group for i in range(len(units))):
-                out.append(f"not drawn in this order: {' | '.join(group)!r}")
-        for what, pattern, expected in self.drawn:
-            found = re.findall(pattern, svg)
+        out += [f"not drawn in this order: {' | '.join(group)!r}" for group in self.misplaced(units)]
+        for what, how, expected in self.drawn:
+            try:
+                found = how(svg) if callable(how) else re.findall(how, svg)
+            except (ArithmeticError, LookupError, StopIteration, ValueError) as broken:
+                found = f"not to be read back ({broken!r})"
             if found != expected:
                 out.append(f"{what}: drawn {found}, evidence {expected}")
         for sentence in self.sentences:
@@ -184,19 +203,24 @@ def run(name):
     )
 
 
-def _answer_column(m, L, e, language):
+def _run_as_drawn(m, L, e, language, tiles, n, held, added, cites, whole):
+    """One run from the first passages to the answer: every text of the drawing in its order, and its marks and curves read back."""
     values, sentence, page = facts_of_july()
+    e.same("names of the positions", {pos: " ".join(name) for pos, name, *_ in L["val"]}, TOPICS[language])
     e.same(
         "values in the answer",
         {pos: (a, b) for pos, _, a, b in L["val"]},
         {pos: values[pos] for pos in ("4700.00", "1368.00")},
     )
-    for pos, name, old, new in L["val"]:
-        e.follows(pos, *name, old, new)  # each value under its position, the old one first
+    answer = [t for pos, name, *_ in L["val"] for t in (pos, *name, *values[pos])]  # the old value first
+    statements = [t for k in range(1, n + 1) for t in ([held[k], k] if k in held else [k])]
+    pages = [L["page"].format(p) for p, _ in m.PAGES]
+    middle = (*pages, L["enough"], L["asks"], *L["words"], *statements)
+    e.follows(*tiles, *middle, *answer, *L["unit"], *L["quote"], *L["src"], L["way"], L["kept"])
+    seen = dict(passages=(whole, whole), first=(m.FIRST, m.FIRST), new=added, held=sorted(held), cites=cites)
+    e.marks("the marks and curves", readback.cited, seen | dict(passed=[k for k in range(1, n + 1) if k not in held]))
     e.same("the quoted sentence", " ".join(L["quote"]), f"«{sentence}»")
-    e.label(
-        *values, *(v for pair in values.values() for v in pair), *L["quote"], *(L["page"].format(p) for p, _ in m.PAGES)
-    )
+    e.label(*values, *(v for pair in values.values() for v in pair), *L["quote"], *pages)
     e.says(f"page {page}" if language == "en" else f"Seite {page}")
 
 
@@ -210,9 +234,17 @@ def pipeline(m):
         "judges_disagree": "judges disagree",
         "unclear_reason": "reason unclear",
     }
-    e.same("statements held back", m.EN["held"], {k: label[c] for k, c in r["held"].items()})
+    held = {k: label[c] for k, c in r["held"].items()}
+    e.same("statements held back", m.EN["held"], held)
     e.same("words of the search", [" ".join(m.EN["words"])], r["words"])
-    _answer_column(m, m.EN, e, "en")
+    tiles = (
+        *("Code", "First passages", f"{first} of {whole}"),
+        *("Tool use, model", "Agent", f"by word and meaning, {new} more"),
+        *("Generation, model", "Draft", f"{n} statements"),
+        *("Code, LLM judges", "Checks", f"{r['passed']} of {n} pass"),
+        *("Code", "Answer", "official wording"),
+    )
+    _run_as_drawn(m, m.EN, e, "en", tiles, n, held, added, cites, whole)
     e.label(*range(1, n + 1), *(w for w in m.EN["words"] if re.search(r"\d", w)))
     both = " and ".join(r["positions"])
     e.says(
@@ -249,9 +281,9 @@ def pipeline_de(m):
         "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt": "nicht bestätigt",
         "Die Prüfung konnte die Begründung keiner Position sicher zuordnen": "Position unklar",
     }
-    e.same("statements held back", L["held"], {k: label[reason] for k, reason in held.items()})
+    held = {k: label[reason] for k, reason in held.items()}
+    e.same("statements held back", L["held"], held)
     e.same("words of the search", " ".join(L["words"]), search["woerter"])
-    _answer_column(m, L, e, "de")
     titles = {}
     for f in sorted((ROOT / NOTEBOOK).glob("schritt-*.json")):
         s = json.loads(f.read_text(encoding="utf-8"))
@@ -274,6 +306,15 @@ def pipeline_de(m):
         "step 4 reads with a small local language model",
         step("04")["daten"]["wer"] == "Code, das Suchmodell und das kleine lokale Sprachmodell",
     )
+    steps = [t for i, (name, _) in enumerate(L["steps"], 1) for t in (i, name)]
+    tiles = (
+        *("Startpassagen", f"{len(start)} von {whole}, von Code"),
+        *(f"6 {titles[6]}", f"sucht nach Wort und Sinn, {len(new)} neue"),
+        *(f"7 {titles[7]}", f"{n} Aussagen"),
+        *(f"8 {titles[8]}", f"{passed} von {n} frei"),
+        *(f"9 {titles[9]}", "amtlicher Wortlaut"),
+    )
+    _run_as_drawn(m, L, e, "de", (*steps, *tiles), n, held, added, cites, whole)
     e.label(
         *range(1, max(n, len(titles)) + 1),
         *(w for w in L["words"] if re.search(r"\d", w)),
@@ -318,7 +359,6 @@ def _index(m, L, language):
     places = tuple(found["plaetze"][way][me["id"]] for way in ("bm25", "dense", "hybrid"))
     e.same("its places in the three rankings", m.RANKS, places)
     e.claim("the quoted passage", " ".join(m.QUOTE).strip("«»").removesuffix(" …") in " ".join(me["text"].split()))
-    e.follows(*m.QUOTE)  # every line of it, not only those with a digit
     e.same("the first numbers of its vector", m.NUM, [f"{x:.4f}" for x in vec["passage"]])
     short = lambda name, field: rows[name][field][:8] + "…"
     row = {t: rows[t] for t in rows}
@@ -333,6 +373,7 @@ def _index(m, L, language):
     )
     e.claim("every passage of the page is stored", n == len(ids) and count[P + "embedding"] == len(set(ids.values())))
     e.same("documents", count[P + "document"], 2)
+    model = emb["model"].split("@")[0].split("/")[1]
     e.label(
         short(P + "document", "document_sha256"),
         doc["edition"],
@@ -348,7 +389,7 @@ def _index(m, L, language):
         rows["tariff"]["tariff_code"],
         rows["tariff"]["tax_points"],
         short("audit_log", "record_hash"),
-        emb["model"].split("@")[0].split("/")[1],
+        model,
         "1",
         *(s.replace("-", "−") for s in m.NUM),
         *(q for q in m.QUOTE if re.search(r"\d", q)),
@@ -356,19 +397,25 @@ def _index(m, L, language):
         "indexed_sha256",
         "settings_sha256",
     )
-    brief, tariff = rows["position_brief"], rows["tariff"]
-    for fields in (  # the rows of the tables: each value behind its own field
-        ("document_sha256", short(P + "document", "document_sha256")),
-        ("edition", doc["edition"], "page_count", doc["page_count"]),
-        ("page", passage["page"], "section", passage["section"], "tokens", passage["tokens"]),
-        ("indexed_sha256", short(P + "embedding", "indexed_sha256")),
-        ("revision_id", rev["revision_id"], "created_at", rev["created_at"][:10]),
-        ("settings_sha256", short(P + "revision", "settings_sha256")),
-        ("code", brief["code"], "status", brief["status"]),
-        ("tariff_code", tariff["tariff_code"], "tax_points", tariff["tax_points"]),
-        ("event_type", rows["audit_log"]["event_type"], "record_hash", short("audit_log", "record_hash")),
-    ):
-        e.follows(*fields)
+    brief, tariff, log = rows["position_brief"], rows["tariff"], rows["audit_log"]
+    document, indexed = short(P + "document", "document_sha256"), short(P + "embedding", "indexed_sha256")
+    place = ("page", passage["page"], "section", passage["section"], "tokens", passage["tokens"])
+    about, values = L["about"], L["vabout"]
+    e.follows(  # every table whole: a value stands behind its own field, in its own table, in its own file
+        *(L["stored"], "store.db"),
+        *("document", about[0], "document_sha256", document),
+        *("edition", doc["edition"], "page_count", doc["page_count"]),
+        *("passage", about[1], "document_sha256", document, *place, "text", L["text_"], "indexed_sha256", indexed),
+        *("embedding", about[2], "vector", L["numbers"], "model", model, "indexed_sha256", indexed),
+        *("revision", about[3], "revision_id", rev["revision_id"], "created_at", rev["created_at"][:10]),
+        *("settings_sha256", short(P + "revision", "settings_sha256")),
+        *("1", "n", "n", "1"),  # one document, many passages; many passages, one vector
+        *(L["values"], "al.db", *L["own"]),
+        *("position_brief", "store.db", values[0], "code", brief["code"], "status", brief["status"]),
+        *("tariff", values[1], "tariff_code", tariff["tariff_code"], "tax_points", tariff["tax_points"]),
+        *("audit_log", values[2], "event_type", log["event_type"], "record_hash", short("audit_log", "record_hash")),
+        L["same"],
+    )
     e.claim(
         "status and event of the tariff rows",
         rows["position_brief"]["status"] == "changed" and rows["audit_log"]["event_type"] == "freeze",
@@ -378,6 +425,35 @@ def _index(m, L, language):
     files, sides, imported = count[P + "document"], count[P + "page"], day(step("04")["herkunft"]["zeit"], language)
     positions = re.findall(r"\b\d{4}\.\d\d\b", vec["frage_text"])
     both = (" und " if de else " and ").join(positions)
+    if de:
+        ways, of, more = ("nach Wörtern", "nach Sinn", "verbunden"), "von", f"… {k} im Ganzen"
+        loc = f"Seite {me['seite']}, Abschnitt {me['abschnitt']}, {me['tokens']} Tokens"
+        tiles = (
+            f"{files} Dateien, {sides} Seiten",
+            f"{n}, an Abschnitten geschnitten",
+            "Zahlen, kein Text",
+            "zwei Arten zu suchen",
+        )
+        months = ("Januar", "Juli")
+    else:
+        ways, of, more = ("by word", "by meaning", "both joined"), "of", f"… {k:,} in all"
+        loc = f"page {me['seite']}, section {me['abschnitt']}, {me['tokens']} tokens"
+        tiles = (
+            f"{files} PDFs, {sides} pages",
+            f"{n}, cut at sections and sentences",
+            "numbers, no text",
+            "two ways to search",
+        )
+        months = ("January", "July")
+    ranked = [t for way, p in zip(ways, places) for t in (way, f"{p} {of} {whole}")]
+    drawn = [t for (term, name, _), told in zip(L["tiles"], tiles) for t in (term, name, told)]
+    numbers = [s.replace("-", "−") for s in m.NUM]
+    e.follows(*drawn, *months, loc, *m.QUOTE, *numbers, more, *ranked, *L["waynote"])  # the upper half, whole
+    e.marks(
+        "the marks of the passage",
+        readback.followed,
+        [(sum(m.JAN), []), (sum(m.JUL), [m.ME]), *((whole, [p]) for p in places)],
+    )
     if de:
         e.label(*(f"{p} von {whole}" for p in places))
         e.says(
@@ -477,6 +553,20 @@ def decision(m):
         "both happen",
     )
     e.claim("one model call in the second run", b["calls"] == 1)
+    ten, start = first + new, f"{first} passages"
+    e.follows(
+        *("Code", "Sends", f"question and {first} passages"),
+        *("Model", "Decides", "is something missing?"),
+        *("Code", "Searches", "by word and meaning"),
+        *("Model", "Writes", "statements with sources"),
+        *(" + ".join(a["positions"]), "order fee and newborn screening"),
+        f"{a['seconds']}, {EN[a['calls']]} model calls",
+        *(start, "Not enough. It asks for:", *m.ASKED, f"{new} new ones", f"now {ten} passages"),
+        f"{a['n']} statements, {a['passed']} pass the checks",
+        *(" + ".join(b["positions"]), "blood group serology", f"{b['seconds']}, one model call"),
+        *(start, "It does not search.", f"It writes from the {EN[first]}.", "no search"),
+        f"{b['n']} statements, none passes",
+    )
     held_back = "f-ground s-ink"  # a ring; a statement that passed is a dot
     e.marks(
         "the marks of the statements",
@@ -541,6 +631,29 @@ def judges(m, second=True):
         plant["carbon"]["Missing or invalid"].startswith("3 missing") and review == 1,
     )
     both = [n for n, *_ in rows if n in other]
+    line = lambda name, model, kappas, let, of: (name, model, *(f"{v:.2f}" for v in kappas), f"{let}/{of}")
+    against = {n: [v] for n, _, _, v, *_ in rows if second and v is not None}  # the second person, where drawn
+    e.follows(
+        *(f"Agreement on {max(cases)} answers", "Cohen's kappa: 0 is chance, 1 is the same every time"),
+        *("Planted errors let through", "one error each, judged partly right"),
+        *("0", "1", f"required: {k}", f"allowed: {most:.0%}".replace("%", " %")),
+        *(t for n, mid, a, _, let, of in rows for t in line(n, mid, [*against.get(n, []), a], let, of)),
+        *line("measured later", later["mid"], later["kappa"][:1], later["let"][0], later["of"][0]),
+        "against the author",
+        *["against a second person with tariff experience (astra and carbon only)"] * second,
+        "passes 2 and 3",
+    )
+    e.marks(
+        "the marks of the judges",
+        readback.judged,
+        dict(
+            limits=(k, most),
+            rows=[
+                *((n, [a], against.get(n, []), [], let, of) for n, _, a, _, let, of in rows),
+                ("measured later", [later["kappa"][0]], [], [*later["kappa"][1:]], later["let"][0], later["of"][0]),
+            ],
+        ),
+    )
     e.label(
         "0",
         "1",
@@ -623,11 +736,22 @@ def measure(m):
     rest = [r for r in m.ROWS if r not in clean]
     ok, a, b = sum(r[2] for r in clean), sum(r[2] for r in rest), sum(sum(r[2:]) for r in rest)
     e.label(*(r[0] for r in m.ROWS), *(f"{r[2]} of {sum(r[2:])}" for r in m.ROWS), full, partly, none)
-    for number, said in ((full, "fully supported"), (partly, "partly"), (none, "not supported")):
-        e.follows(number, said)  # the legend: each figure beside its own word
-    for group, of in ((clean, f"{ok} of {ok}"), (rest, f"{a} of {b}")):
-        under = [t for r in group for t in (r[0], r[1], f"{r[2]} of {sum(r[2:])}")]
-        e.follows(f"{EN[len(group)].capitalize()} selections: {of} fully supported", *under)
+    words = dict(zip(kinds, ("fully supported", "partly", "not supported")))
+    e.marks(  # the legend beside its own marks, and every row read through it
+        "the marks of the statements",
+        readback.statements,
+        (
+            {words[kind]: str(c) for kind, c in zip(kinds, (full, partly, none))},
+            {r[0]: [words[kind] for kind in kinds for _ in range(count[r[0], kind])] for r in m.ROWS},
+        ),
+    )
+    under = lambda group: [t for r in group for t in (r[0], r[1], f"{r[2]} of {sum(r[2:])}")]
+    e.follows(
+        *(full, words["belegt"], partly, words["teilweise"], none, words["nicht belegt"]),
+        *(f"{EN[len(clean)].capitalize()} selections: {ok} of {ok} fully supported", *under(clean)),
+        *(f"{EN[len(rest)].capitalize()} selections: {a} of {b} fully supported", *under(rest)),
+        *(f"What was missing, in {missing[0]} of the {missing[1]}:", "a clear tie to the position asked about."),
+    )
     e.says(
         f"All {n} statements passed the checks, {partly + none} were not fully supported",
         f"{n} released statements",
@@ -656,6 +780,7 @@ def equal(m):
         r"(?m)^(\S.*): (\d+) agent runs, (\d+) to (\d+) different passages, median ([\d.]+)\n.*first ten +(\d+) of (\d+)\n.*agent +(\d+) of \d+\n.*as many as each +(\d+) of \d+$"
     )
     ranked = once(r"ranked passages per question: \[(\d+)\]", told)[0]
+    wholes, seen = [], []
     number = lambda s: float(s) if "." in s else int(s)
     for part, (_, when, curve, whole, one, two) in zip(re.split(r"(?m)^(?=2\d December 2026$)", told)[1:], m.P):
         e.same("day", when, part.split("\n")[0])
@@ -678,13 +803,24 @@ def equal(m):
         name = "agent with " + ("Claude" if first[0].startswith("Claude") else first[0])
         body = [f"simple search {curve[0]} with ten passages", f"{first[8]} with as many as the agent"]
         e.label(when, f"{curve[0]} of {of}", f"{first[8]} of {of}", f"{first[7]} of {of}", f"agent, {first[0]}")
-        e.follows("simple search, first ten passages", f"{curve[0]} of {of}")
-        e.follows("simple search, as many as the agent", f"{first[8]} of {of}")
-        e.follows(f"agent, {first[0]}", f"{first[7]} of {of}")
+        named = [f"Agent, {who}" + ", local" * (not who.startswith("Claude")) for who in (first[0], second[0])]
+        e.follows(  # the whole panel, from its date to its last row
+            *(when, "50 %", "75 %", "100 %", "10", "15", "20", "24", f"passages read, of {ranked}"),
+            *(named[0], "simple search", named[1]),
+            *("simple search, first ten passages", f"{curve[0]} of {of}"),
+            *("simple search, as many as the agent", f"{first[8]} of {of}"),
+            *(f"agent, {first[0]}", f"{first[7]} of {of}"),
+        )
+        line = [(float(a), float(b)) for a, b in amounts.items()]
+        ends = [(float(first[2]), float(first[7])), (float(first[3]), float(first[7]))]
+        agents = {name: (float(a[4]), float(a[7])) for name, a in zip(named, (first, second))}
+        wholes.append(of)
+        seen.append(dict(line=line, dots=line, range=ends) | agents)
         e.says(f"{short}, of {of}: {body[0]}, {body[1]}", f"{name} {first[7]}", first[0], second[0])
         e.claim(f"{when}: with more passages the simple search finds more than with ten", int(first[8]) > curve[0])
         e.claim(f"{when}: at equal count the simple search beats Qwen3-4B", int(second[8]) > int(second[7]))
         e.sentences.append(f"{second[8]} to {second[7]}")
+    e.marks("the points of the plots", lambda svg: readback.plots(svg, wholes), seen)
     e.label("50 %", "75 %", "100 %", "10", "15", "20", "24", f"passages read, of {ranked}")
     e.says("Six development questions, three runs each", "the agent's 18 runs", "first ten passages")
     return e
