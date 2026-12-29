@@ -355,6 +355,54 @@ def statements(  # noqa: PLR0913 - the questions, the answers of both kinds and 
     return rows, listed, dropped
 
 
+def counts(run: Path) -> dict:
+    """How the product's answers were written and checked: calls, failures, seconds, tokens and cost.
+    What the checks decided is not among it: that belongs to the other check."""
+
+    out = {}
+    for route in (zm.CLAUDE, zm.LOCAL):
+        made = [json.loads(f.read_text(encoding="utf-8")) for f in sorted((run / "product").glob("p*.try?.json"))]
+        made = [m for m in made if m["route"] == route and not m["id"].startswith("probe")]
+        records = [m["record"] for m in made if m["record"]]
+        calls = [c for r in records for c in r.get("calls") or []]
+        seconds = sorted(m["seconds"] for m in made)
+        out[route] = {
+            "selections": len({m["id"] for m in made}), "tries": len(made),
+            "technical_failures": dict(sorted(Counter(t for m in made if (t := technical(m))).items())),
+            "outcomes": dict(sorted(Counter(r["outcome"] for r in records).items())),
+            "statements": sum(len((r.get("answer") or {}).get("claims") or []) for r in records),
+            "models": sorted({r["provider"]["model"] for r in records}),
+            "model_calls": len(calls),
+            "input_tokens": sum((c.get("usage") or {}).get("input_tokens") or 0 for c in calls),
+            "output_tokens": sum((c.get("usage") or {}).get("output_tokens") or 0 for c in calls),
+            "seconds": {"median": seconds[len(seconds) // 2], "max": seconds[-1], "sum": round(sum(seconds))}
+            if seconds else None,
+            "cost_usd": round(sum(r.get("cost_usd") or 0 for r in records), 6),
+            "checks_cost_usd": round(sum(cost(r) for r in records if r.get("answer")), 6),
+        }  # fmt: skip
+    path = run / "main-checks.jsonl"
+    rows = zm.rj.zp.read_jsonl(path) if path.exists() else []
+    out["checks of the main answers"] = {
+        "answers": len(rows), "statements": sum(len(r["readings"]) for r in rows),
+        "answers_checked_twice": sum(len(r["protocols"]) > 1 for r in rows),
+        "without_a_usable_reply": dict(sorted(Counter(
+            r["no_reply"] for row in rows for r in row["readings"] if r["no_reply"]).items())),
+        "cost_usd": round(sum(cost(p) for r in rows for p in r["protocols"]), 6),
+    }  # fmt: skip
+    return out
+
+
+def spent(run: Path) -> float:
+    """What the product's answers, the probes among them, and the checks cost."""
+
+    found = counts(run)
+    probes = [json.loads(f.read_text(encoding="utf-8"))["record"] for f in (run / "product").glob("probe-*.json")]
+    return round(
+        sum(found[r]["cost_usd"] + found[r]["checks_cost_usd"] for r in (zm.CLAUDE, zm.LOCAL))
+        + found["checks of the main answers"]["cost_usd"]
+        + sum((r.get("cost_usd") or 0) + (cost(r) if r.get("answer") else 0) for r in probes if r), 6)  # fmt: skip
+
+
 def _numbers(args: argparse.Namespace) -> None:
     held, kept = zm.cases(), zm.ranking()
     chosen = selections(zm.CLAUDE) + selections(zm.LOCAL)

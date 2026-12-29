@@ -195,3 +195,20 @@ def test_the_real_gate_takes_an_answer_without_a_brief() -> None:
     protocol = zp.through_gate(answer, one, kept, [], second_check.BASELINE)
     read = zp.readings(protocol)
     assert [r["shown_today"] for r in read] == [False, False] and not any(r["code_confirmed"] for r in read)
+
+
+def test_the_counts_hold_calls_failures_and_cost_and_nothing_of_what_the_checks_decided(tmp_path: Path) -> None:
+    run = tmp_path / "run"
+    record = {**_protocol({}, {"released": False}), "provider": {"model": "m"}, "cost_usd": 0.5,
+              "calls": [{"usage": {"input_tokens": 7, "output_tokens": 3}}]}  # fmt: skip
+    script = {"p01": [_run(None, 503), _run(record)], "p02": [_run(record)], "p03": [_run(record)]}
+    zp.ask(SELECTIONS, lambda s: script[s["id"]].pop(0) | {"id": s["id"]}, run / "product", say=lambda *a, **k: None)
+    ledger = zm.Ledger("main-checks.jsonl", run=run, copy=tmp_path / "copy")
+    ledger.keep({"answer": "main-a", "readings": zp.readings(record), "protocols": [record]})
+    found = zp.counts(run)
+    assert found["local"]["selections"] == 3 and found["local"]["tries"] == 4
+    assert found["local"]["technical_failures"] == {"HTTP 503": 1} and found["local"]["statements"] == 6
+    assert found["local"]["input_tokens"] == 21 and found["claude"]["tries"] == 0
+    assert found["checks of the main answers"]["statements"] == 2
+    assert zp.spent(run) == pytest.approx(3 * 0.53 + 0.03)
+    assert "shown" not in json.dumps(found) and "withheld" not in json.dumps(found)

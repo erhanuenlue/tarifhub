@@ -1109,6 +1109,14 @@ def packet(rows: Sequence[Rated], held_sha256: str, created_at: str) -> dict:
     return made
 
 
+def _kept_as(value):
+    """A provider's object inside a reply, for the file: its fields, or its text where it has none."""
+    try:
+        return rj.zt._plain(value)
+    except TypeError:
+        return str(value)
+
+
 class TypedWire:
     """``litellm.decisions`` and ``litellm.systemone`` with the reply kept at once, as ``z5_rejudge``
     keeps that of a reasoning judge."""
@@ -1151,7 +1159,7 @@ class TypedWire:
             else [rj.zt._plain(v) for v in said],
             "usage": rj.zt._plain(usage) if usage is not None else None,
             "_hidden_params": {"response_cost": hidden.get("response_cost")},
-        }, ensure_ascii=False, default=lambda value: rj.zt._plain(value)))  # fmt: skip
+        }, ensure_ascii=False, default=_kept_as))  # fmt: skip
         self._keep("reply", self.reply)
         return response
 
@@ -1298,10 +1306,13 @@ class Bench:
 
 
 def spent() -> Decimal:
-    """What all books of this measurement hold."""
+    """What all books of this measurement hold, with the product's own answers and checks."""
+
+    import z5_more_product  # noqa: PLC0415 - it imports this module
 
     found = [*RUN.glob("**/z4-ledger.jsonl"), *RUN.glob("**/z5-judge-ledger-*.jsonl")]
-    return sum((rj.zb.usd(rj.zb._committed(rj.zb.read(p))) for p in found), Decimal(0))
+    books = sum((rj.zb.usd(rj.zb._committed(rj.zb.read(p))) for p in found), Decimal(0))
+    return books + Decimal(str(z5_more_product.spent(RUN)))
 
 
 def _found(name: str) -> Path:
@@ -1734,6 +1745,8 @@ def _count(args: argparse.Namespace) -> None:
     rows, one, two = material(rule_path.parent)
     held, answers, key = (json.loads(_found(n).read_text(encoding="utf-8"))
                           for n in ("cases.json", "answers.json", "bogen.key.json"))  # fmt: skip
+    import z5_more_product  # noqa: PLC0415 - it imports this module
+
     judged, calls = judged_passes(rows, RUN / "packet.json")
     opened, counted = finished_steps(two, one, key, held, answers)
     out = {
@@ -1745,6 +1758,7 @@ def _count(args: argparse.Namespace) -> None:
                   "struck_questions": sum(r["frage"] == STRUCK for e in (one, two or {"antworten": []})
                                           for r in e["antworten"])},
         "written": written_counts(held),
+        "product": z5_more_product.counts(RUN),
         **results(rows, judged),
         "calls": calls,
     }  # fmt: skip
