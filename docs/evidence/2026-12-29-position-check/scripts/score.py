@@ -8,8 +8,9 @@ The verdicts are a JSON list (or an object with the list under «verdicts») of 
 
 Without --open-results no result of the check is read. With too few cases on a route it stops there; when the reserve
 selections are judged too and it is still too few, --reserve-judged opens the results and that route is «not decidable».
-The results need all three passes, complete and over the cases the first one was begun with (and the reserve, once), and a
-verdict on every statement that counts. If the author was not given the statements the product withholds today,
+The cases have to be those the first pass was begun with, also for the first count. The reserve counts once, and only on a
+route that had too few without it. The results need all three passes, complete, and a verdict on every statement that
+counts. If the author was not given the statements the product withholds today,
 --withheld-not-judged opens the results without them: they decide nothing, and the results say so. The results are printed
 and written beside the answers.
 
@@ -24,7 +25,7 @@ import json
 import random
 import sys
 from collections import Counter
-from collections.abc import Callable, Iterable, Mapping, Sequence
+from collections.abc import Callable, Collection, Iterable, Mapping, Sequence
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -75,6 +76,14 @@ def case_counts(rows: Sequence[Mapping], known: Mapping[str, str]) -> dict:
     c = Counter(known.get(r["id"], "without_a_verdict") for r in rows if measure.is_control(r))
     out["controls"] = {k: c[k] for k in (*CLASSES, "without_a_verdict")}
     return out
+
+
+def reserve_allowed(every: Sequence[Mapping], known: Mapping[str, str], first: Collection[str]) -> None:
+    """Refuse a reserve on a route that had enough cases without it: the rule runs it only where they were too few."""
+    before = case_counts(measure.sorted_out([r for r in every if r["id"] in first])[0], known)["routes"]
+    for route in measure.ROUTES:
+        if before[route]["enough"] and any(r["id"] not in first and _of(route)(r) for r in every):
+            raise SystemExit(f"refused: the route {route} had enough cases, its reserve does not count")
 
 
 def _of(route: str) -> Callable[[Mapping], bool]:
@@ -233,7 +242,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     records = runner.commentary()
     every = measure.statements(args.answers, records)
     known = verdicts(args.verdicts, every)
-    rows, out = measure.sorted_out(every)
+    first = measure.same_cases(args.answers, every, reserve=args.reserve_judged)
+    reserve_allowed(every, known, first)
+    rows, out = measure.sorted_out(every, first)
     counts = case_counts(rows, known) | {"left_out": dict(sorted(Counter(out.values()).items()))}
     print(json.dumps({"the_authors_answers": counts}, ensure_ascii=False, indent=1))
     enough = {route: c["enough"] for route, c in counts["routes"].items()}
@@ -243,14 +254,13 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 2
     if not args.open_results:
         return 0
-    reserve = measure.same_cases(args.answers, every, reserve=args.reserve_judged)
     unjudged = [r["id"] for r in rows if r["id"] not in known]
     needed = [r["id"] for r in rows if r["id"] in unjudged and (r["shown_today"] or measure.is_control(r) or not args.withheld_not_judged)]
     if needed:
         raise SystemExit(f"refused: {len(needed)} statements without a verdict, the first is {needed[0]}")
     passes = [one_pass(rows, known, outcomes(args.answers, n, rows, records)) for n in measure.PASSES]
     text = json.dumps(
-        {"the_authors_answers": counts, "reserve_judged": args.reserve_judged, "statements_of_the_reserve": reserve,
+        {"the_authors_answers": counts, "reserve_judged": args.reserve_judged, "statements_of_the_reserve": len(every) - len(first),
          "withheld_today_and_not_judged": len(unjudged), "passes": dict(zip(("1", "2", "3"), passes, strict=True)),
          "decision": decide(passes, enough), "beside_it": beside()},
         ensure_ascii=False, indent=1,

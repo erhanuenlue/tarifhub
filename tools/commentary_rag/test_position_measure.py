@@ -315,6 +315,53 @@ def test_the_reserve_comes_once_and_by_its_name(tmp_path, capsys):
         ran_with_reserve(answers, 1)
 
 
+def test_which_of_two_equal_statements_counts_does_not_hang_on_the_order_of_the_file(tmp_path, capsys):
+    """The recheck of bdb7e3f3: with the two in the other order the other one was asked, and a booked failure was gone."""
+    answers, verdicts = files(tmp_path, [*CLAUDE, *FAILS, *CONTROLS])
+    changed(answers, lambda rows: [*rows, row("twin", "", text=rows[0]["text"])])
+    ran(answers, 1)
+    asked = len(measure.ledger(answers, 1).every)
+    changed(answers, lambda rows: rows[::-1])
+    with pytest.raises(SystemExit, match="complete"):
+        ran(answers, 1)
+    assert len(measure.ledger(answers, 1).every) == asked
+    one, other = row("a", "", text="Satz."), row("b", "", text="Satz.")
+    for rows in ([one, other], [other, one]):
+        assert [r["id"] for r in measure.sorted_out(rows)[0]] == ["a"]
+        assert [r["id"] for r in measure.sorted_out(rows, {"b"})[0]] == ["b"]  # the first start's before the reserve's
+
+
+def test_a_route_with_enough_cases_gets_no_reserve_and_the_controls_never_grow(tmp_path, capsys):
+    """The recheck of bdb7e3f3: two more statements could turn a failed point into a passed one."""
+    spec = [*CLAUDE, *FAILS, *CONTROLS]  # local fails point 1 with 7 of 12
+    answers, verdicts = files(tmp_path, spec)
+    for n in (1, 2, 3):
+        ran(answers, n)
+    files(tmp_path, [*spec, ("res", 3, "NEIN", NOT, LOCAL)])
+    assert [ran_with_reserve(answers, n) for n in (1, 2, 3)] == [0, 0, 0]
+    capsys.readouterr()
+    for flags in ([], ["--open-results"]):
+        with pytest.raises(SystemExit, match="the route local had enough cases"):
+            scored(answers, verdicts, "--reserve-judged", *flags)
+        assert capsys.readouterr().out == ""
+    other, _ = files(tmp_path, spec, "andere.json")
+    ran(other, 1)
+    files(tmp_path, [*spec, ("kx", 1, "NEIN", NOT, CONTROL)], "andere.json")
+    with pytest.raises(SystemExit, match="never controls"):
+        ran_with_reserve(other, 1)
+
+
+def test_the_first_count_reads_the_same_cases_too(tmp_path, capsys):
+    answers, verdicts = files(tmp_path, [*CLAUDE, *FAILS, *CONTROLS])
+    ran(answers, 1)
+    changed(answers, lambda rows: [r for r in rows if r["id"] != "cn0"])
+    verdicts.write_text(json.dumps([v for v in json.loads(verdicts.read_text(encoding="utf-8")) if v["id"] != "cn0"]), encoding="utf-8")
+    capsys.readouterr()
+    with pytest.raises(SystemExit, match="cn0 is gone or changed"):
+        scored(answers, verdicts)
+    assert capsys.readouterr().out == ""
+
+
 def ran_with_reserve(answers, number):
     return measure.main(["--answers", str(answers), "--pass", str(number), "--reserve"],
                         client=httpx.Client(transport=httpx.MockTransport(answered)), sleep=lambda s: None)  # fmt: skip

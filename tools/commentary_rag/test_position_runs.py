@@ -169,6 +169,29 @@ def test_a_call_interrupted_between_two_requests_has_only_the_rest_of_its_reques
     assert [r["number"] for r in ledger.replies["s00"]] == [1, 2, 3]
 
 
+@pytest.mark.parametrize("used", [0, 1])
+def test_a_call_that_waits_when_the_pass_stops_is_not_sent_and_keeps_the_rest_of_its_requests(tmp_path, used):
+    """The recheck of bdb7e3f3. Four errors stand in the ledger; while the first call waits, a fifth one comes in."""
+    path, prepared = tmp_path / "p.jsonl", statements(6)
+    ledger = runner.Ledger(path, ABOUT)
+    for p in prepared[1:5]:
+        ledger.add(failed(p.case.id) | {"request_sha256": p.sha256})
+    if used:
+        ledger.add(failed("s00", "busy", 503) | {"request_sha256": prepared[0].sha256})
+    provider = Provider(otherwise=lambda: refusal(503))
+
+    def meanwhile(seconds):
+        ledger.add(failed("s05") | {"request_sha256": prepared[5].sha256})
+
+    found = runner.run(prepared, K1, ledger, "sk-x", provider.client(), sleep=meanwhile)
+    assert (found.stopped, provider.sent) == (True, ["Aussage 0."] * (1 - used))
+    assert "s00" not in ledger.stops[0]["not_booked"]
+    up = Provider()
+    found, ledger = run(path, up, prepared)
+    assert found.complete
+    assert [r["number"] for r in ledger.replies["s00"]] == [1, 2]
+
+
 def test_a_pass_that_ended_before_it_could_say_it_stopped_says_so_at_the_next_start(tmp_path):
     path, prepared = tmp_path / "p.jsonl", statements(7)
     ledger = runner.Ledger(path, ABOUT)
@@ -236,6 +259,24 @@ def test_a_pass_that_is_not_complete_gives_no_figures(tmp_path):
     made = develop.one_pass("k1-v1", "pass1", tmp_path / "part.jsonl")
     assert (made["complete"], made["good_enough"]) == (False, False)
     assert not {"caught", "lost", "outcomes"} & made.keys()
+    assert made["with_a_reply"] == len(lines) - 2  # replies alone, not what code withheld without a call
+
+
+def test_the_tables_can_be_made_with_a_discarded_pass_that_was_never_completed(tmp_path, monkeypatch, capsys):
+    import develop  # noqa: PLC0415
+
+    whole_pass = (develop.RUNS / "k1-v1-pass1.jsonl").read_text(encoding="utf-8")
+    (tmp_path / "runs/discarded").mkdir(parents=True)
+    (tmp_path / "runs/k1-v1-pass1.jsonl").write_text(whole_pass, encoding="utf-8")
+    (tmp_path / "runs/discarded/k1-v1-pass2.jsonl").write_text(
+        "".join(whole_pass.replace('"pass": "pass1"', '"pass": "pass2"').splitlines(keepends=True)[:5]), encoding="utf-8")  # fmt: skip
+    (tmp_path / "runs/discarded/k1-v1-pass2.txt").write_text("stopped by hand", encoding="utf-8")
+    monkeypatch.setattr(develop, "RUNS", tmp_path / "runs")
+    monkeypatch.setattr(develop, "FOLDER", tmp_path)
+    monkeypatch.setattr(sys, "argv", ["develop.py", "tables"])
+    assert develop.main() == 0
+    made = json.loads((tmp_path / "results.json").read_text(encoding="utf-8"))
+    assert (made["discarded"][0]["complete"], made["discarded"][0]["why"], len(made["passes"])) == (False, "stopped by hand", 1)
 
 
 def test_the_class_and_the_request_of_every_known_statement_are_the_recorded_ones():

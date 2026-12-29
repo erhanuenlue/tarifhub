@@ -7,9 +7,9 @@
   "tools/commentary_rag/position_check.json": "840662990eac1593a2b2b3b01b924b2fae223ee2a2f27d2f83d0384b48c11d5b",
   "docs/evidence/2026-12-29-position-check/wording/k1-v1.system.txt": "33e209324a39af4300fa1e46c327a0f8c7d7aca01f65a003c78d97ba7bb703ec",
   "docs/evidence/2026-12-29-position-check/wording/k1.schema.json": "f69298a7c82dcd3af1f5041adad7cc3f69be9a42e203f68d0ed980b1031a4fa2",
-  "docs/evidence/2026-12-29-position-check/scripts/measure.py": "77ba62611f87400a329d66705ef3188b3a271a39766e055535cf82cd6a96d1f3",
-  "docs/evidence/2026-12-29-position-check/scripts/score.py": "cf9166f11b9186ce3ea7741fb6e7686cc4e43454f92f4aa6cfdf9023a1d4cc38",
-  "docs/evidence/2026-12-29-position-check/scripts/runner.py": "06cde7ec4dc1da3b52cf2cd153035398da9436df217fe858b5639d90b296c6be",
+  "docs/evidence/2026-12-29-position-check/scripts/measure.py": "45a93a06a48506a4f025621d0663fd9701e39122f213704157ec043f779e0082",
+  "docs/evidence/2026-12-29-position-check/scripts/score.py": "46869cb833ad7403dc4a9dbdb25d41857c80fa3c21f68aaf484c7a9d81ecd4eb",
+  "docs/evidence/2026-12-29-position-check/scripts/runner.py": "df07d7d3ae8db44be283df39fa00c4192a226ebe1913af56b0a8696465f4895c",
   "docs/evidence/2026-12-29-position-check/rule.md": "543c9e6ebfc60661828eb513c0142d9f39676f36bf864e7da902b63f049efa12",
   "docs/evidence/2026-12-29-position-check/dev-cases.json": "d5a44c77593f374f5473ca35a11e9708b65dbfcf67383c3d6593e63154170d04",
   "docs/evidence/2026-12-29-position-check/requests.json": "bdc07b1def7c184ef97df41b22f6b8f9cfe62e703bf1265bb5452e1e73ca0552"

@@ -115,7 +115,7 @@ def one_pass(name: str, kind: str, path: Path | None = None) -> dict:
     ledger = runner.Ledger(path or RUNS / f"{name}-{kind}.jsonl", _about(name, kind))
     found = runner.result(chosen, asked, ledger)
     if not found.complete:  # figures of a part would read as figures of the whole
-        return {"question": name, "pass": kind, "complete": False, "good_enough": False, "with_a_reply": len(found.readings)}
+        return {"question": name, "pass": kind, "complete": False, "good_enough": False, "with_a_reply": len(ledger.settled)}
     by_label: dict[str, Counter] = {}
     for name_, reading in found.readings.items():
         by_label.setdefault(rows[name_]["label"], Counter())[reading.outcome] += 1
@@ -331,7 +331,8 @@ def main() -> int:
         return int(text != target.read_text(encoding="utf-8"))
     target.write_text(text, encoding="utf-8")
     for p in made.get("passes", []) + made.get("discarded", []) if args.command == "tables" else ():
-        print({k: p[k] for k in ("question", "pass", "complete", "caught", "not_tied", "lost", "right", "good_enough", "technical", "cost_usd", "slowest_s")})
+        shown = ("question", "pass", "complete", "caught", "not_tied", "lost", "right", "good_enough", "technical", "cost_usd", "slowest_s")
+        print({k: p[k] for k in shown if k in p})
     return 0
 
 

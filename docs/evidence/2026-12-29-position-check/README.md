@@ -3,7 +3,7 @@
 **The third check asks whether a shown statement applies to the position the user asked about. It is switched off on both routes: no user sees a difference.** It is frozen together with its [rule](rule.md), and only a
 measurement on new statements, judged blind by the author, can switch it on. Every figure on this page is a development figure on known cases. None of them measures how good the check is.
 
-**State:** frozen on 29 December 2026 ([rule](rule.md), `freeze.json`; made anew the same day after the [review](#the-review)), in the product with the mode `baseline` on both routes, not measured, not in use.
+**State:** frozen on 29 December 2026 ([rule](rule.md), `freeze.json`; made anew twice the same day after the [review](#the-review) and its recheck), in the product with the mode `baseline` on both routes, not measured, not in use.
 
 ## The fault
 
@@ -176,7 +176,7 @@ It has not run. `measure.py` asks the frozen check about a file of new statement
 
 - Before a call, both compare every frozen file with `freeze.json` and build the requests of the 103 known statements anew. Whatever changed, also in a module no list names, stops them.
 - Each raw reply is written before anything reads it. What is booked follows from the order of the lines alone. A complete pass is refused, an interrupted one goes on and asks nothing twice that has a reply.
-- The first start fixes the cases by their SHA-256. No statement may change or go afterwards. The reserve of the rule may come once, under its name.
+- The first start fixes the cases by their SHA-256. No statement may change or go afterwards. The reserve of the rule may come once, under its name, and counts only on a route that had too few cases.
 - `measure.py` shows statements asked, calls, technical failures, seconds and cost, nothing else. `score.py` first shows the counts of the author's answers alone.
 - The rule's fourth point counts every call a route's decision rests on: its own and those of the controls.
 - The measurement counts each statement alone. In the product a statement can also go because it leans on one that was withheld («Die Begründung dafür ...»). That happens today as well.
@@ -199,7 +199,21 @@ that this page leaves out. It reported three points of the highest class and sev
 | The results could be opened while statements withheld today were not judged yet. | Every statement needs a verdict. If the author was not given the withheld ones, a flag says so and the results repeat it. |
 
 The tenth point stays as it is: the input file and the program's own files beside it do not count as changes in the repository. The task asks for that, because pass 2 has to run after pass 1; the brief of the review had left the half-sentence out. A changed input
-is refused by the new rule on the cases. The corrections touch neither the question nor the evidence nor how a reply is read, so no development pass was run again. The freeze was made anew.
+is refused by the new rule on the cases.
+
+The one recheck read the correction alone, `bdb7e3f3`, and reported six points, all in the scripts of the measurement and of the development:
+
+| Found | Now |
+|---|---|
+| Highest class: which of two equal statements counts hung on the order of the file, so a booked failure could be exchanged. | It hangs on what is shown, on the first start and on the id. |
+| Highest class: a reserve was counted on a route that had enough cases without it. | The count refuses it, and controls can never be added. |
+| The first count did not compare the cases with those the pass was begun with. | It does, before it prints anything. |
+| A call that waited to be sent again was still sent after the pass had stopped. | It is not sent, and the next start sends the rest of its requests. |
+| The tables failed on a discarded pass that was never completed. | Such a pass is listed without figures. |
+| The number of replies of an incomplete pass counted what code decided without a call. | It counts replies. |
+
+All six are corrected, each with a test that failed before. **No reviewer has read these last corrections:** one recheck is all the review contract allows. None of the corrections touches the question, the evidence or how a reply is read, so no
+development pass was run again. The freeze was made anew after each round, before any statement of the measurement was given to the check.
 
 ## What the page does not show
 

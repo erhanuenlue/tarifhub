@@ -11,8 +11,9 @@ answer it stands in.
 
 Asked is what the product shows today on the judges' word, and every control. What code confirmed needs no question, and
 what is withheld today stays withheld. A statement that equals a development case is left out, and the same text with the
-same citations and positions counts once per route: the first one shown today, else the first one. The model never learns
-the group, the route or another check's verdict.
+same citations and positions counts once per route: one shown today before one that is not, then one of the first start
+before one of the reserve, then by id, never by the order of the file. The model never learns the group, the route or
+another check's verdict.
 
 On screen stand only the statements put to the model, the calls, the technical failures, the seconds and the cost: the
 author may still be judging. What the check would show or withhold says ``score.py``.
@@ -33,7 +34,7 @@ import os
 import subprocess
 import sys
 import time
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from pathlib import Path
 
 import httpx
@@ -118,12 +119,14 @@ def statements(path: Path, records: Mapping[str, Mapping]) -> list[dict]:
     return rows
 
 
-def sorted_out(rows: Sequence[Mapping]) -> tuple[list[dict], dict[str, str]]:
+def sorted_out(rows: Sequence[Mapping], begun_with: Collection[str] = ()) -> tuple[list[dict], dict[str, str]]:
     """The statements that count, and why each other one does not: it equals a development case, or another statement of
-    the same route (controls among themselves). Of equal ones the first that is shown today counts, else the first."""
+    the same route (controls among themselves). Which of equal ones counts does not hang on the file's order: one the check
+    is asked about, then one the first pass was begun with, then the smallest id. So a statement that was asked about
+    once keeps its place, with whatever came of it."""
     known = {identity(c) for c in json.loads(CASES.read_text(encoding="utf-8"))["cases"]}
     first: dict[tuple, str] = {}
-    for row in sorted(rows, key=lambda r: not r["shown_today"]):  # stable: the file's order stays among equals
+    for row in sorted(rows, key=lambda r: (not (r["shown_today"] or is_control(r)), r["id"] not in begun_with, r["id"])):
         first.setdefault((is_control(row) or row["route"], identity(row)), row["id"])
     counted, out = [], {}
     for row in rows:
@@ -182,19 +185,21 @@ def recorded_cases(answers: Path) -> list[dict[str, str]]:
     return sets
 
 
-def same_cases(answers: Path, rows: Sequence[Mapping], *, reserve: bool) -> int:
-    """How many statements came with the reserve. Refused when a statement of any start is gone or changed, when others
-    came without the reserve being named, and when others came a second time."""
+def same_cases(answers: Path, rows: Sequence[Mapping], *, reserve: bool) -> frozenset[str]:
+    """The statements the first pass was begun with, by id (all of them before that). Refused when a statement of any
+    start is gone or changed, when others came without the reserve being named, and when others came a second time."""
     now, sets = as_cases(rows), recorded_cases(answers)
     for known in sets:
         if lost := [i for i, digest in known.items() if now.get(i) != digest]:
             raise SystemExit(f"refused: {lost[0]} is gone or changed since a pass was begun")
     if len(sets) + (bool(sets) and now not in sets) > 2:
         raise SystemExit("refused: the reserve came already, once is all the rule allows")
-    more = len(now) - len(sets[0]) if sets else 0
-    if more and not reserve:
+    first = frozenset(sets[0] if sets else now)
+    if now.keys() - first and not reserve:
         raise SystemExit("refused: there are more statements than when the first pass was begun; name the reserve with --reserve")
-    return more
+    if any(r["id"] not in first and is_control(r) for r in rows):
+        raise SystemExit("refused: the reserve is selections of a route, never controls")
+    return first
 
 
 # --- the state of the repository --------------------------------------------------------------------
@@ -235,8 +240,7 @@ def main(argv: Sequence[str] | None = None, *, client: httpx.Client | None = Non
     head = clean(args.answers)
     records = runner.commentary()
     every = statements(args.answers, records)
-    same_cases(args.answers, every, reserve=args.reserve)
-    counted, _ = sorted_out(every)
+    counted, _ = sorted_out(every, same_cases(args.answers, every, reserve=args.reserve))
     chosen = prepared(counted, records)
     book = ledger(args.answers, args.number)
     if runner.result(chosen, pc.question(), book).complete and book.starts and book.starts[-1]["cases"] == as_cases(every):

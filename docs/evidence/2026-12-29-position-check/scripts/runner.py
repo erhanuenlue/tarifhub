@@ -7,11 +7,13 @@ again, so a pass that stopped goes on where it was.
 What is booked follows from the lines in their order, the order the calls ended in. A whole reply is booked at once,
 whatever it says, and so is a time-out. A call that ends in an HTTP or connection error after the retry rule waits: the
 next reply or time-out of another call books it, and so does the end of the pass. Five of them in a row stop the pass; none
-of the five is booked, nor what fails behind them on its way, and the next start asks them anew.
+of the five is booked, nor what fails behind them on its way, and the next start asks them anew. A call that waits to be
+sent once more when the pass stops is not sent; the next start sends the rest of its requests.
 """
 
 from __future__ import annotations
 
+import contextlib
 import json
 import os
 import re
@@ -171,6 +173,10 @@ class Ledger:
         return _reply(self.settled[name]) if name in self.settled else None
 
 
+class _Stopped(Exception):
+    """The pass stopped while a call waited to be sent once more: what is left of it is for the next start."""
+
+
 def again(row: Mapping) -> bool:
     """Whether the retry rule sends the request of this line once more."""
     return row["error"] in ("rate_limited", "busy", "connection") and row["number"] <= pc.load()["retry"]["at_most"]
@@ -216,10 +222,16 @@ def run(  # noqa: PLR0913 - a list, a wording, a ledger and who is asked
         def keep(reply: pc.Reply) -> None:
             ledger.add({**about, **asdict(reply)})
 
-        if earlier := ledger.replies.get(p.case.id):  # its process ended between two requests of one call
-            _go_on(p, earlier[-1]["number"], key, client, keep, sleep)
-        else:
-            pc.ask(p, key, client, keep=keep, sleep=sleep)
+        def pause(seconds: float) -> None:
+            sleep(seconds)
+            if ledger.reached:
+                raise _Stopped
+
+        with contextlib.suppress(_Stopped):
+            if earlier := ledger.replies.get(p.case.id):  # the pass ended between two requests of one call
+                _go_on(p, earlier[-1]["number"], key, client, keep, pause)
+            else:
+                pc.ask(p, key, client, keep=keep, sleep=pause)
 
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
         list(pool.map(one, todo))
