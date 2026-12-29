@@ -35,7 +35,18 @@ The API, the console and the local model run as native processes.
 
 ### Before you start
 
-- poppler: tested is 26.02.0, and the [README](../../README.md#before-a-real-start) says how to get it and what a newer one from `brew install poppler` changes. The API calls `pdfinfo`, `pdftotext -bbox` and `pdftoppm` and does not check for
+- poppler: tested is 26.02.0. `brew install poppler` installs a newer one (26.12.0 on 27 December 2026). Answers are the same with it, but the stored search data belong to 26.02.0, so the page reports the result of the simple search as «nicht ermittelt». The tested version comes from conda-forge; these lines were tried on a Mac with Apple silicon and put it into a folder of its own:
+
+  ```bash
+  mkdir -p ~/.local/share/tarifhub/poppler
+  curl -fsSL https://micro.mamba.pm/api/micromamba/osx-arm64/latest | tar -xj -C ~/.local/share/tarifhub/poppler bin/micromamba
+  ~/.local/share/tarifhub/poppler/bin/micromamba create -y -r ~/.local/share/tarifhub/poppler/root -p ~/.local/share/tarifhub/poppler/env -c conda-forge poppler=26.02.0
+  export PATH="$HOME/.local/share/tarifhub/poppler/env/bin:$PATH"
+  pdftotext -v
+  ```
+
+  The last line has to print `pdftotext version 26.02.0`. The `export` holds for one terminal: use that one for the API. On Linux replace `osx-arm64` by `linux-64`.
+- The API calls `pdfinfo`, `pdftotext -bbox` and `pdftoppm` and does not check for
   them before it calls them. Without `pdftotext` a brief answers 409 "Brief verweigert" ("pdftotext not found: install
   poppler") and the test suite does not start; without `pdftoppm` a page image answers 503 "Darstellung nicht
   verfügbar"; without `pdfinfo` a page request fails with a server error.
@@ -48,6 +59,16 @@ The API, the console and the local model run as native processes.
   `shasum -a 256 ~/.ollama/models/blobs/sha256-85e4a5b7b8ef0e48af0e8658f5aaab9c2324c76c1641493f4d1e25fce54b18b9`
   prints the digest the file name carries. ADR-033 pins it as `85e4a5b7…8b9`: compare the first eight and the last
   three characters.
+- Memory and download, measured on a MacBook Pro with M1 Pro and 32 GB; a smaller machine was not tested. The API holds
+  about 3.8 GB for its search model, and the local language model needs its own memory beside it. To download are 2.5 GB
+  and 6.6 GB for the two Ollama models, 2.1 GB for the search model (multilingual-e5-large), and the packages of Python and
+  Node.js (about 0.8 GB and 0.5 GB on the disk). The BAG originals are 24 MB. The folder handed in already holds the seven
+  files the product reads, so only a handbook of 0.5 MB is fetched; a clone from GitHub fetches all eight.
+- Other systems: on Ubuntu 24.04 (x86_64) these parts ran: mock mode, the download, the import of January, the API with
+  the stored runs, and the notebook in `notebooks/z6-change-analyst/`. The search model, the import of July and the answers
+  of a model were not tried there. On Windows the API and the console were not tried: mock mode needs only Node.js (in
+  PowerShell change into `apps/tarifguard` first), and the API needs WSL 2 with this folder inside its Linux file system.
+  The LoRA experiment needs a Mac with Apple silicon.
 
 ### Steps
 
@@ -55,7 +76,7 @@ From a fresh clone: run the steps in this order, the first three in one terminal
 were measured on two fresh clones on 2026-12-12 (macOS, Apple silicon, uv and npm caches warm, a fast connection).
 
 Step 1, both databases as SQLite files: the tariff records and the store (comparisons, briefs, import jobs, passage index).
-Without these lines `scripts/analyst` takes the same two files.
+Without these lines `scripts/analyst` takes the same two files; a value already set in your terminal is used.
 
 ```bash
 export TARIFHUB_DB_URL="${TARIFHUB_DB_URL-sqlite:///$HOME/.local/share/tarifhub/tarifhub-al.db}"
@@ -102,9 +123,12 @@ Step 4, in a second terminal from the repository root, the console on loopback. 
 - Step 4: `next dev` listens on every interface unless `-H 127.0.0.1` keeps it on loopback. `npm ci` took 31 to 72 s
   (506 packages, 511 MB), the console then answered in 3 to 8 s. The page
   `/change-analyst/vergleichsarm` lists both editions and offers "Fassung 1. Juli 2026 importieren"; the page `/change-analyst` has no
-  such button and says «Noch kein vorbereiteter Vergleich gespeichert.» with a link to it until the import is done. The import job reads the originals of step 2 and downloads nothing. Its section
+  such button and says «Noch kein vorbereiteter Vergleich gespeichert.» with a link to it until the import is done. On the Mac named above the import of July took one and a half to two minutes. The import job reads the originals of step 2 and downloads nothing. Its section
   reading needs the local Ollama of route A, whichever route the agent uses. The steps before it (records, comparison,
   index, briefs) took 35 s; an import that begins while the API still loads e5 waits for it.
+- `/search`, `/explain` and `/coding-check` of the console need the data service of the inherited base on port 8000,
+  which this start does not run: `/search` then says «Die Tarifdaten sind nicht erreichbar». The Change Analyst does not
+  use it.
 
 ### After an update from before 24 December 2026
 
