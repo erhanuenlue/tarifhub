@@ -33,7 +33,7 @@ Each pass had 24 January and 25 July pairs plus 30 changes from that experiment.
 
 **Changes kept out of instruction writing (U).** Four of 30 called for silence. Across the other 26 the reviewed reader found 37, 37 and 38 of 49 reasons. It missed 12, 12 and 11. It found every reason in 14, 15 and 16 of the 26 changes. Both roles had already read most of these changes in the earlier experiment. Their earlier results helped choose this combination. Three runs show how its answers vary. They cannot undo that selection.
 
-**Known July changes (K).** Four of ten called for silence. In each pass the reader found every reason for five of the other six. It kept the same extra sentence in A05 (section 2.3, S4) each time. My interpretation is that the reader and critic took the general benefits of better genetic diagnostics as the reason for this particular edit. In A06 the reader missed S11 in every group and kept S12 in only 3, 4 and 1 of ten groups. The local reader found 3 of 10 reasons and showed 5 wrong sentences.
+**Known July changes (K).** Four of ten called for silence. Three went to the model. For the fourth (A08) the link rule found no matching section, so the code recorded `not_asked` in all three passes. It counts as error-free because the author ticked nothing. It was never an unanswered request. In each pass the reader found every reason for five of the other six. It kept the same extra sentence in A05 (section 2.3, S4) each time. My interpretation is that the reader and critic took the general benefits of better genetic diagnostics as the reason for this particular edit. In A06 the reader missed S11 in every group and kept S12 in only 3, 4 and 1 of ten groups. The local reader found 3 of 10 reasons and showed 5 wrong sentences.
 
 The 16 new changes share five sections. They give little information about rare errors. Even one wrong case in 16 would be compatible with a true rate as high as 26% under a one-sided 95% bound assuming independent cases. Shared text makes that assumption doubtful.
 
@@ -60,6 +60,16 @@ A tick is one sentence the author marked as a reason for that change. A hit earn
 | K | local 1 | 10 | 10 | 3 | 5 | 7 | 0.38 | 0.30 | 0.33 | 0 of 4 cases, 0 sentences | 2 of 6 cases |
 | K | refuses everything | 10 | 10 | 0 | 0 | 10 | – | 0.00 | 0.00 | 0 of 4 cases, 0 sentences | 0 of 6 cases |
 
+The [descriptive sentences](2026-12-29-reviewed-reader/statements.json) below have no part in the decision. Each cell gives the number of sentences labelled as describing a change, then how many cases contained at least one, out of the total. A sentence counts once per case across its groups. The last row counts each unjudged pair separately. A sentence can describe a change and also give a reason. A dash here means the local comparison did not cover that set.
+
+| Sentences describing the change | Pass 1 | Pass 2 | Pass 3 | Local |
+|---|---:|---:|---:|---:|
+| N | 6 in 5/16 | 6 in 5/16 | 6 in 5/16 | 0 in 0/16 |
+| U | 41 in 30/30 | 39 in 30/30 | 39 in 30/30 | – |
+| K | 8 in 8/10 | 11 in 9/10 | 10 in 8/10 | 9 in 9/10 |
+| Previously judged January changes | 2 in 2/3 | 2 in 2/3 | 2 in 2/3 | 1 in 1/3 |
+| Unjudged July pairs | 6 in 4/4 | 6 in 4/4 | 6 in 4/4 | – |
+
 ## Before switching on
 
 The measurement and the switch answer different questions. **The demo check stops the switch.** The first passages the agent receives can change even when the approved answers stay the same.
@@ -77,6 +87,8 @@ The [demo comparison](2026-12-29-reviewed-reader/demo-passages.json) reports sev
 | 1368.00 | 2.5/S9 | `p6/s2.5/4` held an approved reason |
 | 4700.00 | 2.4/S3 and 2.5/S8 | `p6/s2.5/5` and `p7/s2.5/1`, approved in other roles |
 | Both | The same per-position reading | `p6/s2.5/2`, approved in another role |
+
+The local reading already shows five historical sentences and one marked «nicht zeigen» as reasons. Two of the three historical assignments above are shared with it (1368.00, 2.5/S9 and 4700.00, 2.5/S8). Only 4700.00, 2.4/S3 is new. The rule requires zero, even when the new reader makes fewer of these mistakes.
 
 For the combined question three passages with approved reasons were in neither starting selection (`p4/s2.4/1`, `p5/s2.4/2`, `p6/s2.5/4`). Those are existing gaps. None of the seven findings measures the answer a fresh agent would generate.
 
@@ -161,11 +173,13 @@ the marks of 24 December hold them by their bytes. A reader that gets the repair
 
 ## How the measurement was run
 
-The [commit record](2026-12-29-reviewed-reader/checks.json) puts the rule and cases (`f4a59a32`), the [freeze](2026-12-29-reviewed-reader/freeze.json) (`9764e935`), all three passes (`88976181`) and the author's export (`93bd9eb8`) in that order. The author had filled in the sheet before the runs. This session received it only after the passes were committed and pushed. Rebuilding the inputs from the originals reproduced `inputs.json` byte for byte.
+The [commit record](2026-12-29-reviewed-reader/checks.json) puts the rule and cases (`f4a59a32`), the [freeze](2026-12-29-reviewed-reader/freeze.json) (`9764e935`), all three passes (`88976181`) and the author's export (`93bd9eb8`) in that order. The author had filled in the sheet before the runs. The rule records that it was written before judging. Its first commit in this branch came after the times on the sheet, so Git alone cannot establish that earlier order. This session received it only after the passes were committed and pushed. Rebuilding the inputs from the originals reproduced `inputs.json` byte for byte.
 
 Before the freeze, Codex found that repeated or extra fields could pass validation, a complete answer without its final newline could be asked again, and duplicate or unused stored answers could go unnoticed. It also found that provider error text could enter the log. The program now checks the exact fields and recorded answers, preserves complete lines and logs the error type and HTTP status.
 
 The Claude review also identified the repeated verdict and missing newline. It found that the demo check allowed some lost approvals, an earlier trial reading could survive the load, and the completion check missed four unjudged pairs. The [corrections](2026-12-29-reviewed-reader/checks.json) at `446760b2` enforce the rule for every approved passage, reject conflicting or unread first-pass readings and include every pair in R. They also preserve all text blocks, freeze the matching and date helpers and keep the actual end of a run visible if its record cannot be written. The separate one-day expiry for another process's cost reservation remains intentional. A long sleep or clock jump can expire such a reservation while that process is still alive.
+
+After the freeze, 47 verified public identifiers received line-specific Gitleaks exceptions (`7fed81d5`). The untracked API helper was also adjusted to use the separate tariff database for the demo copy. No frozen file changed and no measured pass was repeated.
 
 The [probe and pass totals](2026-12-29-reviewed-reader/run-totals.json) show the returned model name `claude-sonnet-5-6` for both roles. The probe covered three learning changes, including the longest request. All eight probe calls and all 640 calls in the passes ended with `end_turn` on the first attempt. No probe or pass was discarded. The three passes took 653 seconds (0.1814 hours) together, with up to four changes in parallel. The elapsed time excludes the probe. Cost uses the prices in the frozen reader.
 

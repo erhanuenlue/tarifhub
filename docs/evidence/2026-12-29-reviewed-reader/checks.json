@@ -68,7 +68,8 @@
   "passes": "8897618122210e5aee20d0c40e557c61a0a10075",
   "judgement": "93bd9eb892e41eb5c769762ae5895ec3ba4660f3",
   "decision": "9ec1e715d2a369fc53c23f72f6cec439fe7d9077",
-  "local": "3df5c8921f16d7b4e8ba5e73646ce7db44e44b27"
+  "local": "3df5c8921f16d7b4e8ba5e73646ce7db44e44b27",
+  "gitleaks": "7fed81d5bcedeeba4360e6621574146a58f480de"
  },
  "inputs_rebuilt": true,
  "decision_identical_with_local": true,
@@ -85,5 +86,30 @@
  },
  "originals": "Matched the two 2026 editions and the temporary July 2025 workbook to the manifest checksums.",
  "new_sections": 5,
- "prepared_questions": 6
+ "prepared_questions": 6,
+ "commit_times": {
+  "rule": "2026-12-29T20:03:11+01:00",
+  "first_review": "2026-12-29T20:03:37+01:00",
+  "repairs": "2026-12-29T20:14:06+01:00",
+  "freeze": "2026-12-29T20:15:08+01:00",
+  "passes": "2026-12-29T20:28:13+01:00",
+  "judgement": "2026-12-29T20:32:31+01:00",
+  "decision": "2026-12-29T20:32:50+01:00",
+  "local": "2026-12-29T20:39:19+01:00",
+  "gitleaks": "2026-12-29T20:28:00+01:00"
+ },
+ "gitleaks_fingerprints": 47,
+ "after_freeze": [
+  "Verified 46 change hashes and the single comparison identifier before adding their line fingerprints.",
+  "Only the untracked API helper was adapted to supply the separate tariff database.",
+  "No frozen file was changed."
+ ],
+ "phase_order": [
+  "rule committed",
+  "freeze committed",
+  "first measurement answer",
+  "passes committed",
+  "sheet received",
+  "judgement committed"
+ ]
 }
