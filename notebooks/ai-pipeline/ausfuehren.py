@@ -122,18 +122,24 @@ def leaks(text: str, folder: Path, *, shows_commentary: bool = False) -> list[st
     return sorted(set(found))
 
 
-def _visible(notebook: nbformat.NotebookNode) -> str:
-    """Every text of the outputs, the HTML without its tags and once as it is."""
+def _visible(cell: nbformat.NotebookNode) -> str:
+    """Every text of a cell's outputs, the HTML without its tags and once as it is."""
     parts = []
-    for cell in notebook.cells:
-        for output in cell.get("outputs", []):
-            if "text" in output:
-                parts.append(output.text)
-            for kind, content in (output.get("data") or {}).items():
-                if kind.startswith("text/"):
-                    parts += [content, re.sub(r"<[^>]+>", " ", content)]
-            parts += [str(output.get("evalue", "")), "\n".join(output.get("traceback") or [])]
+    for output in cell.get("outputs", []):
+        if "text" in output:
+            parts.append(output.text)
+        for kind, content in (output.get("data") or {}).items():
+            if kind.startswith("text/"):
+                parts += [content, re.sub(r"<[^>]+>", " ", content)]
+        parts += [str(output.get("evalue", "")), "\n".join(output.get("traceback") or [])]
     return "\n".join(parts)
+
+
+def _shows_commentary(cell: nbformat.NotebookNode) -> bool:
+    """Whether a cell shows the BAG's own text: those of the steps in which no language model writes. Every other
+    cell is read as strictly as the stored steps 6 to 8."""
+    step = re.search(r'\bp\.step\("(\w+)"', cell.source)
+    return step is not None and step[1] not in pipeline.MODEL_STEPS
 
 
 # --- storing and comparing -----------------------------------------------------------------------------
@@ -157,11 +163,11 @@ def store(notebook: nbformat.NotebookNode, folder: Path, *, local: bool) -> list
         return ["das kleine lokale Modell hat in Schritt 4 nicht alles gelesen"]
     if not local:
         clean(notebook)
-    texts = {name: json.dumps(computed[name], ensure_ascii=False) for name in wanted}
-    if not local:
-        texts[NOTEBOOK.name] = _visible(notebook)
     strict = {pipeline._file(key, way).name for key in pipeline.MODEL_STEPS for way in ("claude", "local")}  # what a model wrote
-    found = [f"{name}: {what}" for name, text in texts.items() for what in leaks(text, folder, shows_commentary=name not in strict)]
+    texts = [(name, json.dumps(computed[name], ensure_ascii=False), name not in strict) for name in sorted(wanted)]
+    if not local:
+        texts += [(f"{NOTEBOOK.name}, Zelle {c['id']}", _visible(c), _shows_commentary(c)) for c in notebook.cells]
+    found = [f"{name}: {what}" for name, text, quotes in texts for what in leaks(text, folder, shows_commentary=quotes)]
     if found:
         return found
     if not local:

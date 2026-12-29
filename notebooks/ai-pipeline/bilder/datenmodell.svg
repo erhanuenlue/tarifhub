@@ -1,0 +1,262 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 884" width="960" height="884" role="img" aria-labelledby="t d"><title id="t">Jede Passage behält ihren Ort und wird zu 1024 Zahlen</title><desc id="d">Code liest zwei PDF und schneidet sie in 43 Passagen, jede mit Seite und Abschnitt. Ein Suchmodell macht aus jeder Passage 1024 Zahlen. Der Index wird nach Wörtern und nach Sinn durchsucht. Darunter eine echte Zeile je Tabelle: document, passage, embedding, revision. Tarifwerte liegen in einer eigenen Datei und werden über die Nummer der Position nachgeschlagen, nie über Ähnlichkeit.</desc><style>@font-face{font-family:"Inter";font-weight:400;src:url(data:font/woff2;base64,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) format("woff2")}@font-face{font-family:"Inter";font-weight:600;src:url(data:font/woff2;base64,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) format("woff2")}@font-face{font-family:"JetBrains Mono";font-weight:400;src:url(data:font/woff2;base64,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) format("woff2")}@font-face{font-family:"JetBrains Mono";font-weight:600;src:url(data:font/woff2;base64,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) format("woff2")}text{font-family:"Inter",system-ui,sans-serif;font-weight:400}.m{font-family:"JetBrains Mono",ui-monospace,monospace}.b{font-weight:600}path{fill:none;stroke-linecap:round;stroke-linejoin:round}.ground{fill:#FFFFFF}.f-ground{fill:#FFFFFF}.s-ground{stroke:#FFFFFF}.ink{fill:#0C4A6E}.f-ink{fill:#0C4A6E}.s-ink{stroke:#0C4A6E}.text{fill:#475569}.f-text{fill:#475569}.s-text{stroke:#475569}.quiet{fill:#64748B}.f-quiet{fill:#64748B}.s-quiet{stroke:#64748B}.line{fill:#CBD5E1}.f-line{fill:#CBD5E1}.s-line{stroke:#CBD5E1}.hair{fill:#E2E8F0}.f-hair{fill:#E2E8F0}.s-hair{stroke:#E2E8F0}.fill{fill:#E6F4FD}.f-fill{fill:#E6F4FD}.s-fill{stroke:#E6F4FD}.half{fill:#BAE6FD}.f-half{fill:#BAE6FD}.s-half{stroke:#BAE6FD}.mark{fill:#0EA5E9}.f-mark{fill:#0EA5E9}.s-mark{stroke:#0EA5E9}</style><rect class="f-ground" width="960" height="884"/>
+<text class="ink b" x="40" y="60" font-size="26" letter-spacing="-0.4">Jede Passage behält ihren Ort und wird zu 1024 Zahlen</text>
+<text class="text" x="40" y="87" font-size="15">Zwei Kommentare des BAG von 2026, durchsuchbar gemacht. Gezeigt an einer echten Passage.</text>
+<text class="quiet" x="40" y="126" font-size="13">Parsing, Code</text>
+<rect class="f-fill" x="40" y="136" width="150" height="57" rx="8"/>
+<text class="ink b" x="54" y="160" font-size="15.5">PDF</text>
+<text class="text" x="54" y="179.5" font-size="13.5">2 Dateien, 13 Seiten</text>
+<text class="quiet" x="212" y="126" font-size="13">Chunking, Code</text>
+<rect class="f-fill" x="212" y="136" width="314" height="57" rx="8"/>
+<text class="ink b" x="226" y="160" font-size="15.5">Passagen</text>
+<text class="text" x="226" y="179.5" font-size="13.5">43, an Abschnitten geschnitten</text>
+<text class="quiet" x="546" y="126" font-size="13">Embedding, Suchmodell</text>
+<rect class="f-fill" x="546" y="136" width="172" height="57" rx="8"/>
+<rect class="f-fill s-text" x="546.6" y="136.6" width="170.8" height="55.8" rx="7.4" stroke-width="1.2" stroke-dasharray="4 3.5"/>
+<text class="ink b" x="560" y="160" font-size="15.5">Vektoren</text>
+<text class="text" x="560" y="179.5" font-size="13.5">Zahlen, kein Text</text>
+<text class="quiet" x="740" y="126" font-size="13">Vektorindex, BM25, Code</text>
+<rect class="f-fill" x="740" y="136" width="180" height="57" rx="8"/>
+<text class="ink b" x="754" y="160" font-size="15.5">Index</text>
+<text class="text" x="754" y="179.5" font-size="13.5">zwei Arten zu suchen</text>
+<text class="quiet" x="40" y="226" font-size="13">Januar</text>
+<text class="quiet" x="116" y="226" font-size="13">Juli</text>
+<path class="s-line" d="M40 246H88" stroke-width="1.5"/>
+<path class="s-line" d="M40 251.4H88" stroke-width="1.5"/>
+<path class="s-line" d="M40 256.8H88" stroke-width="1.5"/>
+<path class="s-line" d="M40 262.2H88" stroke-width="1.5"/>
+<path class="s-line" d="M40 272.2H88" stroke-width="1.5"/>
+<path class="s-line" d="M40 277.6H88" stroke-width="1.5"/>
+<path class="s-line" d="M40 283H88" stroke-width="1.5"/>
+<path class="s-line" d="M40 288.4H88" stroke-width="1.5"/>
+<path class="s-line" d="M40 293.8H88" stroke-width="1.5"/>
+<path class="s-line" d="M40 303.8H88" stroke-width="1.5"/>
+<path class="s-line" d="M40 309.2H88" stroke-width="1.5"/>
+<path class="s-line" d="M40 314.6H88" stroke-width="1.5"/>
+<path class="s-line" d="M116 246H164" stroke-width="1.5"/>
+<path class="s-line" d="M116 251.4H164" stroke-width="1.5"/>
+<path class="s-line" d="M116 256.8H164" stroke-width="1.5"/>
+<path class="s-line" d="M116 262.2H164" stroke-width="1.5"/>
+<path class="s-line" d="M116 267.6H164" stroke-width="1.5"/>
+<path class="s-line" d="M116 277.6H164" stroke-width="1.5"/>
+<path class="s-line" d="M116 283H164" stroke-width="1.5"/>
+<path class="s-line" d="M116 288.4H164" stroke-width="1.5"/>
+<path class="s-line" d="M116 293.8H164" stroke-width="1.5"/>
+<path class="s-line" d="M116 299.2H164" stroke-width="1.5"/>
+<path class="s-line" d="M116 304.6H164" stroke-width="1.5"/>
+<path class="s-line" d="M116 310H164" stroke-width="1.5"/>
+<path class="s-line" d="M116 315.4H164" stroke-width="1.5"/>
+<path class="s-line" d="M116 325.4H164" stroke-width="1.5"/>
+<path class="s-line" d="M116 330.8H164" stroke-width="1.5"/>
+<path class="s-line" d="M116 336.2H164" stroke-width="1.5"/>
+<path class="s-line" d="M116 341.6H164" stroke-width="1.5"/>
+<path class="s-line" d="M116 351.6H164" stroke-width="1.5"/>
+<path class="s-line" d="M116 357H164" stroke-width="1.5"/>
+<path class="s-line" d="M116 362.4H164" stroke-width="1.5"/>
+<path class="s-line" d="M116 367.8H164" stroke-width="1.5"/>
+<path class="s-line" d="M116 373.2H164" stroke-width="1.5"/>
+<path class="s-mark" d="M116 378.6H164" stroke-width="3"/>
+<path class="s-line" d="M116 388.6H164" stroke-width="1.5"/>
+<path class="s-line" d="M116 394H164" stroke-width="1.5"/>
+<path class="s-line" d="M116 399.4H164" stroke-width="1.5"/>
+<path class="s-line" d="M116 404.8H164" stroke-width="1.5"/>
+<path class="s-line" d="M116 410.2H164" stroke-width="1.5"/>
+<path class="s-line" d="M116 420.2H164" stroke-width="1.5"/>
+<path class="s-line" d="M116 425.6H164" stroke-width="1.5"/>
+<path class="s-line" d="M116 431H164" stroke-width="1.5"/>
+<path class="s-mark" d="M212 222V394" stroke-width="1.5"/>
+<path class="s-mark" d="M170 378.6C194 378.6 188 315 212 315" stroke-width="1"/>
+<text class="quiet" x="226" y="232" font-size="13.5">Seite 6, Abschnitt 2.5, 141 Tokens</text>
+<text class="ink" x="226" y="256" font-size="14">«Basierend auf dem per 1. Juli 2025 in Kraft</text>
+<text class="ink" x="226" y="276" font-size="14">getretenen plausibilisierten Tarif von 59.4 TP</text>
+<text class="ink" x="226" y="296" font-size="14">für die Position 1368.00 sowie dem</text>
+<text class="ink" x="226" y="316" font-size="14">ursprünglichen Tarif von 21.6 TP für 4700.00,</text>
+<text class="ink" x="226" y="336" font-size="14">wird die gesamte Vergütung für das</text>
+<text class="ink" x="226" y="356" font-size="14">Neugeborenen-Screening Schweiz</text>
+<text class="ink" x="226" y="376" font-size="14">beibehalten, …»</text>
+<text class="ink m" x="554.7" y="232" font-size="14.5">0.0058</text>
+<text class="ink m" x="554.7" y="253" font-size="14.5">0.0029</text>
+<text class="ink m" x="546" y="274" font-size="14.5">−0.0273</text>
+<text class="ink m" x="546" y="295" font-size="14.5">−0.0103</text>
+<text class="ink m" x="554.7" y="316" font-size="14.5">0.0481</text>
+<text class="quiet" x="546" y="341" font-size="13.5">… 1024 im Ganzen</text>
+<text class="ink" x="740" y="232" font-size="14">nach Wörtern</text>
+<text class="ink m" x="920" y="232" font-size="13.5" text-anchor="end">6 von 31</text>
+<path class="s-line" d="M741.0 241V250" stroke-width="1.5"/>
+<path class="s-line" d="M746.9 241V250" stroke-width="1.5"/>
+<path class="s-line" d="M752.9 241V250" stroke-width="1.5"/>
+<path class="s-line" d="M758.8 241V250" stroke-width="1.5"/>
+<path class="s-line" d="M764.7 241V250" stroke-width="1.5"/>
+<path class="s-mark" d="M770.6 241V252" stroke-width="3"/>
+<path class="s-line" d="M776.6 241V250" stroke-width="1.5"/>
+<path class="s-line" d="M782.5 241V250" stroke-width="1.5"/>
+<path class="s-line" d="M788.4 241V250" stroke-width="1.5"/>
+<path class="s-line" d="M794.4 241V250" stroke-width="1.5"/>
+<path class="s-line" d="M800.3 241V250" stroke-width="1.5"/>
+<path class="s-line" d="M806.2 241V250" stroke-width="1.5"/>
+<path class="s-line" d="M812.2 241V250" stroke-width="1.5"/>
+<path class="s-line" d="M818.1 241V250" stroke-width="1.5"/>
+<path class="s-line" d="M824.0 241V250" stroke-width="1.5"/>
+<path class="s-line" d="M830.0 241V250" stroke-width="1.5"/>
+<path class="s-line" d="M835.9 241V250" stroke-width="1.5"/>
+<path class="s-line" d="M841.8 241V250" stroke-width="1.5"/>
+<path class="s-line" d="M847.7 241V250" stroke-width="1.5"/>
+<path class="s-line" d="M853.7 241V250" stroke-width="1.5"/>
+<path class="s-line" d="M859.6 241V250" stroke-width="1.5"/>
+<path class="s-line" d="M865.5 241V250" stroke-width="1.5"/>
+<path class="s-line" d="M871.5 241V250" stroke-width="1.5"/>
+<path class="s-line" d="M877.4 241V250" stroke-width="1.5"/>
+<path class="s-line" d="M883.3 241V250" stroke-width="1.5"/>
+<path class="s-line" d="M889.2 241V250" stroke-width="1.5"/>
+<path class="s-line" d="M895.2 241V250" stroke-width="1.5"/>
+<path class="s-line" d="M901.1 241V250" stroke-width="1.5"/>
+<path class="s-line" d="M907.0 241V250" stroke-width="1.5"/>
+<path class="s-line" d="M913.0 241V250" stroke-width="1.5"/>
+<path class="s-line" d="M918.9 241V250" stroke-width="1.5"/>
+<text class="ink" x="740" y="274" font-size="14">nach Sinn</text>
+<text class="ink m" x="920" y="274" font-size="13.5" text-anchor="end">8 von 31</text>
+<path class="s-line" d="M741.0 283V292" stroke-width="1.5"/>
+<path class="s-line" d="M746.9 283V292" stroke-width="1.5"/>
+<path class="s-line" d="M752.9 283V292" stroke-width="1.5"/>
+<path class="s-line" d="M758.8 283V292" stroke-width="1.5"/>
+<path class="s-line" d="M764.7 283V292" stroke-width="1.5"/>
+<path class="s-line" d="M770.6 283V292" stroke-width="1.5"/>
+<path class="s-line" d="M776.6 283V292" stroke-width="1.5"/>
+<path class="s-mark" d="M782.5 283V294" stroke-width="3"/>
+<path class="s-line" d="M788.4 283V292" stroke-width="1.5"/>
+<path class="s-line" d="M794.4 283V292" stroke-width="1.5"/>
+<path class="s-line" d="M800.3 283V292" stroke-width="1.5"/>
+<path class="s-line" d="M806.2 283V292" stroke-width="1.5"/>
+<path class="s-line" d="M812.2 283V292" stroke-width="1.5"/>
+<path class="s-line" d="M818.1 283V292" stroke-width="1.5"/>
+<path class="s-line" d="M824.0 283V292" stroke-width="1.5"/>
+<path class="s-line" d="M830.0 283V292" stroke-width="1.5"/>
+<path class="s-line" d="M835.9 283V292" stroke-width="1.5"/>
+<path class="s-line" d="M841.8 283V292" stroke-width="1.5"/>
+<path class="s-line" d="M847.7 283V292" stroke-width="1.5"/>
+<path class="s-line" d="M853.7 283V292" stroke-width="1.5"/>
+<path class="s-line" d="M859.6 283V292" stroke-width="1.5"/>
+<path class="s-line" d="M865.5 283V292" stroke-width="1.5"/>
+<path class="s-line" d="M871.5 283V292" stroke-width="1.5"/>
+<path class="s-line" d="M877.4 283V292" stroke-width="1.5"/>
+<path class="s-line" d="M883.3 283V292" stroke-width="1.5"/>
+<path class="s-line" d="M889.2 283V292" stroke-width="1.5"/>
+<path class="s-line" d="M895.2 283V292" stroke-width="1.5"/>
+<path class="s-line" d="M901.1 283V292" stroke-width="1.5"/>
+<path class="s-line" d="M907.0 283V292" stroke-width="1.5"/>
+<path class="s-line" d="M913.0 283V292" stroke-width="1.5"/>
+<path class="s-line" d="M918.9 283V292" stroke-width="1.5"/>
+<text class="ink b" x="740" y="316" font-size="14">verbunden</text>
+<text class="ink m" x="920" y="316" font-size="13.5" text-anchor="end">5 von 31</text>
+<path class="s-line" d="M741.0 325V334" stroke-width="1.5"/>
+<path class="s-line" d="M746.9 325V334" stroke-width="1.5"/>
+<path class="s-line" d="M752.9 325V334" stroke-width="1.5"/>
+<path class="s-line" d="M758.8 325V334" stroke-width="1.5"/>
+<path class="s-mark" d="M764.7 325V336" stroke-width="3"/>
+<path class="s-line" d="M770.6 325V334" stroke-width="1.5"/>
+<path class="s-line" d="M776.6 325V334" stroke-width="1.5"/>
+<path class="s-line" d="M782.5 325V334" stroke-width="1.5"/>
+<path class="s-line" d="M788.4 325V334" stroke-width="1.5"/>
+<path class="s-line" d="M794.4 325V334" stroke-width="1.5"/>
+<path class="s-line" d="M800.3 325V334" stroke-width="1.5"/>
+<path class="s-line" d="M806.2 325V334" stroke-width="1.5"/>
+<path class="s-line" d="M812.2 325V334" stroke-width="1.5"/>
+<path class="s-line" d="M818.1 325V334" stroke-width="1.5"/>
+<path class="s-line" d="M824.0 325V334" stroke-width="1.5"/>
+<path class="s-line" d="M830.0 325V334" stroke-width="1.5"/>
+<path class="s-line" d="M835.9 325V334" stroke-width="1.5"/>
+<path class="s-line" d="M841.8 325V334" stroke-width="1.5"/>
+<path class="s-line" d="M847.7 325V334" stroke-width="1.5"/>
+<path class="s-line" d="M853.7 325V334" stroke-width="1.5"/>
+<path class="s-line" d="M859.6 325V334" stroke-width="1.5"/>
+<path class="s-line" d="M865.5 325V334" stroke-width="1.5"/>
+<path class="s-line" d="M871.5 325V334" stroke-width="1.5"/>
+<path class="s-line" d="M877.4 325V334" stroke-width="1.5"/>
+<path class="s-line" d="M883.3 325V334" stroke-width="1.5"/>
+<path class="s-line" d="M889.2 325V334" stroke-width="1.5"/>
+<path class="s-line" d="M895.2 325V334" stroke-width="1.5"/>
+<path class="s-line" d="M901.1 325V334" stroke-width="1.5"/>
+<path class="s-line" d="M907.0 325V334" stroke-width="1.5"/>
+<path class="s-line" d="M913.0 325V334" stroke-width="1.5"/>
+<path class="s-line" d="M918.9 325V334" stroke-width="1.5"/>
+<text class="quiet" x="740" y="362" font-size="13">Platz dieser Passage</text>
+<text class="quiet" x="740" y="380" font-size="13">für die Frage zu</text>
+<text class="quiet" x="740" y="398" font-size="13">4700.00 und 1368.00.</text>
+<path class="s-line" d="M40 446H920" stroke-width="1"/>
+<text class="ink b" x="40" y="474" font-size="15">Was gespeichert wird, je eine echte Zeile</text>
+<text class="quiet m" x="920" y="474" font-size="13.5" text-anchor="end">store.db</text>
+<text class="ink m b" x="40" y="508" font-size="14.5">document</text>
+<text class="text" x="40" y="527" font-size="13.5">ein Kommentar</text>
+<text class="quiet m" x="40" y="553" font-size="13.2">document_sha256</text>
+<text class="ink m" x="40" y="573" font-size="13.2">fe1856df…</text>
+<text class="quiet m" x="40" y="593" font-size="13.2">edition</text>
+<text class="ink m" x="103.34" y="593" font-size="13.2">2026-07-01</text>
+<text class="quiet m" x="40" y="613" font-size="13.2">page_count</text>
+<text class="ink m" x="127.1" y="613" font-size="13.2">8</text>
+<text class="ink m b" x="212" y="508" font-size="14.5">passage</text>
+<text class="text" x="212" y="527" font-size="13.5">ein Stück Text mit Ort</text>
+<text class="quiet m" x="212" y="553" font-size="13.2">document_sha256</text>
+<text class="ink m" x="338.7" y="553" font-size="13.2">fe1856df…</text>
+<text class="quiet m" x="212" y="573" font-size="13.2">page</text>
+<text class="ink m" x="251.58" y="573" font-size="13.2">6</text>
+<text class="quiet m" x="267.4" y="573" font-size="13.2">section</text>
+<text class="ink m" x="330.74" y="573" font-size="13.2">2.5</text>
+<text class="quiet m" x="362.4" y="573" font-size="13.2">tokens</text>
+<text class="ink m" x="417.82" y="573" font-size="13.2">141</text>
+<text class="quiet m" x="212" y="593" font-size="13.2">text</text>
+<text class="ink m" x="251.58" y="593" font-size="13.2">Basierend auf dem …</text>
+<text class="quiet m" x="212" y="613" font-size="13.2">indexed_sha256</text>
+<text class="ink m" x="330.78" y="613" font-size="13.2">e9b02f4b…</text>
+<text class="ink m b" x="546" y="508" font-size="14.5">embedding</text>
+<text class="text" x="546" y="527" font-size="13.5">sein Vektor</text>
+<text class="quiet m" x="546" y="553" font-size="13.2">vector</text>
+<text class="ink m" x="601.42" y="553" font-size="13.2">1024 Zahlen</text>
+<text class="quiet m" x="546" y="573" font-size="13.2">model</text>
+<text class="ink m" x="546" y="593" font-size="13.2">multilingual-e5-large</text>
+<text class="quiet m" x="546" y="613" font-size="13.2">indexed_sha256</text>
+<text class="ink m" x="546" y="633" font-size="13.2">e9b02f4b…</text>
+<text class="ink m b" x="740" y="508" font-size="14.5">revision</text>
+<text class="text" x="740" y="527" font-size="13.5">ein fester Stand</text>
+<text class="quiet m" x="740" y="553" font-size="13.2">revision_id</text>
+<text class="ink m" x="835.02" y="553" font-size="13.2">1</text>
+<text class="quiet m" x="740" y="573" font-size="13.2">created_at</text>
+<text class="ink m" x="827.1" y="573" font-size="13.2">2026-12-28</text>
+<text class="quiet m" x="740" y="593" font-size="13.2">settings_sha256</text>
+<text class="ink m" x="740" y="613" font-size="13.2">696faf1e…</text>
+<path class="s-ink" d="M164.8 548.5H206" stroke-width="1"/>
+<text class="quiet" x="165.8" y="543.5" font-size="13">1</text>
+<text class="quiet" x="205" y="543.5" font-size="13" text-anchor="end">n</text>
+<path class="s-ink" d="M410.08 608.5H540" stroke-width="1"/>
+<text class="quiet" x="411.08" y="603.5" font-size="13">n</text>
+<text class="quiet" x="539" y="603.5" font-size="13" text-anchor="end">1</text>
+<path class="s-line" d="M40 668H920" stroke-width="1"/>
+<text class="ink b" x="40" y="696" font-size="15">Ein Tarifwert wird über seine Nummer nachgeschlagen, nie über Ähnlichkeit</text>
+<text class="quiet m" x="920" y="696" font-size="13.5" text-anchor="end">al.db</text>
+<text class="text" x="40" y="730" font-size="13">Aus der amtlichen</text>
+<text class="text" x="40" y="749" font-size="13">Excel-Liste, in einer</text>
+<text class="text" x="40" y="768" font-size="13">eigenen Datei. Dieser</text>
+<text class="text" x="40" y="787" font-size="13">Speicher ist über-</text>
+<text class="text" x="40" y="806" font-size="13">nommene Basis.</text>
+<text class="ink m b" x="212" y="730" font-size="14.5">position_brief</text>
+<text class="quiet m" x="343.8" y="730" font-size="13">store.db</text>
+<text class="text" x="212" y="749" font-size="13.5">was sich geändert hat</text>
+<text class="quiet m" x="212" y="775" font-size="13.2">code</text>
+<text class="ink m" x="251.58" y="775" font-size="13.2">1368.00</text>
+<text class="quiet m" x="212" y="795" font-size="13.2">status</text>
+<text class="ink m" x="267.42" y="795" font-size="13.2">changed</text>
+<text class="ink m b" x="546" y="730" font-size="14.5">tariff</text>
+<text class="text" x="546" y="749" font-size="13.5">ein fester Tarifwert</text>
+<text class="quiet m" x="546" y="775" font-size="13.2">tariff_code</text>
+<text class="ink m" x="641.02" y="775" font-size="13.2">1368</text>
+<text class="quiet m" x="546" y="795" font-size="13.2">tax_points</text>
+<text class="ink m" x="633.1" y="795" font-size="13.2">64.4000</text>
+<text class="ink m b" x="740" y="730" font-size="14.5">audit_log</text>
+<text class="text" x="740" y="749" font-size="13.5">wann und woraus</text>
+<text class="quiet m" x="740" y="775" font-size="13.2">event_type</text>
+<text class="ink m" x="827.1" y="775" font-size="13.2">freeze</text>
+<text class="quiet m" x="740" y="795" font-size="13.2">record_hash</text>
+<text class="ink m" x="835.02" y="795" font-size="13.2">3a30f1eb…</text>
+<path class="s-ink" d="M315.04 770.5H540" stroke-width="1"/>
+<text class="quiet" x="427.52" y="765.5" font-size="13" text-anchor="middle">gleiche Nummer</text>
+<text class="quiet" x="40" y="836" font-size="13">Gefüllt ist Code. Gefüllt und gestrichelt ist das Suchmodell: Es rechnet Zahlen und schreibt keinen Text. 43 Passagen, 42 Vektoren,</text>
+<text class="quiet" x="40" y="855" font-size="13">weil eine Passage in beiden Fassungen gleich lautet. Acht weitere Tabellen fehlen hier. Lauf vom 28. Dezember 2026.</text>
+</svg>
