@@ -12,8 +12,8 @@ One test sentence, the one with CHF 85 million, is a sentence of the commentary 
 
 - **Both checks read words and their places, not meaning.** They were written on the commentaries of 1 January and 1 July 2026 and on one section made up
   for the tests. A commentary with other words needs another look.
-- **Amounts are francs and tax points.** An amount in per cent, and a statement without an amount, pass unread. So does a true sentence that names another
-  position itself («Bei rund der Hälfte der abgerechneten Auftragstaxen ...» in an answer on 3333.00): it says what it is about, though it does not answer
+- **Amounts are francs and tax points.** The amount check skips percentages. A true sentence can still name another
+  position («Bei rund der Hälfte der abgerechneten Auftragstaxen ...» in an answer on 3333.00) without answering
   the question.
 - **A statement that is right in substance can go.** One that puts a passage number into its text is withheld whole, because no text is changed after it was
   checked. So is one that repeats another position's amount without naming that position: «Bisher wurden für Mikroskopie und Kultur bei negativem Resultat
@@ -38,7 +38,7 @@ a section is about by its heading, and section 2.4 of July 2026 treats the Auftr
 released. It names 19 ([`counts.json`](2026-12-29-text-and-amounts/counts.json)).
 
 - 5 give another position's amount to the position asked about, and 6 tell the proposal as the decision. All 11 were read; none was right as it stood.
-- 8 have a broken text: 6 answers of 15 December with a passage number in them, right in substance, and 2 copies of a table without an end. Since 16 December the
+- 8 have broken text. Six statements from 15 December contain a passage number. Two copy a table without its ending. These counts say nothing about factual accuracy. Since 16 December the
   model is told to write no passage number, and no answer recorded since has one.
 
 Then they were run over the 176 statements of the two models that the product showed for July 2026 among the author's judged answers ([what the
@@ -71,12 +71,18 @@ answers. These are regression tests. They do not measure how often a model makes
 - An ellipsis after an unfinished clause such as «dass die Vergütung ...» now withholds the statement. The check does
   not parse German grammar.
 
+The follow-up review found a case where removing a false cut left «Diese Reduktion ...» next to another
+position. The product now withholds that reference even when it contains no amount. It also separates the direction
+of a change from its purpose, a tariff from a fee mentioned alongside it, and a conditional warning from a decision.
+The export keeps the two new causes under their own names. The recorded groups stay unchanged.
+
 Three true examples were already refused by the section check with the recorded settings. Two use «dafür» in the
 January comparison of diagnostic methods. One gives the recommendation on the Auftragstaxe from the July section on
 screening. The product keeps these vetoes. The development count above was reproduced with the same 19 statements.
 
 ## What did not change
 
+The comparison page lists the checks that can withhold a model statement. A statement confirmed against the official brief skips the final text and amount checks.
 The replays of recorded decisions name the older checks only (`answer_gate.RECORDED`), so every committed count stays as it was, and the page of a stored run
 does not name the new ones. No prompt, no threshold, no
 official value and no frozen file changes, and no paid call was made.

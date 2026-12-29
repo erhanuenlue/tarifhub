@@ -27,6 +27,7 @@ from decimal import Decimal
 import attribution
 import change_evidence as ev
 import product_evidence
+import statement_text
 
 RULE = "amount-context/1"
 PROPOSED = "amount_proposed"
@@ -107,6 +108,12 @@ _POSTSCRIPT = re.compile(
     re.IGNORECASE,
 )
 _FORECAST = re.compile(r"\b(?:soll(?:en|te[n]?)?|werde|sei|Ziel|angestrebt\w*|erwartet\w*|geschätzt\w*)\b", re.IGNORECASE)
+_CONDITIONAL = re.compile(r"\b(?:würden?|wären?|hätten?|könnten?)\b", re.IGNORECASE)
+_EXPECTED = re.compile(r"\b(?:rechnet(?:en?)? mit|warnte[n]?,?\s+.*\bgefährde[n]?\b)", re.IGNORECASE)
+# The sentence can start with a different fee, then return to the tariff being explained.
+_TARIFF = re.compile(
+    r"\s+(?=(?:steigt|stieg|sinkt|sank|ergab|ergibt|beträgt|betrug)\s+der Tarif\b)", re.IGNORECASE
+)
 _FEE = re.compile(r"\bfees? for service\b|gebühr", re.IGNORECASE)
 _RISES = re.compile(r"steig|stieg|erhöh|\bmehr|\banheb|angehoben|\banhebung|zusätzlich", re.IGNORECASE)
 _FALLS = re.compile(r"verringer|sink|senk|sank|sunken|reduz|reduk|kürz|tiefer|weniger", re.IGNORECASE)
@@ -131,23 +138,38 @@ def withheld(
 
     steps = _steps(positions)
     before, last, out = asked, "", {}
+    hidden = frozenset()
     for row in rows:
-        if row["where"] != "claims" or not row["released"]:
+        if row["where"] != "claims":
             continue
-        text, citations = claims[row["index"]]["text"], claims[row["index"]].get("citations") or []
+        claim = claims[row["index"]]
+        text, citations = claim["text"], claim.get("citations") or []
+        if not row["released"]:
+            if (row.get("diagnosis") or {}).get("rule") in (RULE, statement_text.RULE):
+                hidden = names(text) or hidden
+            continue
+        named = names(text)
         if row["confirmed_by"] != "brief":  # that one the code holds against the position's own record
             sources = [records[pid]["text"] for pid in citations if pid in records]
+            # A demonstrative may refer to a subject that the two product checks just hid.
+            # Keep the original attribution vetoes intact and check only the newly lost link.
+            if hidden and hidden != before and not named and _BACK.match(text.lstrip()):
+                out[row["index"]] = attribution.Held(attribution.UNCLEAR_SUBJECT, tuple(sorted(before)), {}, rule=RULE)
+                continue
             owners = _others(text, sources, names, asked, before, steps)
             cause = attribution.UNCLEAR_SUBJECT if owners else None
-            previous = last if _BACK.search(text) or not names(text) else ""
+            previous = last if _BACK.search(text) or not named else ""
             # For an explicit subject, keep the specific proposal reason when both apply.
-            if (not cause or names(text)) and _only_proposed(text, sources, previous):
+            if (not cause or named) and _only_proposed(text, sources, previous):
                 cause = PROPOSED
             if cause:
+                hidden = named or hidden
                 read = {pid: sorted(owners) for pid in citations}
                 out[row["index"]] = attribution.Held(cause, tuple(sorted(before)), read, rule=RULE)
                 continue
-        before, last = names(text) or before, text
+        if named:
+            hidden = frozenset()
+        before, last = named or before, text
     return out
 
 
@@ -163,16 +185,18 @@ def _others(  # noqa: PLR0913 - one statement, its passages and what is known ar
     when there is no such amount. The asked positions' own tariff change is theirs,
     whoever else it belongs to, where the sentence gives its direction: ``steps``."""
     for sentence in _sentences(text):
-        named = names(sentence)
-        # A stated subject takes precedence, even if the question names both positions.
-        subjects = named or (asked | before)
-        before = named or before
-        rises, falls = (bool(rule.search(sentence)) for rule in (_RISES, _FALLS))
-        own = {amount for code, amount, up in steps if code in subjects and rises != falls and up == rises}
-        for amount in _amounts(sentence) - own:
-            owners = [_owner(said, names) for said in _said(amount, sources)]
-            if owners and all(of and not of & subjects for of in owners):
-                return frozenset().union(*owners)
+        for part in _TARIFF.split(sentence):
+            # A stated subject takes precedence, even if the question names both positions.
+            named = names(part)
+            subjects = named or (asked | before)
+            before = named or before
+            for clause in _CLAUSE.split(part):
+                rises, falls = (bool(rule.search(clause)) for rule in (_RISES, _FALLS))
+                own = {amount for code, amount, up in steps if code in subjects and rises != falls and up == rises}
+                for amount in _amounts(clause) - own:
+                    owners = [_owner(said, names) for said in _said(amount, sources)]
+                    if owners and all(of and not of & subjects for of in owners):
+                        return frozenset().union(*owners)
     return frozenset()
 
 
@@ -214,12 +238,13 @@ def _only_proposed(text: str, sources: Sequence[str], previous: str) -> bool:
             if proposal and _FORECAST.search(part) and not _ACTUAL.search(part):
                 continue
             proposal = False
-            for amount in _amounts(part) - apart:
-                places = [" ".join(said) for said in _said(amount, sources)]
-                if _FALLS.search(part) and not _FEE.search(part):
-                    places = [p for p in places if not (_FEE.search(p) and not _FALLS.search(p))]
-                if places and all(_PROPOSAL.search(p) and not _DECIDED.search(p) for p in places):
-                    return True
+            for clause in _CLAUSE.split(part):
+                for amount in _amounts(clause) - apart:
+                    places = [" ".join(said) for said in _said(amount, sources)]
+                    if _FALLS.search(clause) and not _FEE.search(clause):
+                        places = [p for p in places if not (_FEE.search(p) and not _FALLS.search(p))]
+                    if places and all(_PROPOSAL.search(p) and not _DECIDED.search(p) for p in places):
+                        return True
     return False
 
 
@@ -229,7 +254,9 @@ def _reports_proposal(part: str) -> bool:
         return True
     if _IMPLEMENTED.search(part):
         return False
-    if _FORECAST.search(part) and _KEPT_APART.search(part):
+    if _EXPECTED.search(part) and not _HAPPENS.search(part):
+        return True
+    if (_FORECAST.search(part) or _CONDITIONAL.search(part)) and _KEPT_APART.search(part):
         return True
     if _AS_PROPOSED.search(part) or _ACTUAL.search(part):
         return False

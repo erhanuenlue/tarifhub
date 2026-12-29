@@ -476,7 +476,9 @@ a veto on the next sentence. The three run until none withholds anything more.
   calls it a proposal, if it continues the forecast. A separate decision cannot borrow this wording. A fee range in
   the source does not establish a tariff cut by the same amount. Where the source leaves it open, the statement stays.
 
-What it does not see: an amount in per cent, a statement without an amount, a true sentence that names another position itself.
+The check ignores percentages. A sentence without an amount can still lose its subject. When either product check
+removes a position and a following «Diese Reduktion ...» could now refer to a different one, it withholds that sentence
+too. A statement that names its own position starts a new context.
 Evidence: [2026-12-29](../evidence/2026-12-29-text-and-amounts.md).
 
 ### Causes and reasons (`answer-gate/6`)

@@ -204,8 +204,8 @@ def about(gated: answer_gate.Gated, r: Mapping) -> dict:
         if (s["where"], s["index"]) == key
     ]
     kind = kinds.get(key) or (r["cause"] if r["cause"] in answer_gate.GUARD_CAUSES else None)
-    # the third check's one cause belongs to none of the five groups and keeps its own name
-    own = r["cause"] == position_check.UNCONFIRMED or not r["cause"]
+    # Product-only causes have no historical judge group. Keep their names, also on older checkouts.
+    own = not r["cause"] or r["cause"] in (position_check.UNCONFIRMED, "broken_text", "amount_proposed")
     return {
         "kind": r.get("kind") or kind,  # a statement the code confirmed keeps its check's kind
         "group": r["cause"] if own else jv.group(r["cause"]),

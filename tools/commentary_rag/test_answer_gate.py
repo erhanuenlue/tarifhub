@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import answer_gate
 import claim_verifier as cv
+import decision_export
 import passage_replay
 import product_evidence as pe
 import second_check
@@ -670,3 +671,73 @@ def test_removing_a_broken_subject_cannot_undo_a_section_veto(monkeypatch):
     assert refused(before) == {"Aussage 2": ("withheld", "foreign_section")}
     product = gate(claims, positions=[SCREENING], last=answer_gate.PRODUCT)
     assert refused(product) == {**refused(before), "Aussage 1": ("withheld", "broken_text")}
+
+
+@pytest.mark.parametrize(
+    ("position", "passages", "text"),
+    [
+        (SCREENING, ("6/s2.5/5",), "Zum Ausgleich der tieferen Auftragstaxe steigt der Tarif von 59.4 TP auf 64.4 TP."),
+        (SCREENING, ("6/s2.5/2",), "Zusammen mit der Auftragstaxe von 21.6 TP ergab der Tarif von 59.4 TP insgesamt CHF 81.-."),
+        (SCREENING, ("6/s2.5/5",), "Der Tarif der Position 1368.00 steigt um 5 TP, um die tiefere Taxe auszugleichen."),
+        (TAXE, ("4/s2.4/1",), "Nach dem Vorschlag des Runden Tisches würde die Auftragstaxe um CHF 10.- gekürzt."),
+        (TAXE, ("4/s2.4/1",), "Nach dem Vorschlag des Runden Tisches wäre die Auftragstaxe um CHF 10.- tiefer."),
+        (TAXE, ("4/s2.4/1",), "Der Runde Tisch rechnete mit jährlichen Einsparungen von rund CHF 85 Millionen."),
+        (SCREENING, ("6/s2.5/3",), "Das Labor warnte, eine Reduktion der Auftragstaxe um 10 TP gefährde die Durchführung des Neugeborenen-Screenings."),
+        (TAXE, ("4/s2.4/1", "4/s2.4/2", "5/s2.4/2"), "Das EDI kürzt die Auftragstaxe um CHF 5.-, weil bei rund der Hälfte der Aufträge CHF 8 bis 10.- an Ärztinnen und Ärzte zurückflossen."),
+    ],
+)
+def test_tariff_context_keeps_the_own_amount_and_a_reported_forecast(position, passages, text):
+    gated = _july_product(position, [claim(text, *(f"{JUL}/p{p}" for p in passages))])
+    assert [c["text"] for c in gated.answer["claims"]] == [text]
+
+
+def _july_product(position, claims, last=answer_gate.PRODUCT):
+    return answer_gate.gate(
+        {"status": "answered", "claims": claims, "missing_evidence": []},
+        positions=[position], records=passage_replay.inputs()["after"],
+        supplied=[pid for c in claims for pid in c["citations"]], excerpts={}, anchors=ANCHORS,
+        editions=[JUL], earlier=JAN, judges=judges(), second=second_check.BASELINE, last=last,
+    )
+
+
+@pytest.mark.parametrize(
+    ("position", "passage", "text"),
+    [
+        (SCREENING, "6/s2.5/5", "Der Tarif der Position 1368.00 sinkt um 5 TP, um die höhere Taxe auszugleichen."),
+        (SCREENING, "6/s2.5/2", "Die Auftragstaxe von 59.4 TP ergab zusammen mit dem Tarif von 21.6 TP insgesamt CHF 81.-."),
+        (TAXE, "4/s2.4/1", "Nach dem Vorschlag des Runden Tisches wird die Auftragstaxe um CHF 10.- gekürzt."),
+        (TAXE, "4/s2.4/1", "Der Runde Tisch rechnete mit Einsparungen. Die Auftragstaxe sinkt um CHF 10.-."),
+        (SCREENING, "6/s2.5/3", "Das Labor warnte, aber die Auftragstaxe wurde um 10 TP reduziert."),
+    ],
+)
+def test_tariff_context_still_stops_the_reverse(position, passage, text):
+    gated = _july_product(position, [claim(text, f"{JUL}/p{passage}")])
+    assert not released(gated)
+
+
+@pytest.mark.parametrize("hidden", ["Die Auftragstaxe wird um CHF 10.- reduziert.", "Die Auftragstaxe wird (<passage id="])
+def test_a_reference_cannot_move_to_a_different_position_after_a_product_veto(hidden):
+    position = {"bag_code": "1006.00", "designation": "Vitamin D"}
+    pid = f"{JUL}/p4/s2.4/1"
+    claims = [
+        claim("Der Tarif der Position 1006.00 sinkt um 20 %.", f"{JUL}/p5/s2.4/1"),
+        claim(hidden, pid),
+        claim("Diese Reduktion soll sicherstellen, dass der Verzicht auf «fees for service» nicht "
+              "zu höheren Entschädigungen der Laboratorien führt.", pid),
+        claim("Für die Auftragstaxe empfahl der Runde Tisch eine Kürzung um CHF 10.-.", pid),
+        claim("Damit sollten jährlich rund CHF 85 Millionen eingespart werden.", pid),
+    ]
+    assert len(released(_july_product(position, claims, answer_gate.RECORDED))) == 5
+    product = _july_product(position, claims)
+    assert refused(product)["Aussage 3"] == ("withheld", "unclear_subject")
+    assert list(released(product)) == ["Aussage 1", "Aussage 4", "Aussage 5"]
+
+
+def test_new_causes_export_under_their_own_names():
+    pid = f"{JUL}/p4/s2.4/1"
+    gated = _july_product(TAXE, [
+        claim("Die Auftragstaxe wird um CHF 10.- reduziert.", pid),
+        claim("Die Auftragstaxe wird (<passage id=", pid),
+    ])
+    rows = list(decision_export.rows(gated, ["4700.00"], passage_replay.inputs()["after"]))
+    assert [r["group"] for r in rows] == ["amount_proposed", "broken_text"]

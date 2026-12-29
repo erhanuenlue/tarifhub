@@ -1313,13 +1313,13 @@
      "path": "ABGRENZUNG.md",
      "line": 9,
      "quote": "- **Übernommene Basis:** der Commit `530f8501a288f8e99cb7480ace326d42bef9a9c8` vom 3. Juli 2026. Was die Kopie",
-     "sha256": "f6bd010ff423604837319e9346acdb8089db09b300ee96cf9acb8c419a2f0704"
+     "sha256": "90fc40b98b809f15a8409117c4ee7bab1fdb978a0c0e602090149ba7553eb066"
     },
     {
      "path": "ABGRENZUNG.md",
      "line": 3,
      "quote": "Diese Datei trennt die **übernommene Basis (Commit 530f850)** von der **Projektarbeit**.",
-     "sha256": "f6bd010ff423604837319e9346acdb8089db09b300ee96cf9acb8c419a2f0704"
+     "sha256": "90fc40b98b809f15a8409117c4ee7bab1fdb978a0c0e602090149ba7553eb066"
     }
    ],
    "reread_after": "phase 2"
@@ -1333,7 +1333,7 @@
      "path": "ABGRENZUNG.md",
      "line": 11,
      "quote": "- **Projektarbeit:** die Commits im Bereich `530f850..main`, also alles, was danach hinzukam oder geändert wurde.",
-     "sha256": "f6bd010ff423604837319e9346acdb8089db09b300ee96cf9acb8c419a2f0704"
+     "sha256": "90fc40b98b809f15a8409117c4ee7bab1fdb978a0c0e602090149ba7553eb066"
     }
    ],
    "reread_after": "phase 2"
@@ -1347,7 +1347,7 @@
      "path": "ABGRENZUNG.md",
      "line": 11,
      "quote": "- **Projektarbeit:** die Commits im Bereich `530f850..main`, also alles, was danach hinzukam oder geändert wurde.",
-     "sha256": "f6bd010ff423604837319e9346acdb8089db09b300ee96cf9acb8c419a2f0704"
+     "sha256": "90fc40b98b809f15a8409117c4ee7bab1fdb978a0c0e602090149ba7553eb066"
     }
    ],
    "reread_after": "phase 2"
@@ -1361,7 +1361,7 @@
      "path": "ABGRENZUNG.md",
      "line": 132,
      "quote": "git diff --shortstat --no-renames --diff-filter=AM 530f850..main -- services/mcp",
-     "sha256": "f6bd010ff423604837319e9346acdb8089db09b300ee96cf9acb8c419a2f0704"
+     "sha256": "90fc40b98b809f15a8409117c4ee7bab1fdb978a0c0e602090149ba7553eb066"
     }
    ],
    "reread_after": "phase 2"
@@ -1740,13 +1740,13 @@
      "path": "ABGRENZUNG.md",
      "line": 9,
      "quote": "- **Übernommene Basis:** der Commit `530f8501a288f8e99cb7480ace326d42bef9a9c8` vom 3. Juli 2026. Was die Kopie",
-     "sha256": "f6bd010ff423604837319e9346acdb8089db09b300ee96cf9acb8c419a2f0704"
+     "sha256": "90fc40b98b809f15a8409117c4ee7bab1fdb978a0c0e602090149ba7553eb066"
     },
     {
      "path": "ABGRENZUNG.md",
      "line": 11,
      "quote": "- **Projektarbeit:** die Commits im Bereich `530f850..main`, also alles, was danach hinzukam oder geändert wurde.",
-     "sha256": "f6bd010ff423604837319e9346acdb8089db09b300ee96cf9acb8c419a2f0704"
+     "sha256": "90fc40b98b809f15a8409117c4ee7bab1fdb978a0c0e602090149ba7553eb066"
     }
    ],
    "derived": {
@@ -5894,9 +5894,9 @@
    "sources": [
     {
      "path": "docs/agents/change-analyst.md",
-     "line": 765,
+     "line": 767,
      "quote": "on the route the API is set to. **On the Claude route each click costs money** (about USD 0.60 to 0.80 for the pair 4700.00 and 1368.00).",
-     "sha256": "c351264c1d756cfc5b4a87331416a109a145dd8acd83d853795b6b5c5687ce8b"
+     "sha256": "8c1ba4dd943e9625c24de74be5037c3e09bb7cd70c1ad907a3a45626976bc2bf"
     }
    ],
    "reread_after": "freeze"
@@ -6333,9 +6333,9 @@
    "sources": [
     {
      "path": "docs/agents/change-analyst.md",
-     "line": 765,
+     "line": 767,
      "quote": "on the route the API is set to. **On the Claude route each click costs money** (about USD 0.60 to 0.80 for the pair 4700.00 and 1368.00).",
-     "sha256": "c351264c1d756cfc5b4a87331416a109a145dd8acd83d853795b6b5c5687ce8b"
+     "sha256": "8c1ba4dd943e9625c24de74be5037c3e09bb7cd70c1ad907a3a45626976bc2bf"
     }
    ],
    "reread_after": "freeze"
