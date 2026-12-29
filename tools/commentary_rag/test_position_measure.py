@@ -40,6 +40,9 @@ def answered(request):
     return chat({"meint": "x", yes: quote, "urteil": verdict, "begruendung": "x"})
 
 
+COMMITTED = measure.FREEZE
+
+
 @pytest.fixture(autouse=True)
 def _frozen(monkeypatch, tmp_path):
     """A freeze of the files as they are, with K1's question, and a repository that is clean and on GitHub."""
@@ -286,6 +289,21 @@ def test_switching_a_route_on_leaves_the_freeze_as_it_is(tmp_path, monkeypatch):
     assert measure.fingerprint(other) == before
     other.write_text(json.dumps(settings | {"workers": 1}), encoding="utf-8")
     assert measure.fingerprint(other) != before
+
+
+def test_the_committed_freeze_holds_with_both_routes_off_and_with_one_switched_on(tmp_path, monkeypatch):
+    """What session after session relies on: nothing that decides an outcome or a figure has changed since the freeze, and
+    a pull request that changes ``modes`` and ``decision`` alone leaves it as it is."""
+    held = measure.frozen(COMMITTED)
+    assert (held["question"], held["model"], held["effort"]) == ("k1-v1", "gpt-6.3-astra", "high")
+    assert (held["max_output_tokens"], held["timeout_s"], held["retry"]["wait_s"]) == (32000, 600, [5, 20])
+    settings = json.loads(pc.CONFIG.read_text(encoding="utf-8"))
+    name = str(pc.CONFIG.relative_to(measure.ROOT))
+    switched = tmp_path / "switched.json"
+    switched.write_text(json.dumps(settings | {"modes": {"claude": "enforced", "local": "enforced"}, "decision": "x"}), encoding="utf-8")
+    monkeypatch.setattr(pc, "CONFIG", switched)
+    assert measure.fingerprint(switched) == held["files"][name]
+    assert len(list(COMMITTED.parents[1].glob("*-position-check/freeze.json"))) == 1
 
 
 # --- the state of the repository --------------------------------------------------------------------

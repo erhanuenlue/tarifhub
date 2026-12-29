@@ -1,9 +1,9 @@
 # Does the statement apply to the asked position? A third check, built and switched off
 
-**The third check asks whether a shown statement applies to the position the user asked about. It is switched off on both routes: no user sees a difference.** Only a
+**The third check asks whether a shown statement applies to the position the user asked about. It is switched off on both routes: no user sees a difference.** It is frozen together with its [rule](rule.md), and only a
 measurement on new statements, judged blind by the author, can switch it on. Every figure on this page is a development figure on known cases. None of them measures how good the check is.
 
-**State:** developed, not frozen yet, not in the product yet.
+**State:** frozen on 29 December 2026 ([rule](rule.md), `freeze.json`), in the product with the mode `baseline` on both routes, not measured, not in use.
 
 ## The fault
 
@@ -196,7 +196,7 @@ Paid, with `OPENAI_API_KEY`, only for a new candidate: `develop.py probe <wordin
 
 | File | Content |
 |---|---|
-| `rule.md`, `freeze.json` (follow with the freeze) | the rule of the measurement, and the SHA-256 of everything that decides an outcome or a figure |
+| [rule.md](rule.md), `freeze.json` | the rule of the measurement, and the SHA-256 of everything that decides an outcome or a figure |
 | `dev-cases.json`, `requests.json` | the 103 statements, and per statement its class and the SHA-256 of its request |
 | `runs/` | one ledger per pass: every raw reply, written the moment it arrived |
 | `results.json`, [errors.md](errors.md) | the counts from the ledgers, and every error word for word |
