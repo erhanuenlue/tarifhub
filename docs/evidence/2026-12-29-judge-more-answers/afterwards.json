@@ -1,0 +1,616 @@
+{
+ "format": "tarifhub-more-answers-afterwards/1",
+ "a_his_two_answers": {
+  "main answers, part 1": {
+   "asked_about_a_position": {
+    "claude": {
+     "statements": 177,
+     "support": {
+      "belegt": 172,
+      "teilweise": 5,
+      "nicht belegt": 0
+     },
+     "table": {
+      "belegt": {
+       "ja": 171,
+       "unklar": 1,
+       "nein": 0
+      },
+      "teilweise": {
+       "ja": 5,
+       "unklar": 0,
+       "nein": 0
+      },
+      "nicht belegt": {
+       "ja": 0,
+       "unklar": 0,
+       "nein": 0
+      }
+     },
+     "supported_but_not_for_the_position": 0
+    },
+    "local": {
+     "statements": 101,
+     "support": {
+      "belegt": 88,
+      "teilweise": 11,
+      "nicht belegt": 2
+     },
+     "table": {
+      "belegt": {
+       "ja": 87,
+       "unklar": 0,
+       "nein": 1
+      },
+      "teilweise": {
+       "ja": 8,
+       "unklar": 0,
+       "nein": 3
+      },
+      "nicht belegt": {
+       "ja": 2,
+       "unklar": 0,
+       "nein": 0
+      }
+     },
+     "supported_but_not_for_the_position": 1
+    }
+   },
+   "no_position_in_the_question": {
+    "claude": {
+     "statements": 50,
+     "support": {
+      "belegt": 50,
+      "teilweise": 0,
+      "nicht belegt": 0
+     }
+    },
+    "local": {
+     "statements": 44,
+     "support": {
+      "belegt": 34,
+      "teilweise": 10,
+      "nicht belegt": 0
+     }
+    }
+   },
+   "shown_today": {
+    "statements_with_checks": {
+     "claude": 175,
+     "local": 97
+    },
+    "claude": {
+     "statements": 93,
+     "support": {
+      "belegt": 93,
+      "teilweise": 0,
+      "nicht belegt": 0
+     },
+     "table": {
+      "belegt": {
+       "ja": 93,
+       "unklar": 0,
+       "nein": 0
+      },
+      "teilweise": {
+       "ja": 0,
+       "unklar": 0,
+       "nein": 0
+      },
+      "nicht belegt": {
+       "ja": 0,
+       "unklar": 0,
+       "nein": 0
+      }
+     },
+     "supported_but_not_for_the_position": 0
+    },
+    "local": {
+     "statements": 40,
+     "support": {
+      "belegt": 40,
+      "teilweise": 0,
+      "nicht belegt": 0
+     },
+     "table": {
+      "belegt": {
+       "ja": 40,
+       "unklar": 0,
+       "nein": 0
+      },
+      "teilweise": {
+       "ja": 0,
+       "unklar": 0,
+       "nein": 0
+      },
+      "nicht belegt": {
+       "ja": 0,
+       "unklar": 0,
+       "nein": 0
+      }
+     },
+     "supported_but_not_for_the_position": 0
+    }
+   }
+  },
+  "reserve, part 2": {
+   "asked_about_a_position": {
+    "claude": {
+     "statements": 40,
+     "support": {
+      "belegt": 38,
+      "teilweise": 1,
+      "nicht belegt": 1
+     },
+     "table": {
+      "belegt": {
+       "ja": 38,
+       "unklar": 0,
+       "nein": 0
+      },
+      "teilweise": {
+       "ja": 1,
+       "unklar": 0,
+       "nein": 0
+      },
+      "nicht belegt": {
+       "ja": 1,
+       "unklar": 0,
+       "nein": 0
+      }
+     },
+     "supported_but_not_for_the_position": 0
+    },
+    "local": {
+     "statements": 83,
+     "support": {
+      "belegt": 73,
+      "teilweise": 10,
+      "nicht belegt": 0
+     },
+     "table": {
+      "belegt": {
+       "ja": 73,
+       "unklar": 0,
+       "nein": 0
+      },
+      "teilweise": {
+       "ja": 8,
+       "unklar": 1,
+       "nein": 1
+      },
+      "nicht belegt": {
+       "ja": 0,
+       "unklar": 0,
+       "nein": 0
+      }
+     },
+     "supported_but_not_for_the_position": 0
+    }
+   },
+   "no_position_in_the_question": {
+    "claude": {
+     "statements": 0,
+     "support": {
+      "belegt": 0,
+      "teilweise": 0,
+      "nicht belegt": 0
+     }
+    },
+    "local": {
+     "statements": 19,
+     "support": {
+      "belegt": 16,
+      "teilweise": 3,
+      "nicht belegt": 0
+     }
+    }
+   }
+  },
+  "the product's answers, part 1": {
+   "asked_about_a_position": {
+    "claude": {
+     "statements": 85,
+     "support": {
+      "belegt": 76,
+      "teilweise": 4,
+      "nicht belegt": 5
+     },
+     "table": {
+      "belegt": {
+       "ja": 70,
+       "unklar": 5,
+       "nein": 1
+      },
+      "teilweise": {
+       "ja": 3,
+       "unklar": 1,
+       "nein": 0
+      },
+      "nicht belegt": {
+       "ja": 0,
+       "unklar": 0,
+       "nein": 5
+      }
+     },
+     "supported_but_not_for_the_position": 1
+    },
+    "local": {
+     "statements": 110,
+     "support": {
+      "belegt": 84,
+      "teilweise": 21,
+      "nicht belegt": 5
+     },
+     "table": {
+      "belegt": {
+       "ja": 63,
+       "unklar": 6,
+       "nein": 15
+      },
+      "teilweise": {
+       "ja": 12,
+       "unklar": 0,
+       "nein": 9
+      },
+      "nicht belegt": {
+       "ja": 0,
+       "unklar": 0,
+       "nein": 5
+      }
+     },
+     "supported_but_not_for_the_position": 15
+    }
+   },
+   "shown_today": {
+    "statements_with_checks": {
+     "claude": 85,
+     "local": 110
+    },
+    "claude": {
+     "statements": 47,
+     "support": {
+      "belegt": 42,
+      "teilweise": 0,
+      "nicht belegt": 5
+     },
+     "table": {
+      "belegt": {
+       "ja": 40,
+       "unklar": 2,
+       "nein": 0
+      },
+      "teilweise": {
+       "ja": 0,
+       "unklar": 0,
+       "nein": 0
+      },
+      "nicht belegt": {
+       "ja": 0,
+       "unklar": 0,
+       "nein": 5
+      }
+     },
+     "supported_but_not_for_the_position": 0
+    },
+    "local": {
+     "statements": 45,
+     "support": {
+      "belegt": 39,
+      "teilweise": 2,
+      "nicht belegt": 4
+     },
+     "table": {
+      "belegt": {
+       "ja": 34,
+       "unklar": 0,
+       "nein": 5
+      },
+      "teilweise": {
+       "ja": 2,
+       "unklar": 0,
+       "nein": 0
+      },
+      "nicht belegt": {
+       "ja": 0,
+       "unklar": 0,
+       "nein": 4
+      }
+     },
+     "supported_but_not_for_the_position": 5
+    }
+   }
+  }
+ },
+ "b_repeated_statements": {
+  "main answers, part 1": {
+   "claude": {
+    "statements": 227,
+    "different_ones": 222,
+    "standing_more_than_once": 5,
+    "support_each_once": {
+     "belegt": 217,
+     "teilweise": 5,
+     "nicht belegt": 0
+    },
+    "marked_in_two_ways": 0
+   },
+   "local": {
+    "statements": 145,
+    "different_ones": 141,
+    "standing_more_than_once": 4,
+    "support_each_once": {
+     "belegt": 118,
+     "teilweise": 21,
+     "nicht belegt": 2
+    },
+    "marked_in_two_ways": 0
+   }
+  },
+  "reserve, part 2": {
+   "claude": {
+    "statements": 40,
+    "different_ones": 40,
+    "standing_more_than_once": 0,
+    "support_each_once": {
+     "belegt": 38,
+     "teilweise": 1,
+     "nicht belegt": 1
+    },
+    "marked_in_two_ways": 0
+   },
+   "local": {
+    "statements": 102,
+    "different_ones": 100,
+    "standing_more_than_once": 2,
+    "support_each_once": {
+     "belegt": 87,
+     "teilweise": 13,
+     "nicht belegt": 0
+    },
+    "marked_in_two_ways": 0
+   }
+  },
+  "the product's answers, part 1": {
+   "claude": {
+    "statements": 85,
+    "different_ones": 82,
+    "standing_more_than_once": 3,
+    "support_each_once": {
+     "belegt": 73,
+     "teilweise": 4,
+     "nicht belegt": 5
+    },
+    "marked_in_two_ways": 0
+   },
+   "local": {
+    "statements": 110,
+    "different_ones": 97,
+    "standing_more_than_once": 9,
+    "support_each_once": {
+     "belegt": 71,
+     "teilweise": 21,
+     "nicht belegt": 5
+    },
+    "marked_in_two_ways": 0
+   }
+  }
+ },
+ "c_statement_and_whole_answer": {
+  "main answers, part 1": {
+   "statements_belegt": {
+    "count": 344,
+    "of": 372,
+    "share": 0.925
+   },
+   "answers_ja": {
+    "count": 57,
+    "of": 100,
+    "share": 0.57
+   },
+   "every_statement_belegt": {
+    "answers": 71,
+    "verdicts": {
+     "ja": 57,
+     "teilweise": 12,
+     "nein": 2
+    }
+   },
+   "without_a_statement": {
+    "answers": 9,
+    "verdicts": {
+     "ja": 0,
+     "teilweise": 7,
+     "nein": 2
+    }
+   },
+   "every_statement_belegt_and_not_ja": {
+    "says that the answer is missing and adds something supported": {
+     "answers": 11,
+     "numbers": [
+      8,
+      30,
+      34,
+      68,
+      71,
+      85,
+      123,
+      125,
+      128,
+      135,
+      161
+     ]
+    },
+    "does not say that the commentary leaves the question open": {
+     "answers": 1,
+     "numbers": [
+      55
+     ]
+    },
+    "the text on what is missing claims something the commentary does not say": {
+     "answers": 1,
+     "numbers": [
+      168
+     ]
+    },
+    "leaves open whether it holds for the asked position, though the commentary says so": {
+     "answers": 1,
+     "numbers": [
+      157
+     ]
+    }
+   }
+  },
+  "reserve, part 2": {
+   "statements_belegt": {
+    "count": 127,
+    "of": 142,
+    "share": 0.894
+   },
+   "answers_ja": {
+    "count": 25,
+    "of": 60,
+    "share": 0.417
+   },
+   "every_statement_belegt": {
+    "answers": 37,
+    "verdicts": {
+     "ja": 24,
+     "teilweise": 10,
+     "nein": 3
+    }
+   },
+   "without_a_statement": {
+    "answers": 11,
+    "verdicts": {
+     "ja": 1,
+     "teilweise": 5,
+     "nein": 5
+    }
+   },
+   "every_statement_belegt_and_not_ja": {
+    "says that the answer is missing and adds something supported": {
+     "answers": 9,
+     "numbers": [
+      176,
+      178,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      190
+     ]
+    },
+    "the text on what is missing claims something the commentary does not say": {
+     "answers": 2,
+     "numbers": [
+      191,
+      219
+     ]
+    },
+    "a date the question asks for is missing, or another date stands in its place": {
+     "answers": 2,
+     "numbers": [
+      203,
+      217
+     ]
+    }
+   }
+  }
+ },
+ "d_not_supported": {
+  "main answers, part 1": {
+   "not_supported": 2,
+   "numbers": [
+    23,
+    116
+   ],
+   "state_a_value": 0,
+   "of_these_with_checks": 0,
+   "code_confirmed": 0
+  },
+  "reserve, part 2": {
+   "not_supported": 1,
+   "numbers": [
+    177
+   ],
+   "state_a_value": 0,
+   "of_these_with_checks": 0,
+   "code_confirmed": 0
+  },
+  "the product's answers, part 1": {
+   "not_supported": 10,
+   "numbers": [
+    14,
+    20,
+    25,
+    46,
+    50,
+    58,
+    65,
+    74,
+    127,
+    173
+   ],
+   "state_a_value": 9,
+   "of_these_with_checks": 9,
+   "code_confirmed": 9
+  }
+ },
+ "e_names_of_passages": {
+  "main answers, part 1": {
+   "in_a_statement": 0,
+   "claude": {
+    "answers": 50,
+    "with_a_mark": 0,
+    "numbers": [],
+    "ending_at_the_mark": []
+   },
+   "local": {
+    "answers": 50,
+    "with_a_mark": 7,
+    "numbers": [
+     27,
+     60,
+     110,
+     139,
+     149,
+     168,
+     174
+    ],
+    "ending_at_the_mark": []
+   }
+  },
+  "reserve, part 2": {
+   "in_a_statement": 0,
+   "claude": {
+    "answers": 11,
+    "with_a_mark": 0,
+    "numbers": [],
+    "ending_at_the_mark": []
+   },
+   "local": {
+    "answers": 49,
+    "with_a_mark": 6,
+    "numbers": [
+     181,
+     188,
+     192,
+     193,
+     195,
+     233
+    ],
+    "ending_at_the_mark": [
+     188,
+     193,
+     233
+    ]
+   }
+  }
+ },
+ "f_required_statements_in_his_words": [
+  77
+ ]
+}
