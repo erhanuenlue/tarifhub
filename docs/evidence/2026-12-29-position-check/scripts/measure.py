@@ -1,0 +1,222 @@
+"""One pass of the frozen check over a file of new statements. Paid.
+
+    scripts/analyst python <this file> --answers <file> --pass 1        # then 2, then 3; run again, it goes on
+
+The file is a JSON list (or an object with the list under «statements»). Each statement has: id, group («search», «p» or a
+name that begins with «control»), route («claude» or «local», null for a control), positions (list of numbers),
+designation (an object number -> designation, a list in the order of positions, or a text for one position), edition,
+text, citations, first_check, second_check, code_confirmed, shown_today; and, where it is there, answer: the name of the
+answer it stands in.
+
+Asked is what the product shows today on the judges' word, and every control. What code confirmed needs no question, and
+what is withheld today stays withheld. A statement that equals a development case is left out, and the same text with the
+same citations and positions counts once per route. The model never learns the group, the route or another check's verdict.
+
+On screen stand only the statements put to the model, the calls, the technical failures, the seconds and the cost: the
+author may still be judging. What the check would show or withhold says ``score.py``.
+
+The pass is refused with a changed or staged tracked file, an untracked file under tools/, a commit that is not on GitHub,
+a frozen file that changed, and when the pass is complete.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import subprocess
+import sys
+from collections.abc import Mapping, Sequence
+from pathlib import Path
+
+import httpx
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import runner
+from runner import FOLDER, ROOT, pc
+
+FREEZE = FOLDER / "freeze.json"
+CASES = FOLDER / "dev-cases.json"
+PASSES = (1, 2, 3)
+FIELDS = ("id", "group", "route", "positions", "designation", "edition", "text", "citations", "first_check", "second_check",
+          "code_confirmed", "shown_today")  # fmt: skip
+ROUTES = ("claude", "local")
+
+
+# --- the freeze -------------------------------------------------------------------------------------
+
+
+def fingerprint(path: Path) -> str:
+    """The SHA-256 of a frozen file; of position_check.json without its keys ``modes`` and ``decision``, as JSON with
+    sorted keys, no spaces and no escapes, in UTF-8: a route may be switched on without touching the freeze."""
+    if path != pc.CONFIG:
+        return hashlib.sha256(path.read_bytes()).hexdigest()
+    settings = {k: v for k, v in json.loads(path.read_text(encoding="utf-8")).items() if k not in ("modes", "decision")}
+    return hashlib.sha256(json.dumps(settings, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+
+
+def frozen(freeze: Path = FREEZE) -> dict:
+    """The freeze, when every file in it is still the one that was frozen."""
+    if not freeze.exists():
+        raise SystemExit("refused: there is no freeze")
+    held = json.loads(freeze.read_text(encoding="utf-8"))
+    changed = [name for name, digest in held["files"].items() if fingerprint(ROOT / name) != digest]
+    if changed:
+        raise SystemExit(f"refused: frozen and changed: {', '.join(changed)}")
+    return held
+
+
+# --- the statements ---------------------------------------------------------------------------------
+
+
+def is_control(row: Mapping) -> bool:
+    return row["group"].startswith("control")
+
+
+def identity(row: Mapping) -> tuple:
+    """What makes two statements the same: the text (white space aside), the citations and the positions."""
+    return " ".join(row["text"].split()), tuple(sorted(set(row["citations"]))), tuple(sorted(set(row["positions"])))
+
+
+def _named(row: Mapping) -> tuple[tuple[str, str], ...]:
+    codes, names = row["positions"], row["designation"]
+    if isinstance(names, str) and len(codes) == 1:
+        names = [names]
+    if isinstance(names, Mapping):
+        names = [names.get(c) for c in codes]
+    if not codes or not isinstance(names, list) or len(names) != len(codes) or not all(isinstance(n, str) and n.strip() for n in names):
+        raise SystemExit(f"refused: {row['id']}: a designation for each position is needed")
+    return tuple(zip(codes, names, strict=True))
+
+
+def statements(path: Path, records: Mapping[str, Mapping]) -> list[dict]:
+    """The file's statements, checked for their form."""
+    rows = json.loads(path.read_text(encoding="utf-8"))
+    rows = rows["statements"] if isinstance(rows, dict) else rows
+    for row in rows:
+        if missing := [f for f in FIELDS if f not in row]:
+            raise SystemExit(f"refused: {row.get('id')}: without {', '.join(missing)}")
+        if unknown := [c for c in row["citations"] if c not in records]:
+            raise SystemExit(f"refused: {row['id']}: no passage {unknown[0]} in the six commentaries")
+        if not (is_control(row) or (row["group"] in ("search", "p") and row["route"] in ROUTES)):
+            raise SystemExit(f"refused: {row['id']}: unknown group or route")
+        if not (isinstance(row["code_confirmed"], bool) and isinstance(row["shown_today"], bool)):
+            raise SystemExit(f"refused: {row['id']}: code_confirmed and shown_today are true or false")
+        _named(row)
+    if len({r["id"] for r in rows}) != len(rows):
+        raise SystemExit("refused: an id stands twice")
+    return rows
+
+
+def sorted_out(rows: Sequence[Mapping]) -> tuple[list[dict], dict[str, str]]:
+    """The statements that count, and why each other one does not: it equals a development case, or an earlier statement
+    of the same route (controls among themselves)."""
+    known = {identity(c) for c in json.loads(CASES.read_text(encoding="utf-8"))["cases"]}
+    counted, seen, out = [], set(), {}
+    for row in rows:
+        same = (is_control(row) or row["route"], identity(row))
+        if identity(row) in known:
+            out[row["id"]] = "development case"
+        elif same in seen:
+            out[row["id"]] = "repeated"
+        else:
+            seen.add(same)
+            counted.append(dict(row))
+    return counted, out
+
+
+def put_to_the_check(row: Mapping) -> bool:
+    """Whether the check has a say: the judges' statements the product shows today, and every control."""
+    return (row["shown_today"] or is_control(row)) and not row["code_confirmed"]
+
+
+def prepared(rows: Sequence[Mapping], records: Mapping[str, Mapping]) -> list[pc.Prepared]:
+    """The request of every statement the check has a say in, by the one function of the product."""
+    return [
+        pc.prepare(pc.Case(r["id"], r["text"], tuple(r["citations"]), _named(r)), records)
+        for r in rows if put_to_the_check(r)
+    ]  # fmt: skip
+
+
+def ledger(answers: Path, number: int) -> runner.Ledger:
+    """The ledger of a pass, beside the file it is about."""
+    held = json.loads(FREEZE.read_text(encoding="utf-8"))
+    about = {"format": "tarifhub-position-check-measurement/1", "pass": number, "question": held["question"],
+             "model": held["model"], "effort": held["effort"], "files": held["files"]}  # fmt: skip
+    return runner.Ledger(ledger_path(answers, number), about)
+
+
+def ledger_path(answers: Path, number: int) -> Path:
+    return answers.with_name(f"{answers.stem}.check-pass{number}.jsonl")
+
+
+# --- the state of the repository --------------------------------------------------------------------
+
+
+def _git(*args: str) -> str:
+    return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True, check=True).stdout
+
+
+def clean(answers: Path) -> str:
+    """The commit this runs at. Refused with a changed or staged tracked file, an untracked one under tools/, or a commit
+    that is not on GitHub. The input and this program's own files beside it do not count."""
+    own = {answers.resolve(), *(p.resolve() for p in answers.parent.glob(f"{answers.stem}.check-*"))}
+    top = Path(_git("rev-parse", "--show-toplevel").strip()).resolve()
+    for line in _git("status", "--porcelain=v1", "-z", "--untracked-files=all", "--no-renames").split("\0"):
+        if not line:
+            continue
+        state, name = line[:2], line[3:]
+        if (top / name).resolve() in own or (state == "??" and not name.startswith("tools/")):
+            continue
+        raise SystemExit(f"refused: {'untracked' if state == '??' else 'changed'}: {name}")
+    head = _git("rev-parse", "HEAD").strip()
+    _git("fetch", "--quiet", "origin")
+    for line in _git("ls-remote", "--heads", "origin").splitlines():
+        there = subprocess.run(["git", "-C", str(ROOT), "merge-base", "--is-ancestor", head, line.split()[0]], capture_output=True)
+        if there.returncode == 0:
+            return head
+    raise SystemExit("refused: this commit is not on GitHub")
+
+
+def main(argv: Sequence[str] | None = None, *, client: httpx.Client | None = None, sleep=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--answers", type=Path, required=True)
+    parser.add_argument("--pass", dest="number", type=int, choices=PASSES, required=True)
+    args = parser.parse_args(argv)
+    frozen()
+    head = clean(args.answers)
+    records = runner.commentary()
+    counted, _ = sorted_out(statements(args.answers, records))
+    chosen = prepared(counted, records)
+    book = ledger(args.answers, args.number)
+    if runner.result(chosen, pc.question(), book).complete:
+        raise SystemExit("refused: this pass is complete")
+    if not (key := os.environ.get(pc.judge().key)):
+        raise SystemExit(f"refused: {pc.judge().key} is not set")
+    book.add({"begun": runner.now(), "head": head, "answers_sha256": hashlib.sha256(args.answers.read_bytes()).hexdigest()})
+    with client or httpx.Client() as http:
+        found = runner.run(chosen, pc.question(), book, key, http, sleep=sleep)
+    print(json.dumps(told(chosen, found, book)))
+    if not found.complete:
+        print("not complete: run the same command again")
+    return 0 if found.complete else 1
+
+
+def told(chosen: Sequence[pc.Prepared], found: runner.Pass, book: runner.Ledger) -> dict:
+    """All that may stand on the screen: nothing here says how many statements the check would show or withhold."""
+    asked = [p.case.id for p in chosen if p.kind != "none"]
+    readings = [found.readings[i] for i in asked if i in found.readings]
+    replies = [r for i in asked for r in book.replies.get(i, ())]
+    return {
+        "statements_asked": len(readings),
+        "calls": len(replies),
+        "technical_failures": sum(r.outcome == "technical" for r in readings),
+        "seconds": round(sum(r["seconds"] for r in replies), 1),
+        "cost_usd": round(sum(r.cost_usd for r in readings), 2),
+    }
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

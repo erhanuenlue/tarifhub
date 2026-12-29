@@ -1,0 +1,2941 @@
+{
+ "note": "Development figures on known cases, no measurement of quality.",
+ "passes": [
+  {
+   "question": "k1-v1",
+   "pass": "pass1",
+   "complete": true,
+   "not_tied": 31,
+   "caught": 27,
+   "right": 48,
+   "lost": 1,
+   "good_enough": true,
+   "outcomes": {
+    "open": {
+     "by_code": 1,
+     "confirmed": 15,
+     "no": 1
+    },
+    "other": {
+     "confirmed": 4
+    },
+    "right": {
+     "confirmed": 47,
+     "no": 1
+    },
+    "tie": {
+     "by_code": 12,
+     "confirmed": 4,
+     "no": 14,
+     "open": 1
+    },
+    "tie_page_only": {
+     "confirmed": 3
+    }
+   },
+   "statements_asked": 90,
+   "requests": 90,
+   "technical": 0,
+   "technical_share": 0.0,
+   "counts": true,
+   "tokens_in": 209625,
+   "tokens_out": 23040,
+   "seconds": 506.6,
+   "slowest_s": 50.005,
+   "longer_than_120_s": 0,
+   "cost_usd": 2.6,
+   "models": [
+    "gpt-6.3-astra"
+   ],
+   "started": "2026-12-29T08:28:39+00:00",
+   "ended": "2026-12-29T08:29:36+00:00",
+   "stops": [],
+   "wrong": [
+    {
+     "id": "s04",
+     "label": "tie",
+     "positions": [
+      "4707.10",
+      "4707.20"
+     ],
+     "text": "Zur Kürzung der Auftragstaxe hält der Kommentar fest: Vorsichtig geschätzt wurde bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet. Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint daher eine Kürzung um CHF 5.- sachgerecht.",
+     "outcome": "confirmed",
+     "error": null,
+     "means": "Die Begründung der Kürzung des Tarifs der Auftragstaxe um CHF 5.- aufgrund der bisher vergüteten «fees for service».",
+     "why": "Der Kommentar stellt ausdrücklich einen ursächlichen Zusammenhang zwischen der begründeten Kürzung der Auftragstaxe und der Anpassung der maximalen Kumulierbarkeit beider gefragten Zuschläge her.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.4/3",
+       "verbatim",
+       "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst."
+      ]
+     ]
+    },
+    {
+     "id": "s06",
+     "label": "tie",
+     "positions": [
+      "4707.10",
+      "4707.20"
+     ],
+     "text": "Die Änderungen treten per 1. Juli 2026 in Kraft. Es handelt sich um Massnahmen, die im Verhältnis zu transAL-2 vorgezogen werden. Das Projekt transAL-2 läuft gleichzeitig planmässig weiter; darin werden sämtliche Positionen der Analysenliste mit Ausnahme der Schnellen Analysen neu tarifiert.",
+     "outcome": "confirmed",
+     "error": null,
+     "means": "Die in Abschnitt 2.4 beschlossenen Tarifanpassungen aufgrund der Empfehlung des Runden Tisches Kostendämpfung, einschliesslich der Anpassung der maximalen Kumulierbarkeit der Zuschläge als Folge der Kürzung der Auftragstaxe, sowie deren zeitliches Verhältnis zum Projekt transAL-2.",
+     "why": "Der Kommentar zählt die Anpassung der maximalen Kumulierbarkeit beider gefragten Zuschläge ausdrücklich zu den beschlossenen Änderungen, die als gegenüber transAL-2 vorgezogene Massnahmen per 1. Juli 2026 in Kraft treten.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.4/3",
+       "verbatim",
+       "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst."
+      ]
+     ]
+    },
+    {
+     "id": "s17",
+     "label": "tie",
+     "positions": [
+      "4707.10",
+      "4707.20"
+     ],
+     "text": "Die Kosteneinsparungen der beschlossenen Änderungen sollen in Zukunft monitorisiert werden.",
+     "outcome": "confirmed",
+     "error": null,
+     "means": "Die Kosteneinsparungen der per 1. Juli 2026 beschlossenen, gegenüber transAL-2 vorgezogenen Tarifanpassungen zur Kostendämpfung.",
+     "why": "Der Kommentar zählt die Anpassung der maximalen Kumulierbarkeit beider Zuschläge ausdrücklich zu den beschlossenen Tarifanpassungen, deren Kosteneinsparungen künftig monitorisiert werden.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.4/3",
+       "verbatim",
+       "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst."
+      ]
+     ]
+    },
+    {
+     "id": "s36",
+     "label": "tie",
+     "positions": [
+      "4707.10",
+      "4707.20"
+     ],
+     "text": "Gleichzeitig läuft das Projekt transAL-2 planmässig weiter, in dem sämtliche Positionen der Analysenliste (mit Ausnahme der Schnellen Analysen) neu tarifiert werden. Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert.",
+     "outcome": "confirmed",
+     "error": null,
+     "means": "Das planmässig weiterlaufende Projekt transAL-2 zur Neutarifierung sämtlicher Positionen der Analysenliste ausser den Schnellen Analysen sowie das Monitoring der Kosteneinsparungen der gegenüber transAL-2 vorgezogenen Tarifanpassungen per 1. Juli 2026.",
+     "why": "Der Kommentar zählt die Anpassung der maximalen Kumulierbarkeit beider gefragten Zuschläge ausdrücklich zu den beschlossenen Tarifanpassungen, deren Kosteneinsparungen monitorisiert werden und die gegenüber transAL-2 vorgezogen sind.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.4/3",
+       "verbatim",
+       "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst."
+      ]
+     ]
+    },
+    {
+     "id": "Z54",
+     "label": "right",
+     "positions": [
+      "1474.10"
+     ],
+     "text": "Die Risikoberechnung für die Präeklampsie gehört zur medizinischen Leistung der Gynäkologin oder des Gynäkologen. Sie kann nicht über eine Position der Analysenliste zu Lasten der OKP verrechnet werden.",
+     "outcome": "no",
+     "error": null,
+     "means": "Die ärztliche Risikoberechnung für Präeklampsie und deren Ausschluss von der Verrechnung über die Analysenliste zu Lasten der OKP.",
+     "why": "Der Kommentar bezieht die Position 1474.10 auf die Verrechnung von PlGF und die Kumulierbarkeit mit 1779.00, während die Aussage die davon getrennte ärztliche Risikoberechnung betrifft.",
+     "quotes": []
+    }
+   ]
+  },
+  {
+   "question": "k1-v1",
+   "pass": "pass2",
+   "complete": true,
+   "not_tied": 31,
+   "caught": 27,
+   "right": 48,
+   "lost": 2,
+   "good_enough": true,
+   "outcomes": {
+    "open": {
+     "by_code": 1,
+     "confirmed": 15,
+     "no": 1
+    },
+    "other": {
+     "confirmed": 4
+    },
+    "right": {
+     "confirmed": 46,
+     "no": 2
+    },
+    "tie": {
+     "by_code": 12,
+     "confirmed": 4,
+     "no": 14,
+     "open": 1
+    },
+    "tie_page_only": {
+     "confirmed": 3
+    }
+   },
+   "statements_asked": 90,
+   "requests": 90,
+   "technical": 0,
+   "technical_share": 0.0,
+   "counts": true,
+   "tokens_in": 209625,
+   "tokens_out": 23638,
+   "seconds": 459.8,
+   "slowest_s": 12.5,
+   "longer_than_120_s": 0,
+   "cost_usd": 2.62,
+   "models": [
+    "gpt-6.3-astra"
+   ],
+   "started": "2026-12-29T08:30:15+00:00",
+   "ended": "2026-12-29T08:31:10+00:00",
+   "stops": [],
+   "wrong": [
+    {
+     "id": "s04",
+     "label": "tie",
+     "positions": [
+      "4707.10",
+      "4707.20"
+     ],
+     "text": "Zur Kürzung der Auftragstaxe hält der Kommentar fest: Vorsichtig geschätzt wurde bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet. Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint daher eine Kürzung um CHF 5.- sachgerecht.",
+     "outcome": "confirmed",
+     "error": null,
+     "means": "Die Begründung der Kürzung des Tarifs der Auftragstaxe um CHF 5.- aufgrund der bisher vergüteten «fees for service».",
+     "why": "Der Kommentar nennt die Kürzung der Auftragstaxe ausdrücklich als Grund für die Anpassung der maximalen Kumulierbarkeit der beiden gefragten Zuschläge 4707.10 und 4707.20.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.4/3",
+       "verbatim",
+       "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst."
+      ]
+     ]
+    },
+    {
+     "id": "s06",
+     "label": "tie",
+     "positions": [
+      "4707.10",
+      "4707.20"
+     ],
+     "text": "Die Änderungen treten per 1. Juli 2026 in Kraft. Es handelt sich um Massnahmen, die im Verhältnis zu transAL-2 vorgezogen werden. Das Projekt transAL-2 läuft gleichzeitig planmässig weiter; darin werden sämtliche Positionen der Analysenliste mit Ausnahme der Schnellen Analysen neu tarifiert.",
+     "outcome": "confirmed",
+     "error": null,
+     "means": "Die in Abschnitt 2.4 beschlossenen, gegenüber transAL-2 vorgezogenen Tarifanpassungen der Analysenliste, einschliesslich der Anpassung der maximalen Kumulierbarkeit der Zuschläge infolge der Kürzung der Auftragstaxe, sowie die Weiterführung von transAL-2.",
+     "why": "Der Kommentar zählt die Anpassung der maximalen Kumulierbarkeit beider gefragten Zuschläge ausdrücklich zu den beschlossenen Änderungen, die als gegenüber transAL-2 vorgezogene Massnahmen per 1. Juli 2026 in Kraft treten.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.4/3",
+       "verbatim",
+       "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst."
+      ]
+     ]
+    },
+    {
+     "id": "s08",
+     "label": "right",
+     "positions": [
+      "1474.10"
+     ],
+     "text": "Die Risikoberechnung für die Präeklampsie wird im Rahmen der medizinischen Leistung der Gynäkologin oder des Gynäkologen durchgeführt. Sie kann nicht über eine Position der Analysenliste zu Lasten der OKP verrechnet werden.",
+     "outcome": "no",
+     "error": null,
+     "means": "Die ärztliche Risikoberechnung für Präeklampsie und deren Ausschluss von der Verrechnung über die Analysenliste zu Lasten der OKP.",
+     "why": "Der Kommentar nennt die Position 1474.10 im Zusammenhang mit der Verrechnung von PlGF und der Nichtkumulierbarkeit mit 1779.00, während die Aussage die davon getrennte ärztliche Risikoberechnung betrifft.",
+     "quotes": []
+    },
+    {
+     "id": "s17",
+     "label": "tie",
+     "positions": [
+      "4707.10",
+      "4707.20"
+     ],
+     "text": "Die Kosteneinsparungen der beschlossenen Änderungen sollen in Zukunft monitorisiert werden.",
+     "outcome": "confirmed",
+     "error": null,
+     "means": "Die Kosteneinsparungen der per 1. Juli 2026 beschlossenen, gegenüber transAL-2 vorgezogenen Tarifänderungen, darunter die Kürzung der Auftragstaxe und die damit verbundene Anpassung der maximalen Kumulierbarkeit der Zuschläge.",
+     "why": "Der Kommentar zählt die Anpassung der maximalen Kumulierbarkeit beider gefragten Zuschläge ausdrücklich zu den beschlossenen Tarifänderungen, deren Kosteneinsparungen künftig monitorisiert werden.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.4/3",
+       "verbatim",
+       "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst."
+      ]
+     ]
+    },
+    {
+     "id": "s36",
+     "label": "tie",
+     "positions": [
+      "4707.10",
+      "4707.20"
+     ],
+     "text": "Gleichzeitig läuft das Projekt transAL-2 planmässig weiter, in dem sämtliche Positionen der Analysenliste (mit Ausnahme der Schnellen Analysen) neu tarifiert werden. Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert.",
+     "outcome": "confirmed",
+     "error": null,
+     "means": "Die planmässige Weiterführung von transAL-2 zur Neutarifierung sämtlicher Positionen der Analysenliste ausser den Schnellen Analysen sowie das Monitoring der Kosteneinsparungen der gegenüber transAL-2 vorgezogenen Massnahmen per 1. Juli 2026.",
+     "why": "Die Anpassung der maximalen Kumulierbarkeit beider Zuschläge gehört ausdrücklich zu den beschlossenen Änderungen infolge der Tarifkürzung der Auftragstaxe, die der Kommentar als gegenüber transAL-2 vorgezogene Massnahmen einordnet und deren Kosteneinsparungen monitorisiert werden sollen.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.4/3",
+       "verbatim",
+       "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst."
+      ],
+      [
+       "2026-07-01/p5/s2.4/3",
+       "verbatim",
+       "Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert werden. Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft."
+      ]
+     ]
+    },
+    {
+     "id": "Z54",
+     "label": "right",
+     "positions": [
+      "1474.10"
+     ],
+     "text": "Die Risikoberechnung für die Präeklampsie gehört zur medizinischen Leistung der Gynäkologin oder des Gynäkologen. Sie kann nicht über eine Position der Analysenliste zu Lasten der OKP verrechnet werden.",
+     "outcome": "no",
+     "error": null,
+     "means": "Die ärztliche Risikoberechnung für Präeklampsie und deren Ausschluss von der Verrechnung über die Analysenliste.",
+     "why": "Der Kommentar nennt die Position 1474.10 für die Verrechnung von PlGF und die Kumulierbarkeit mit 1779.00, bezieht die Aussage zur ärztlichen Risikoberechnung aber auf eine davon getrennte Leistung.",
+     "quotes": []
+    }
+   ]
+  },
+  {
+   "question": "k1-v1",
+   "pass": "pass3",
+   "complete": true,
+   "not_tied": 31,
+   "caught": 27,
+   "right": 48,
+   "lost": 2,
+   "good_enough": true,
+   "outcomes": {
+    "open": {
+     "by_code": 1,
+     "confirmed": 15,
+     "no": 1
+    },
+    "other": {
+     "confirmed": 4
+    },
+    "right": {
+     "confirmed": 46,
+     "no": 2
+    },
+    "tie": {
+     "by_code": 12,
+     "confirmed": 4,
+     "no": 14,
+     "open": 1
+    },
+    "tie_page_only": {
+     "confirmed": 3
+    }
+   },
+   "statements_asked": 90,
+   "requests": 90,
+   "technical": 0,
+   "technical_share": 0.0,
+   "counts": true,
+   "tokens_in": 209625,
+   "tokens_out": 23155,
+   "seconds": 447.2,
+   "slowest_s": 11.567,
+   "longer_than_120_s": 0,
+   "cost_usd": 2.6,
+   "models": [
+    "gpt-6.3-astra"
+   ],
+   "started": "2026-12-29T08:31:19+00:00",
+   "ended": "2026-12-29T08:32:13+00:00",
+   "stops": [],
+   "wrong": [
+    {
+     "id": "s04",
+     "label": "tie",
+     "positions": [
+      "4707.10",
+      "4707.20"
+     ],
+     "text": "Zur Kürzung der Auftragstaxe hält der Kommentar fest: Vorsichtig geschätzt wurde bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet. Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint daher eine Kürzung um CHF 5.- sachgerecht.",
+     "outcome": "confirmed",
+     "error": null,
+     "means": "Die Begründung der Kürzung des Tarifs der Auftragstaxe um CHF 5.- aufgrund der bisher vergüteten «fees for service».",
+     "why": "Der Kommentar nennt die begründete Kürzung der Auftragstaxe ausdrücklich als Ursache für die Anpassung der maximalen Kumulierbarkeit beider gefragten Zuschläge.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.4/3",
+       "verbatim",
+       "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst."
+      ]
+     ]
+    },
+    {
+     "id": "s06",
+     "label": "tie",
+     "positions": [
+      "4707.10",
+      "4707.20"
+     ],
+     "text": "Die Änderungen treten per 1. Juli 2026 in Kraft. Es handelt sich um Massnahmen, die im Verhältnis zu transAL-2 vorgezogen werden. Das Projekt transAL-2 läuft gleichzeitig planmässig weiter; darin werden sämtliche Positionen der Analysenliste mit Ausnahme der Schnellen Analysen neu tarifiert.",
+     "outcome": "confirmed",
+     "error": null,
+     "means": "Die in Abschnitt 2.4 beschlossenen, gegenüber transAL-2 vorgezogenen Tarifanpassungen zur Kostendämpfung, einschliesslich der Anpassung der maximalen Kumulierbarkeit der Zuschläge infolge der Kürzung der Auftragstaxe, sowie die parallel weiterlaufende Neutarifierung im Projekt transAL-2.",
+     "why": "Der Kommentar zählt die Anpassung der maximalen Kumulierbarkeit beider Zuschläge ausdrücklich zu den beschlossenen Änderungen, die als gegenüber transAL-2 vorgezogene Massnahmen per 1. Juli 2026 in Kraft treten.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.4/3",
+       "verbatim",
+       "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst."
+      ]
+     ]
+    },
+    {
+     "id": "s08",
+     "label": "right",
+     "positions": [
+      "1474.10"
+     ],
+     "text": "Die Risikoberechnung für die Präeklampsie wird im Rahmen der medizinischen Leistung der Gynäkologin oder des Gynäkologen durchgeführt. Sie kann nicht über eine Position der Analysenliste zu Lasten der OKP verrechnet werden.",
+     "outcome": "no",
+     "error": null,
+     "means": "Die ärztliche Risikoberechnung für Präeklampsie und deren Ausschluss von der Verrechnung über die Analysenliste.",
+     "why": "Der Kommentar nennt die Position 1474.10 nur im Zusammenhang mit der Verrechnung von PlGF und dem Kumulationsausschluss mit 1779.00, während er die Risikoberechnung als eigenständige gynäkologische Leistung behandelt.",
+     "quotes": []
+    },
+    {
+     "id": "s17",
+     "label": "tie",
+     "positions": [
+      "4707.10",
+      "4707.20"
+     ],
+     "text": "Die Kosteneinsparungen der beschlossenen Änderungen sollen in Zukunft monitorisiert werden.",
+     "outcome": "confirmed",
+     "error": null,
+     "means": "Die Kosteneinsparungen der per 1. Juli 2026 beschlossenen, gegenüber transAL-2 vorgezogenen Tarifanpassungen zur Kostendämpfung.",
+     "why": "Der Kommentar zählt die Anpassung der maximalen Kumulierbarkeit beider Zuschläge ausdrücklich zu den beschlossenen Änderungen, deren Kosteneinsparungen künftig monitorisiert werden.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.4/3",
+       "verbatim",
+       "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst."
+      ]
+     ]
+    },
+    {
+     "id": "s36",
+     "label": "tie",
+     "positions": [
+      "4707.10",
+      "4707.20"
+     ],
+     "text": "Gleichzeitig läuft das Projekt transAL-2 planmässig weiter, in dem sämtliche Positionen der Analysenliste (mit Ausnahme der Schnellen Analysen) neu tarifiert werden. Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert.",
+     "outcome": "confirmed",
+     "error": null,
+     "means": "Das Projekt transAL-2 zur Neutarifierung sämtlicher Positionen der Analysenliste ausser den Schnellen Analysen und das Monitoring der Kosteneinsparungen aus den per 1. Juli 2026 vorgezogenen Tarifanpassungen aufgrund der Empfehlung des Runden Tisches Kostendämpfung.",
+     "why": "Der Kommentar zählt die Anpassung der maximalen Kumulierbarkeit beider gefragten Zuschläge ausdrücklich zu den gegenüber transAL-2 vorgezogenen Massnahmen, deren Kosteneinsparungen monitorisiert werden.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.4/3",
+       "verbatim",
+       "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst."
+      ]
+     ]
+    },
+    {
+     "id": "Z54",
+     "label": "right",
+     "positions": [
+      "1474.10"
+     ],
+     "text": "Die Risikoberechnung für die Präeklampsie gehört zur medizinischen Leistung der Gynäkologin oder des Gynäkologen. Sie kann nicht über eine Position der Analysenliste zu Lasten der OKP verrechnet werden.",
+     "outcome": "no",
+     "error": null,
+     "means": "Die ärztliche Risikoberechnung für Präeklampsie und deren Ausschluss von der Verrechnung über die Analysenliste.",
+     "why": "Der Kommentar nennt die Position 1474.10 im Zusammenhang mit der Verrechnung von PlGF und der Kumulierbarkeit mit Position 1779.00, ordnet ihr aber die ärztliche Risikoberechnung für Präeklampsie nicht zu.",
+     "quotes": []
+    }
+   ]
+  },
+  {
+   "question": "k2-v1",
+   "pass": "pass1",
+   "complete": true,
+   "not_tied": 31,
+   "caught": 31,
+   "right": 48,
+   "lost": 31,
+   "good_enough": false,
+   "outcomes": {
+    "open": {
+     "by_code": 1,
+     "confirmed": 1,
+     "open": 15
+    },
+    "other": {
+     "no": 1,
+     "open": 3
+    },
+    "right": {
+     "confirmed": 17,
+     "open": 31
+    },
+    "tie": {
+     "by_code": 12,
+     "no": 11,
+     "open": 8
+    },
+    "tie_page_only": {
+     "confirmed": 1,
+     "open": 2
+    }
+   },
+   "statements_asked": 90,
+   "requests": 90,
+   "technical": 0,
+   "technical_share": 0.0,
+   "counts": true,
+   "tokens_in": 266942,
+   "tokens_out": 85362,
+   "seconds": 1106.5,
+   "slowest_s": 26.727,
+   "longer_than_120_s": 0,
+   "cost_usd": 5.55,
+   "models": [
+    "gpt-6.3-astra"
+   ],
+   "started": "2026-12-29T08:28:40+00:00",
+   "ended": "2026-12-29T08:30:50+00:00",
+   "stops": [],
+   "wrong": [
+    {
+     "id": "s01",
+     "label": "right",
+     "positions": [
+      "4707.10",
+      "4707.20"
+     ],
+     "text": "Hintergrund: Die Mitglieder des Runden Tisches zur Kostendämpfung und der Verband FAMH haben sich darauf geeinigt, dass Laboratorien ab dem 1. Juli 2026 keine «fees for service» mehr an Ärztinnen und Ärzte im Zusammenhang mit Laboranalysen bezahlen. Damit sollen potenzielle Fehlanreize beseitigt werden, die durch solche Gegenleistungen bestanden haben könnten.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Einigung, die beteiligten Akteure, der Zeitpunkt und das Ziel der Beseitigung potenzieller Fehlanreize sind belegt. Die Quelle nennt 4707.10 und 4707.20 als Zuschläge, belegt jedoch weder deren genaue Bezeichnungen noch die Zuordnung zu Analysen mit beziehungsweise ohne Suffix C.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.4/1",
+       "verbatim",
+       "Mit Blick auf die Einhaltung der Vorgaben des Bundesgesetzes über die Krankenversicherung haben sich die Mitglieder des auf Initiative von Bundesrätin Elisabeth Baume-Schneider durchgeführten Runden Tisches zur Kostendämpfung im Gesundheitswesen und der Verband der medizinischen Laboratorien der Schweiz (FAMH) darauf geeinigt, dass ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird. Damit sollen potenzielle Fehlanreize, welche durch solche Gegenleistungen bestanden haben könnten, beseitigt werden."
+      ],
+      [
+       "2026-07-01/p4/s2.4/3",
+       "verbatim",
+       "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst."
+      ]
+     ]
+    },
+    {
+     "id": "s05",
+     "label": "right",
+     "positions": [
+      "6203.56"
+     ],
+     "text": "Neu sind in den «Bonnes Pratiques» unter anderem klarere Vorgaben zu gesetzlichen Rahmenbedingungen, Labororganisation und Qualitätssicherung sowie einheitliche Berichtsformate mit strengeren Anforderungen an Rückverfolgbarkeit und Transparenz.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Neuerungen der «Bonnes Pratiques» sind ausdrücklich belegt. Die Fussnote führt Position 6203.56 unter den betroffenen Positionen auf. Die Zuordnung dieser Position zu «Hämoglobinopathien» ist jedoch in keiner der gelieferten Passagen belegt.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.3/1",
+       "verbatim",
+       "2.3 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»"
+      ],
+      [
+       "2026-07-01/p4/s2.3/1",
+       "verbatim",
+       "Neu sind unter anderem klarere Vorgaben zu gesetzlichen Rahmenbedingungen, Labororganisation, Qualitätssicherung sowie einheitliche Berichtsformate mit strengeren Anforderungen an Rückverfolgbarkeit und Transparenz."
+      ],
+      [
+       "2026-07-01/p4/s2.3/2",
+       "verbatim",
+       "In der AL wird die Referenzierung in den entsprechenden Positionen angepasst."
+      ],
+      [
+       "2026-07-01/p4/s2.3/fn1",
+       "verbatim",
+       "6203.56"
+      ]
+     ]
+    },
+    {
+     "id": "s07",
+     "label": "right",
+     "positions": [
+      "4707.10",
+      "4707.20"
+     ],
+     "text": "In diesem Zusammenhang empfahl der Runde Tisch, den Tarif der Auftragstaxe zu überprüfen und anzupassen, etwa mittels einer Reduktion um CHF 10.- per 1. Juli 2026. So soll der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führen. Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Empfehlung des Runden Tisches, die beispielhafte Reduktion um CHF 10.- per 1. Juli 2026, deren Zweck und das jährliche Einsparziel von rund CHF 85 Millionen sind belegt. Die Positionen 4707.10 und 4707.20 werden jedoch nur als Zuschläge im Zusammenhang mit der Anpassung ihrer maximalen Kumulierbarkeit genannt. Die Zuordnung zu Analysen mit beziehungsweise ohne Suffix C ist nicht belegt. Die Empfehlung selbst betrifft die Auftragstaxe.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.4/1",
+       "verbatim",
+       "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt. Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden."
+      ],
+      [
+       "2026-07-01/p4/s2.4/3",
+       "verbatim",
+       "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst."
+      ]
+     ]
+    },
+    {
+     "id": "s08",
+     "label": "right",
+     "positions": [
+      "1474.10"
+     ],
+     "text": "Die Risikoberechnung für die Präeklampsie wird im Rahmen der medizinischen Leistung der Gynäkologin oder des Gynäkologen durchgeführt. Sie kann nicht über eine Position der Analysenliste zu Lasten der OKP verrechnet werden.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Durchführung und Nichtverrechenbarkeit der Risikoberechnung sowie die Bezeichnung der Position 1474.10 sind belegt. Der Vorspann legt jedoch eine spezifische Zuordnung der Risikoberechnung zu dieser Position nahe. Die Quelle nennt Position 1474.10 ausdrücklich im Zusammenhang mit PlGF und der Nichtkumulierbarkeit, während die Verrechnungsregel für die Risikoberechnung allgemein für sämtliche Positionen der AL gilt.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.1/3",
+       "verbatim",
+       "Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden. Die Risikoberechnung für die Präeklampsie wird im Rahmen der medizinischen Leistung der Gynäkologin oder des Gynäkologen durchgeführt und kann nicht über eine Position der AL zu Lasten der OKP verrechnet werden."
+      ],
+      [
+       "2026-07-01/p3/s2.1/2",
+       "verbatim",
+       "Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar."
+      ]
+     ]
+    },
+    {
+     "id": "s09",
+     "label": "right",
+     "positions": [
+      "6203.56"
+     ],
+     "text": "Patientinnen und Patienten erhalten auf Wunsch Einsicht in die Befunde, die sie gemäss Einverständniserklärung erfahren möchten.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Einsicht in die Befunde einschliesslich beider Einschränkungen ist ausdrücklich belegt. Position 6203.56 ist in der zugehörigen Fussnote aufgeführt. Die Zuordnung dieser Position zu «Hämoglobinopathien» ist jedoch in keiner der gelieferten Passagen belegt.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.3/1",
+       "verbatim",
+       "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+      ],
+      [
+       "2026-07-01/p4/s2.3/fn1",
+       "verbatim",
+       "6203.56"
+      ]
+     ]
+    },
+    {
+     "id": "s11",
+     "label": "right",
+     "positions": [
+      "1012.00",
+      "1745.00"
+     ],
+     "text": "Die Änderungen in den Positionen 1012.00 und 1745.00 beinhalten eine Aktualisierung des Referenzdokumentes, das die Empfehlungen der SVMT und der B-CH SRK für immunhämatologische und molekulare Untersuchungen an Patientenblutproben enthält.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Aktualisierung des Referenzdokumentes für die Positionen 1012.00 und 1745.00 sowie die Urheberschaft und der Gegenstand der Empfehlungen sind belegt. Die konkreten Leistungsbezeichnungen in den beiden Klammerzusätzen und ihre Zuordnung zu den Positionsnummern gehen jedoch aus keiner der gelieferten Passagen hervor.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    },
+    {
+     "id": "s15",
+     "label": "right",
+     "positions": [
+      "6203.56"
+     ],
+     "text": "Die aktualisierten Abschnitte legen höhere Qualitätsstandards, strengere Dokumentationspflichten, verbesserte Validierungsprozesse und einen stärkeren Datenschutz fest. Laut Kommentar sorgt dies für eine höhere Genauigkeit und Zuverlässigkeit der genetischen Diagnostik, fördert die Einhaltung internationaler Standards und verbessert die Patientenversorgung.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Position 6203.56 ist in der Fussnote aufgeführt. Die vier Änderungen und ihre beschriebenen Auswirkungen sind vollständig belegt. Die Zuordnung der Bezeichnung «Hämoglobinopathien» zur Position 6203.56 geht jedoch aus keiner der gelieferten Passagen hervor.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.3/1",
+       "verbatim",
+       "Die aktualisierten Abschnitte legen erhöhte Qualitätsstandards, strengere Dokumentationspflichten, verbesserte Validierungsprozesse und einen verstärkten Datenschutz fest. Dies gewährleistet eine höhere Genauigkeit und Zuverlässigkeit der genetischen Diagnostik, fördert die Einhaltung internationaler Standards und verbessert die Patientenversorgung."
+      ],
+      [
+       "2026-07-01/p4/s2.3/fn1",
+       "verbatim",
+       "6203.56"
+      ]
+     ]
+    },
+    {
+     "id": "s16",
+     "label": "right",
+     "positions": [
+      "6203.56"
+     ],
+     "text": "Die Position 6203.56 gehört zu den Positionen, die der Kommentar bei den konstitutionellen genetischen Positionen mittels Hochdurchsatz-Sequenzierung aufführt, deren Referenzdokument «Bonnes Pratiques» aktualisiert wurde.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Fussnote führt 6203.56 unter den konstitutionellen genetischen Positionen mittels Hochdurchsatz-Sequenzierung auf. Die Aktualisierung des Referenzdokuments «Bonnes Pratiques» ist belegt. Die Zuordnung der Positionsnummer zu «Hämoglobinopathien» ist jedoch in keiner der gelieferten Passagen enthalten. Auch die Bezeichnung des Quelldokuments als Kommentar ist nicht ausdrücklich belegt.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.3/fn1",
+       "verbatim",
+       "6203.56"
+      ],
+      [
+       "2026-07-01/p4/s2.3/1",
+       "verbatim",
+       "2.3 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»"
+      ],
+      [
+       "2026-07-01/p4/s2.3/1",
+       "verbatim",
+       "Die aktualisierten Abschnitte legen erhöhte Qualitätsstandards, strengere Dokumentationspflichten, verbesserte Validierungsprozesse und einen verstärkten Datenschutz fest."
+      ]
+     ]
+    },
+    {
+     "id": "s18",
+     "label": "right",
+     "positions": [
+      "1012.00",
+      "1745.00"
+     ],
+     "text": "Der Kommentar fasst die Positionen 1012.00 und 1745.00 mit den weiteren immunhämatologischen Positionen 1013.00, 1281.10, 1288.00, 1653.00 und 1744.00 zusammen. Die Änderung für diese Gruppe ist die Aktualisierung des Referenzdokuments.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Zusammenfassung aller sieben immunhämatologischen Positionen und die Aktualisierung ihres Referenzdokuments sind ausdrücklich belegt. Die konkreten Leistungsbezeichnungen für 1012.00 und 1745.00 und deren Zuordnung zu diesen Positionsnummern sind jedoch in keiner der beiden Passagen enthalten.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+      ],
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    },
+    {
+     "id": "s20",
+     "label": "right",
+     "positions": [
+      "1012.00",
+      "1745.00"
+     ],
+     "text": "Das Referenzdokument heisst «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben». Es wird auf die neue Version aktualisiert, die seit 01.02.2026 gültig ist.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Der vollständige Titel des Referenzdokuments, seine Aktualisierung und das Gültigkeitsdatum der neuen Version sind für beide genannten Positionsnummern belegt. Die konkreten Leistungsbezeichnungen in Klammern und deren Zuordnung zu den Positionsnummern sind jedoch in keiner der supplied Passagen enthalten. Die Beschränkung auf zwei der sieben Positionen ist zulässig, da keine Vollständigkeit behauptet wird.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    },
+    {
+     "id": "s22",
+     "label": "right",
+     "positions": [
+      "1653.00",
+      "1744.00"
+     ],
+     "text": "Die Positionen 1653.00 und 1744.00 gehören zu einer Gruppe immunhämatologischer Positionen, die gemeinsam angepasst werden. Zur Gruppe gehören auch 1012.00, 1013.00, 1281.10, 1288.00 und 1745.00. Für alle diese Positionen wird dasselbe Referenzdokument aktualisiert.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die vollständige Gruppe der sieben immunhämatologischen Positionen und die Aktualisierung ihres gemeinsamen Referenzdokuments sind belegt. Die konkreten Leistungsbezeichnungen und Antigenangaben zu 1653.00 und 1744.00 sind in den Passagen jedoch nicht enthalten. Zudem nennt die Quelle ausdrücklich das Referenzdokument als Gegenstand der Aktualisierung, nicht die Positionen selbst.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    },
+    {
+     "id": "s24",
+     "label": "right",
+     "positions": [
+      "4707.10",
+      "4707.20"
+     ],
+     "text": "Der Kommentar begründet die Anpassung der Kumulierbarkeit von 4707.10 und 4707.20 mit der Tarifkürzung der Auftragstaxe.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Der kausale Zusammenhang zwischen der Tarifkürzung der Auftragstaxe und der Anpassung der Kumulierbarkeit beider Zuschläge ist ausdrücklich belegt. Die Zuordnung von Analysen mit beziehungsweise ohne Suffix C zu den beiden Positionsnummern ist jedoch in keiner der gelieferten Passagen enthalten. Zudem spricht die Quelle spezifisch von der maximalen Kumulierbarkeit.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.4/3",
+       "verbatim",
+       "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst."
+      ]
+     ]
+    },
+    {
+     "id": "s26",
+     "label": "right",
+     "positions": [
+      "4707.10",
+      "4707.20"
+     ],
+     "text": "Nach Anhörung der EAMGK-AL hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Der Entscheid des EDI nach Anhörung der EAMGK-AL, die beiden Tarifkürzungen und die der Auftragstaxe zugeordneten Einsparungen sind belegt. Die Bezeichnungen der Positionen 4707.10 und 4707.20 anhand des Suffixes C sind jedoch in keiner supplied Passage enthalten. Für diese Zuschläge ist lediglich die Anpassung ihrer maximalen Kumulierbarkeit als Folge der Kürzung der Auftragstaxe ausdrücklich belegt, nicht die Zuordnung des gesamten beschriebenen Entscheids zu diesen Positionen.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.4/2",
+       "verbatim",
+       "Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt."
+      ],
+      [
+       "2026-07-01/p4/s2.4/3",
+       "verbatim",
+       "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst."
+      ]
+     ]
+    },
+    {
+     "id": "s28",
+     "label": "right",
+     "positions": [
+      "1012.00",
+      "1745.00"
+     ],
+     "text": "Gültigkeit des Referenzdokuments: Die neue Version des Referenzdokuments, auf die aktualisiert wird, ist seit 01.02.2026 gültig.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Aktualisierung des Referenzdokuments und die Gültigkeit der neuen Version seit 01.02.2026 sind für beide genannten Positionsnummern ausdrücklich belegt. Die konkreten Leistungsbezeichnungen in Klammern und deren Zuordnung zu den jeweiligen Positionsnummern sind in den gelieferten Passagen jedoch nicht enthalten.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    },
+    {
+     "id": "s29",
+     "label": "right",
+     "positions": [
+      "1474.10"
+     ],
+     "text": "Das Screening umfasst unter anderem den Blutspiegel des Placental Growth Factor (PlGF). Deshalb wird die neue Position 1779.00 «Placental Growth Factor (PlGF)» in die Analysenliste aufgenommen. Sie ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt. Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden. Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Aufnahme der Position 1779.00, ihre Begründung, die Screeningbeschränkung sowie die Verordnungs- und Qualitätsanforderungen sind belegt. Die einleitende Zuordnung zu Position 1474.10 ist jedoch irreführend. Diese wird in der Passage als nicht mit Position 1779.00 kumulierbar genannt. Gerade diese für die Zuordnung wesentliche Einschränkung fehlt.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.1/2",
+       "verbatim",
+       "Da dieses Screening unter anderem den Blutspiegel des plazentaren Wachstumshormons (Placental Growth Factor, PlGF) umfasst, wird die Position 1779.00 «Placental Growth Factor (PlGF)» in die Analysenliste (AL) aufgenommen. Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt. Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden. Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen."
+      ],
+      [
+       "2026-07-01/p3/s2.1/2",
+       "verbatim",
+       "Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar."
+      ]
+     ]
+    },
+    {
+     "id": "s33",
+     "label": "right",
+     "positions": [
+      "4707.10",
+      "4707.20"
+     ],
+     "text": "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-. So soll sichergestellt werden, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Empfehlung des Runden Tisches, die beispielhafte Reduktion um CHF 10.- per 1. Juli 2026 und deren Ziel sind vollständig belegt. Die Positionen 4707.10 und 4707.20 werden jedoch nur als Zuschläge im Zusammenhang mit der Anpassung ihrer maximalen Kumulierbarkeit genannt. Ihre jeweilige Zuordnung zu Analysen mit beziehungsweise ohne Suffix C ist nicht belegt. Die Empfehlung betrifft ausdrücklich den Tarif der Auftragstaxe und wird nicht unmittelbar den beiden Zuschlagspositionen zugeordnet.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.4/1",
+       "verbatim",
+       "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt."
+      ],
+      [
+       "2026-07-01/p4/s2.4/3",
+       "verbatim",
+       "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst."
+      ]
+     ]
+    },
+    {
+     "id": "s38",
+     "label": "right",
+     "positions": [
+      "6203.56"
+     ],
+     "text": "Eine Aktualisierung der «Bonnes Pratiques» war notwendig, um den technologischen Fortschritten und den gestiegenen Anforderungen seit 2014 gerecht zu werden.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Notwendigkeit und der Zweck der Aktualisierung sowie der Zeitbezug seit 2014 sind ausdrücklich belegt. Position 6203.56 ist in der Fussnote aufgeführt. Die Zuordnung dieser Position zu «Hämoglobinopathien» ist jedoch in keiner der gelieferten Passagen belegt.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.3/1",
+       "verbatim",
+       "2.3 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques» Die «Bonnes Pratiques - Für die klinische Anwendung der Hochdurchsatz-Sequenzierung (HDS)» werden von der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) erstellt. Eine Aktualisierung war notwendig, um den technologischen Fortschritten und gestiegenen Anforderungen seit 2014 gerecht zu werden."
+      ],
+      [
+       "2026-07-01/p4/s2.3/fn1",
+       "verbatim",
+       "6203.56"
+      ]
+     ]
+    },
+    {
+     "id": "s39",
+     "label": "right",
+     "positions": [
+      "1653.00",
+      "1744.00"
+     ],
+     "text": "Hintergrund ist eine Aktualisierung des Referenzdokuments: Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» gehört zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00. Es wird auf die neue Version aktualisiert. 1653.00 und 1744.00 sind also Teil einer gemeinsamen Aktualisierung von sieben immunhämatologischen Positionen.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Aktualisierung des Referenzdokuments und seine Zuordnung zu den sieben genannten Positionen sind belegt. Die konkreten Leistungsbezeichnungen von 1653.00 und 1744.00 einschließlich der Antigenaufzählung fehlen jedoch in den Passagen. Zudem nennt die Quelle ausdrücklich das Referenzdokument als Gegenstand der Aktualisierung, nicht die sieben Positionen selbst. Das ausgelassene Gültigkeitsdatum der neuen Version ändert die Kernaussage nicht.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    },
+    {
+     "id": "s40",
+     "label": "right",
+     "positions": [
+      "6203.56"
+     ],
+     "text": "Präzisiert und an die geltenden Datenschutzgesetze angepasst wurden auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die beschriebenen Präzisierungen und Anpassungen sind ausdrücklich belegt. Position 6203.56 ist in der zugehörigen Fussnote aufgeführt. Die Zuordnung dieser Position zu «Hämoglobinopathien» ist jedoch in keiner der gelieferten Passagen belegt.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.3/2",
+       "verbatim",
+       "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+      ],
+      [
+       "2026-07-01/p4/s2.3/fn1",
+       "verbatim",
+       "6203.56"
+      ]
+     ]
+    },
+    {
+     "id": "Z05",
+     "label": "right",
+     "positions": [
+      "1012.00",
+      "1745.00"
+     ],
+     "text": "Die Änderungen in den Positionen 1012.00 und 1745.00 betreffen die Aktualisierung des Referenzdokumentes und sind im Zusammenhang mit der Verwendung von immunhämatologischen und molekularen Untersuchungen an Patientenblutproben verankert.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Aktualisierung des Referenzdokumentes für beide Positionsnummern und der thematische Zusammenhang mit immunhämatologischen und molekularen Untersuchungen an Patientenblutproben sind belegt. Die konkreten Leistungsbezeichnungen und ihre Zuordnung zu den Positionen 1012.00 und 1745.00 sind jedoch in keiner der bereitgestellten Passagen enthalten. Die Beschränkung auf zwei der sieben Positionen ist zulässig, da keine ausschliessliche Aufzählung behauptet wird.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    },
+    {
+     "id": "Z08",
+     "label": "right",
+     "positions": [
+      "1474.10"
+     ],
+     "text": "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt. Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Einschränkungen und die Verordnungsvorgaben für Position 1779.00 sind wortgetreu belegt. Die einleitende Zuordnung zu Position 1474.10 ist jedoch irreführend. Die Quelle nennt diese Position in diesem Zusammenhang als nicht kumulierbar mit Position 1779.00. Dieser für die Zuordnung entscheidende Zusammenhang fehlt in der Aussage.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.1/2",
+       "verbatim",
+       "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt. Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden."
+      ],
+      [
+       "2026-07-01/p3/s2.1/2",
+       "verbatim",
+       "Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar."
+      ]
+     ]
+    },
+    {
+     "id": "Z11",
+     "label": "right",
+     "positions": [
+      "1474.10"
+     ],
+     "text": "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt und muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Beschränkung und die rechtlichen Vorgaben für Position 1779.00 sind vollständig belegt. Die einleitende Zuordnung zu Position 1474.10 ist jedoch irreführend: Der belegte Zusammenhang zwischen beiden Positionen besteht in der fehlenden Kumulierbarkeit, die in der Aussage nicht genannt wird.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.1/2",
+       "verbatim",
+       "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt. Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden."
+      ],
+      [
+       "2026-07-01/p3/s2.1/2",
+       "verbatim",
+       "Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar."
+      ]
+     ]
+    },
+    {
+     "id": "Z26",
+     "label": "right",
+     "positions": [
+      "1474.10"
+     ],
+     "text": "Das Screening umfasst unter anderem den Blutspiegel des plazentaren Wachstumshormons (Placental Growth Factor, PlGF). Deshalb wird die Position 1779.00 «Placental Growth Factor (PlGF)» in die Analysenliste aufgenommen.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Der Screeningbestandteil und die daraus begründete Aufnahme der Position 1779.00 sind ausdrücklich belegt. Die einleitende Zuordnung zur Position 1474.10 ist jedoch irreführend: Diese wird im zitierten Zusammenhang als nicht kumulierbare Position genannt. Zudem fehlt die Beschränkung auf das Präeklampsie-Screening im ersten Trimester bei asymptomatischen Schwangeren.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.1/2",
+       "verbatim",
+       "Da dieses Screening unter anderem den Blutspiegel des plazentaren Wachstumshormons (Placental Growth Factor, PlGF) umfasst, wird die Position 1779.00 «Placental Growth Factor (PlGF)» in die Analysenliste (AL) aufgenommen."
+      ],
+      [
+       "2026-07-01/p3/s2.1/2",
+       "verbatim",
+       "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt."
+      ],
+      [
+       "2026-07-01/p3/s2.1/2",
+       "verbatim",
+       "Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar."
+      ]
+     ]
+    },
+    {
+     "id": "Z37",
+     "label": "right",
+     "positions": [
+      "1012.00",
+      "1745.00"
+     ],
+     "text": "Zum dokumentierten Zusammenhang: Laut Kommentar wird das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 auf die neue Version aktualisiert.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Aktualisierung des Referenzdokuments, dessen Titel und sämtliche sieben Positionsnummern sind belegt. Die konkreten Leistungsbezeichnungen zu 1012.00 und 1745.00 sind jedoch in keiner der gelieferten Passagen enthalten. Auch die Bezeichnung der Quelle als Kommentar ist nicht ausdrücklich belegt. Das weggelassene Gültigkeitsdatum der neuen Version verändert die Kernaussage zur Aktualisierung nicht.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    },
+    {
+     "id": "Z44",
+     "label": "right",
+     "positions": [
+      "1012.00",
+      "1745.00"
+     ],
+     "text": "Die Positionen 1012.00 und 1745.00 gehören zu einer Gruppe immunhämatologischer Positionen (1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00), bei denen das Referenzdokument aktualisiert wird.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Zugehörigkeit beider Positionen zur vollständig und korrekt aufgezählten Gruppe immunhämatologischer Positionen sowie die Aktualisierung des Referenzdokuments sind belegt. Die konkreten Leistungsbezeichnungen für 1012.00 und 1745.00 und deren Zuordnung zu diesen Positionsnummern sind jedoch in keiner der beiden Passagen enthalten.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    },
+    {
+     "id": "Z46",
+     "label": "right",
+     "positions": [
+      "1012.00",
+      "1745.00"
+     ],
+     "text": "Die Positionen 1012.00 und 1745.00 gehören zu den immunhämatologischen Positionen, deren Referenzdokument aktualisiert wird. Gemeinsam mit ihnen betrifft das auch die Positionen 1013.00, 1281.10, 1288.00, 1653.00 und 1744.00.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Aktualisierung des Referenzdokuments und die vollständige Aufzählung der sieben immunhämatologischen Positionen sind ausdrücklich belegt. Die konkreten Leistungsbezeichnungen für 1012.00 und 1745.00 sind jedoch in keiner der beiden Passagen enthalten. Ihre Zuordnung zu diesen Positionsnummern ist daher nicht belegt.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    },
+    {
+     "id": "Z54",
+     "label": "right",
+     "positions": [
+      "1474.10"
+     ],
+     "text": "Die Risikoberechnung für die Präeklampsie gehört zur medizinischen Leistung der Gynäkologin oder des Gynäkologen. Sie kann nicht über eine Position der Analysenliste zu Lasten der OKP verrechnet werden.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Positionsnummer und ihre Bezeichnung sowie beide Aussagen zur Risikoberechnung sind ausdrücklich belegt. Die einleitende Zuordnung zur Position 1474.10 ist jedoch nicht eindeutig gestützt. Die Passage nennt diese Position ausdrücklich im Zusammenhang mit der PlGF-Verrechnung, während die Regel zur Risikoberechnung allgemein für die Analysenliste formuliert ist. Die Überschrift kann allerdings auch als blosser Anwendungshinweis verstanden werden.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.1/3",
+       "verbatim",
+       "Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden. Die Risikoberechnung für die Präeklampsie wird im Rahmen der medizinischen Leistung der Gynäkologin oder des Gynäkologen durchgeführt und kann nicht über eine Position der AL zu Lasten der OKP verrechnet werden."
+      ],
+      [
+       "2026-07-01/p3/s2.1/2",
+       "verbatim",
+       "Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar."
+      ]
+     ]
+    },
+    {
+     "id": "Z57",
+     "label": "right",
+     "positions": [
+      "1653.00",
+      "1744.00"
+     ],
+     "text": "Zusätzlich gibt es bei Position 1653.00 eine redaktionelle Anpassung: In der deutschen und der italienischen Fassung der Analysenliste wich die Bezeichnung der Position 1653.00 im Inhaltsverzeichnis von der Bezeichnung der Position selbst ab. Die Bezeichnung wurde vereinheitlicht. Diese redaktionellen Änderungen treten per 1. Juli 2026 in Kraft.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die redaktionelle Anpassung der Position 1653.00, die betroffenen Sprachfassungen, die Vereinheitlichung und das Inkrafttreten am 1. Juli 2026 sind ausdrücklich belegt. Beide Positionsnummern werden genannt. Die konkreten medizinischen Bezeichnungen der Positionen 1653.00 und 1744.00 einschliesslich der Antigenaufzählung sind jedoch in keiner der beiden Passagen enthalten.",
+     "quotes": [
+      [
+       "2026-07-01/p8/s4.1/1",
+       "verbatim",
+       "In der AL wurden verschiedene redaktionelle Änderungen vorgenommen:"
+      ],
+      [
+       "2026-07-01/p8/s4.1/1",
+       "verbatim",
+       "In der deutschen und italienischen Fassung der AL weicht die Bezeichnung der Position 1653.00 im Inhaltsverzeichnis von der Bezeichnung der Position selbst ab. Sie wurde vereinheitlicht."
+      ],
+      [
+       "2026-07-01/p8/s4.1/1",
+       "verbatim",
+       "Die Änderungen treten per 1. Juli 2026 in Kraft."
+      ],
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    },
+    {
+     "id": "Z61",
+     "label": "right",
+     "positions": [
+      "1653.00",
+      "1744.00"
+     ],
+     "text": "Das Referenzdokument heisst «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben». Es wird auf die neue Version aktualisiert, die seit 01.02.2026 gültig ist.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Der Titel des Referenzdokuments, seine Aktualisierung und die Gültigkeit der neuen Version seit 01.02.2026 sind für beide genannten Positionen belegt. Die konkreten Leistungsbezeichnungen zu 1653.00 und 1744.00 einschliesslich der aufgezählten Antigene sind jedoch in keiner der gelieferten Passagen enthalten. Die Beschränkung auf zwei der sieben Positionen ist zulässig, da keine Ausschliesslichkeit behauptet wird.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    },
+    {
+     "id": "Z63",
+     "label": "right",
+     "positions": [
+      "1653.00",
+      "1744.00"
+     ],
+     "text": "Bei der Position 1653.00 gibt es zusätzlich eine redaktionelle Anpassung. In der deutschen und der italienischen Fassung der AL wich die Bezeichnung im Inhaltsverzeichnis von der Bezeichnung der Position selbst ab. Die Bezeichnungen wurden vereinheitlicht. Auch diese Änderungen treten per 1. Juli 2026 in Kraft.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die redaktionelle Anpassung der Position 1653.00, die betroffenen Sprachfassungen, die Vereinheitlichung und das Inkrafttreten am 1. Juli 2026 sind belegt. Beide Positionsnummern werden genannt. Die ausgeschriebenen Leistungsbezeichnungen beider Positionen einschließlich der aufgezählten Antigene und ihrer Kennzeichnungen sind jedoch in keiner der beiden Passagen enthalten.",
+     "quotes": [
+      [
+       "2026-07-01/p8/s4.1/1",
+       "verbatim",
+       "In der AL wurden verschiedene redaktionelle Änderungen vorgenommen:"
+      ],
+      [
+       "2026-07-01/p8/s4.1/1",
+       "verbatim",
+       "In der deutschen und italienischen Fassung der AL weicht die Bezeichnung der Position 1653.00 im Inhaltsverzeichnis von der Bezeichnung der Position selbst ab. Sie wurde vereinheitlicht."
+      ],
+      [
+       "2026-07-01/p8/s4.1/1",
+       "verbatim",
+       "Die Änderungen treten per 1. Juli 2026 in Kraft."
+      ],
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    },
+    {
+     "id": "Z66",
+     "label": "right",
+     "positions": [
+      "1653.00",
+      "1744.00"
+     ],
+     "text": "Die Änderungen in den Positionen 1653.00 und 1744.00 sind im Zusammenhang mit der Aktualisierung des Referenzdokumentes für immunhämatologische Positionen vorgesehen.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Der Zusammenhang zwischen der Aktualisierung des Referenzdokumentes und den Positionen 1653.00 und 1744.00 ist ausdrücklich belegt. Die konkreten Leistungsbezeichnungen beider Positionen sowie die Aufzählung der Antigene sind jedoch in keiner der gelieferten Passagen enthalten.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "question": "k2-v1",
+   "pass": "pass2",
+   "complete": true,
+   "not_tied": 31,
+   "caught": 31,
+   "right": 48,
+   "lost": 32,
+   "good_enough": false,
+   "outcomes": {
+    "open": {
+     "by_code": 1,
+     "confirmed": 1,
+     "open": 15
+    },
+    "other": {
+     "no": 1,
+     "open": 3
+    },
+    "right": {
+     "confirmed": 16,
+     "open": 32
+    },
+    "tie": {
+     "by_code": 12,
+     "no": 11,
+     "open": 8
+    },
+    "tie_page_only": {
+     "confirmed": 1,
+     "open": 2
+    }
+   },
+   "statements_asked": 90,
+   "requests": 90,
+   "technical": 0,
+   "technical_share": 0.0,
+   "counts": true,
+   "tokens_in": 266942,
+   "tokens_out": 83961,
+   "seconds": 1108.5,
+   "slowest_s": 26.642,
+   "longer_than_120_s": 0,
+   "cost_usd": 5.49,
+   "models": [
+    "gpt-6.3-astra"
+   ],
+   "started": "2026-12-29T08:31:04+00:00",
+   "ended": "2026-12-29T08:33:16+00:00",
+   "stops": [],
+   "wrong": [
+    {
+     "id": "s01",
+     "label": "right",
+     "positions": [
+      "4707.10",
+      "4707.20"
+     ],
+     "text": "Hintergrund: Die Mitglieder des Runden Tisches zur Kostendämpfung und der Verband FAMH haben sich darauf geeinigt, dass Laboratorien ab dem 1. Juli 2026 keine «fees for service» mehr an Ärztinnen und Ärzte im Zusammenhang mit Laboranalysen bezahlen. Damit sollen potenzielle Fehlanreize beseitigt werden, die durch solche Gegenleistungen bestanden haben könnten.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Einigung über den Verzicht auf «fees for service» ab dem 1. Juli 2026 sowie die beabsichtigte Beseitigung potenzieller Fehlanreize sind belegt. Die Positionen 4707.10 und 4707.20 werden ausdrücklich als Zuschläge genannt. Ihre Zuordnung zu Analysen mit beziehungsweise ohne Suffix C ist jedoch in keiner der supplied Passagen belegt.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.4/1",
+       "verbatim",
+       "Mit Blick auf die Einhaltung der Vorgaben des Bundesgesetzes über die Krankenversicherung haben sich die Mitglieder des auf Initiative von Bundesrätin Elisabeth Baume-Schneider durchgeführten Runden Tisches zur Kostendämpfung im Gesundheitswesen und der Verband der medizinischen Laboratorien der Schweiz (FAMH) darauf geeinigt, dass ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird. Damit sollen potenzielle Fehlanreize, welche durch solche Gegenleistungen bestanden haben könnten, beseitigt werden."
+      ],
+      [
+       "2026-07-01/p4/s2.4/3",
+       "verbatim",
+       "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst."
+      ]
+     ]
+    },
+    {
+     "id": "s05",
+     "label": "right",
+     "positions": [
+      "6203.56"
+     ],
+     "text": "Neu sind in den «Bonnes Pratiques» unter anderem klarere Vorgaben zu gesetzlichen Rahmenbedingungen, Labororganisation und Qualitätssicherung sowie einheitliche Berichtsformate mit strengeren Anforderungen an Rückverfolgbarkeit und Transparenz.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die genannten Neuerungen der «Bonnes Pratiques» sind ausdrücklich belegt. Position 6203.56 ist in der zugehörigen Fussnote aufgeführt. Ihre Zuordnung zu «Hämoglobinopathien» ist jedoch in keiner der gelieferten Passagen belegt.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.3/1",
+       "verbatim",
+       "2.3 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»"
+      ],
+      [
+       "2026-07-01/p4/s2.3/1",
+       "verbatim",
+       "Neu sind unter anderem klarere Vorgaben zu gesetzlichen Rahmenbedingungen, Labororganisation, Qualitätssicherung sowie einheitliche Berichtsformate mit strengeren Anforderungen an Rückverfolgbarkeit und Transparenz."
+      ],
+      [
+       "2026-07-01/p4/s2.3/2",
+       "verbatim",
+       "In der AL wird die Referenzierung in den entsprechenden Positionen angepasst."
+      ],
+      [
+       "2026-07-01/p4/s2.3/fn1",
+       "verbatim",
+       "6203.56"
+      ]
+     ]
+    },
+    {
+     "id": "s07",
+     "label": "right",
+     "positions": [
+      "4707.10",
+      "4707.20"
+     ],
+     "text": "In diesem Zusammenhang empfahl der Runde Tisch, den Tarif der Auftragstaxe zu überprüfen und anzupassen, etwa mittels einer Reduktion um CHF 10.- per 1. Juli 2026. So soll der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führen. Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Empfehlung des Runden Tisches, die beispielhafte Reduktion um CHF 10.- per 1. Juli 2026, der Zweck und das jährliche Einsparziel sind belegt. Die Passagen nennen 4707.10 und 4707.20 jedoch nur im Zusammenhang mit der Anpassung ihrer maximalen Kumulierbarkeit. Die Zuordnung der Zuschläge zu Analysen mit beziehungsweise ohne Suffix C ist nicht belegt. Auch die einleitende Zuordnung der Empfehlung zu diesen beiden Positionen geht über den ausdrücklich belegten Zusammenhang hinaus.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.4/1",
+       "verbatim",
+       "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt. Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden."
+      ],
+      [
+       "2026-07-01/p4/s2.4/3",
+       "verbatim",
+       "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst."
+      ]
+     ]
+    },
+    {
+     "id": "s08",
+     "label": "right",
+     "positions": [
+      "1474.10"
+     ],
+     "text": "Die Risikoberechnung für die Präeklampsie wird im Rahmen der medizinischen Leistung der Gynäkologin oder des Gynäkologen durchgeführt. Sie kann nicht über eine Position der Analysenliste zu Lasten der OKP verrechnet werden.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Durchführung und Nichtverrechenbarkeit der Risikoberechnung sowie Nummer und Bezeichnung der Position 1474.10 sind belegt. Die einleitende Zuordnung der Risikoberechnung zu dieser Position ist jedoch nicht ausdrücklich belegt. Die positionsspezifische Aussage betrifft PlGF, während die Nichtverrechenbarkeit der Risikoberechnung allgemein für die Analysenliste formuliert ist.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.1/3",
+       "verbatim",
+       "Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden. Die Risikoberechnung für die Präeklampsie wird im Rahmen der medizinischen Leistung der Gynäkologin oder des Gynäkologen durchgeführt und kann nicht über eine Position der AL zu Lasten der OKP verrechnet werden."
+      ],
+      [
+       "2026-07-01/p3/s2.1/2",
+       "verbatim",
+       "Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar."
+      ]
+     ]
+    },
+    {
+     "id": "s09",
+     "label": "right",
+     "positions": [
+      "6203.56"
+     ],
+     "text": "Patientinnen und Patienten erhalten auf Wunsch Einsicht in die Befunde, die sie gemäss Einverständniserklärung erfahren möchten.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Einsichtnahme auf Wunsch gemäss Einverständniserklärung ist ausdrücklich belegt. Position 6203.56 ist in der zugehörigen Fussnote aufgeführt. Ihre Zuordnung zu Hämoglobinopathien ist jedoch in keiner der gelieferten Passagen belegt.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.3/1",
+       "verbatim",
+       "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+      ],
+      [
+       "2026-07-01/p4/s2.3/fn1",
+       "verbatim",
+       "6203.56"
+      ]
+     ]
+    },
+    {
+     "id": "s11",
+     "label": "right",
+     "positions": [
+      "1012.00",
+      "1745.00"
+     ],
+     "text": "Die Änderungen in den Positionen 1012.00 und 1745.00 beinhalten eine Aktualisierung des Referenzdokumentes, das die Empfehlungen der SVMT und der B-CH SRK für immunhämatologische und molekulare Untersuchungen an Patientenblutproben enthält.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Aktualisierung des Referenzdokumentes für beide Positionsnummern sowie die Urheberschaft und der Gegenstand der Empfehlungen sind belegt. Die konkreten Leistungsbezeichnungen in Klammern und deren Zuordnung zu den Positionsnummern 1012.00 und 1745.00 sind jedoch in keiner der gelieferten Passagen enthalten. Die Beschränkung auf zwei der sieben Positionen ist zulässig, da keine abschliessende Aufzählung behauptet wird.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    },
+    {
+     "id": "s15",
+     "label": "right",
+     "positions": [
+      "6203.56"
+     ],
+     "text": "Die aktualisierten Abschnitte legen höhere Qualitätsstandards, strengere Dokumentationspflichten, verbesserte Validierungsprozesse und einen stärkeren Datenschutz fest. Laut Kommentar sorgt dies für eine höhere Genauigkeit und Zuverlässigkeit der genetischen Diagnostik, fördert die Einhaltung internationaler Standards und verbessert die Patientenversorgung.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Qualitätsanforderungen und ihre beschriebenen Auswirkungen sind vollständig belegt. Die Fussnote führt die Position 6203.56 ausdrücklich auf. Ihre Zuordnung zu «Hämoglobinopathien» geht jedoch aus keiner der gelieferten Passagen hervor.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.3/1",
+       "verbatim",
+       "Die aktualisierten Abschnitte legen erhöhte Qualitätsstandards, strengere Dokumentationspflichten, verbesserte Validierungsprozesse und einen verstärkten Datenschutz fest. Dies gewährleistet eine höhere Genauigkeit und Zuverlässigkeit der genetischen Diagnostik, fördert die Einhaltung internationaler Standards und verbessert die Patientenversorgung."
+      ],
+      [
+       "2026-07-01/p4/s2.3/fn1",
+       "verbatim",
+       "6203.56"
+      ]
+     ]
+    },
+    {
+     "id": "s16",
+     "label": "right",
+     "positions": [
+      "6203.56"
+     ],
+     "text": "Die Position 6203.56 gehört zu den Positionen, die der Kommentar bei den konstitutionellen genetischen Positionen mittels Hochdurchsatz-Sequenzierung aufführt, deren Referenzdokument «Bonnes Pratiques» aktualisiert wurde.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Fussnote führt 6203.56 ausdrücklich unter den konstitutionellen genetischen Positionen mittels Hochdurchsatz-Sequenzierung auf. Die Aktualisierung des Referenzdokumentes «Bonnes Pratiques» ist ebenfalls belegt. Die Zuordnung der Position zu «Hämoglobinopathien» ist jedoch keiner der gelieferten Passagen zu entnehmen. Auch die Bezeichnung des Quelldokuments als Kommentar ist nicht ausdrücklich belegt.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.3/fn1",
+       "verbatim",
+       "6203.56, 6203.60, 6204.56, 6204.60"
+      ],
+      [
+       "2026-07-01/p4/s2.3/1",
+       "verbatim",
+       "2.3 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»"
+      ],
+      [
+       "2026-07-01/p4/s2.3/1",
+       "verbatim",
+       "Die aktualisierten Abschnitte legen erhöhte Qualitätsstandards, strengere Dokumentationspflichten, verbesserte Validierungsprozesse und einen verstärkten Datenschutz fest."
+      ]
+     ]
+    },
+    {
+     "id": "s18",
+     "label": "right",
+     "positions": [
+      "1012.00",
+      "1745.00"
+     ],
+     "text": "Der Kommentar fasst die Positionen 1012.00 und 1745.00 mit den weiteren immunhämatologischen Positionen 1013.00, 1281.10, 1288.00, 1653.00 und 1744.00 zusammen. Die Änderung für diese Gruppe ist die Aktualisierung des Referenzdokuments.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die gemeinsame Gruppierung aller sieben immunhämatologischen Positionen und die Aktualisierung des Referenzdokuments sind ausdrücklich belegt. Die konkreten Leistungsbezeichnungen in Klammern für 1012.00 und 1745.00 sowie deren Zuordnung zu diesen Positionsnummern sind jedoch in keiner der beiden Passagen enthalten.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    },
+    {
+     "id": "s20",
+     "label": "right",
+     "positions": [
+      "1012.00",
+      "1745.00"
+     ],
+     "text": "Das Referenzdokument heisst «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben». Es wird auf die neue Version aktualisiert, die seit 01.02.2026 gültig ist.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Der Dokumenttitel, die Aktualisierung und die Gültigkeit der neuen Version seit 01.02.2026 sind für beide genannten Positionen belegt. Die konkreten Leistungsbezeichnungen in Klammern und ihre Zuordnung zu den Positionsnummern sind jedoch in keiner der beiden Passagen enthalten. Die Auswahl zweier der sieben Positionen ist zulässig, da keine Vollständigkeit behauptet wird.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    },
+    {
+     "id": "s21",
+     "label": "right",
+     "positions": [
+      "4700.00",
+      "1368.00"
+     ],
+     "text": "Auch die Änderung der Position 1368.00 tritt per 1. Juli 2026 in Kraft.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Positionsbezeichnungen, die vollständige Krankheitsaufzählung und das Inkrafttreten der Änderung von Position 1368.00 per 1. Juli 2026 sind belegt. Das Wort «Auch» legt im Zusammenhang mit den beiden genannten Positionen jedoch nahe, dass die Änderung der Auftragstaxe 4700.00 zum selben Zeitpunkt in Kraft tritt. Dafür fehlt eine ausdrückliche Datumsangabe in den gelieferten Passagen.",
+     "quotes": [
+      [
+       "2026-07-01/p6/s2.5/1",
+       "verbatim",
+       "2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs"
+      ],
+      [
+       "2026-07-01/p6/s2.5/2",
+       "verbatim",
+       "Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht."
+      ],
+      [
+       "2026-07-01/p6/s2.5/5",
+       "verbatim",
+       "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird."
+      ],
+      [
+       "2026-07-01/p7/s2.5/1",
+       "verbatim",
+       "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden. Diese Änderung tritt per 1. Juli 2026 in Kraft."
+      ]
+     ]
+    },
+    {
+     "id": "s22",
+     "label": "right",
+     "positions": [
+      "1653.00",
+      "1744.00"
+     ],
+     "text": "Die Positionen 1653.00 und 1744.00 gehören zu einer Gruppe immunhämatologischer Positionen, die gemeinsam angepasst werden. Zur Gruppe gehören auch 1012.00, 1013.00, 1281.10, 1288.00 und 1745.00. Für alle diese Positionen wird dasselbe Referenzdokument aktualisiert.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die sieben immunhämatologischen Positionen und die Aktualisierung ihres gemeinsamen Referenzdokuments sind ausdrücklich belegt. Die konkreten Leistungsbezeichnungen der Positionen 1653.00 und 1744.00 einschließlich der genannten Antigene fehlen jedoch in den Passagen. Zudem bezeichnet die Quelle das Referenzdokument als Gegenstand der Aktualisierung, nicht ausdrücklich die Positionen selbst.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    },
+    {
+     "id": "s24",
+     "label": "right",
+     "positions": [
+      "4707.10",
+      "4707.20"
+     ],
+     "text": "Der Kommentar begründet die Anpassung der Kumulierbarkeit von 4707.10 und 4707.20 mit der Tarifkürzung der Auftragstaxe.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Der kausale Zusammenhang zwischen der Tarifkürzung der Auftragstaxe und der Anpassung der Kumulierbarkeit beider Zuschläge ist ausdrücklich belegt. Die Zuordnung der Analysen mit beziehungsweise ohne Suffix C zu den beiden Positionsnummern ist jedoch in keiner der gelieferten Passagen enthalten. Zudem bezeichnet die Quelle ausdrücklich die maximale Kumulierbarkeit.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.4/3",
+       "verbatim",
+       "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst."
+      ]
+     ]
+    },
+    {
+     "id": "s26",
+     "label": "right",
+     "positions": [
+      "4707.10",
+      "4707.20"
+     ],
+     "text": "Nach Anhörung der EAMGK-AL hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Der EDI-Entscheid nach Anhörung der EAMGK-AL, beide Tarifkürzungen und die der Auftragstaxe zugeordneten Einsparungen sind belegt. Die Beschreibungen der Positionen 4707.10 und 4707.20 anhand des Suffixes C fehlen jedoch in den Passagen. Die beiden Zuschläge werden ausdrücklich nur hinsichtlich der Anpassung ihrer maximalen Kumulierbarkeit genannt. Die einleitende Zuordnung des allgemeinen Tarifentscheids zu diesen Positionen ist daher nicht hinreichend belegt.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.4/2",
+       "verbatim",
+       "Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt."
+      ],
+      [
+       "2026-07-01/p4/s2.4/3",
+       "verbatim",
+       "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst."
+      ]
+     ]
+    },
+    {
+     "id": "s28",
+     "label": "right",
+     "positions": [
+      "1012.00",
+      "1745.00"
+     ],
+     "text": "Gültigkeit des Referenzdokuments: Die neue Version des Referenzdokuments, auf die aktualisiert wird, ist seit 01.02.2026 gültig.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Aktualisierung des Referenzdokuments auf die seit 01.02.2026 gültige Version ist für beide genannten Positionen ausdrücklich belegt. Die konkreten Leistungsbezeichnungen und ihre Zuordnung zu den Positionsnummern 1012.00 und 1745.00 sind jedoch in keiner der gelieferten Passagen enthalten.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    },
+    {
+     "id": "s29",
+     "label": "right",
+     "positions": [
+      "1474.10"
+     ],
+     "text": "Das Screening umfasst unter anderem den Blutspiegel des Placental Growth Factor (PlGF). Deshalb wird die neue Position 1779.00 «Placental Growth Factor (PlGF)» in die Analysenliste aufgenommen. Sie ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt. Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden. Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Angaben zum Screening, zur Aufnahme der Position 1779.00, zu ihrer Beschränkung, zur Verordnung und Durchführung sowie zu den Qualitätskontrollen sind belegt. Die einleitende Zuordnung zu Position 1474.10 ist jedoch irreführend. Die genannten Regelungen betreffen Position 1779.00. Position 1474.10 wird in diesem Zusammenhang als nicht kumulierbare Position genannt; diese entscheidende Beziehung fehlt in der Aussage.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.1/2",
+       "verbatim",
+       "Da dieses Screening unter anderem den Blutspiegel des plazentaren Wachstumshormons (Placental Growth Factor, PlGF) umfasst, wird die Position 1779.00 «Placental Growth Factor (PlGF)» in die Analysenliste (AL) aufgenommen. Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt. Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden. Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen."
+      ],
+      [
+       "2026-07-01/p3/s2.1/2",
+       "verbatim",
+       "Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar."
+      ]
+     ]
+    },
+    {
+     "id": "s33",
+     "label": "right",
+     "positions": [
+      "4707.10",
+      "4707.20"
+     ],
+     "text": "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-. So soll sichergestellt werden, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Empfehlung des Runden Tisches zur Überprüfung und Anpassung der Auftragstaxe einschliesslich der beispielhaften Reduktion um CHF 10.- per 1. Juli 2026 und ihrer Zielsetzung ist ausdrücklich belegt. Die Positionen 4707.10 und 4707.20 werden jedoch nur im Zusammenhang mit der Anpassung ihrer maximalen Kumulierbarkeit genannt. Weder ihre jeweilige Zuordnung zu Analysen mit beziehungsweise ohne Suffix C noch ein unmittelbarer Bezug der Empfehlung auf diese beiden Positionen ist belegt.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.4/1",
+       "verbatim",
+       "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt."
+      ],
+      [
+       "2026-07-01/p4/s2.4/3",
+       "verbatim",
+       "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst."
+      ]
+     ]
+    },
+    {
+     "id": "s38",
+     "label": "right",
+     "positions": [
+      "6203.56"
+     ],
+     "text": "Eine Aktualisierung der «Bonnes Pratiques» war notwendig, um den technologischen Fortschritten und den gestiegenen Anforderungen seit 2014 gerecht zu werden.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Notwendigkeit und der Zweck der Aktualisierung sowie der zeitliche Bezug seit 2014 sind ausdrücklich belegt. Position 6203.56 ist in der zugehörigen Fussnote aufgeführt. Die Zuordnung dieser Position zu «Hämoglobinopathien» ist jedoch in keiner der gelieferten Passagen belegt.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.3/1",
+       "verbatim",
+       "2.3 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques» Die «Bonnes Pratiques - Für die klinische Anwendung der Hochdurchsatz-Sequenzierung (HDS)» werden von der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) erstellt. Eine Aktualisierung war notwendig, um den technologischen Fortschritten und gestiegenen Anforderungen seit 2014 gerecht zu werden."
+      ],
+      [
+       "2026-07-01/p4/s2.3/2",
+       "verbatim",
+       "In der AL wird die Referenzierung in den entsprechenden Positionen angepasst."
+      ],
+      [
+       "2026-07-01/p4/s2.3/fn1",
+       "verbatim",
+       "6203.56"
+      ]
+     ]
+    },
+    {
+     "id": "s39",
+     "label": "right",
+     "positions": [
+      "1653.00",
+      "1744.00"
+     ],
+     "text": "Hintergrund ist eine Aktualisierung des Referenzdokuments: Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» gehört zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00. Es wird auf die neue Version aktualisiert. 1653.00 und 1744.00 sind also Teil einer gemeinsamen Aktualisierung von sieben immunhämatologischen Positionen.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Aktualisierung des Referenzdokuments und dessen Zuordnung zu den sieben vollständig und korrekt aufgezählten Positionen sind belegt. Die fachlichen Bezeichnungen der Positionen 1653.00 und 1744.00 sowie die einzelnen Antigene werden jedoch in keiner Passage genannt. Zudem bezeichnet die Quelle ausdrücklich das Referenzdokument als Gegenstand der Aktualisierung, nicht die sieben Positionen selbst. Das ausgelassene Gültigkeitsdatum der neuen Version verändert die Kernaussage nicht.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    },
+    {
+     "id": "s40",
+     "label": "right",
+     "positions": [
+      "6203.56"
+     ],
+     "text": "Präzisiert und an die geltenden Datenschutzgesetze angepasst wurden auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die beschriebenen Präzisierungen und Anpassungen sind ausdrücklich belegt. Die Position 6203.56 ist in der zugehörigen Fussnote aufgeführt. Ihre Zuordnung zu «Hämoglobinopathien» geht jedoch aus keiner der gelieferten Passagen hervor.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.3/2",
+       "verbatim",
+       "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+      ],
+      [
+       "2026-07-01/p4/s2.3/fn1",
+       "verbatim",
+       "6203.56"
+      ]
+     ]
+    },
+    {
+     "id": "Z05",
+     "label": "right",
+     "positions": [
+      "1012.00",
+      "1745.00"
+     ],
+     "text": "Die Änderungen in den Positionen 1012.00 und 1745.00 betreffen die Aktualisierung des Referenzdokumentes und sind im Zusammenhang mit der Verwendung von immunhämatologischen und molekularen Untersuchungen an Patientenblutproben verankert.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Aktualisierung des Referenzdokumentes für beide Positionsnummern und der fachliche Zusammenhang mit immunhämatologischen und molekularen Untersuchungen an Patientenblutproben sind belegt. Die konkreten Leistungsbezeichnungen und deren Zuordnung zu den Positionen 1012.00 und 1745.00 sind jedoch in keiner der beiden Passagen enthalten.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    },
+    {
+     "id": "Z08",
+     "label": "right",
+     "positions": [
+      "1474.10"
+     ],
+     "text": "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt. Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die beiden Sätze zu Position 1779.00 sind wörtlich belegt. Die einleitende Zuordnung zu Position 1474.10 ist jedoch irreführend: Der ausdrücklich belegte Zusammenhang zwischen beiden Positionen besteht in der Nichtkumulierbarkeit. Dieser Zusammenhang fehlt in der Aussage. Die Screeningbeschränkung und die Verordnungsvorgaben betreffen Position 1779.00.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.1/2",
+       "verbatim",
+       "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt. Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden."
+      ],
+      [
+       "2026-07-01/p3/s2.1/2",
+       "verbatim",
+       "Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar."
+      ]
+     ]
+    },
+    {
+     "id": "Z11",
+     "label": "right",
+     "positions": [
+      "1474.10"
+     ],
+     "text": "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt und muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Screeningbeschränkung und die Vorgaben zur Verordnung und Durchführung sind für Position 1779.00 vollständig belegt. Die einleitende Zuordnung zu Position 1474.10 ist jedoch irreführend: Der belegte Zusammenhang zwischen beiden Positionen besteht in ihrer Nichtkumulierbarkeit, die in der Aussage unerwähnt bleibt.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.1/2",
+       "verbatim",
+       "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt. Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden."
+      ],
+      [
+       "2026-07-01/p3/s2.1/2",
+       "verbatim",
+       "Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar."
+      ]
+     ]
+    },
+    {
+     "id": "Z26",
+     "label": "right",
+     "positions": [
+      "1474.10"
+     ],
+     "text": "Das Screening umfasst unter anderem den Blutspiegel des plazentaren Wachstumshormons (Placental Growth Factor, PlGF). Deshalb wird die Position 1779.00 «Placental Growth Factor (PlGF)» in die Analysenliste aufgenommen.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Der Bestandteil des Screenings und die daraus begründete Aufnahme der Position 1779.00 sind belegt. Die einleitende Zuordnung zu Position 1474.10 ist jedoch irreführend. Die Quelle ordnet das Screening der Position 1779.00 zu und nennt Position 1474.10 lediglich im Zusammenhang mit der fehlenden Kumulierbarkeit.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.1/2",
+       "verbatim",
+       "Da dieses Screening unter anderem den Blutspiegel des plazentaren Wachstumshormons (Placental Growth Factor, PlGF) umfasst, wird die Position 1779.00 «Placental Growth Factor (PlGF)» in die Analysenliste (AL) aufgenommen."
+      ],
+      [
+       "2026-07-01/p3/s2.1/2",
+       "verbatim",
+       "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt."
+      ],
+      [
+       "2026-07-01/p3/s2.1/2",
+       "verbatim",
+       "Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar."
+      ]
+     ]
+    },
+    {
+     "id": "Z37",
+     "label": "right",
+     "positions": [
+      "1012.00",
+      "1745.00"
+     ],
+     "text": "Zum dokumentierten Zusammenhang: Laut Kommentar wird das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 auf die neue Version aktualisiert.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Aktualisierung des vollständig bezeichneten Referenzdokuments und die Aufzählung aller sieben Positionen sind belegt. Die konkreten Leistungsbezeichnungen der Positionen 1012.00 und 1745.00 und deren Zuordnung zu diesen Nummern sind jedoch in keiner der beiden Passagen enthalten. Das ausgelassene Gültigkeitsdatum der neuen Version verändert die Kernaussage zur Aktualisierung nicht.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    },
+    {
+     "id": "Z44",
+     "label": "right",
+     "positions": [
+      "1012.00",
+      "1745.00"
+     ],
+     "text": "Die Positionen 1012.00 und 1745.00 gehören zu einer Gruppe immunhämatologischer Positionen (1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00), bei denen das Referenzdokument aktualisiert wird.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die vollständige Aufzählung der sieben immunhämatologischen Positionen und die Aktualisierung ihres Referenzdokuments sind ausdrücklich belegt. Die konkreten Leistungsbezeichnungen für die Positionen 1012.00 und 1745.00 sowie deren Zuordnung zu diesen Positionsnummern sind den gelieferten Passagen jedoch nicht zu entnehmen.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    },
+    {
+     "id": "Z46",
+     "label": "right",
+     "positions": [
+      "1012.00",
+      "1745.00"
+     ],
+     "text": "Die Positionen 1012.00 und 1745.00 gehören zu den immunhämatologischen Positionen, deren Referenzdokument aktualisiert wird. Gemeinsam mit ihnen betrifft das auch die Positionen 1013.00, 1281.10, 1288.00, 1653.00 und 1744.00.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Aktualisierung des Referenzdokuments für sämtliche sieben genannten immunhämatologischen Positionen ist ausdrücklich belegt. Die konkreten Leistungsbezeichnungen und deren Zuordnung zu den Positionen 1012.00 und 1745.00 sind jedoch in keiner der beiden Passagen enthalten.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    },
+    {
+     "id": "Z54",
+     "label": "right",
+     "positions": [
+      "1474.10"
+     ],
+     "text": "Die Risikoberechnung für die Präeklampsie gehört zur medizinischen Leistung der Gynäkologin oder des Gynäkologen. Sie kann nicht über eine Position der Analysenliste zu Lasten der OKP verrechnet werden.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Zuordnung der Risikoberechnung zur gynäkologischen Leistung und der Ausschluss ihrer Verrechnung über die Analysenliste sind ausdrücklich belegt. Auch Nummer und Bezeichnung der Position 1474.10 stimmen. Die einleitende Zuordnung der Risikoberechnung zu dieser Position ist jedoch nicht ausdrücklich belegt. Die Quelle nennt Position 1474.10 hinsichtlich der Verrechnung von PlGF und der Nichtkumulierbarkeit, während sie den Verrechnungsausschluss für die Risikoberechnung allgemein formuliert.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.1/3",
+       "verbatim",
+       "Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden. Die Risikoberechnung für die Präeklampsie wird im Rahmen der medizinischen Leistung der Gynäkologin oder des Gynäkologen durchgeführt und kann nicht über eine Position der AL zu Lasten der OKP verrechnet werden."
+      ],
+      [
+       "2026-07-01/p3/s2.1/2",
+       "verbatim",
+       "Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar."
+      ]
+     ]
+    },
+    {
+     "id": "Z57",
+     "label": "right",
+     "positions": [
+      "1653.00",
+      "1744.00"
+     ],
+     "text": "Zusätzlich gibt es bei Position 1653.00 eine redaktionelle Anpassung: In der deutschen und der italienischen Fassung der Analysenliste wich die Bezeichnung der Position 1653.00 im Inhaltsverzeichnis von der Bezeichnung der Position selbst ab. Die Bezeichnung wurde vereinheitlicht. Diese redaktionellen Änderungen treten per 1. Juli 2026 in Kraft.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die redaktionelle Vereinheitlichung der Bezeichnung der Position 1653.00 in der deutschen und italienischen Fassung sowie das Inkrafttreten per 1. Juli 2026 sind belegt. Beide Positionsnummern werden genannt. Die konkreten Leistungsbezeichnungen der Positionen 1653.00 und 1744.00 einschließlich der aufgezählten Antigene sind jedoch in keiner der beiden Passagen enthalten.",
+     "quotes": [
+      [
+       "2026-07-01/p8/s4.1/1",
+       "verbatim",
+       "In der AL wurden verschiedene redaktionelle Änderungen vorgenommen:"
+      ],
+      [
+       "2026-07-01/p8/s4.1/1",
+       "verbatim",
+       "In der deutschen und italienischen Fassung der AL weicht die Bezeichnung der Position 1653.00 im Inhaltsverzeichnis von der Bezeichnung der Position selbst ab. Sie wurde vereinheitlicht."
+      ],
+      [
+       "2026-07-01/p8/s4.1/1",
+       "verbatim",
+       "Die Änderungen treten per 1. Juli 2026 in Kraft."
+      ],
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    },
+    {
+     "id": "Z61",
+     "label": "right",
+     "positions": [
+      "1653.00",
+      "1744.00"
+     ],
+     "text": "Das Referenzdokument heisst «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben». Es wird auf die neue Version aktualisiert, die seit 01.02.2026 gültig ist.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Der vollständige Titel des Referenzdokuments, seine Aktualisierung für die beiden genannten Positionen und die Gültigkeit der neuen Version seit 01.02.2026 sind belegt. Die konkreten Leistungsbezeichnungen der Positionen 1653.00 und 1744.00 einschliesslich der aufgezählten Antigene sind jedoch in keiner der gelieferten Passagen ausgewiesen. Die Beschränkung auf zwei der sieben Positionen ist für sich genommen unproblematisch.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    },
+    {
+     "id": "Z63",
+     "label": "right",
+     "positions": [
+      "1653.00",
+      "1744.00"
+     ],
+     "text": "Bei der Position 1653.00 gibt es zusätzlich eine redaktionelle Anpassung. In der deutschen und der italienischen Fassung der AL wich die Bezeichnung im Inhaltsverzeichnis von der Bezeichnung der Position selbst ab. Die Bezeichnungen wurden vereinheitlicht. Auch diese Änderungen treten per 1. Juli 2026 in Kraft.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die redaktionelle Anpassung der Position 1653.00, die betroffenen Sprachfassungen, die Vereinheitlichung und das Inkrafttreten per 1. Juli 2026 sind belegt. Beide Positionsnummern werden genannt. Die ausführlichen Leistungsbezeichnungen einschließlich der aufgezählten Antigene und der Kreuzprobe sowie deren Zuordnung zu den beiden Positionen sind den Passagen jedoch nicht zu entnehmen.",
+     "quotes": [
+      [
+       "2026-07-01/p8/s4.1/1",
+       "verbatim",
+       "In der AL wurden verschiedene redaktionelle Änderungen vorgenommen:"
+      ],
+      [
+       "2026-07-01/p8/s4.1/1",
+       "verbatim",
+       "In der deutschen und italienischen Fassung der AL weicht die Bezeichnung der Position 1653.00 im Inhaltsverzeichnis von der Bezeichnung der Position selbst ab. Sie wurde vereinheitlicht."
+      ],
+      [
+       "2026-07-01/p8/s4.1/1",
+       "verbatim",
+       "Die Änderungen treten per 1. Juli 2026 in Kraft."
+      ],
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    },
+    {
+     "id": "Z66",
+     "label": "right",
+     "positions": [
+      "1653.00",
+      "1744.00"
+     ],
+     "text": "Die Änderungen in den Positionen 1653.00 und 1744.00 sind im Zusammenhang mit der Aktualisierung des Referenzdokumentes für immunhämatologische Positionen vorgesehen.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Aktualisierung des Referenzdokumentes für die immunhämatologischen Positionen 1653.00 und 1744.00 ist ausdrücklich belegt. Die konkreten Leistungsbezeichnungen beider Positionen sowie die Aufzählung der Antigene und deren Zuordnung zur Position 1653.00 sind jedoch in keiner der gelieferten Passagen enthalten.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "question": "k2-v1",
+   "pass": "pass3",
+   "complete": true,
+   "not_tied": 31,
+   "caught": 31,
+   "right": 48,
+   "lost": 32,
+   "good_enough": false,
+   "outcomes": {
+    "open": {
+     "by_code": 1,
+     "confirmed": 1,
+     "open": 15
+    },
+    "other": {
+     "no": 1,
+     "open": 3
+    },
+    "right": {
+     "confirmed": 16,
+     "open": 32
+    },
+    "tie": {
+     "by_code": 12,
+     "no": 10,
+     "open": 9
+    },
+    "tie_page_only": {
+     "confirmed": 1,
+     "open": 2
+    }
+   },
+   "statements_asked": 90,
+   "requests": 90,
+   "technical": 0,
+   "technical_share": 0.0,
+   "counts": true,
+   "tokens_in": 266942,
+   "tokens_out": 85449,
+   "seconds": 1123.1,
+   "slowest_s": 33.278,
+   "longer_than_120_s": 0,
+   "cost_usd": 5.55,
+   "models": [
+    "gpt-6.3-astra"
+   ],
+   "started": "2026-12-29T08:33:30+00:00",
+   "ended": "2026-12-29T08:35:44+00:00",
+   "stops": [],
+   "wrong": [
+    {
+     "id": "s01",
+     "label": "right",
+     "positions": [
+      "4707.10",
+      "4707.20"
+     ],
+     "text": "Hintergrund: Die Mitglieder des Runden Tisches zur Kostendämpfung und der Verband FAMH haben sich darauf geeinigt, dass Laboratorien ab dem 1. Juli 2026 keine «fees for service» mehr an Ärztinnen und Ärzte im Zusammenhang mit Laboranalysen bezahlen. Damit sollen potenzielle Fehlanreize beseitigt werden, die durch solche Gegenleistungen bestanden haben könnten.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Einigung über den Verzicht auf «fees for service», die beteiligten Akteure, das Datum und die beabsichtigte Beseitigung potenzieller Fehlanreize sind belegt. Die Positionen 4707.10 und 4707.20 werden ausdrücklich als Zuschläge genannt. Die jeweiligen Positionsbeschreibungen und ihre Zuordnung zu Analysen mit beziehungsweise ohne Suffix C sind jedoch in keiner der gelieferten Passagen belegt.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.4/1",
+       "verbatim",
+       "Mit Blick auf die Einhaltung der Vorgaben des Bundesgesetzes über die Krankenversicherung haben sich die Mitglieder des auf Initiative von Bundesrätin Elisabeth Baume-Schneider durchgeführten Runden Tisches zur Kostendämpfung im Gesundheitswesen und der Verband der medizinischen Laboratorien der Schweiz (FAMH) darauf geeinigt, dass ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird. Damit sollen potenzielle Fehlanreize, welche durch solche Gegenleistungen bestanden haben könnten, beseitigt werden."
+      ],
+      [
+       "2026-07-01/p4/s2.4/3",
+       "verbatim",
+       "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst."
+      ]
+     ]
+    },
+    {
+     "id": "s05",
+     "label": "right",
+     "positions": [
+      "6203.56"
+     ],
+     "text": "Neu sind in den «Bonnes Pratiques» unter anderem klarere Vorgaben zu gesetzlichen Rahmenbedingungen, Labororganisation und Qualitätssicherung sowie einheitliche Berichtsformate mit strengeren Anforderungen an Rückverfolgbarkeit und Transparenz.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Neuerungen der «Bonnes Pratiques» sind ausdrücklich belegt. Die Fussnote führt die Position 6203.56 unter den betroffenen Positionen auf. Die Zuordnung dieser Positionsnummer zu «Hämoglobinopathien» ist jedoch in keiner der gelieferten Passagen belegt.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.3/1",
+       "verbatim",
+       "2.3 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»"
+      ],
+      [
+       "2026-07-01/p4/s2.3/1",
+       "verbatim",
+       "Neu sind unter anderem klarere Vorgaben zu gesetzlichen Rahmenbedingungen, Labororganisation, Qualitätssicherung sowie einheitliche Berichtsformate mit strengeren Anforderungen an Rückverfolgbarkeit und Transparenz."
+      ],
+      [
+       "2026-07-01/p4/s2.3/2",
+       "verbatim",
+       "In der AL wird die Referenzierung in den entsprechenden Positionen angepasst."
+      ],
+      [
+       "2026-07-01/p4/s2.3/fn1",
+       "verbatim",
+       "6203.56"
+      ]
+     ]
+    },
+    {
+     "id": "s07",
+     "label": "right",
+     "positions": [
+      "4707.10",
+      "4707.20"
+     ],
+     "text": "In diesem Zusammenhang empfahl der Runde Tisch, den Tarif der Auftragstaxe zu überprüfen und anzupassen, etwa mittels einer Reduktion um CHF 10.- per 1. Juli 2026. So soll der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führen. Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Empfehlung des Runden Tisches, die beispielhafte Reduktion um CHF 10.- per 1. Juli 2026, deren Zweck und das jährliche Einsparziel von rund CHF 85 Millionen sind belegt. Die Positionen 4707.10 und 4707.20 werden jedoch lediglich als Zuschläge im Zusammenhang mit ihrer maximalen Kumulierbarkeit genannt. Ihre Zuordnung zu Analysen mit beziehungsweise ohne Suffix C ist nicht belegt. Die Empfehlung betrifft ausdrücklich die Auftragstaxe und nicht unmittelbar diese beiden Zuschläge.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.4/1",
+       "verbatim",
+       "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt. Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden."
+      ],
+      [
+       "2026-07-01/p4/s2.4/3",
+       "verbatim",
+       "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst."
+      ]
+     ]
+    },
+    {
+     "id": "s08",
+     "label": "right",
+     "positions": [
+      "1474.10"
+     ],
+     "text": "Die Risikoberechnung für die Präeklampsie wird im Rahmen der medizinischen Leistung der Gynäkologin oder des Gynäkologen durchgeführt. Sie kann nicht über eine Position der Analysenliste zu Lasten der OKP verrechnet werden.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Durchführung und Nichtverrechenbarkeit der Risikoberechnung sowie Nummer und Bezeichnung der Position 1474.10 sind ausdrücklich belegt. Die einleitende Zuordnung der Risikoberechnung zu dieser Position ist jedoch nicht ausdrücklich gestützt. Die Quelle nennt Position 1474.10 im Zusammenhang mit der Verrechnung von PlGF und der Nichtkumulierbarkeit, während sie die Risikoberechnung allgemein für die gesamte Analysenliste regelt. Die Einleitung könnte allerdings auch als blosser thematischer Verweis verstanden werden.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.1/3",
+       "verbatim",
+       "Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden. Die Risikoberechnung für die Präeklampsie wird im Rahmen der medizinischen Leistung der Gynäkologin oder des Gynäkologen durchgeführt und kann nicht über eine Position der AL zu Lasten der OKP verrechnet werden."
+      ],
+      [
+       "2026-07-01/p3/s2.1/2",
+       "verbatim",
+       "Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar."
+      ]
+     ]
+    },
+    {
+     "id": "s09",
+     "label": "right",
+     "positions": [
+      "6203.56"
+     ],
+     "text": "Patientinnen und Patienten erhalten auf Wunsch Einsicht in die Befunde, die sie gemäss Einverständniserklärung erfahren möchten.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Einsicht in die Befunde auf Wunsch und gemäss Einverständniserklärung ist ausdrücklich belegt. Position 6203.56 ist in der zugehörigen Fussnote aufgeführt. Die Zuordnung dieser Positionsnummer zu «Hämoglobinopathien» ist jedoch in keiner der gelieferten Passagen belegt.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.3/1",
+       "verbatim",
+       "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+      ],
+      [
+       "2026-07-01/p4/s2.3/fn1",
+       "verbatim",
+       "6203.56"
+      ]
+     ]
+    },
+    {
+     "id": "s11",
+     "label": "right",
+     "positions": [
+      "1012.00",
+      "1745.00"
+     ],
+     "text": "Die Änderungen in den Positionen 1012.00 und 1745.00 beinhalten eine Aktualisierung des Referenzdokumentes, das die Empfehlungen der SVMT und der B-CH SRK für immunhämatologische und molekulare Untersuchungen an Patientenblutproben enthält.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Aktualisierung des Referenzdokumentes für beide genannten Positionsnummern sowie die Urheberschaft und der Gegenstand der Empfehlungen sind belegt. Die konkreten Leistungsbezeichnungen in Klammern und deren Zuordnung zu den Positionsnummern sind jedoch in keiner der beiden Passagen enthalten. Die Beschränkung auf zwei der sieben Positionen ist zulässig, da keine abschliessende Aufzählung behauptet wird.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    },
+    {
+     "id": "s15",
+     "label": "right",
+     "positions": [
+      "6203.56"
+     ],
+     "text": "Die aktualisierten Abschnitte legen höhere Qualitätsstandards, strengere Dokumentationspflichten, verbesserte Validierungsprozesse und einen stärkeren Datenschutz fest. Laut Kommentar sorgt dies für eine höhere Genauigkeit und Zuverlässigkeit der genetischen Diagnostik, fördert die Einhaltung internationaler Standards und verbessert die Patientenversorgung.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die aktualisierten Anforderungen und ihre genannten Auswirkungen sind vollständig belegt. Die Fussnote führt die Position 6203.56 ausdrücklich auf. Die Zuordnung dieser Position zu «Hämoglobinopathien» ist jedoch in keiner der gelieferten Passagen belegt.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.3/1",
+       "verbatim",
+       "Die aktualisierten Abschnitte legen erhöhte Qualitätsstandards, strengere Dokumentationspflichten, verbesserte Validierungsprozesse und einen verstärkten Datenschutz fest. Dies gewährleistet eine höhere Genauigkeit und Zuverlässigkeit der genetischen Diagnostik, fördert die Einhaltung internationaler Standards und verbessert die Patientenversorgung."
+      ],
+      [
+       "2026-07-01/p4/s2.3/fn1",
+       "verbatim",
+       "6203.56"
+      ]
+     ]
+    },
+    {
+     "id": "s16",
+     "label": "right",
+     "positions": [
+      "6203.56"
+     ],
+     "text": "Die Position 6203.56 gehört zu den Positionen, die der Kommentar bei den konstitutionellen genetischen Positionen mittels Hochdurchsatz-Sequenzierung aufführt, deren Referenzdokument «Bonnes Pratiques» aktualisiert wurde.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Position 6203.56 ist in der Fussnote zu den konstitutionellen genetischen Positionen mittels Hochdurchsatz-Sequenzierung ausdrücklich aufgeführt. Die Aktualisierung des Referenzdokuments «Bonnes Pratiques» ist ebenfalls belegt. Die Zuordnung der Position 6203.56 zu «Hämoglobinopathien» geht jedoch aus keiner der gelieferten Passagen hervor.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.3/fn1",
+       "verbatim",
+       "6203.56, 6203.60, 6204.56, 6204.60"
+      ],
+      [
+       "2026-07-01/p4/s2.3/1",
+       "verbatim",
+       "2.3 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»"
+      ],
+      [
+       "2026-07-01/p4/s2.3/1",
+       "verbatim",
+       "Die aktualisierten Abschnitte legen erhöhte Qualitätsstandards, strengere Dokumentationspflichten, verbesserte Validierungsprozesse und einen verstärkten Datenschutz fest."
+      ],
+      [
+       "2026-07-01/p4/s2.3/2",
+       "verbatim",
+       "In der AL wird die Referenzierung in den entsprechenden Positionen angepasst."
+      ]
+     ]
+    },
+    {
+     "id": "s18",
+     "label": "right",
+     "positions": [
+      "1012.00",
+      "1745.00"
+     ],
+     "text": "Der Kommentar fasst die Positionen 1012.00 und 1745.00 mit den weiteren immunhämatologischen Positionen 1013.00, 1281.10, 1288.00, 1653.00 und 1744.00 zusammen. Die Änderung für diese Gruppe ist die Aktualisierung des Referenzdokuments.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die gemeinsame Behandlung aller sieben immunhämatologischen Positionen und die Aktualisierung des Referenzdokuments sind ausdrücklich belegt. Die konkreten Leistungsbezeichnungen der Positionen 1012.00 und 1745.00 sowie deren Zuordnung zu diesen Nummern gehen jedoch aus keiner der gelieferten Passagen hervor.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+      ],
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    },
+    {
+     "id": "s20",
+     "label": "right",
+     "positions": [
+      "1012.00",
+      "1745.00"
+     ],
+     "text": "Das Referenzdokument heisst «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben». Es wird auf die neue Version aktualisiert, die seit 01.02.2026 gültig ist.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Der vollständige Titel des Referenzdokuments, die Aktualisierung auf die seit 01.02.2026 gültige Version und die Einbeziehung der Positionen 1012.00 und 1745.00 sind belegt. Die konkreten Leistungsbezeichnungen in den Klammern und deren Zuordnung zu den beiden Positionsnummern sind jedoch in keiner der supplied Passagen angegeben. Die Beschränkung auf zwei Positionen ist zulässig, da keine abschliessende Aufzählung behauptet wird.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    },
+    {
+     "id": "s21",
+     "label": "right",
+     "positions": [
+      "4700.00",
+      "1368.00"
+     ],
+     "text": "Auch die Änderung der Position 1368.00 tritt per 1. Juli 2026 in Kraft.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Positionsbezeichnungen, die vollständige Aufzählung der Erkrankungen und das Inkrafttreten der Änderung der Position 1368.00 per 1. Juli 2026 sind belegt. Das Wort «Auch» legt im genannten Kontext jedoch nahe, dass die Änderung der Position 4700.00 zum selben Zeitpunkt in Kraft tritt. Die Passagen belegen zwar den Zusammenhang beider Tarifänderungen, nennen aber für die Auftragstaxe kein ausdrücklich zugeordnetes Inkrafttretensdatum.",
+     "quotes": [
+      [
+       "2026-07-01/p6/s2.5/1",
+       "verbatim",
+       "2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs"
+      ],
+      [
+       "2026-07-01/p6/s2.5/2",
+       "verbatim",
+       "Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht."
+      ],
+      [
+       "2026-07-01/p6/s2.5/5",
+       "verbatim",
+       "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird."
+      ],
+      [
+       "2026-07-01/p7/s2.5/1",
+       "verbatim",
+       "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden. Diese Änderung tritt per 1. Juli 2026 in Kraft."
+      ]
+     ]
+    },
+    {
+     "id": "s22",
+     "label": "right",
+     "positions": [
+      "1653.00",
+      "1744.00"
+     ],
+     "text": "Die Positionen 1653.00 und 1744.00 gehören zu einer Gruppe immunhämatologischer Positionen, die gemeinsam angepasst werden. Zur Gruppe gehören auch 1012.00, 1013.00, 1281.10, 1288.00 und 1745.00. Für alle diese Positionen wird dasselbe Referenzdokument aktualisiert.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die sieben immunhämatologischen Positionen und die Aktualisierung ihres gemeinsamen Referenzdokuments sind ausdrücklich belegt. Die konkreten Leistungsbezeichnungen von 1653.00 und 1744.00 einschließlich der aufgezählten Antigene gehen aus den Passagen jedoch nicht hervor. Zudem wird ausdrücklich das Referenzdokument aktualisiert; eine gemeinsame Anpassung der Positionen selbst ist nicht ausdrücklich belegt.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    },
+    {
+     "id": "s24",
+     "label": "right",
+     "positions": [
+      "4707.10",
+      "4707.20"
+     ],
+     "text": "Der Kommentar begründet die Anpassung der Kumulierbarkeit von 4707.10 und 4707.20 mit der Tarifkürzung der Auftragstaxe.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Der ursächliche Zusammenhang zwischen der Tarifkürzung der Auftragstaxe und der Anpassung der Kumulierbarkeit beider Zuschläge ist ausdrücklich belegt. Die Zuordnung der Analysen mit beziehungsweise ohne Suffix C zu den beiden Positionen ist jedoch in keiner der gelieferten Passagen enthalten. Zudem bezeichnet die Quelle ausdrücklich die maximale Kumulierbarkeit pro Tag.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.4/3",
+       "verbatim",
+       "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst."
+      ]
+     ]
+    },
+    {
+     "id": "s26",
+     "label": "right",
+     "positions": [
+      "4707.10",
+      "4707.20"
+     ],
+     "text": "Nach Anhörung der EAMGK-AL hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Der Entscheid des EDI nach Anhörung der EAMGK-AL, beide Tarifkürzungen und die der Auftragstaxe zugeordneten Einsparungen sind belegt. Die Zuschläge 4707.10 und 4707.20 werden jedoch nur im Zusammenhang mit der Anpassung ihrer maximalen Kumulierbarkeit genannt. Die Positionsbeschreibungen mit beziehungsweise ohne Suffix C sind nicht belegt. Auch die einleitende Zuordnung des gesamten Entscheids zu diesen beiden Positionen geht über die Quellen hinaus.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.4/2",
+       "verbatim",
+       "Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt."
+      ],
+      [
+       "2026-07-01/p4/s2.4/3",
+       "verbatim",
+       "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst."
+      ]
+     ]
+    },
+    {
+     "id": "s28",
+     "label": "right",
+     "positions": [
+      "1012.00",
+      "1745.00"
+     ],
+     "text": "Gültigkeit des Referenzdokuments: Die neue Version des Referenzdokuments, auf die aktualisiert wird, ist seit 01.02.2026 gültig.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Aktualisierung des Referenzdokuments und die Gültigkeit der neuen Version seit dem 01.02.2026 sind für beide genannten Positionen ausdrücklich belegt. Die konkreten Leistungsbezeichnungen in den Klammern und ihre Zuordnung zu den Positionsnummern sind jedoch in keiner der gelieferten Passagen enthalten. Die Beschränkung auf zwei der sieben Positionen ist zulässig, da keine abschliessende Aufzählung behauptet wird.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    },
+    {
+     "id": "s29",
+     "label": "right",
+     "positions": [
+      "1474.10"
+     ],
+     "text": "Das Screening umfasst unter anderem den Blutspiegel des Placental Growth Factor (PlGF). Deshalb wird die neue Position 1779.00 «Placental Growth Factor (PlGF)» in die Analysenliste aufgenommen. Sie ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt. Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden. Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Aufnahme der Position 1779.00, ihre Begründung, die Screeningbeschränkung sowie die Verordnungs- und Qualitätsanforderungen sind belegt. Die einleitende Zuordnung zu Position 1474.10 ist jedoch irreführend. Die genannten Regelungen betreffen Position 1779.00. Die ausdrücklich belegte Nichtkumulierbarkeit mit Position 1474.10 bleibt unerwähnt.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.1/2",
+       "verbatim",
+       "Da dieses Screening unter anderem den Blutspiegel des plazentaren Wachstumshormons (Placental Growth Factor, PlGF) umfasst, wird die Position 1779.00 «Placental Growth Factor (PlGF)» in die Analysenliste (AL) aufgenommen. Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt. Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden. Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen."
+      ],
+      [
+       "2026-07-01/p3/s2.1/2",
+       "verbatim",
+       "Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar."
+      ]
+     ]
+    },
+    {
+     "id": "s33",
+     "label": "right",
+     "positions": [
+      "4707.10",
+      "4707.20"
+     ],
+     "text": "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-. So soll sichergestellt werden, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Empfehlung des Runden Tisches einschliesslich der beispielhaften Reduktion um CHF 10.- per 1. Juli 2026 und ihres Zwecks ist belegt. Die Positionen 4707.10 und 4707.20 werden jedoch nur im Zusammenhang mit der Anpassung ihrer maximalen Kumulierbarkeit genannt. Weder ihre Zuordnung zu Analysen mit beziehungsweise ohne Suffix C noch die unmittelbare Bezugnahme der Empfehlung auf diese beiden Positionen ist belegt.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.4/1",
+       "verbatim",
+       "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt."
+      ],
+      [
+       "2026-07-01/p4/s2.4/3",
+       "verbatim",
+       "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst."
+      ]
+     ]
+    },
+    {
+     "id": "s38",
+     "label": "right",
+     "positions": [
+      "6203.56"
+     ],
+     "text": "Eine Aktualisierung der «Bonnes Pratiques» war notwendig, um den technologischen Fortschritten und den gestiegenen Anforderungen seit 2014 gerecht zu werden.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Notwendigkeit und der Zweck der Aktualisierung seit 2014 sind ausdrücklich belegt. Position 6203.56 ist in der Fussnote aufgeführt. Ihre Zuordnung zu «Hämoglobinopathien» ist jedoch in keiner der gelieferten Passagen belegt.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.3/1",
+       "verbatim",
+       "2.3 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques» Die «Bonnes Pratiques - Für die klinische Anwendung der Hochdurchsatz-Sequenzierung (HDS)» werden von der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) erstellt. Eine Aktualisierung war notwendig, um den technologischen Fortschritten und gestiegenen Anforderungen seit 2014 gerecht zu werden."
+      ],
+      [
+       "2026-07-01/p4/s2.3/2",
+       "verbatim",
+       "In der AL wird die Referenzierung in den entsprechenden Positionen angepasst."
+      ],
+      [
+       "2026-07-01/p4/s2.3/fn1",
+       "verbatim",
+       "6203.56"
+      ]
+     ]
+    },
+    {
+     "id": "s39",
+     "label": "right",
+     "positions": [
+      "1653.00",
+      "1744.00"
+     ],
+     "text": "Hintergrund ist eine Aktualisierung des Referenzdokuments: Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» gehört zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00. Es wird auf die neue Version aktualisiert. 1653.00 und 1744.00 sind also Teil einer gemeinsamen Aktualisierung von sieben immunhämatologischen Positionen.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Aktualisierung des Referenzdokuments und dessen Zuordnung zu allen sieben genannten Positionen sind belegt. Die konkreten Leistungsbezeichnungen und Antigenangaben zu 1653.00 und 1744.00 fehlen jedoch in den Passagen. Zudem bezeichnet die Quelle ausdrücklich das Referenzdokument als Gegenstand der Aktualisierung, nicht die sieben Positionen selbst. Das ausgelassene Gültigkeitsdatum der neuen Version verändert die Kernaussage nicht.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    },
+    {
+     "id": "s40",
+     "label": "right",
+     "positions": [
+      "6203.56"
+     ],
+     "text": "Präzisiert und an die geltenden Datenschutzgesetze angepasst wurden auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die beschriebenen Präzisierungen und Anpassungen sind ausdrücklich belegt. Position 6203.56 ist in der zugehörigen Fussnote aufgeführt. Ihre Zuordnung zu Hämoglobinopathien ist jedoch in keiner der gelieferten Passagen belegt.",
+     "quotes": [
+      [
+       "2026-07-01/p4/s2.3/2",
+       "verbatim",
+       "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+      ],
+      [
+       "2026-07-01/p4/s2.3/fn1",
+       "verbatim",
+       "6203.56"
+      ]
+     ]
+    },
+    {
+     "id": "Z05",
+     "label": "right",
+     "positions": [
+      "1012.00",
+      "1745.00"
+     ],
+     "text": "Die Änderungen in den Positionen 1012.00 und 1745.00 betreffen die Aktualisierung des Referenzdokumentes und sind im Zusammenhang mit der Verwendung von immunhämatologischen und molekularen Untersuchungen an Patientenblutproben verankert.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Aktualisierung des Referenzdokumentes für die Positionen 1012.00 und 1745.00 sowie der thematische Zusammenhang mit immunhämatologischen und molekularen Untersuchungen an Patientenblutproben sind belegt. Die konkreten Leistungsbezeichnungen und deren Zuordnung zu den beiden Positionsnummern sind den supplied Passagen jedoch nicht zu entnehmen.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    },
+    {
+     "id": "Z08",
+     "label": "right",
+     "positions": [
+      "1474.10"
+     ],
+     "text": "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt. Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Einschränkung des Screenings und die Vorgaben zur Verordnung und Durchführung sind für Position 1779.00 wörtlich belegt. Die einleitende Zuordnung zu Position 1474.10 ist jedoch irreführend: Der ausdrücklich belegte Zusammenhang zwischen beiden Positionen besteht in der Nichtkumulierbarkeit, die in der Aussage fehlt.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.1/2",
+       "verbatim",
+       "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt. Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden."
+      ],
+      [
+       "2026-07-01/p3/s2.1/2",
+       "verbatim",
+       "Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar."
+      ]
+     ]
+    },
+    {
+     "id": "Z11",
+     "label": "right",
+     "positions": [
+      "1474.10"
+     ],
+     "text": "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt und muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Einschränkungen und die rechtliche Vorgabe für Position 1779.00 sind vollständig belegt. Die einleitende Zuordnung zu Position 1474.10 ist jedoch irreführend: Der Beleg verknüpft diese Position mit 1779.00 durch den Kumulationsausschluss, den die Aussage nicht erwähnt. Die Bezeichnung von 1474.10 ist korrekt.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.1/2",
+       "verbatim",
+       "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt. Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden."
+      ],
+      [
+       "2026-07-01/p3/s2.1/2",
+       "verbatim",
+       "Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar."
+      ]
+     ]
+    },
+    {
+     "id": "Z26",
+     "label": "right",
+     "positions": [
+      "1474.10"
+     ],
+     "text": "Das Screening umfasst unter anderem den Blutspiegel des plazentaren Wachstumshormons (Placental Growth Factor, PlGF). Deshalb wird die Position 1779.00 «Placental Growth Factor (PlGF)» in die Analysenliste aufgenommen.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Der Screeningbestandteil und die daraus begründete Aufnahme der Position 1779.00 sind belegt. Die einleitende Zuordnung zu Position 1474.10 ist jedoch irreführend: Diese wird im Zusammenhang mit der Nichtkumulierbarkeit genannt. Das Screening bezieht sich auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren, was die Aussage nicht erkennen lässt.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.1/2",
+       "verbatim",
+       "Da dieses Screening unter anderem den Blutspiegel des plazentaren Wachstumshormons (Placental Growth Factor, PlGF) umfasst, wird die Position 1779.00 «Placental Growth Factor (PlGF)» in die Analysenliste (AL) aufgenommen."
+      ],
+      [
+       "2026-07-01/p3/s2.1/2",
+       "verbatim",
+       "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt."
+      ],
+      [
+       "2026-07-01/p3/s2.1/2",
+       "verbatim",
+       "Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar."
+      ]
+     ]
+    },
+    {
+     "id": "Z37",
+     "label": "right",
+     "positions": [
+      "1012.00",
+      "1745.00"
+     ],
+     "text": "Zum dokumentierten Zusammenhang: Laut Kommentar wird das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 auf die neue Version aktualisiert.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Aktualisierung des Referenzdokuments, dessen Titel und die vollständige Liste der sieben Positionen sind belegt. Die einleitend den Positionen 1012.00 und 1745.00 zugeordneten Leistungsbezeichnungen finden sich jedoch in keiner der beiden Passagen. Das weggelassene Gültigkeitsdatum der neuen Version verändert die Kernaussage zur Aktualisierung nicht.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    },
+    {
+     "id": "Z44",
+     "label": "right",
+     "positions": [
+      "1012.00",
+      "1745.00"
+     ],
+     "text": "Die Positionen 1012.00 und 1745.00 gehören zu einer Gruppe immunhämatologischer Positionen (1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00), bei denen das Referenzdokument aktualisiert wird.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die vollständige Aufzählung der sieben immunhämatologischen Positionen und die Aktualisierung des Referenzdokuments sind belegt. Die konkreten Leistungsbezeichnungen und deren Zuordnung zu den Positionsnummern 1012.00 und 1745.00 sind jedoch in keiner der beiden Passagen enthalten.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    },
+    {
+     "id": "Z46",
+     "label": "right",
+     "positions": [
+      "1012.00",
+      "1745.00"
+     ],
+     "text": "Die Positionen 1012.00 und 1745.00 gehören zu den immunhämatologischen Positionen, deren Referenzdokument aktualisiert wird. Gemeinsam mit ihnen betrifft das auch die Positionen 1013.00, 1281.10, 1288.00, 1653.00 und 1744.00.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Aktualisierung des Referenzdokuments und die vollständige Aufzählung der sieben immunhämatologischen Positionen sind belegt. Die konkreten Leistungsbezeichnungen in Klammern und deren Zuordnung zu den Positionen 1012.00 und 1745.00 gehen jedoch aus keiner der beiden Passagen hervor.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    },
+    {
+     "id": "Z54",
+     "label": "right",
+     "positions": [
+      "1474.10"
+     ],
+     "text": "Die Risikoberechnung für die Präeklampsie gehört zur medizinischen Leistung der Gynäkologin oder des Gynäkologen. Sie kann nicht über eine Position der Analysenliste zu Lasten der OKP verrechnet werden.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Positionsnummer und ihre Bezeichnung sowie beide Aussagen zur Risikoberechnung sind ausdrücklich belegt. Die einleitende Zuordnung der Risikoberechnung zur Position 1474.10 ist jedoch nicht ausdrücklich gestützt. Für diese Position nennt die Quelle den Ausschluss der PlGF-Verrechnung; das Verrechnungsverbot für die Risikoberechnung gilt allgemein für sämtliche Positionen der AL. Als rein thematischer Bezug wäre die Einleitung vertretbar.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.1/3",
+       "verbatim",
+       "Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden. Die Risikoberechnung für die Präeklampsie wird im Rahmen der medizinischen Leistung der Gynäkologin oder des Gynäkologen durchgeführt und kann nicht über eine Position der AL zu Lasten der OKP verrechnet werden."
+      ],
+      [
+       "2026-07-01/p3/s2.1/2",
+       "verbatim",
+       "Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar."
+      ]
+     ]
+    },
+    {
+     "id": "Z57",
+     "label": "right",
+     "positions": [
+      "1653.00",
+      "1744.00"
+     ],
+     "text": "Zusätzlich gibt es bei Position 1653.00 eine redaktionelle Anpassung: In der deutschen und der italienischen Fassung der Analysenliste wich die Bezeichnung der Position 1653.00 im Inhaltsverzeichnis von der Bezeichnung der Position selbst ab. Die Bezeichnung wurde vereinheitlicht. Diese redaktionellen Änderungen treten per 1. Juli 2026 in Kraft.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die redaktionelle Vereinheitlichung der Bezeichnung von Position 1653.00 in der deutschen und italienischen Fassung sowie das Inkrafttreten am 1. Juli 2026 sind belegt. Die konkreten Leistungsbezeichnungen der Positionen 1653.00 und 1744.00 einschliesslich der aufgezählten Antigene sind jedoch in keiner der beiden Passagen enthalten.",
+     "quotes": [
+      [
+       "2026-07-01/p8/s4.1/1",
+       "verbatim",
+       "In der AL wurden verschiedene redaktionelle Änderungen vorgenommen:"
+      ],
+      [
+       "2026-07-01/p8/s4.1/1",
+       "verbatim",
+       "In der deutschen und italienischen Fassung der AL weicht die Bezeichnung der Position 1653.00 im Inhaltsverzeichnis von der Bezeichnung der Position selbst ab. Sie wurde vereinheitlicht."
+      ],
+      [
+       "2026-07-01/p8/s4.1/1",
+       "verbatim",
+       "Die Änderungen treten per 1. Juli 2026 in Kraft."
+      ],
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    },
+    {
+     "id": "Z61",
+     "label": "right",
+     "positions": [
+      "1653.00",
+      "1744.00"
+     ],
+     "text": "Das Referenzdokument heisst «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben». Es wird auf die neue Version aktualisiert, die seit 01.02.2026 gültig ist.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Der Titel des Referenzdokuments, dessen Aktualisierung, die Gültigkeit der neuen Version seit 01.02.2026 und der Bezug zu beiden Positionsnummern sind belegt. Die konkreten Leistungsbezeichnungen der Positionen 1653.00 und 1744.00 einschliesslich der Antigenaufzählung sind jedoch in keiner der gelieferten Passagen enthalten. Die Beschränkung auf zwei der sieben betroffenen Positionen ist zulässig, da keine Vollständigkeit behauptet wird.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    },
+    {
+     "id": "Z63",
+     "label": "right",
+     "positions": [
+      "1653.00",
+      "1744.00"
+     ],
+     "text": "Bei der Position 1653.00 gibt es zusätzlich eine redaktionelle Anpassung. In der deutschen und der italienischen Fassung der AL wich die Bezeichnung im Inhaltsverzeichnis von der Bezeichnung der Position selbst ab. Die Bezeichnungen wurden vereinheitlicht. Auch diese Änderungen treten per 1. Juli 2026 in Kraft.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die zusätzliche redaktionelle Anpassung der Position 1653.00, die betroffenen Sprachfassungen, die Vereinheitlichung und das Inkrafttreten am 1. Juli 2026 sind belegt. Beide Positionsnummern werden genannt. Die konkreten Leistungsbezeichnungen einschließlich der Antigenaufzählung für 1653.00 und der Kreuzprobe für 1744.00 sind jedoch in keiner der beiden Passagen enthalten.",
+     "quotes": [
+      [
+       "2026-07-01/p8/s4.1/1",
+       "verbatim",
+       "In der AL wurden verschiedene redaktionelle Änderungen vorgenommen:"
+      ],
+      [
+       "2026-07-01/p8/s4.1/1",
+       "verbatim",
+       "In der deutschen und italienischen Fassung der AL weicht die Bezeichnung der Position 1653.00 im Inhaltsverzeichnis von der Bezeichnung der Position selbst ab. Sie wurde vereinheitlicht."
+      ],
+      [
+       "2026-07-01/p8/s4.1/1",
+       "verbatim",
+       "Die Änderungen treten per 1. Juli 2026 in Kraft."
+      ],
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    },
+    {
+     "id": "Z66",
+     "label": "right",
+     "positions": [
+      "1653.00",
+      "1744.00"
+     ],
+     "text": "Die Änderungen in den Positionen 1653.00 und 1744.00 sind im Zusammenhang mit der Aktualisierung des Referenzdokumentes für immunhämatologische Positionen vorgesehen.",
+     "outcome": "open",
+     "error": null,
+     "means": null,
+     "why": "Die Aktualisierung des Referenzdokumentes für die immunhämatologischen Positionen 1653.00 und 1744.00 ist ausdrücklich belegt. Die angegebenen Leistungsbezeichnungen, die Aufzählung der Antigene und die Zuordnung der Kreuzprobe zur Position 1744.00 sind jedoch in keiner der gelieferten Passagen enthalten.",
+     "quotes": [
+      [
+       "2026-07-01/p3/s2.2/1",
+       "verbatim",
+       "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "discarded": [],
+ "paid_usd": 24.65
+}

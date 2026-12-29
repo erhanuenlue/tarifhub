@@ -59,6 +59,7 @@ class Ledger:
         self.replies: dict[str, list[dict]] = {}
         self.booked: dict[str, dict] = {}
         self.stops: list[dict] = []
+        self.starts: list[dict] = []
         if path.exists():
             whole, _, torn = path.read_text(encoding="utf-8").rpartition("\n")
             if torn:  # the process ended inside its last line: that reply is lost and is asked for again
@@ -74,7 +75,9 @@ class Ledger:
             self._write({**about, "started": now()})
 
     def _read(self, row: dict) -> None:
-        if "stopped" in row:
+        if "begun" in row:
+            self.starts.append(row)
+        elif "stopped" in row:
             self.stops.append(row)
         elif "booked" in row:
             self.booked[row["id"]] = row
