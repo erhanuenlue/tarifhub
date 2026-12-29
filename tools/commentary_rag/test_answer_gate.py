@@ -629,3 +629,45 @@ def test_the_console_names_exactly_the_checks_tested_here():
     source = CONSOLE.read_text(encoding="utf-8").split("CODE_CHECKS = [")[1].split("];")[0]
 
     assert [json.loads(line.strip(" ,")) for line in source.strip().splitlines()] == [*VIOLATIONS]
+
+
+def test_a_named_position_cannot_borrow_the_tariff_of_another_test(monkeypatch):
+    """January 2026, section 2.3. Two historical tariffs describe the comparison with PCR."""
+    pid = f"{JAN}/p4/s2.3/1"
+    passage = {
+        **SAVINGS, "passage_id": pid, "edition": JAN, "section": "2.3",
+        "text": (
+            "Bei einem negativen Resultat kann die AL-Position 3417.00 Dermatophyten mit 78.3 TP "
+            "verrechnet werden, bei einem positiven Resultat die Position 3418.00 Dermatophyten mit 90 TP. "
+            "Im Vergleich mit diesem Verfahren weist der beantragte molekularbiologische Nachweis von "
+            "Dermatophyten (sogenannte Dermatophyten-PCR, Position 3489.00) vergleichbar häufig oder "
+            "häufiger Dermatophyten nach."
+        ),
+    }
+    monkeypatch.setitem(RECORDS, pid, passage)
+    claims = [
+        claim(f"Für die Position {code} waren bei negativem Resultat 78.3 TP verrechenbar.", pid)
+        for code in ("3417.00", "3489.00")
+    ]
+    gated = answer_gate.gate(
+        {"status": "answered", "claims": claims, "missing_evidence": []},
+        positions=[{"bag_code": "3489.00", "designation": "Dermatophyten-PCR"}],
+        records=RECORDS, supplied=[pid], excerpts={}, anchors=[], editions=[JAN], earlier=None,
+        judges=judges(), second=second_check.BASELINE, last=answer_gate.PRODUCT,
+    )
+    assert released(gated) == {"Aussage 1": "judges"}
+    assert refused(gated) == {"Aussage 2": ("withheld", "unclear_subject")}
+
+
+def test_removing_a_broken_subject_cannot_undo_a_section_veto(monkeypatch):
+    import passage_replay
+
+    monkeypatch.setattr(sys.modules[__name__], "RECORDS", passage_replay.inputs()["after"])
+    claims = [
+        claim("Für die Auftragstaxe gilt nun (<passage id=", S24_3),
+        claim("Die gesamte Vergütung bleibt gleich.", S25_5),
+    ]
+    before = gate(claims, positions=[SCREENING])
+    assert refused(before) == {"Aussage 2": ("withheld", "foreign_section")}
+    product = gate(claims, positions=[SCREENING], last=answer_gate.PRODUCT)
+    assert refused(product) == {**refused(before), "Aussage 1": ("withheld", "broken_text")}

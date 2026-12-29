@@ -24,6 +24,9 @@ _MARK = re.compile(
 )
 # a sentence ends at its mark, or at the dash of a round amount («um CHF 5.-»), before what closes it
 _END = re.compile(r"(?:[.!?…]|\.[-–])[\s»“”\"'’)\]]*$")
+# A trailing ellipsis can end a complete sentence. After a dangling subordinate clause it
+# marks an omission instead («..., dass die Vergütung ...»).
+_UNFINISHED = re.compile(r"\b(?:dass|weil|ob|wenn|da|damit|indem)\s+(?:(?:der|die|das|ein\w*)\s+\w+\s*)?(?:\.{3}|…)\s*$", re.I)
 # or at the end of a quotation that the text announces: «Im Kommentar steht: «...»»
 _QUOTED = re.compile(r":\s*(?:«[^«»]*»|„[^„“”\"]*[“”\"])\s*$")
 # what opens, and what may close it: models end «„» with any of three signs
@@ -35,6 +38,8 @@ def broken(text: str) -> str | None:
     ends or leaves a quotation or a bracket open; None for a whole one."""
     if _MARK.search(text):
         return MARK
+    if _UNFINISHED.search(text):
+        return CUT
     if not (_END.search(text) or _QUOTED.search(text)) or any(text.count(a) > sum(map(text.count, b)) for a, b in _PAIRS):
         return CUT
     return None

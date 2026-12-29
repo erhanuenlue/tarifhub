@@ -20,7 +20,7 @@ switches it on. Where both withhold a statement, the reader sees the second chec
 in behind everything the gate withholds without it, the attribution included, so nothing comes back
 because of it; then the attribution reads once more what is still shown.
 
-Last, over what is left and in the order a reader sees it, the attribution (``attribution``, issue
+First among the checks on the remaining statements comes attribution (``attribution``, issue
 #192): an explanation stands only beside the position its section is about. It runs in every mode.
 
 The product's routes name two more checks that go with it (``PRODUCT``): a statement is shown only when
@@ -168,7 +168,9 @@ def _by_section(*read) -> Mapping[int, attribution.Held]:
 
 
 RECORDED: tuple[LastCheck, ...] = (_by_section,)
-PRODUCT: tuple[LastCheck, ...] = (statement_text.withheld, _by_section, amount_context.withheld)
+# Preserve every veto of RECORDED first. Removing a broken subject can otherwise make a
+# following statement appear to refer to the asked position instead.
+PRODUCT: tuple[LastCheck, ...] = (*RECORDED, statement_text.withheld, amount_context.withheld)
 _HELD_REASONS = REASONS | statement_text.REASONS | amount_context.REASONS
 
 

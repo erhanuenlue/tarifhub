@@ -155,19 +155,37 @@ def _written_by_claude(texts):
     return handler
 
 
+def _scripted_run(api, monkeypatch, route, texts, body=BODY):  # noqa: F811
+    if route == "local":
+        monkeypatch.setattr(sys.modules[__name__], "CLAIMS", texts)
+        run, text = _ask(api, monkeypatch, both(), body=body)
+    else:
+        monkeypatch.setenv(second_check.SWITCH, "baseline")
+        monkeypatch.setattr(analyst_api.claim_verifier, "configured", lambda environ: (both(), None))
+        _claude(monkeypatch, _written_by_claude(texts))
+        run = api.post("/api/v1/agent-runs", json=body).json()
+        text = json.dumps(run, ensure_ascii=False)
+    return run, text
+
+
+@pytest.mark.parametrize("route", ["local", "claude"])
+def test_only_the_rise_survives_on_the_screening_route(api, monkeypatch, route):  # noqa: F811
+    """The cited section prints 5 TP for the fall of the fee and a matching rise for screening."""
+    rise = "Damit erhöht sich der Tarif um 5 TP."
+    fall = "Damit verringert sich der Tarif um 5 TP."
+    cut = "Der Kommentar sagt, dass die Vergütung ..."
+    run, text = _scripted_run(api, monkeypatch, route, [rise, fall, cut], {**BODY, "positions": ["1368.00"]})
+
+    assert [c["text"] for c in run["answer"]["claims"]] == [rise]
+    assert [item["cause"] for item in run["verification"]["not_released"]] == ["unclear_subject", "broken_text"]
+    assert fall not in text and cut not in text
+
+
 @pytest.mark.parametrize("route", ["local", "claude"])
 def test_a_broken_text_reaches_no_reader_on_either_route(api, monkeypatch, route):  # noqa: F811
     """Every judge confirms the three statements; the model broke one off inside a mark of the prompt
     and put a passage number into another (Erhan's judgements of 29 December 2026)."""
-    if route == "local":
-        monkeypatch.setattr(sys.modules[__name__], "CLAIMS", [SUPPORTED, CUT, NUMBERED])
-        run, text = _ask(api, monkeypatch, both())
-    else:
-        monkeypatch.setenv(second_check.SWITCH, "baseline")
-        monkeypatch.setattr(analyst_api.claim_verifier, "configured", lambda environ: (both(), None))
-        _claude(monkeypatch, _written_by_claude([SUPPORTED, CUT, NUMBERED]))
-        run = api.post("/api/v1/agent-runs", json=BODY).json()
-        text = json.dumps(run, ensure_ascii=False)
+    run, text = _scripted_run(api, monkeypatch, route, [SUPPORTED, CUT, NUMBERED])
 
     assert [c["text"] for c in run["answer"]["claims"]] == [SUPPORTED]
     assert [(n["name"], n["cause"]) for n in run["verification"]["not_released"]] == [

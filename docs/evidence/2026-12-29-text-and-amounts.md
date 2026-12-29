@@ -56,6 +56,25 @@ nur um CHF 5.- gesenkt»), and an amount of the asked position itself («Der Tar
 10.- statt um CHF 5.- gesenkt», «Der Tarif sinkt um 5 TP». The tests hold both kinds. Of the 26, 6 stay withheld: four repeat an amount of another position
 without naming it, two give a sum of their own that the source prints only as the proposal. The counts above were taken again after the repair and are the same.
 
+## Independent checks on the two commentaries
+
+A further reading used new statements with judges that always agree. The two API routes were also exercised with scripted
+answers. These are regression tests. They do not measure how often a model makes these mistakes.
+
+- With an unfinished statement about the Auftragstaxe removed first, «Die gesamte Vergütung bleibt gleich.» could pass
+  where the earlier attribution had refused it. Attribution now runs first. Each further pass can only remove statements.
+- A position named in a statement takes precedence over the question. In the January comparison, 78.3 TP belongs to
+  3417.00. Writing 3489.00 next to the amount does not make it that position's tariff.
+- «Der Runde Tisch riet dazu» introduces a proposal. The expected savings can follow in a later sentence. A decision
+  in a separate sentence or on the other side of «statt» cannot borrow that introduction. The upper end of a fee range
+  gives no evidence for a tariff cut of that size.
+- An ellipsis after an unfinished clause such as «dass die Vergütung ...» now withholds the statement. The check does
+  not parse German grammar.
+
+Three true examples were already refused by the section check with the recorded settings. Two use «dafür» in the
+January comparison of diagnostic methods. One gives the recommendation on the Auftragstaxe from the July section on
+screening. The product keeps these vetoes. The development count above was reproduced with the same 19 statements.
+
 ## What did not change
 
 The replays of recorded decisions name the older checks only (`answer_gate.RECORDED`), so every committed count stays as it was, and the page of a stored run

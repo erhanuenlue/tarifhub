@@ -10,11 +10,11 @@ the cited passage, so the source checks confirm it. Two things around the amount
   CHF 5.-. «Der Tarif der Auftragstaxe wird um CHF 10.- reduziert» tells the proposal as the decision.
 
 ``withheld`` reads amounts only (francs and tax points), clause by clause, in the statement and in its
-cited passages. It takes a statement away when every place that prints the amount gives it to positions
-that are neither asked about nor named before it, or prints it as a proposal only, while the statement
+cited passages. A named position takes precedence over the question and preceding statements. A statement
+goes if every occurrence gives the amount to a different position or only proposes it while the statement
 does not say so. It says so when it calls it a proposal or an aim of the Round Table, or sets it against
-the decided amount («statt um CHF 10.-»); the statement before it may say it, unless this one starts anew
-with its position. Where the source leaves it open, the statement stays. It only withholds, calls no
+the decided amount («statt um CHF 10.-»). A forecast can continue a proposal across sentence boundaries.
+A separate decision cannot. Where the source leaves it open, the statement stays. It only withholds, calls no
 model, and reads words and their places, not meaning.
 """
 
@@ -55,7 +55,8 @@ _PROPOSAL = re.compile(
 _DECIDED = re.compile(r"entsch(?:ied|eid)|beschl(?:oss|uss|üss|iess)", re.IGNORECASE)
 # a statement that keeps the proposal apart: it calls it one, or speaks of a case that may not be
 _KEPT_APART = re.compile(
-    rf"{_PROPOSAL.pattern}|geltend\s+gemacht|geforder|\bbei\s+eine[rm]\s|\b(?:falls|würden?|wäre[n]?|hätten?|könnten?)\b",
+    rf"{_PROPOSAL.pattern}|geltend\s+gemacht|geforder|\b(?:riet|rät|rieten|forderte[n]?|fordert|geplant|vorgesehen)\b"
+    r"|zur\s+Diskussion\b|\bbei\s+eine[rm]\s|\b(?:falls|würden?|wäre[n]?|hätten?|könnten?)\b",
     re.IGNORECASE,
 )
 # or tells it as what the Round Table aimed at
@@ -78,8 +79,22 @@ _AGAINST = re.compile(
 _AS_PROPOSED = re.compile(
     rf"\bwie{_WORD}{{0,5}}?\s+(?:empfohlen|vorgeschlagen|beantragt|vorgesehen),?{_WORD}{{0,2}}?{_NEXT}", re.IGNORECASE
 )
+# A contrast or an independent decision starts a new assertion. A proposal in the other
+# half of the sentence does not qualify the amount on this side of the boundary.
+_NEW_ASSERTION = re.compile(
+    r"\s+(?:aber|hingegen|jedoch|obwohl|stattdessen|während)\s+|\s+(?=(?:statt|anstatt|anstelle)\b)"
+    r"|,\s+(?=(?:das EDI|dann|beschlossen|entschieden|umgesetzt|tatsächlich)\b)",
+    re.IGNORECASE,
+)
+_ACTUAL = re.compile(
+    r"\b(?:trotz|entgegen|auf|gemäss|entsprechend|nach|laut)\s+(?:(?:der|dem|einer|einem)\s+)?"
+    r"(?:Empfehlung|Vorschlag|Antrag)|\b(?:beschloss|entschied|beschlossen|entschieden|umgesetzt)\b",
+    re.IGNORECASE,
+)
+_FORECAST = re.compile(r"\b(?:soll(?:en|te[n]?)?|werde|sei|Ziel|angestrebt\w*|erwartet\w*|geschätzt\w*)\b", re.IGNORECASE)
+_FEE = re.compile(r"\bfees? for service\b|gebühr", re.IGNORECASE)
 _RISES = re.compile(r"steig|stieg|erhöh|\bmehr|\banheb|angehoben|\banhebung|zusätzlich", re.IGNORECASE)
-_FALLS = re.compile(r"sink|senk|sank|sunken|reduz|reduk|kürz|tiefer|weniger", re.IGNORECASE)
+_FALLS = re.compile(r"verringer|sink|senk|sank|sunken|reduz|reduk|kürz|tiefer|weniger", re.IGNORECASE)
 
 Amount = tuple[str, Decimal]
 
@@ -109,10 +124,9 @@ def withheld(
             sources = [records[pid]["text"] for pid in citations if pid in records]
             owners = _others(text, sources, names, asked, before, steps)
             cause = attribution.UNCLEAR_SUBJECT if owners else None
-            # the statement before may call it a proposal, unless this one starts anew with its position
-            around = f"{last} {text}" if _BACK.search(text) or not names(text) else text
-            apart = _KEPT_APART.search(around) and not _AS_PROPOSED.search(text)
-            if not cause and not apart and _only_proposed(text, sources):
+            previous = last if _BACK.search(text) or not names(text) else ""
+            # For an explicit subject, keep the specific proposal reason when both apply.
+            if (not cause or names(text)) and _only_proposed(text, sources, previous):
                 cause = PROPOSED
             if cause:
                 read = {pid: sorted(owners) for pid in citations}
@@ -128,32 +142,33 @@ def _others(  # noqa: PLR0913 - one statement, its passages and what is known ar
     names: Callable[[str], frozenset[str]],
     asked: frozenset[str],
     before: frozenset[str],
-    steps: frozenset[tuple[Amount, bool]],
+    steps: frozenset[tuple[str, Amount, bool]],
 ) -> frozenset[str]:
-    """The positions an amount of the statement belongs to, when none of them is asked about or named
-    before it; empty when there is no such amount. The asked positions' own tariff change is theirs,
+    """The source positions of an amount assigned to a different subject, or an empty set
+    when there is no such amount. The asked positions' own tariff change is theirs,
     whoever else it belongs to, where the sentence gives its direction: ``steps``."""
     for sentence in _sentences(text):
-        if named := names(sentence):
-            before = named
-            continue
+        named = names(sentence)
+        # A stated subject takes precedence, even if the question names both positions.
+        subjects = named or (asked | before)
+        before = named or before
         rises, falls = (bool(rule.search(sentence)) for rule in (_RISES, _FALLS))
-        own = {amount for amount, up in steps if rises != falls and up == rises}
+        own = {amount for code, amount, up in steps if code in subjects and rises != falls and up == rises}
         for amount in _amounts(sentence) - own:
             owners = [_owner(said, names) for said in _said(amount, sources)]
-            if owners and all(of and not of & (asked | before) for of in owners):
+            if owners and all(of and not of & subjects for of in owners):
                 return frozenset().union(*owners)
     return frozenset()
 
 
-def _steps(positions: Sequence[Mapping]) -> frozenset[tuple[Amount, bool]]:
+def _steps(positions: Sequence[Mapping]) -> frozenset[tuple[str, Amount, bool]]:
     """By how many tax points the tariffs of the positions change, and whether they rise."""
     out = set()
     for position in positions:
         for step in product_evidence._steps(position):
             old, new = (product_evidence._decimal(value) for value in step)
             if old is not None and new is not None:
-                out.add((("TP", abs(new - old).normalize()), new > old))
+                out.add((position["bag_code"], ("TP", abs(new - old).normalize()), new > old))
     return frozenset(out)
 
 
@@ -171,14 +186,35 @@ def _owner(said: Sequence[str], names: Callable[[str], frozenset[str]]) -> froze
     return out
 
 
-def _only_proposed(text: str, sources: Sequence[str]) -> bool:
-    """Whether an amount of the statement stands in its passages, and everywhere as a proposal. One
-    the statement itself sets apart does not count."""
-    for amount in _amounts(text) - _set_apart(text):
-        places = [" ".join(said) for said in _said(amount, sources)]
-        if places and all(_PROPOSAL.search(p) and not _DECIDED.search(p) for p in places):
-            return True
+def _only_proposed(text: str, sources: Sequence[str], previous: str) -> bool:
+    """Read each mention in its own assertion, including a contrast with the decision.
+    The upper end of a fee range is not an alternative decision about a tariff cut."""
+    proposal = bool(_KEPT_APART.search(previous))
+    for sentence in _sentences(text):
+        apart = _set_apart(sentence)
+        for part in _NEW_ASSERTION.split(sentence):
+            if _reports_proposal(part):
+                proposal = True
+                continue
+            if proposal and _FORECAST.search(part) and not _ACTUAL.search(part):
+                continue
+            proposal = False
+            for amount in _amounts(part) - apart:
+                places = [" ".join(said) for said in _said(amount, sources)]
+                if _FALLS.search(part) and not _FEE.search(part):
+                    places = [p for p in places if not (_FEE.search(p) and not _FALLS.search(p))]
+                if places and all(_PROPOSAL.search(p) and not _DECIDED.search(p) for p in places):
+                    return True
     return False
+
+
+def _reports_proposal(part: str) -> bool:
+    """A proposal word must describe the amount, not the reason a decision was made."""
+    if _AS_PROPOSED.search(part):
+        return False
+    if _ACTUAL.search(part) and not re.search(r"\bgegen\b", part, re.IGNORECASE):
+        return False
+    return bool(_KEPT_APART.search(part))
 
 
 def _set_apart(text: str) -> set[Amount]:

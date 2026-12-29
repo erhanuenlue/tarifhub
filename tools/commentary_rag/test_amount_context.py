@@ -222,3 +222,81 @@ def test_a_statement_that_starts_anew_with_its_position_is_read_alone():
 
     assert held([proposal, ("Die Auftragstaxe wird um CHF 10.- reduziert.", ROUND_TABLE)], "4700.00") == {1: PROPOSED}
     assert held([proposal, ("Einsparungen von CHF 85 Millionen waren das Ziel.", ROUND_TABLE)], "4700.00") == {}
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Der Runde Tisch riet dazu, die Auftragstaxe um CHF 10.- zu kürzen.",
+        "Der Runde Tisch forderte, die Auftragstaxe um CHF 10.- zu senken.",
+        "Eine Kürzung um CHF 10.- stand zur Diskussion.",
+        "Geplant war eine Kürzung der Auftragstaxe um CHF 10.-.",
+        "Ursprünglich war eine Reduktion um CHF 10.- vorgesehen.",
+        "Für die Auftragstaxe beschloss das EDI CHF 5.- statt der vorgeschlagenen CHF 10.-.",
+        "Empfohlen wurde, die Auftragstaxe um CHF 10.- zu kürzen.",
+        "Die Kürzung um CHF 10.- war eine Empfehlung des Runden Tisches.",
+        "Das EDI entschied sich gegen die empfohlene Kürzung um CHF 10.-.",
+    ],
+)
+def test_a_recommendation_can_be_reported_in_other_words(text):
+    assert held([(text, ROUND_TABLE, DECISION)], "4700.00") == {}
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Für die Auftragstaxe beschloss das EDI CHF 10.- statt der vorgeschlagenen CHF 5.-.",
+        "Die Empfehlung lag vor. Das EDI kürzte die Auftragstaxe um CHF 10.-.",
+        "Trotz der Empfehlung wird die Auftragstaxe um CHF 10.- gekürzt.",
+        "Die Auftragstaxe wird entgegen dem Vorschlag um CHF 10.- gekürzt.",
+        "Auf Empfehlung des Runden Tisches wurde die Auftragstaxe um CHF 10.- gekürzt.",
+        "Der Runde Tisch empfahl eine Kürzung, aber beschlossen wurde eine Senkung um CHF 10.-.",
+        "Der Runde Tisch riet dazu, die Auftragstaxe um CHF 10.- zu kürzen. Das EDI kürzte sie um CHF 10.-.",
+        "Die Kürzung stand zur Diskussion, dann wurde die Auftragstaxe um CHF 10.- gesenkt.",
+        "Das EDI kürzte die Auftragstaxe um CHF 10.-, obwohl eine Kürzung um CHF 5.- zur Diskussion stand.",
+        "Der Runde Tisch forderte eine Überprüfung, das EDI kürzte die Auftragstaxe um CHF 10.-.",
+        "Geplant war eine Reduktion um CHF 5.-, beschlossen wurde eine um CHF 10.-.",
+    ],
+)
+def test_a_proposal_word_does_not_cover_a_separate_decision(text):
+    assert held([(text, ROUND_TABLE, DECISION)], "4700.00") == {0: PROPOSED}
+
+
+def test_a_fee_range_is_not_a_decision_to_lower_the_tariff_by_its_upper_bound():
+    fee = "Bei rund der Hälfte der Auftragstaxen wurde eine Gebühr von CHF 8 bis 10.- vergütet."
+    decision = "Das EDI kürzte die Auftragstaxe um CHF 10.-."
+    assert held([(fee, ROUND_TABLE, REASONS)], "4700.00") == {}
+    assert held([(decision, ROUND_TABLE, REASONS)], "4700.00") == {0: PROPOSED}
+
+
+def test_naming_the_wrong_position_does_not_make_the_amount_its_own():
+    right = "Der Tarif der Position 1368.00 steigt um 5 TP."
+    wrong = "Der Tarif der Position 1368.00 sinkt um 5 TP."
+    assert held([(right, STEP), (wrong, STEP)], "1368.00", "4700.00") == {1: OTHER}
+
+
+@pytest.mark.parametrize(
+    "continuation",
+    [
+        "So sollten Fehlanreize entfallen. Damit sollten jährlich CHF 85 Millionen eingespart werden.",
+        "Die jährliche Einsparung wurde auf CHF 85 Millionen geschätzt.",
+        "Bei einer Senkung um CHF 10.- bliebe ein Fehlbetrag.",
+    ],
+)
+def test_a_forecast_can_continue_the_same_proposal(continuation):
+    proposal = "Der Runde Tisch empfahl eine Senkung der Auftragstaxe um CHF 10.-."
+    assert held([(f"{proposal} {continuation}", ROUND_TABLE)], "4700.00") == {}
+
+
+@pytest.mark.parametrize(
+    "decision",
+    [
+        "Das EDI senkte die Auftragstaxe um CHF 10.-.",
+        "Der Tarif sinkt um CHF 10.-.",
+        "Dadurch werden jährlich CHF 85 Millionen eingespart.",
+    ],
+)
+def test_a_forecast_cannot_turn_into_an_implemented_cut(decision):
+    proposal = "Der Runde Tisch empfahl eine Senkung der Auftragstaxe um CHF 10.-."
+    assert held([(f"{proposal} {decision}", ROUND_TABLE)], "4700.00") == {0: PROPOSED}
+    assert held([(proposal, ROUND_TABLE), (decision, ROUND_TABLE)], "4700.00") == {1: PROPOSED}

@@ -131,7 +131,7 @@ A statement of the model reaches the reader only through one function, `gate` in
 | 5. Number guard | `number_guard.py` | Every number, date and position number has to be printed where the reader is sent. What the header of a passage says (edition, title, page, section) does not count, with one narrow exception for a section number. |
 | 6. Second check | `second_check.py`, with the judge of `judge_v2.py` | One stronger model reads each statement that would be shown on the judges' word (variant V1b). It can only withhold. |
 | 7. Attribution | `attribution.py` | Code reads the remaining statements in their order and withholds an explanation that stands beside the wrong position. It can only withhold. |
-| 8. Text and amounts | `statement_text.py`, `amount_context.py` | Code withholds a statement whose text is broken off or holds a mark of the prompt, and one that repeats an amount which the cited passage gives to another position or names only as a proposal. |
+| 8. Text and amounts | `statement_text.py`, `amount_context.py` | Code withholds a statement whose text is broken off or holds a mark of the prompt, and one that repeats an amount which the cited passage gives to a different position or calls a proposal when the statement presents it as decided. |
 
 A statement confirmed by code is not put to the second check, and steps 7 and 8 leave it alone. Only after these steps does the gate choose the reason that a reader sees for each withheld statement. That choice releases nothing. A third check has its place behind these steps. It would be told the position asked about, and it is switched off on both routes; its setting stands in `position_check.json` ([the check on the asked position](../evidence/2026-12-29-position-check/README.md)).
 

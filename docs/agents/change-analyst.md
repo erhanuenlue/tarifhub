@@ -461,18 +461,20 @@ withheld it (`diagnosis`: `answer-gate/5`, `corrected` or `context`, and the rou
 
 The product's routes name two more checks that go with the attribution (`answer_gate.PRODUCT`); a replay of recorded
 decisions names only the attribution (`answer_gate.RECORDED`), because those were taken without them. Both only withhold,
-leave a code-confirmed statement alone and never change a text. The three run until none withholds anything more.
+leave a code-confirmed statement alone and never change a text. Attribution runs first so that removing a broken sentence cannot undo
+a veto on the next sentence. The three run until none withholds anything more.
 
 - `statement_text.py` withholds a statement whose text is not whole (`broken_text`): it stops before its sentence ends, leaves
   a quotation or a bracket open, or holds a mark of the prompt (`<passage id=`, a passage number). No judge looks at that.
 - `amount_context.py` reads the amounts of a statement, in francs and tax points, beside the clauses of the cited passages
-  that print them. Where every such clause gives the amount to positions neither asked about nor named before the statement,
-  it goes (`unclear_subject`): «Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden» behind the cut
+  that print them. A named position takes precedence. Otherwise the question and preceding statements supply the subject.
+  If every occurrence belongs to a different position, the statement goes (`unclear_subject`): «Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden» behind the cut
   of 1245.00, while «dieser Massnahme» is the Auftragstaxe's in the source. The step of the asked position's own tariff is
   its own where the sentence gives the right direction. Where every such clause is a proposal and the statement does not say
   so, it goes too (`amount_proposed`): «Die Auftragstaxe wird um CHF 10.- reduziert», which was recommended, while CHF 5.-
   was decided. «Statt um CHF 10.- sinkt sie um CHF 5.-» says so and stays, and so does «Damit ...» behind a statement that
-  calls it a proposal. Where the source leaves it open, the statement stays.
+  calls it a proposal, if it continues the forecast. A separate decision cannot borrow this wording. A fee range in
+  the source does not establish a tariff cut by the same amount. Where the source leaves it open, the statement stays.
 
 What it does not see: an amount in per cent, a statement without an amount, a true sentence that names another position itself.
 Evidence: [2026-12-29](../evidence/2026-12-29-text-and-amounts.md).
