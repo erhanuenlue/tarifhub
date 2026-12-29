@@ -1291,5 +1291,7 @@ Two of them are used by the product today (`split/` and `passage_index.py`); the
   and `code_at_run`, with those of the runs, and `extractor_sheet_check.py` compares positions over the three language
   sheets. Tests: `test_extractor_rules_v2.py`, `test_extractor_dataset_v2.py`, `test_extractor_v2_decision.py`,
   `test_extractor_v2_recount.py` and `test_extractor_sheet_check.py`.
+  The next data version: `extractor_records.py` builds the records again without the causes of the wrong labels
+  (issue #257), beside the build of V1 and V2 in `probe_records/`, which stays as it is. Test: `test_extractor_records.py`.
 - `z4/`: the Z4/Z5 evaluation preparation; its README, the rater instructions
   (`BEWERTUNGSANLEITUNG.md`), the curator rules for the 2027 test material and its count.

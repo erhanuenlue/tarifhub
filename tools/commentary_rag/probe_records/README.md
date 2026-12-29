@@ -56,7 +56,21 @@ three hashes above. Environment: Python 3.13.12 (the ingestion environment), ope
 pdftotext (poppler) 26.02.0. The probe's own Python, openpyxl and poppler versions were not
 recorded.
 
-**Limits** (decided 12 December 2026, #139; accepted, not planned):
+## The build after this one
+
+The author's hand check found four causes of wrong labels in these scripts and in rule R
+(issue #257). The scripts stay as they are, because V1, V2 and the frozen split were made from
+their output. `../extractor_records.py` reads the same 53 documents without these causes and
+leaves the sections of the test families out before it cuts a sentence:
+
+```bash
+scripts/analyst python tools/commentary_rag/extractor_records.py build --raw "${TMPDIR:-/tmp}/tarifhub-probe-raw" --out "${TMPDIR:-/tmp}/tarifhub-records-next"
+```
+
+It prints counts and row numbers, never a sentence. Nothing is trained on its records: its
+sentences need a split version and marks of their own first.
+
+**Limits of the build above** (decided 12 December 2026, #139; accepted, not planned):
 
 - A folder named `LOCAL` (or another case alias of `local/`) on a case-insensitive file system passes the `--raw` check, which compares path strings.
 - A `--raw` symlink pointing into `local/` is checked by its link name; entries under it are looked up before the file-level check refuses an input that resolves there.
