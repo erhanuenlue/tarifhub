@@ -1,0 +1,197 @@
+"""The runner of the product's own answers (z5_more_product.py) on a fake product: no API, no model."""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import httpx
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import second_check
+import z5_more as zm
+import z5_more_product as zp
+
+PASSAGE = "2026-07-01/p3/s2.1/3"
+SELECTIONS = [{"id": f"p{n:02d}", "route": "local", "positions": ["1234.00"], "designation": "Erfunden"} for n in (1, 2, 3)]
+
+
+def _protocol(*statements: dict, answer: dict | None = None) -> dict:
+    """An invented run record: per statement what each check said."""
+    first, second, rows, claims = [], [], [], []
+    for n, s in enumerate(statements):
+        claims.append({"text": s.get("text", f"Satz {n}."), "citations": s.get("citations", [PASSAGE])})
+        relation = s.get("relation", "supports")
+        if s.get("judged", True):
+            first.append({"where": "claims", "index": n, "outcome": s.get("outcome", "confirmed"), "verdicts": {
+                "luna": {"relation": relation, "reason": None if relation else "timeout"}}})  # fmt: skip
+        if state := s.get("second", "answered"):
+            second.append({"where": "claims", "index": n, "state": state, "error": None if state != "failed" else "busy",
+                           "answer": {"verdict": s.get("verdict", "belegt")} if state == "answered" else None})  # fmt: skip
+        rows.append({"where": "claims", "index": n, "released": s.get("released", True), "cause": None,
+                     "confirmed_by": s.get("by", "judges")})  # fmt: skip
+    return {
+        "outcome": "answer", "question": "Was ändert sich?", "editions": ["2026-07-01"], "calls": [],
+        "answer": answer or {"status": "answered", "claims": claims, "missing_evidence": []},
+        "verification": {"source_check": {"statements": first, "cost_usd": 0.01}},
+        "second_check": {"statements": second, "cost_usd": 0.02}, "gate": {"statements": rows},
+    }  # fmt: skip
+
+
+def _run(record: dict | None, status: int = 200, route: str = "local", positions=("1234.00",)) -> dict:
+    return {"status": status, "error": None, "record": record, "seconds": 1.0, "route": route, "positions": list(positions)}
+
+
+@pytest.fixture(autouse=True)
+def _own_copy(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.setattr(zm, "COPY", tmp_path / "copy")
+
+
+def test_a_technical_failure_is_asked_once_more_at_the_end_and_a_result_never(tmp_path: Path) -> None:
+    script = {
+        "p01": [_run(None, 503), _run(_protocol({}))],
+        "p02": [_run({**_protocol(), "outcome": "invalid_answer"})],  # a result, whatever it says
+        "p03": [_run({**_protocol(), "outcome": "provider_error"}), _run(None, 503)],
+    }
+    asked = []
+
+    def one(selection):
+        asked.append(selection["id"])
+        return script[selection["id"]].pop(0)
+
+    zp.ask(SELECTIONS, one, tmp_path, say=lambda *a, **k: None)
+    assert asked == ["p01", "p02", "p03", "p01", "p03"]
+    zp.ask(SELECTIONS, one, tmp_path, say=lambda *a, **k: None)  # nothing is open any more
+    assert len(asked) == 5
+    done = zp.results(tmp_path, SELECTIONS)
+    assert [zp.technical(done[i]) for i in ("p01", "p02", "p03")] == [None, None, "HTTP 503"]
+    assert (tmp_path / "copy/product/p01.try1.json").is_file()
+
+
+def test_a_run_that_is_not_finished_gives_no_results(tmp_path: Path) -> None:
+    zp.ask(SELECTIONS, lambda s: _run(None, 503), tmp_path, minutes=0, say=lambda *a, **k: None)
+    with pytest.raises(zm.Refused, match="p01 is not finished"):
+        zp.results(tmp_path, SELECTIONS)
+
+
+def test_the_question_is_posted_as_the_page_posts_it_and_the_record_kept_whole(tmp_path: Path) -> None:
+    sent = []
+    record = _protocol({"released": False})
+    (tmp_path / "run-1.json").write_text(json.dumps(record))
+
+    def product(request):
+        sent.append((request.url.path, json.loads(request.content)))
+        return httpx.Response(200, json={"run_id": "run-1"})
+
+    client = httpx.Client(base_url="http://product", transport=httpx.MockTransport(product))
+    kept = zp.ask_one(client, SELECTIONS[0], "c0df", tmp_path)
+    assert sent == [("/api/v1/agent-runs", {
+        "positions": ["1234.00"], "from": "2026-01-01", "to": "2026-07-01", "brief_run_id": None,
+        "comparison": "c0df"})]  # fmt: skip
+    assert kept["record"] == record and zp.technical(kept) is None
+
+
+def test_no_answer_from_the_product_is_a_technical_failure(tmp_path: Path) -> None:
+    def broken(request):
+        raise httpx.ReadTimeout("no reply")
+
+    client = httpx.Client(base_url="http://product", transport=httpx.MockTransport(broken))
+    assert zp.technical(zp.ask_one(client, SELECTIONS[0], "c", tmp_path)) == "ReadTimeout"
+    client = httpx.Client(base_url="http://product", transport=httpx.MockTransport(
+        lambda r: httpx.Response(409, json={"title": "Vergleich veraltet"})))  # fmt: skip
+    assert zp.technical(zp.ask_one(client, SELECTIONS[0], "c", tmp_path)) == "HTTP 409: Vergleich veraltet"
+
+
+def test_the_api_gets_its_defaults_and_only_the_keys_of_its_route(tmp_path: Path) -> None:
+    env = {"PATH": "x", "TARIFHUB_ANTHROPIC_KEY": "a", "OPENAI_API_KEY": "o", "TYPESAFE_API_KEY": "t",
+           "GEMINI_API_KEY": "g", "TARIFHUB_ANALYST_THINK": "true"}  # fmt: skip
+    local = zp.environment("local", tmp_path, env)
+    assert "ANTHROPIC_API_KEY" not in local and "TARIFHUB_ANTHROPIC_KEY" not in local
+    assert "GEMINI_API_KEY" not in local and "TARIFHUB_ANALYST_THINK" not in local
+    claude = zp.environment("claude", tmp_path, env)
+    assert claude["ANTHROPIC_API_KEY"] == "a" and claude["TARIFHUB_ANALYST_PROVIDER"] == "claude"
+    assert {k for k in claude if k.startswith("TARIFHUB_ANALYST")} == {
+        "TARIFHUB_ANALYST_STORE_URL", "TARIFHUB_ANALYST_RUNS", "TARIFHUB_ANALYST_PROVIDER",
+        "TARIFHUB_ANALYST_LIMIT_USD"}  # fmt: skip
+    with pytest.raises(zm.Refused, match="TARIFHUB_ANTHROPIC_KEY"):
+        zp.environment("claude", tmp_path, {"OPENAI_API_KEY": "o"})
+    with pytest.raises(zm.Refused, match="OPENAI_API_KEY"):
+        zp.environment("local", tmp_path, {})
+
+
+def test_every_statement_has_its_checks_also_the_withheld_ones() -> None:
+    read = zp.readings(_protocol(
+        {}, {"outcome": "withheld", "relation": "contradicts", "second": None, "released": False, "by": None},
+        {"judged": False, "second": None, "by": "brief"}, {"verdict": "teilweise", "released": False, "by": None},
+    ))  # fmt: skip
+    assert [(r["first_check"], r["second_check"], r["code_confirmed"], r["shown_today"], r["no_reply"]) for r in read] == [
+        ("supported", "belegt", False, True, None), ("contradicted", None, False, False, None),
+        (None, None, True, True, None), ("supported", "teilweise", False, False, None)]  # fmt: skip
+
+
+def test_a_check_without_a_reply_is_named_and_the_second_try_counts_for_it_alone() -> None:
+    first = zp.readings(_protocol({"relation": None, "outcome": "unconfirmed", "released": False}, {}, {"second": "failed"}))
+    assert [r["no_reply"] for r in first] == ["luna: timeout", None, "second check: busy"]
+    again = zp.readings(_protocol({}, {"verdict": "teilweise", "released": False}, {"second": "failed"}))
+    read = zp.merged(first, again)
+    assert [r["no_reply"] for r in read] == [None, None, "second check: busy"]
+    assert [r["shown_today"] for r in read] == [True, True, True]  # the second statement keeps its first reading
+    assert [r["repeated"] for r in read] == [True, False, True]
+
+
+def _case(name: str) -> dict:
+    return {"id": name, "route": "local", "position": "1234.00", "designation": "Erfunden", "edition": "2026-07-01"}
+
+
+def test_the_same_statement_stands_once_per_route_and_the_main_answer_first() -> None:
+    same = {"text": "Gleich.", "citations": [PASSAGE]}
+    answers = {"main-a": {"claims": [same, {"text": "Ohne Beleg.", "citations": []}, {"text": "Eigen.", "citations": [PASSAGE]}]}}
+    checked = {"main-a": zp.readings(_protocol({}, {}, {}))}
+    runs = {
+        "p01": _run(_protocol({"text": "Gleich."}, {"text": "Neu."}, {"text": "Nackt.", "citations": []})),
+        "p02": _run(_protocol({"text": "Neu."})),
+        "p03": _run(_protocol({"text": "Neu."}), route="claude"),
+        "p04": _run({**_protocol(), "answer": None}),
+        "p05": _run(_protocol({"text": "Neu."}), positions=("1234.00", "5678.00")),
+    }
+    rows, listed, dropped = zp.statements(
+        {"cases": [_case("a")]}, answers, checked, runs, {"1234.00": "Erfunden", "5678.00": "Auch"}, frozenset({PASSAGE}))  # fmt: skip
+    assert [(r["id"], [c["text"] for c in r["claims"]]) for r in rows] == [
+        ("p01", ["Neu."]), ("p03", ["Neu."]), ("p05", ["Neu."])]  # fmt: skip
+    assert [(s["id"], s["group"], s["sheet"], s["also"]) for s in listed] == [
+        ("main-a-1", "search", {"answer": "main-a", "claim": 0}, ["p01-1"]),
+        ("main-a-3", "search", {"answer": "main-a", "claim": 2}, []),
+        ("p01-2", "p", {"answer": "p01", "claim": 0}, ["p02-1"]),
+        ("p03-1", "p", {"answer": "p03", "claim": 0}, []),
+        ("p05-1", "p", {"answer": "p05", "claim": 0}, []),
+    ]  # fmt: skip
+    assert dropped == {"without a citation": 2, "the same statement again": 2, "a run without an answer": 1,
+                       "a run without a statement to rate": 1}  # fmt: skip
+    assert not any(word in json.dumps(rows) for word in ("claude", "local", "supported", "belegt"))
+
+
+def test_a_citation_the_sheet_cannot_show_stops_the_build() -> None:
+    runs = {"p01": _run(_protocol({"citations": ["elsewhere"]}))}
+    with pytest.raises(zm.Refused, match="cites a passage"):
+        zp.statements({"cases": []}, {}, {}, runs, {"1234.00": "x"}, frozenset({PASSAGE}))
+
+
+
+
+def test_the_real_gate_takes_an_answer_without_a_brief() -> None:
+    """The gate of the product runs on a search question as it is; without a judge nothing is shown."""
+    texts = json.loads(zm.TEXTS.read_text(encoding="utf-8"))["editions"]["2026-07-01"]["product_passages"]
+    passages = {p["id"]: {**p, "passage_id": p["id"], "edition": "2026-07-01", "page_label": str(p["page"]),
+                          "section_title": "", "document_title": ""} for p in texts}  # fmt: skip
+    kept = {"passages": passages, "rankings": {"a": [PASSAGE]}}
+    one = zm.Asked("main-a", "Frage?", ("2026-07-01",), "local")
+    answer = {"status": "answered", "missing_evidence": ["Der Tarif."], "claims": [
+        {"text": "Die Position 1474.10 kann nicht mehr für PlGF verrechnet werden.", "citations": [PASSAGE]},
+        {"text": "Ohne Beleg.", "citations": []}]}  # fmt: skip
+    protocol = zp.through_gate(answer, one, kept, [], second_check.BASELINE)
+    read = zp.readings(protocol)
+    assert [r["shown_today"] for r in read] == [False, False] and not any(r["code_confirmed"] for r in read)
