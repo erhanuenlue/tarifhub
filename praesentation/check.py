@@ -10,11 +10,13 @@ Standard library only. From the repository root:
 
 belege.json holds one entry per figure: the slide, the text as it stands there, and per source the file, the line
 and the exact words. A number of a slide has to lie inside the text of an entry of that slide, and a number of that
-text has to stand in the quoted words, or `derived` says where it comes from. A bar, a line or a point in a drawing
-has to sit where its value says, a group of dots has to hold the count of its entry, and a picture has to be the one
-its entry was read from. The script and the question list are held to the same entries. Exit 0: all holds; 1: findings.
+text has to stand in the quoted words, or `derived` says where it comes from. A bar, a line, a point or a span in a
+drawing has to sit where its value says, a group of marks has to hold the counts and places of its entry, the marks
+and lines of a stored run have to be those the run records, and a picture has to be the one its entry was read from.
+The script and the question list are held to the same entries. Exit 0: all holds; 1: findings.
 """
 import argparse
+import ast
 import hashlib
 import html
 import importlib.util
@@ -29,14 +31,17 @@ from pathlib import Path
 
 PDF = "4_Uenlue_Erhan_Praesentation.pdf"
 FOLDER = "praesentation"
-TALK_SECONDS = 11 * 60 + 15
+TALK_SECONDS = 11 * 60 + 45
 ROUNDS = "docs/evidence/2026-12-26-product-answers"  # the three rounds in which the author judged answers of the product
+RUNS = "docs/evidence/2026-12-20-agent-live/stored/runs"  # the stored runs a drawing may show
+PASSAGES = "tools/drawings/pipeline.py"  # NAMES: the passages of the commentary of July 2026 in the order of the document
 CUT = "…"
 NUMBER = re.compile(r"\d+(?:[.,:]\d+)*")
 SLIDE_NAME = re.compile(r"\bFolien? (\d+)")
 PAGE_NAME = re.compile(r"\bA\d(?:\.\d)?\b")
 PAIR = re.compile(r"\d+(?:\.\d+)? von \d+")
 GENERATED = re.compile(r"<!-- gen:([\w:.-]+) -->(.*?)<!-- /gen -->", re.DOTALL)
+HEADING = re.compile(r"^#{1,6} +(.+?) *$", re.MULTILINE)
 TIMES = r"(\d+:\d\d) bis (\d+:\d\d)"
 PART = re.compile(rf"^## Folie ([\w.]+) · {TIMES} · (.+)$", re.MULTILINE)
 STEP = re.compile(rf"^### Schritt (\d+) · {TIMES} · (.+)$", re.MULTILINE)
@@ -104,8 +109,9 @@ class Deck(HTMLParser):
         a = dict(attributes)
         if tag == "section" and "slide" in (a.get("class") or "").split():
             self.slide = {
-                "nr": a.get("data-nr", ""), "time": a.get("data-zeit", ""), "arc42": a.get("data-arc42", ""),
-                "text": "", "footer": "", "generated": "", "code": {}, "marks": [], "dots": [], "labels": [], "images": [], "wrong": [], "says": [],
+                "nr": a.get("data-nr", ""), "time": a.get("data-zeit", ""), "arc42": a.get("data-arc42", ""), "journey": a.get("data-journey", ""),
+                "text": "", "footer": "", "generated": "", "code": {}, "marks": [], "spans": [], "lines": [], "dots": [], "labels": [], "images": [],
+                "wrong": [], "says": [],
             }
             self.slides.append(self.slide)
         if self.slide is not None:
@@ -133,8 +139,10 @@ class Deck(HTMLParser):
             self.stack.append(tag)
 
     def drawing(self, tag, a):
-        """A scale is <g class="skala" data-null="x of 0" data-voll="x of the most" data-max="the most">, a group of dots
-        <g class="punkte" data-beleg="entry">. Everything drawn in one of the two belongs to an entry."""
+        """A scale is <g class="skala" data-null="x of 0" data-voll="x of the most" data-max="the most">, a group of marks
+        <g class="punkte" data-beleg="entry"> of circles or rects, each voll, neu or leer. Everything drawn in one of the
+        two belongs to an entry. A span on a scale is <line class="spanne" data-von data-bis>, a line that a stored run
+        records is class="kante" with data-von and data-nach."""
         kinds = (a.get("class") or "").split()
         scale = next((g for g in reversed(self.groups) if g and "most" in g), None)
         dots = next((g for g in reversed(self.groups) if g and "full" in g), None)
@@ -143,14 +151,19 @@ class Deck(HTMLParser):
             if "skala" in kinds:
                 group = {"zero": float(a["data-null"]), "full_at": float(a["data-voll"]), "most": a["data-max"]}
             elif "punkte" in kinds:
-                group = {"entry": a.get("data-beleg", ""), "form": a.get("data-form", ""), "place": a.get("data-lage", ""), "full": 0, "empty": 0}
+                group = {"entry": a.get("data-beleg", ""), "form": a.get("data-form", ""), "place": a.get("data-lage", ""), "full": 0, "seen": []}
                 self.slide["dots"].append(group)
             self.groups.append(group)
         elif dots is not None:
-            if tag not in ("circle", "rect") or ("voll" in kinds) == ("leer" in kinds):
+            states = [s for s in ("voll", "neu", "leer") if s in kinds]
+            if tag not in ("circle", "rect") or len(states) != 1:
                 self.slide["wrong"].append(f"{dots['entry']}: a <{tag}> among its dots is neither full nor empty")
-            dots["full"] += "voll" in kinds
-            dots["empty"] += "leer" in kinds
+                return
+            dots["seen"].append((states[0], float(a["cy"]) if tag == "circle" else float(a["y"]) + float(a["height"]) / 2))
+        elif "kante" in kinds:
+            self.slide["lines"].append(a)
+        elif "spanne" in kinds:
+            self.slide["spans"].append({"scale": scale, **a})
         elif tag in ("rect", "line", "circle") and (scale is not None or "data-wert" in a):
             self.slide["marks"].append({"tag": tag, "scale": scale, **a})
 
@@ -194,14 +207,14 @@ def bare(lines: list[str]) -> list[str]:
     return [re.sub(r"\s+", "", line) for line in lines]
 
 
-def places(lines: list[str], quote: str) -> list[tuple[int, int]]:
-    """Every (first, last) line where the quote stands. A quote of one line is a substring; one of several lines
-    is an excerpt: whole lines without regard to white space, `…` for lines left out."""
+def stretches(lines: list[str], quote: str) -> list[list[tuple[int, int]]]:
+    """Every place where the quote stands, as the (first, last) line of each of its parts. A quote of one line is a
+    substring; one of several lines is an excerpt: whole lines without regard to white space, `…` for lines left out."""
     if "\n" not in quote:
         # a number at an edge of the quote has to begin or end there in the source too: 521 is not a part of 5210
         edge = r"(?<!\d)(?<!\d[.,:])" if quote[:1].isdigit() else ""
         whole = re.compile(edge + re.escape(quote) + (r"(?!\d)(?![.,:]\d)" if quote[-1:].isdigit() else ""))
-        return [(n, n) for n, line in enumerate(lines, 1) if whole.search(line)]
+        return [[(n, n)] for n, line in enumerate(lines, 1) if whole.search(line)]
     chunks: list[list[str]] = [[]]
     for line in quote.split("\n"):
         if line.strip().strip("# ") == CUT:
@@ -213,13 +226,32 @@ def places(lines: list[str], quote: str) -> list[tuple[int, int]]:
         if have[start : start + len(wanted[0])] != wanted[0]:
             continue
         at = start + len(wanted[0])
+        parts = [(start + 1, at)]
         for chunk in wanted[1:]:
-            at = next((i + len(chunk) for i in range(at, len(have)) if have[i : i + len(chunk)] == chunk), -1)
-            if at < 0:
+            begin = next((i for i in range(at, len(have)) if have[i : i + len(chunk)] == chunk), -1)
+            if begin < 0:
                 break
+            at = begin + len(chunk)
+            parts.append((begin + 1, at))
         else:
-            found.append((start + 1, at))
+            found.append(parts)
     return found
+
+
+def places(lines: list[str], quote: str) -> list[tuple[int, int]]:
+    """Every (first, last) line where the quote stands."""
+    return [(parts[0][0], parts[-1][1]) for parts in stretches(lines, quote)]
+
+
+def line_names(root: Path, source: dict) -> str:
+    """«Zeile 3», «Zeilen 1 bis 4» or, where the excerpt leaves lines out, every part: «Zeilen 1 und 3 bis 4».
+    A quote that no longer stands there keeps the two numbers of the ledger; check_sources reports it."""
+    path, span = root / source["path"], (source["line"], source.get("end", source["line"]))
+    lines = path.read_text(encoding="utf-8").split("\n") if path.is_file() else []
+    parts = next((p for p in stretches(lines, source["quote"]) if (p[0][0], p[-1][1]) == span), [span])
+    *first, last = [f"{a}" if a == b else f"{a} bis {b}" for a, b in parts]
+    word = "Zeile" if not first and parts[0][0] == parts[0][1] else "Zeilen"
+    return f"{word} {', '.join(first) + ' und ' if first else ''}{last}"
 
 
 def where(source: dict) -> str:
@@ -272,7 +304,8 @@ def pattern(text: str) -> re.Pattern:
 
 
 def check_drawings(slide: dict, own: dict[str, dict]) -> list[str]:
-    """Bars, lines and points sit where their value says, and every group of dots holds the count of its entry."""
+    """Bars, lines, points and spans sit where their value says, and every group of marks holds the counts and, where its
+    entry names them, the places of its entry."""
     found, nr = list(slide["wrong"]), slide["nr"]
     bars = {name: entry["bar"] for name, entry in own.items() if "bar" in entry}
     drawn = {name: [m.get("data-wert") for m in slide["marks"] if m.get("data-beleg") == name] for name in own}
@@ -309,10 +342,107 @@ def check_drawings(slide: dict, own: dict[str, dict]) -> list[str]:
             spots = {at: float(mark["cx"])} if mark["tag"] == "circle" else {at: (float(mark["x1"]) + float(mark["x2"])) / 2}
         if any(abs(want - have) > 0.6 for want, have in spots.items()):
             found.append(f"{name}: drawn at {', '.join(f'{v:g}' for v in spots.values())}, its value {mark['data-wert']} belongs to {', '.join(f'{v:g}' for v in spots)}")
+    for span in slide["spans"]:
+        name, scale = span.get("data-beleg", ""), span["scale"]
+        if name not in own or scale is None:
+            found.append(f"a span without entry or scale: {name!r}")
+            continue
+        for value, x in ((span.get("data-von", ""), "x1"), (span.get("data-bis", ""), "x2")):
+            if value not in known(own[name]):
+                found.append(f"the span {name} ends at {value!r}, which its entry does not hold")
+                continue
+            at = scale["zero"] + float(value) / float(scale["most"]) * (scale["full_at"] - scale["zero"])
+            if abs(at - float(span[x])) > 0.6:
+                found.append(f"{name}: a span ends at {float(span[x]):g}, its value {value} belongs to {at:g}")
     for group in slide["dots"]:
         entry = own.get(group["entry"], {})
-        if [group["full"], group["full"] + group["empty"]] != entry.get("dots"):
-            found.append(f"{group['entry']!r}: {group['full']} filled of {group['full'] + group['empty']} dots, the ledger says {entry.get('dots')}")
+        states = [state for state, _ in group["seen"]]
+        full, most = sum(state != "leer" for state in states), len(states)
+        if [full, most] != entry.get("dots"):
+            found.append(f"{group['entry']!r}: {full} filled of {most} dots, the ledger says {entry.get('dots')}")
+        if states.count("neu") != entry.get("neu", 0):
+            found.append(f"{group['entry']!r}: {states.count('neu')} dots marked as new, the ledger says {entry.get('neu', 0)}")
+        marked = [i for i, state in enumerate(states, 1) if state != "leer"]
+        if "at" in entry and marked != entry["at"]:
+            found.append(f"{group['entry']!r}: filled at the places {marked}, the ledger says {entry['at']}")
+    return [f"slide {nr}: {f}" for f in found]
+
+
+def run_marks(root: Path, name: str) -> dict:
+    """What a drawing of a stored run has to show, read from the run: the places of its passages in the document, the
+    statements and which passage each names as its source."""
+    body = ast.parse((root / PASSAGES).read_text(encoding="utf-8")).body
+    names = next(ast.literal_eval(n.value) for n in body if isinstance(n, ast.Assign) and n.targets[0].id == "NAMES")
+    place = {f"2026-07-01/{passage}": i for i, passage in enumerate(names, 1)}
+    run = json.loads((root / RUNS / f"{name}.json").read_text(encoding="utf-8"))
+    searched = {p["passage_id"] for s in run["searches"] for p in s["record"]["returned"]}
+    number = lambda text: int(text.removeprefix("Aussage "))
+    held = sorted(number(s["name"]) for s in run["verification"]["not_released"])
+    count = run["verification"]["statements"]
+    return {
+        "whole": len(names), "n": count, "held": held, "free": [k for k in range(1, count + 1) if k not in held],
+        "first": sorted(place[p["passage_id"]] for p in run["passages"] if p["passage_id"] not in searched),
+        "new": sorted(place[i] for i in searched),
+        "cites": [(place[i], number(c["name"])) for c in run["answer"]["claims"] for i in c["citations"]],
+    }
+
+
+def row_of(rows: dict, row: str, number: int) -> float:
+    """The height of a row of a drawing; a row the drawing does not have is nowhere."""
+    return rows[row][number - 1] if number <= len(rows.get(row, [])) else float("inf")
+
+
+def path_ends(path: str) -> tuple[float, float]:
+    """The height at which a path of M, H, V and C begins and ends."""
+    values = [float(v) for v in re.findall(r"-?\d+(?:\.\d+)?", path)]
+    return values[1], values[-1] if "C" in path else values[1]
+
+
+def wanted_states(m: dict, what: str) -> list[str]:
+    """The marks a group of a stored run has to hold, in the order in which they are drawn."""
+    if what == "erste":
+        return ["voll" if i in m["first"] else "leer" for i in range(1, m["whole"] + 1)]
+    if what == "alle":
+        return ["voll" if i in m["first"] else "neu" if i in m["new"] else "leer" for i in range(1, m["whole"] + 1)]
+    if what == "aussagen":
+        return ["voll" if k in m["free"] else "leer" for k in range(1, m["n"] + 1)]
+    return ["voll"] * len(m["free"])
+
+
+def check_run(root: Path, slide: dict, own: dict[str, dict]) -> list[str]:
+    """The marks and lines of a stored run, `lauf` and `zeigt` in their entry, are those the run records: the passages
+    of the start (`erste`) and all the model read (`alle`, the new ones marked), the statements (`aussagen`, the released
+    ones filled), the released ones once more (`bestanden`), and the lines `belege` (passage to statement that names
+    it), `weiter` (a passage of the start into the second column), `suche` (to a new passage), `frei` and `zurueck`."""
+    found, rows, nr = [], {}, slide["nr"]
+    runs = {name: entry for name, entry in own.items() if "lauf" in entry}
+    groups = {g["entry"]: g for g in slide["dots"]}
+    for name, entry in runs.items():
+        if entry["zeigt"] in ("erste", "alle", "aussagen") and name in groups:
+            rows[entry["zeigt"]] = [y for _, y in groups[name]["seen"]]
+    for name, entry in runs.items():
+        m, what = run_marks(root, entry["lauf"]), entry["zeigt"]
+        if what in ("erste", "alle", "aussagen", "bestanden"):
+            want = wanted_states(m, what)
+            seen = groups.get(name, {}).get("seen", [])
+            if [state for state, _ in seen] != want:
+                found.append(f"{name}: its marks are not those of the run {entry['lauf']}")
+            elif what == "bestanden" and any(abs(y - row_of(rows, "aussagen", k)) > 0.6 for (_, y), k in zip(seen, m["free"])):
+                found.append(f"{name}: a mark does not stand in the row of its statement")
+            continue
+        lines = [line for line in slide["lines"] if line.get("data-beleg") == name]
+        have = [(int(line["data-von"]) if "data-von" in line else 0, int(line["data-nach"])) for line in lines]
+        want = {"belege": m["cites"], "weiter": [(i, i) for i in m["first"]], "suche": [(0, i) for i in m["new"]],
+                "frei": [(0, k) for k in m["free"]], "zurueck": [(0, k) for k in m["held"]]}[what]
+        if sorted(have) != sorted(want):
+            found.append(f"{name}: its lines are not those of the run {entry['lauf']}")
+            continue
+        start, end = {"belege": ("alle", "aussagen"), "weiter": ("erste", "alle"), "suche": (None, "alle")}.get(what, (None, "aussagen"))
+        for (von, nach), line in zip(have, lines):
+            top, bottom = path_ends(line.get("d", ""))
+            if (start and abs(top - row_of(rows, start, von)) > 0.6) or abs(bottom - row_of(rows, end, nach)) > 0.6:
+                found.append(f"{name}: a line does not end in the rows it names ({von} to {nach})")
+    found += [f"a line without the entry of a run: {line.get('data-beleg')!r}" for line in slide["lines"] if line.get("data-beleg") not in runs]
     return [f"slide {nr}: {f}" for f in found]
 
 
@@ -344,8 +474,11 @@ def check_slides(root: Path, slides: list[dict], ledger: dict) -> list[str]:
             texts.append(entry["text"])
         names = {e["id"]: e for e in own}
         found += check_drawings(slide, names)
+        found += check_run(root, slide, names)
         found += [f"slide {nr}: the excerpt {c} is no code entry of the slide" for c in slide["code"] if names.get(c, {}).get("kind") != "code"]
         for entry in own:
+            if "at" in entry and (missing := {str(n) for n in entry["at"]} - known(entry)):
+                found.append(f"{entry['id']}: its marks stand at {', '.join(sorted(missing, key=int))}, which its sources do not hold")
             if "dots" in entry:
                 if missing := {str(n) for n in entry["dots"]} - known(entry):
                     found.append(f"{entry['id']}: its dots show {', '.join(sorted(missing))}, which its sources do not hold")
@@ -548,12 +681,12 @@ def round_counts(root: Path, number: int, part: str, folder: str = ROUNDS) -> li
 
 
 def dots_svg(entry: dict, group: dict) -> str:
-    """The dots of one entry, the filled ones first. data-lage is, for `punkt`, x y per-row step-x step-y radius; for
-    `zehner`, x y step gap-between-blocks radius, ten to a block of two columns; for `strich`, x y per-row step-x
-    step-y width height."""
+    """The dots of one entry, the filled ones first, the last `neu` of them marked as new. data-lage is, for `punkt`,
+    x y per-row step-x step-y radius; for `zehner`, x y step gap-between-blocks radius, ten to a block of two columns;
+    for `strich`, x y per-row step-x step-y width height; for `kachel` the same, a square whose outline stays inside."""
     place, (full, most), form, shapes = [float(v) for v in group["place"].split()], entry["dots"], group["form"], []
     for i in range(most):
-        look = "voll" if i < full else "leer"
+        look = "leer" if i >= full else "neu" if i >= full - entry.get("neu", 0) else "voll"
         if form == "zehner":
             step, gap, r = place[2:]
             x, y = place[0] + i // 10 * (2 * step + gap) + i % 2 * step, place[1] + i % 10 // 2 * step
@@ -561,6 +694,9 @@ def dots_svg(entry: dict, group: dict) -> str:
             x, y, r = place[0] + i % int(place[2]) * place[3], place[1] + i // int(place[2]) * place[4], place[5]
         if form == "strich":
             shapes.append(f'<rect class="{look}" x="{x:.1f}" y="{y:.1f}" width="{r:g}" height="{place[6]:g}" rx="2"/>')
+        elif form == "kachel":
+            inset = 1 if look == "leer" else 0
+            shapes.append(f'<rect class="{look}" x="{x + inset:.1f}" y="{y + inset:.1f}" width="{r - 2 * inset:g}" height="{place[6] - 2 * inset:g}" rx="{4 - inset}"/>')
         else:
             shapes.append(f'<circle class="{look}" cx="{x:.1f}" cy="{y:.1f}" r="{r if i < full else r - 1.25:g}"/>')
     return "".join(shapes)
@@ -570,17 +706,29 @@ def chapter(root: Path, nr: str) -> Path | None:
     return next(iter(sorted((root / "docs/architecture").glob(f"{int(nr):02d}-*.md"))), None)
 
 
+def anchors(file: Path) -> set[str]:
+    """The anchors of the headings of a page, as GitHub writes them."""
+    text = re.sub(r"```.*?```", "", file.read_text(encoding="utf-8"), flags=re.DOTALL)
+    return {re.sub(r"[^\w\- ]", "", h.lower()).replace(" ", "-") for h in HEADING.findall(text)}
+
+
+def chapters_of(slide: dict) -> list[tuple[str, str]]:
+    """(chapter, anchor or empty) for every item of data-arc42, such as `4,10#lora-experiment`."""
+    return [(item.partition("#")[0].strip(), item.partition("#")[2].strip()) for item in slide["arc42"].split(",") if item.strip()]
+
+
 def generated(root: Path, name: str, slide: dict, ledger: dict) -> str:
     if name == "arc42":
         chapters = []
-        for nr in filter(None, slide["arc42"].split(",")):
-            file = chapter(root, nr.strip())
-            label = nr.strip()
-            chapters.append(f'<a href="../{file.relative_to(root).as_posix()}">{label}</a>' if file else label)
+        for nr, anchor in chapters_of(slide):
+            file = chapter(root, nr)
+            href = f"../{file.relative_to(root).as_posix()}" + (f"#{anchor}" if anchor else "") if file else ""
+            chapters.append(f'<a href="{href}">{nr}</a>' if file else nr)
         return "arc42, Kapitel " + " und ".join(chapters) if chapters else ""
     if name == "journey":
         file = "docs/journey.md"
-        return f'<a href="../{file}">{file}</a>' if (root / file).is_file() else file
+        href = f"../{file}" + (f"#{slide['journey']}" if slide["journey"] else "")
+        return f'<a href="{href}">{file}</a>' if (root / file).is_file() else file
     if name == "tools":
         return tools_html(root)
     if name.startswith("punkte:"):
@@ -588,8 +736,7 @@ def generated(root: Path, name: str, slide: dict, ledger: dict) -> str:
         return dots_svg(entry, next(g for g in slide["dots"] if g["entry"] == name[7:]))
     if name.startswith("code:"):
         source = next(e for e in ledger["entries"] if e["id"] == name[5:])["sources"][0]
-        return html.escape(f"{source['path']}, Zeilen {source['line']} bis {source.get('end', source['line'])}".replace(
-            f", Zeilen {source['line']} bis {source['line']}", f", Zeile {source['line']}"))
+        return html.escape(f"{source['path']}, {line_names(root, source)}")
     raise SystemExit(f"folien.html: unknown generated part {name}")
 
 
@@ -621,12 +768,18 @@ def check_generated(root: Path, slides: list[dict]) -> list[str]:
     found = []
     text, new = renewed(root)
     for slide in slides:
-        for nr in filter(None, slide["arc42"].split(",")):
-            if not chapter(root, nr.strip()):
-                found.append(f"Folie {slide['nr']}: no file for arc42 chapter {nr.strip()} under docs/architecture/")
+        for nr, anchor in chapters_of(slide):
+            file = chapter(root, nr)
+            if not file:
+                found.append(f"Folie {slide['nr']}: no file for arc42 chapter {nr} under docs/architecture/")
+            elif anchor and anchor not in anchors(file):
+                found.append(f"Folie {slide['nr']}: {file.name} has no heading with the anchor #{anchor}")
+        journey = root / "docs/journey.md"
+        if slide["journey"] and journey.is_file() and slide["journey"] not in anchors(journey):
+            found.append(f"Folie {slide['nr']}: docs/journey.md has no heading with the anchor #{slide['journey']}")
     parts = dict(zip([s["nr"] for s in slides], re.split(r'(?=<section[^>]*class="slide)', text)[1:], strict=True))
     for nr, part in parts.items():
-        if "gen:journey" in part and '<a href="../docs/journey.md">' not in part:
+        if "gen:journey" in part and '<a href="../docs/journey.md' not in part:
             found.append(f"Folie {nr}: no link to docs/journey.md" + ("" if (root / "docs/journey.md").is_file() else ", the file is not there"))
         if "gen:tools" in part:
             shown = set(re.findall(r"<code>([^<]+)</code>", next(m.group(2) for m in GENERATED.finditer(part) if m.group(1) == "tools")))

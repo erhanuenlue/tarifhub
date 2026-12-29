@@ -4,12 +4,12 @@ The slides of the final presentation, with everything needed to check and rebuil
 
 | File | What it is |
 |---|---|
-| [`4_Uenlue_Erhan_Praesentation.pdf`](4_Uenlue_Erhan_Praesentation.pdf) | the slides: 12 for the talk, then the appendix A1 to A7 on 12 pages. The talk takes 11:15 minutes and keeps 45 seconds in reserve |
-| [`folien.html`](folien.html), [`folien.css`](folien.css) | their source: one `<section class="slide">` per page, 1280 x 720 CSS px. The drawings are SVG inside the page |
+| [`4_Uenlue_Erhan_Praesentation.pdf`](4_Uenlue_Erhan_Praesentation.pdf) | the slides: 25 pages: 12 for the talk, then the appendix A1 to A8 on 13 pages. The talk takes 11:45 minutes and keeps 15 seconds in reserve |
+| [`folien.html`](folien.html), [`folien.css`](folien.css) | their source: one `<section class="slide">` per page, 1280 x 720 CSS px. The drawings are SVG inside the page: what code does is filled, a language model is dashed and named |
 | [`schriften.css`](schriften.css), [`OFL-inter.txt`](OFL-inter.txt), [`OFL-jetbrainsmono.txt`](OFL-jetbrainsmono.txt) | the two fonts and their licences |
-| [`bilder/`](bilder/) | the pictures taken for the slides on 27 December 2026, and `aufnahmen.mjs`, the script that takes them from a running console |
+| [`bilder/`](bilder/) | the pictures taken for the appendix on 29 December 2026 from the stored run of the demo question, and `aufnahmen.mjs`, the script that takes them from a running console |
 | [`drehbuch.md`](drehbuch.md) | the speaker script: times, spoken text, the click path of the demo, what to do when something fails |
-| [`fragenliste.md`](fragenliste.md) | 62 questions for the discussion, each with a short answer and its source |
+| [`fragenliste.md`](fragenliste.md) | 71 questions for the discussion, each with a short answer and its source |
 | [`belege.json`](belege.json) | the ledger: every figure with its slide, source file, line and the exact words there |
 | [`check.py`](check.py), [`test_check.py`](test_check.py) | the check of the ledger, the slides, the script and the question list, and its tests |
 | [`export.mjs`](export.mjs) | writes the PDF |
@@ -36,7 +36,7 @@ The export renews the generated parts of `folien.html`, runs `check.py`, stops i
 
 **Look and fonts.** Colours, type and wordmark follow the TarifHub brand (`docs/brand/README.md`, only on GitHub) of the inherited base, commit 530f850. The fonts are Inter and JetBrains Mono, both under the SIL Open Font License. `schriften.css` holds them as fixed weights, cut from the variable files in `docs/pitch/fonts/`, so the slides look the same on every system and the PDF embeds them.
 
-**What `check.py` refuses:** quoted words that are not at their line; a number on a slide, in the spoken text or in an answer that no entry covers; a code excerpt that is not what the file says; a bar, a line or a point that does not sit where its value says, or sits in the row of another label; a group of dots whose filled or whole count differs from the ledger; a picture that is not the one its entry was read from; a number in the foot line, in the description of a drawing or in the instructions of the script that nothing covers; a reference to a slide that does not exist; times that do not add up to 11:15; a word the copy tool forbids. A quoted number counts only as a whole: 521 is not found in 5210. When a source file changed but the quoted words still stand at their line, it says so and passes. Its tests:
+**What `check.py` refuses:** quoted words that are not at their line; a number on a slide, in the spoken text or in an answer that no entry covers; a code excerpt that is not what the file says; a bar, a line, a point or a span between two values that does not sit where its values say, or a point that sits in the row of another label; a group of marks whose filled, new or whole count, or whose places, differ from the ledger; the marks and lines of a stored run that are not what the run records (which passage, which statement, what was held back); a picture that is not the one its entry was read from; a number in the foot line, in the description of a drawing or in the instructions of the script that nothing covers; a reference to a slide that does not exist; times that do not add up to 11:45; a word the copy tool forbids. A quoted number counts only as a whole: 521 is not found in 5210. When a source file changed but the quoted words still stand at their line, it says so and passes. Its tests:
 
 ```bash
 uvx pytest -q praesentation/test_check.py
@@ -45,7 +45,7 @@ uvx pytest -q praesentation/test_check.py
 | Option | What it does |
 |---|---|
 | `--reanchor` | looks for the exact words of every entry in its file and writes the new line and SHA-256 where they stand exactly once. It lists every entry it cannot place and never changes the words, a figure or a slide |
-| `--final` | stricter: it also fails when a chapter of the architecture documentation or `docs/journey.md` has no file behind its link, or when the last slide does not agree with the declaration in the root `README.md` |
+| `--final` | stricter: it also fails when a chapter of the architecture documentation or `docs/journey.md` has no file behind its link or no heading with the anchor the link names, or when the last slide does not agree with the declaration in the root `README.md` |
 | `--pages <older PDF>` | renders both PDFs and prints the numbers of the pages whose picture differs |
 | `--renew` | renews the generated parts of `folien.html`; the export calls it |
 
@@ -63,4 +63,4 @@ python3 praesentation/check.py --pages "${TMPDIR:-/tmp}/before.pdf"
 
 The last command names page 12 only. Look at that page. If `--reanchor` lists an entry, read its source and correct the entry, and the slide with it if the value changed. The German words for a tool stand in `TOOLS` in `check.py`; a tool that has none there appears with its name alone.
 
-The links to the chapters, the link to `docs/journey.md`, the line numbers of the code excerpts and all groups of dots are generated in the same step. The dots of the three rounds are counted from the exports in `docs/evidence/2026-12-26-product-answers/`.
+The links to the chapters, the link to `docs/journey.md`, the line numbers of the code excerpts and the groups of dots in a grid are generated in the same step. A link leads to the section a slide takes its figures from: `data-arc42` takes an anchor behind the number, such as `10#lora-experiment`. The dots of the three rounds are counted from the exports in `docs/evidence/2026-12-26-product-answers/`; the passages and curves of slide 4 are checked against the stored run V02 and the order of passages in `tools/drawings/pipeline.py`.

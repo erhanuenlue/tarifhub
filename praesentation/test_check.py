@@ -22,7 +22,7 @@ SLIDES = """<!DOCTYPE html><html lang="de"><head><title>T</title><style>.a{width
 <g class="punkte" data-beleg="r2" data-form="strich" data-lage="10 200 2 20 20 16 8"><!-- gen:punkte:r2 --><!-- /gen --></g>
 </svg><p>Runde A: 1 von 2 und 1 von 1</p>
 <footer><span>TarifHub</span><!-- gen:arc42 --><!-- /gen --><span class="nr">1 / 2</span></footer></section>
-<section class="slide" id="folie-2" data-nr="2" data-zeit="2:00-11:15" data-arc42="">
+<section class="slide" id="folie-2" data-nr="2" data-zeit="2:00-11:45" data-arc42="">
 <h2>Code</h2><img src="bilder/a.png" alt="Bild"><pre data-beleg="c2">a = 1
 …
 c = 3</pre><p class="ort"><!-- gen:code:c2 --><!-- /gen --></p><footer><!-- gen:journey --><!-- /gen --><span class="nr">2 / 2</span></footer></section>
@@ -36,11 +36,11 @@ SCRIPT = """# Drehbuch
 
 > Bei 73 Fragen war alles da.
 
-## Folie 2 · 2:00 bis 11:15 · Code
+## Folie 2 · 2:00 bis 11:45 · Code
 
 ### Schritt 1 · 2:00 bis 5:00 · Anfang
 
-### Schritt 2 · 5:00 bis 11:15 · Schluss
+### Schritt 2 · 5:00 bis 11:45 · Schluss
 
 > Das zeige ich.
 """
@@ -170,8 +170,8 @@ def test_a_sound_deck_passes_and_prints_the_allow_list(deck, capsys):
         ("praesentation/drehbuch.md", "# Drehbuch", "# Drehbuch\n\nDas dauert 34 s.", "34"),
         ("praesentation/folien.html", "c = 3</pre>", "c = 4</pre>", "c2"),
         ("tools/a.py", "c  =  3", "c = 5", "tools/a.py"),
-        ("praesentation/drehbuch.md", "2:00 bis 11:15", "2:00 bis 11:25", "11:25"),
-        ("praesentation/drehbuch.md", "5:00 bis 11:15", "6:00 bis 11:15", "Schritt"),
+        ("praesentation/drehbuch.md", "2:00 bis 11:45", "2:00 bis 11:25", "11:25"),
+        ("praesentation/drehbuch.md", "5:00 bis 11:45", "6:00 bis 11:45", "Schritt"),
         ("praesentation/drehbuch.md", "## Folie 2", "## Folie 3", "Folie"),
         ("praesentation/drehbuch.md", "Bei 73 Fragen", "Bei 99 Fragen", "99"),
         ("praesentation/fragenliste.md", "Bei 73 von 76", "Bei 73 von 80", "80"),
@@ -195,6 +195,24 @@ def test_a_number_the_source_does_not_hold_needs_a_reason(deck, capsys):
     assert "39" in capsys.readouterr().out
     change(deck, "praesentation/belege.json", '"derived": {"38"', '"derived": {"39": "counted", "38"')
     assert run(deck) == 0
+
+
+@pytest.mark.parametrize(
+    ("quote", "line", "end", "names"),
+    [
+        ("a = 1\n…\nc = 3", 1, 3, "Zeilen 1 und 3"),
+        ("a = 1\n…\nc = 3\nd = 4", 1, 4, "Zeilen 1 und 3 bis 4"),
+        ("a = 1\n…\nc = 3\n…\ne = 5", 1, 5, "Zeilen 1, 3 und 5"),
+        ("a = 1\nb = 2\nc = 3", 1, 3, "Zeilen 1 bis 3"),
+        ("b = 2", 2, 2, "Zeile 2"),
+        ("gone = 0\n…\nc = 3", 1, 3, "Zeilen 1 bis 3"),
+    ],
+)
+def test_the_generator_names_every_part_of_an_excerpt(tmp_path, quote, line, end, names):
+    write(tmp_path, "tools/a.py", "a = 1\nb = 2\nc  =  3\nd = 4\ne = 5\n")
+    source = {"path": "tools/a.py", "line": line, "end": end, "quote": quote}
+    books = {"entries": [{"id": "c2", "sources": [source]}]}
+    assert check.generated(tmp_path, "code:c2", {}, books) == f"tools/a.py, {names}"
 
 
 def test_a_changed_source_with_the_figure_in_place_only_warns(deck, capsys):
@@ -323,3 +341,106 @@ def test_pages_names_the_pages_that_look_different(deck, tmp_path, capsys):
     shutil.copy(pdf("four.pdf", 10, 20, 30, 40), deck / "praesentation" / check.PDF)
     assert run(deck, "--pages", str(old)) == 0
     assert "pages that differ: 4" in capsys.readouterr().out
+
+
+def one_slide(body: str) -> dict:
+    return check.Deck(f'<section class="slide" data-nr="3" data-zeit="" data-arc42="">{body}</section>').slides[0]
+
+
+def entry(name: str, **fields) -> dict:
+    return {"id": name, "slide": "3", "sources": [{"quote": "0.36 0.69 1 2 3 4 6 31"}], **fields}
+
+
+SPAN = '<svg><g class="skala" data-null="100" data-voll="600" data-max="1"><line class="spanne" data-beleg="a" data-von="0.36" data-bis="0.69" x1="280" x2="445" y1="10" y2="10"/></g></svg>'
+
+
+@pytest.mark.parametrize("old, new, message", [
+    ("", "", None),
+    ('x2="445"', 'x2="470"', "a span ends at 470"),
+    ('data-bis="0.69"', 'data-bis="0.7"', "which its entry does not hold"),
+    ('data-beleg="a"', 'data-beleg="b"', "a span without entry or scale"),
+])
+def test_a_span_ends_where_its_values_say(old, new, message):
+    found = check.check_drawings(one_slide(SPAN.replace(old, new)), {"a": entry("a")})
+    assert (found == []) if message is None else any(message in f for f in found), found
+
+
+TICKS = ('<svg><g class="punkte" data-beleg="t"><rect class="leer" x="0" y="0" width="2" height="9"/>'
+         '<rect class="neu" x="4" y="0" width="2" height="9"/><rect class="leer" x="8" y="0" width="2" height="9"/></g></svg>')
+
+
+@pytest.mark.parametrize("fields, message", [
+    ({"dots": [1, 3], "neu": 1, "at": [2]}, None),
+    ({"dots": [1, 3], "at": [2]}, "1 dots marked as new, the ledger says 0"),
+    ({"dots": [1, 3], "neu": 1, "at": [3]}, "filled at the places [2], the ledger says [3]"),
+    ({"dots": [2, 3], "neu": 1}, "1 filled of 3 dots"),
+])
+def test_marks_hold_their_counts_their_new_ones_and_their_places(fields, message):
+    found = check.check_drawings(one_slide(TICKS), {"t": entry("t", **fields)})
+    assert (found == []) if message is None else any(message in f for f in found), found
+
+
+def test_a_mark_that_is_full_and_open_is_refused():
+    found = check.check_drawings(one_slide(TICKS.replace('class="neu"', 'class="neu leer"')), {"t": entry("t", dots=[0, 2])})
+    assert any("neither full nor empty" in f for f in found), found
+
+
+def test_the_generator_puts_the_new_marks_last():
+    shapes = check.dots_svg({"dots": [3, 4], "neu": 1}, {"form": "kachel", "place": "0 0 4 30 0 20 20", "entry": "k"})
+    assert [s.split('"')[1] for s in shapes.split("<rect ")[1:]] == ["voll", "voll", "neu", "leer"]
+    assert 'x="91.0" y="1.0" width="18" height="18"' in shapes  # an open square keeps its outline inside
+
+
+def stored_run(root: Path) -> None:
+    write(root, check.PASSAGES, 'NAMES = ["p1/a", "p1/b", "p2/c"]\n')
+    run = {
+        "passages": [{"passage_id": "2026-07-01/p1/b"}, {"passage_id": "2026-07-01/p2/c"}],
+        "searches": [{"record": {"returned": [{"passage_id": "2026-07-01/p2/c"}]}}],
+        "verification": {"statements": 2, "not_released": [{"name": "Aussage 2"}]},
+        "answer": {"claims": [{"name": "Aussage 1", "citations": ["2026-07-01/p2/c"]}]},
+    }
+    write(root, f"{check.RUNS}/V.json", json.dumps(run))
+
+
+RUN = ('<svg><g class="punkte" data-beleg="alle"><rect class="leer" x="0" y="9" width="8" height="2"/>'
+       '<rect class="voll" x="0" y="19" width="8" height="2"/><rect class="neu" x="0" y="29" width="8" height="2"/></g>'
+       '<g class="punkte" data-beleg="aussagen"><circle class="voll" cx="50" cy="12" r="3"/><circle class="leer" cx="50" cy="24" r="3"/></g>'
+       '<path class="kante" data-beleg="belege" data-von="3" data-nach="1" d="M9 30C20 30 30 12 45 12"/></svg>')
+RUN_ENTRIES = {name: entry(name, lauf="V", zeigt=shows, **extra) for name, shows, extra in (
+    ("alle", "alle", {"dots": [2, 3], "neu": 1}), ("aussagen", "aussagen", {"dots": [1, 2]}), ("belege", "belege", {}))}
+
+
+@pytest.mark.parametrize("old, new, message", [
+    ("", "", None),
+    ('class="voll" x="0" y="19"', 'class="leer" x="0" y="19"', "its marks are not those of the run"),
+    ('data-von="3"', 'data-von="2"', "its lines are not those of the run"),
+    ("30 12 45 12", "30 24 45 24", "does not end in the rows it names"),
+    ("M9 30C20 30", "M9 20C20 20", "does not end in the rows it names"),
+    ('data-beleg="belege"', 'data-beleg="x"', "a line without the entry of a run"),
+])
+def test_the_drawing_of_a_stored_run_is_what_the_run_records(tmp_path, old, new, message):
+    stored_run(tmp_path)
+    found = check.check_run(tmp_path, one_slide(RUN.replace(old, new)), RUN_ENTRIES)
+    assert (found == []) if message is None else any(message in f for f in found), found
+
+
+def test_the_drawing_of_the_demo_run_reads_the_run_of_the_project():
+    marks = check.run_marks(Path(__file__).resolve().parents[1], "V02")
+    assert (marks["whole"], marks["first"], marks["new"]) == (31, [16, 19, 20, 23, 24], [10, 11, 13, 15, 21])
+    assert (marks["n"], marks["held"]) == (15, [3, 9, 11])
+
+
+def said(root, capsys, *args) -> str:
+    capsys.readouterr()
+    run(root, *args)
+    return capsys.readouterr().out
+
+
+def test_final_asks_for_the_heading_an_anchor_names(deck, capsys):
+    write(deck, "docs/architecture/10-quality.md", "# Quality\n\n## LoRA experiment, 3 December\n")
+    change(deck, "praesentation/folien.html", 'data-arc42="10"', 'data-arc42="10#lora-experiment-3-december"')
+    run(deck, "--renew")
+    assert '<a href="../docs/architecture/10-quality.md#lora-experiment-3-december">10</a>' in (deck / "praesentation/folien.html").read_text(encoding="utf-8")
+    assert "has no heading with the anchor" not in said(deck, capsys, "--final")
+    change(deck, "docs/architecture/10-quality.md", "## LoRA experiment, 3 December", "## Another heading")
+    assert "10-quality.md has no heading with the anchor #lora-experiment-3-december" in said(deck, capsys, "--final")
