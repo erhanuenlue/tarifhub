@@ -7044,7 +7044,7 @@
   {
    "id": "s7-gross-tag",
    "slide": "7",
-   "text": "Am 29. November und 11. Dezember.",
+   "text": "Am 29. November und am 9./10. Dezember.",
    "derived": {
     "29": "2026-11-29"
    },
@@ -7056,10 +7056,10 @@
      "sha256": "92a2cae13b608396bbab508681c7cab4d48cf20e09916f7d97f36127c5469812"
     },
     {
-     "path": "docs/evidence/2026-12-11-z4-primary-run.md",
-     "line": 3,
-     "quote": "judged by the same four judges on 11 December 2026",
-     "sha256": "01eda7bff4e5a2973c56849ca2bf17a6a4561addb754a4120540ef15ae94a18a"
+     "path": "docs/architecture/10-quality-and-evaluation.md",
+     "line": 123,
+     "quote": "by astra's verdicts B 19, A 18, C 16 `ja` of 20; no difference shown | 9 and 10 December 2026",
+     "sha256": "062cb1df4ddb5a8d7851ccb7913e2492a0ffa654d937d5d7f2b5130a02abf237"
     }
    ],
    "reread_after": "freeze"

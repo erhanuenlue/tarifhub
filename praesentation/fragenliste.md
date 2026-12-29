@@ -314,7 +314,7 @@ Quelle: [Auswertung mit 20 Fragen](../docs/evidence/2026-12-11-z4-primary-run.md
 
 ## F70 · Auch ihr zwei Menschen liegt mit 0.45 unter 0.6. Was heisst das?
 
-Ja. Die Schwelle war dieselbe wie für die Modelle und stand vor der Ziehung fest, ebenso die Lesart: Bei diesen Antworten hängt das Urteil deutlich von der Person ab. 0.69 heisst, dass `gpt-6.2-astra` am 11. Dezember ähnlich urteilte wie der Autor, nicht, dass es recht hat. Gemessen an der Fachperson waren es 0.36. Mit 20 weiteren Antworten sind es 32 von 40, Kappa 0.64, das ersetzt die erste Zahl nicht.
+Ja. Die Schwelle war dieselbe wie für die Modelle und stand vor der Ziehung fest, ebenso die Lesart: Bei diesen Antworten hängt das Urteil deutlich von der Person ab. 0.69 heisst, dass `gpt-6.2-astra` am 11. Dezember ähnlich urteilte wie der Autor, nicht, dass es recht hat. Gemessen an der Fachperson waren es 0.36. Zwischen den beiden Menschen sind es mit 20 weiteren Antworten 32 von 40 gleiche Urteile, Kappa 0.64, das ersetzt die 0.45 nicht.
 
 Quelle: [Zweite Beurteilung](../docs/evidence/2026-12-26-second-rating/README.md)
 
