@@ -968,6 +968,10 @@ def test_the_command_asks_nothing_while_the_judge_is_at_work(frozen, capsys) -> 
     running = zm._bench("astra-6.3", "v0")
     with running.alone():
         _says(frozen, capsys, "another process is at work")
+        packet = frozen.files / "run/packet.json"
+        before = packet.stat()
+        _says(frozen, capsys, "another process is at work")
+        assert packet.stat().st_ino == before.st_ino and packet.stat().st_mtime_ns == before.st_mtime_ns  # untouched
         invented = json.loads((frozen.files / "run/packet.json").read_text()) | {"set_id": "invented"}
         for item in invented["items"]:
             item["question"], item["answer"]["claims"], item["cited_sources"] = "Neu?", [], []

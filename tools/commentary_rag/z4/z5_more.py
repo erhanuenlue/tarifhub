@@ -1499,7 +1499,10 @@ def _judge(args: argparse.Namespace) -> None:
     made = rj.zp.render(packet(rows, rj.zp.sha256_file(_found("cases.json")), (two or one)["erstellt"]))
     if begun and path.read_bytes() != made:
         raise Refused("the answers for the judges are not those of the first pass")
-    path.write_bytes(made)
+    if not path.is_file() or path.read_bytes() != made:  # another judge may be reading it: whole, or not at all
+        half = path.with_name(f"packet-{os.getpid()}.part")
+        half.write_bytes(made)
+        os.replace(half, path)
     bench = _bench(args.judge, args.instruction)
     with bench.alone():
         if args.discard or args.cause:
