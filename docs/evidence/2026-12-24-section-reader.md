@@ -250,6 +250,10 @@ The rule fixed these consequences before the answers.
   console says «Für diesen Vergleich nicht geprüft.»
 - **The reader, its prompt, its rules and its checks stay as they are.**
 
+*Added on 29 December 2026:* beside each judged sentence the console now also says what Erhan found, and the sentence with the count ends
+with «Die anderen 5 betreffen 13 Positionen und sind dort gekennzeichnet.» ([record](2026-12-29-reason-marks.md)). Counts, labels and
+reader are unchanged.
+
 ## Limits
 
 - **One judge, who is also the author, one edition pair, one model.** The result describes this comparison and no other. Each sentence was

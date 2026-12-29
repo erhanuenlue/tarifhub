@@ -5,7 +5,8 @@ import { expect, type Page, request, test } from "@playwright/test";
 
 /**
  * MOCK API: the sentence on the reasons Erhan confirmed, under the totals of the comparison page and
- * in the reason panel, at the widths of a phone and a desktop. The API decides from a stored
+ * in the reason panel, and what he found beside each judged sentence of 4700.00, at the widths of a
+ * phone and a desktop. The API decides from a stored
  * comparison's content whether it holds the judged reading (tools/commentary_rag/
  * test_judged_reading.py); here its answer is set, and the numbers are read from the committed result.
  */
@@ -15,7 +16,9 @@ const { reasons, tasks } = JSON.parse(
 ).part_a;
 const COUNT =
   `Geprüft am 24. Dezember 2026: Bei ${tasks.length} Änderungen dieses Vergleichs hat der Autor ` +
-  `${reasons.confirmed} der ${reasons.shown} als Grund gezeigten Sätze bestätigt.`;
+  `${reasons.confirmed} der ${reasons.shown} als Grund gezeigten Sätze bestätigt. ` +
+  `Die anderen ${reasons.shown - reasons.confirmed} betreffen 13 Positionen und sind dort gekennzeichnet.`;
+const MARKS = ["Vom Autor geprüft: nicht der Grund dieser Änderung", "Vom Autor für diese Position nicht freigegeben"];
 
 test.beforeAll(async () => {
   const api = await request.newContext();
@@ -50,8 +53,9 @@ for (const width of [390, 1280]) {
       const panel = page.getByTestId("reason-panel");
       await expect(panel.getByTestId("reading-judged")).toHaveText(text);
       await expect(panel.getByTestId("role-reasons")).toContainText("Grund laut Modell");
-      for (const place of [totals, panel]) {
-        const line = place.getByTestId("reading-judged");
+      await expect(panel.getByTestId("reason-mark")).toHaveText(judged ? MARKS : []);
+      const lines = [totals.getByTestId("reading-judged"), panel.getByTestId("reading-judged"), ...(await panel.getByTestId("reason-mark").all())];
+      for (const line of lines) {
         expect(await line.evaluate((el) => el.closest(".ai-content") !== null)).toBe(true);
         expect(await line.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
         const box = (await line.boundingBox())!;
