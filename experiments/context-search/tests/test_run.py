@@ -1,8 +1,10 @@
 """What the runner refuses, each with a plain message, on invented exports and an invented repository."""
 
 import json
+import re
 import subprocess
 
+import arms
 import pytest
 import run
 from common import DATA, load
@@ -70,8 +72,7 @@ class Repo:
             ("user.name", "t"),
             ("user.email", "t@example.org"),
             ("commit.gpgsign", "false"),
-            ("remote.origin.url", "https://github.com/x/y.git"),
-            (f"url.{self.remote}.insteadOf", "https://github.com/x/y.git"),
+            ("remote.origin.url", str(self.remote)),
         ):
             self.git("config", name, value)
         self.files = [self.root / "arms.py", self.root / "places.json"]
@@ -107,8 +108,10 @@ class Repo:
 
 
 @pytest.fixture
-def repo(tmp_path):
-    return Repo(tmp_path)
+def repo(tmp_path, monkeypatch):
+    made = Repo(tmp_path)
+    monkeypatch.setattr(run, "GITHUB", re.compile(re.escape(str(made.remote))))
+    return made
 
 
 def test_the_frozen_state_is_accepted(repo):
@@ -137,6 +140,27 @@ def test_a_new_hash_after_the_questions_is_refused(repo):
         repo.check()
 
 
+def test_a_freeze_after_the_questions_were_seen_and_taken_out_again_is_refused(repo):
+    repo.push()
+    repo.questions()
+    repo.export.unlink()
+    repo.files[0].write_text("2\n", encoding="utf-8")
+    run.freeze(repo.rule, repo.files, repo.root)
+    repo.commit("without the questions, and frozen again")
+    repo.push()
+    repo.questions()
+    with pytest.raises(SystemExit, match="changed after the questions were in"):
+        repo.check()
+
+
+def test_a_frozen_file_that_is_gone_is_refused_by_name(repo):
+    repo.push()
+    repo.files[1].unlink()
+    repo.commit("one file less")
+    with pytest.raises(SystemExit, match=r"not as rule\.md froze it: places\.json"):
+        repo.check()
+
+
 def test_a_dirty_tree_is_refused(repo):
     repo.push()
     repo.questions()
@@ -151,10 +175,13 @@ def test_a_freeze_commit_that_is_not_on_github_is_refused(repo):
         repo.check()
 
 
-def test_a_remote_that_is_not_github_is_refused(repo):
+@pytest.mark.parametrize("written", ["{remote}", "https://github.com/x/y.git"])
+def test_a_remote_that_is_not_github_is_refused_also_behind_a_rewritten_address(repo, monkeypatch, written):
+    monkeypatch.undo()
     repo.push()
     repo.questions()
-    repo.git("config", "remote.origin.url", str(repo.remote))
+    repo.git("config", "remote.origin.url", written.format(remote=repo.remote))
+    repo.git("config", f"url.{repo.remote}.insteadOf", "https://github.com/x/y.git")
     with pytest.raises(SystemExit, match="origin is not GitHub"):
         repo.check()
 
@@ -165,6 +192,51 @@ def test_a_second_run_over_a_stored_one_is_refused(repo):
     repo.questions()
     with pytest.raises(SystemExit, match="no run is repeated"):
         repo.check()
+
+
+class Quiet:
+    """The arms without e5: every ranking is the passages in their order."""
+
+    environment = load(DATA / "choice.json")["environment"]
+    meanwhile = staticmethod(lambda: None)
+
+    def rank(self, arm, question):
+        """Something may happen on the disk while the search runs."""
+        self.meanwhile()
+        return [p["id"] for p in run.passages()]
+
+
+@pytest.fixture
+def ready(tmp_path, monkeypatch):
+    """Everything is frozen and in place; the run writes into a folder of its own."""
+    for name, value in (("EXPORT", tmp_path / "export.json"), ("RANKINGS", tmp_path / "rankings.json"), ("ROOT", tmp_path)):
+        monkeypatch.setattr(run, name, value)
+    monkeypatch.setattr(run, "check_freeze", lambda: "f" * 40)
+    monkeypatch.setattr(run, "git", lambda *_, **__: "")
+    monkeypatch.setattr(arms, "Bench", Quiet)
+    run.EXPORT.write_bytes(export())
+    return run
+
+
+def test_the_run_stores_what_the_count_needs(ready):
+    ready.run()
+    held = load(ready.RANKINGS)
+    assert held["inputs_sha256"] == {"export": run.sha256(ready.EXPORT), "places": run.sha256(DATA / "places.json"), "rule": run.sha256(run.RULE)}
+    assert len(held["rows"]) == 2 * len(arms.present())
+
+
+def test_an_export_that_changes_during_the_run_stores_nothing(ready, monkeypatch):
+    monkeypatch.setattr(Quiet, "meanwhile", staticmethod(lambda: ready.EXPORT.write_bytes(export({"a1": task()}))))
+    with pytest.raises(SystemExit, match="changed during the run"):
+        ready.run()
+    assert not ready.RANKINGS.exists()
+
+
+def test_a_sheet_in_which_no_question_counts_stores_nothing(ready):
+    ready.EXPORT.write_bytes(export({"a1": task(fertig=False)}))
+    with pytest.raises(SystemExit, match="no question of the sheet counts"):
+        ready.run()
+    assert not ready.RANKINGS.exists()
 
 
 def test_the_frozen_list_names_what_the_rule_asks_for():

@@ -52,6 +52,7 @@ h3 { font-size: 18px; line-height: 26px; font-weight: 600; color: var(--navy); }
 .button:disabled, .ask input:disabled { opacity: .55; cursor: default; }
 .ask .way { margin-top: 8px; }
 .choose { margin-top: 14px; padding: 16px 0 4px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; }
+.choose > .small { grid-column: 1 / -1; margin-bottom: 14px; }
 .choose ul { list-style: none; padding: 0; margin-top: 6px; max-height: 440px; overflow-y: auto; }
 .choose li button { display: grid; grid-template-columns: 1fr auto; gap: 12px; width: 100%; padding: 8px 8px 8px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 21px; }
 .choose li button:hover, .choose [aria-current="true"] { color: var(--navy); }

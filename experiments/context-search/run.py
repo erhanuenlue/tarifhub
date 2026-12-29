@@ -9,6 +9,7 @@ It counts nothing: the numbers come from score.py beside rule.md.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import subprocess
@@ -28,6 +29,7 @@ SCHEMA, SHEET = "context-search-answers/1", "suchfragen-93e80f33641a"
 TEXTS_SHA256 = "1a604b0a90d3675f7d06007df67e387cdc2e48ae7caa94c81307927c2149bfed"
 RULE, EXPORT, RANKINGS = EVIDENCE / "rule.md", EVIDENCE / "export.json", EVIDENCE / "rankings.json"
 BEGIN, END = "<!-- frozen files -->\n```text\n", "```\n<!-- /frozen files -->"
+GITHUB = re.compile(r"(https://|ssh://git@|git@)github\.com[:/]")
 FROZEN = (  # what decides a number; every file of lines that exists is added
     *(DATA / name for name in ("passages.json", "texts.json", "places.json", "headings.json", "choice.json")),
     *(DATA / name for name in ("line-instruction.txt", "published-instruction.txt")),
@@ -116,15 +118,14 @@ def check_freeze(root: Path = ROOT, rule: Path = RULE, export: Path = EXPORT, ra
     if git(root, "status", "--porcelain"):
         raise SystemExit("refused: the working tree is not clean, commit first")
     listed = dict(reversed(row) for row in re.findall(r"^([0-9a-f]{64})  (.+)$", rule.read_text(encoding="utf-8"), re.MULTILINE))
-    held = {str(f.relative_to(root)): sha256(f) for f in files or frozen_files()}
+    held = {str(f.relative_to(root)): sha256(f) if f.exists() else "gone" for f in files or frozen_files()}
     changed = sorted(name for name in listed.keys() | held.keys() if listed.get(name) != held.get(name))
     if changed:
         raise SystemExit(f"refused: not as rule.md froze it: {', '.join(changed)}")
     commit = git(root, "log", "-1", "--format=%H", "--", str(rule.relative_to(root)))
-    inside = subprocess.run(["git", "cat-file", "-e", f"{commit}:{export.relative_to(root)}"], cwd=root, capture_output=True, check=False)
-    if inside.returncode == 0:
+    if git(root, "log", "--full-history", "--format=%h", commit, "--", str(export.relative_to(root))):  # ever, also if taken out again
         raise SystemExit("refused: rule.md was changed after the questions were in")
-    if not re.match(r"(https://|git@)github\.com[:/]", git(root, "config", "--get", "remote.origin.url")):
+    if not GITHUB.match(git(root, "ls-remote", "--get-url", "origin")):  # the address git really asks
         raise SystemExit("refused: origin is not GitHub")
     heads = [row.split()[0] for row in git(root, "ls-remote", "--heads", "origin", check=False).splitlines()]
     if not any(subprocess.run(["git", "merge-base", "--is-ancestor", commit, h], cwd=root, capture_output=True, check=False).returncode == 0 for h in heads):
@@ -140,6 +141,8 @@ def run() -> None:
     commit = check_freeze()
     raw = EXPORT.read_bytes()
     tasks = {qid: t for qid, t in check_export(raw)["tasks"].items() if counts(t)}
+    if not tasks:
+        raise SystemExit("refused: no question of the sheet counts, there is nothing to run")
     bench, frozen = arms.Bench(), load(DATA / "choice.json")["environment"]
     if any(bench.environment[part] != frozen[part] for part in ("packages", "model")):
         raise SystemExit("refused: other library versions or another device than when K was chosen")
@@ -156,12 +159,14 @@ def run() -> None:
         "started": started,
         "ended": datetime.now().astimezone().isoformat(timespec="seconds"),
         "freeze_commit": commit,
-        "inputs_sha256": {"export": sha256(EXPORT), "places": sha256(DATA / "places.json")},
+        "inputs_sha256": {"export": hashlib.sha256(raw).hexdigest(), "places": sha256(DATA / "places.json"), "rule": sha256(RULE)},
         "environment": bench.environment,
         "arms": {arm: arms.ARMS[arm] for arm in arms.present()},
         "passages": ids,
         "rows": rows,
     }
+    if EXPORT.read_bytes() != raw or git(ROOT, "status", "--porcelain"):
+        raise SystemExit("refused: the export or another file changed during the run, nothing is stored")
     lines = json.dumps({k: v for k, v in body.items() if k != "rows"}, ensure_ascii=False, indent=1).removesuffix("\n}")
     stored = ",\n".join("  " + json.dumps(row, ensure_ascii=False) for row in rows)  # one ranking per line
     RANKINGS.write_text(f'{lines},\n "rows": [\n{stored}\n ]\n}}\n', encoding="utf-8")

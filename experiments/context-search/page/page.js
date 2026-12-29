@@ -143,10 +143,14 @@ function why(question) {
   return el("p", { class: "why", "data-testid": "why" }, el("b", {}, "Warum? "), moved, " ", reason);
 }
 
+/** Whose counts these are and from when: true also while a live search stands beside them. */
+const counted = () => `${D.questions.length} ${D.stage === "practice" ? "Übungsfragen, von einem Modell geschrieben" : "Fragen der Messung"}, gespeichert am ${date(D.date)}`;
+
 function chooser(current) {
   return el(
     "div",
     { class: "choose", id: "choose", "data-testid": "choose" },
+    el("p", { class: "small" }, `${counted()}. Die zwei Zahlen: gelesene Stellen heute → mit Kontextzeile.`),
     GROUPS.map(([id, name, belongs]) => {
       const some = D.questions.filter(belongs);
       return el(
@@ -191,7 +195,7 @@ function showSearch(id) {
         {},
         form,
         el("p", { class: "way" }, el("button", { type: "button", class: "link", "aria-expanded": String(state.choosing), "aria-controls": "choose", onclick: () => { state.choosing = !state.choosing; draw(); document.querySelector("[aria-controls=choose]").focus(); } }, state.choosing ? "Auswahl schliessen" : `Aus ${D.questions.length} Fragen wählen`)),
-        el("p", { class: "small", "data-testid": "groups" }, `Mit der Zeile früher gefunden: ${GROUPS.map(([, , belongs]) => D.questions.filter(belongs).length).map((n, i) => ["", "gleich: ", "später: "][i] + n).join(", ")}`),
+        state.choosing ? null : el("p", { class: "small", "data-testid": "groups" }, `${counted()}. Mit der Zeile ${GROUPS.map(([, , belongs], i) => ["früher gefunden: ", "gleich: ", "später: "][i] + D.questions.filter(belongs).length).join(", ")}`),
         hint ? el("p", { class: "small", "data-testid": "hint" }, hint) : null,
       ),
     ),

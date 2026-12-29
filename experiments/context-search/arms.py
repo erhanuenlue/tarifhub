@@ -90,6 +90,7 @@ def texts(front: dict[str, str]) -> list[Text]:
 
 _YEAR = r"(20\d\d)(?!\d|\.\d)"
 _DATE = re.compile(r"(?<![\d.])(?:\d{1,2}\.\s?)?(\d{1,2})[./]\s?" + _YEAR)
+_ISO = re.compile(r"(?<![\d.])(20\d\d)-(\d{1,2})(?!\d)")
 _ANY_YEAR = re.compile(r"(?<![\d.])" + _YEAR)
 _MONTH = re.compile(r"\b(" + "|".join(MONTHS) + r")\b", re.IGNORECASE)
 
@@ -97,7 +98,8 @@ _MONTH = re.compile(r"\b(" + "|".join(MONTHS) + r")\b", re.IGNORECASE)
 def named_editions(question: str, editions: list[str]) -> list[str]:
     """The editions a question names by a year, or by month and year; all of them if it names none, two years, or a
     date without an edition. Plain code: no model reads the question."""
-    dates = [(int(month), year) for month, year in _DATE.findall(question) if 1 <= int(month) <= 12]
+    found = _DATE.findall(question) + [(month, year) for year, month in _ISO.findall(question)]
+    dates = [(int(month), year) for month, year in found if 1 <= int(month) <= 12]
     years = {year for _, year in dates} | set(_ANY_YEAR.findall(question))
     if len(years) != 1:
         return editions

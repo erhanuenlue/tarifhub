@@ -2,6 +2,7 @@
 
 import copy
 import json
+import shutil
 import subprocess
 import sys
 
@@ -131,10 +132,22 @@ def test_the_exact_test_on_small_cases_by_hand():
     assert float(wilcoxon([1, 1, 1, 1, 1, 1])[0]) == 0.03125  # ties: 2 of 64
 
 
+def test_a_changed_script_of_the_count_is_named(tmp_path):
+    rule = (score.HERE / "rule.md").read_text(encoding="utf-8")
+    for name in score.COUNTED_WITH:
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(score.ROOT / name, tmp_path / name)
+    assert score.changed(rule, tmp_path) == []
+    cap = tmp_path / "experiments/context-search/wilcoxon.py"
+    cap.write_text(cap.read_text(encoding="utf-8").replace("CAP = 30", "CAP = 25"), encoding="utf-8")
+    assert score.changed(rule, tmp_path) == ["experiments/context-search/wilcoxon.py"]
+
+
 def test_the_file_belongs_to_its_export(tmp_path, monkeypatch):
     monkeypatch.setattr(score, "HERE", tmp_path)
-    (tmp_path / "export.json").write_text("{}", encoding="utf-8")
-    (tmp_path / "rankings.json").write_text(json.dumps({"inputs_sha256": {"export": "0", "places": "0"}}), encoding="utf-8")
+    for name in ("export.json", "rule.md"):
+        (tmp_path / name).write_text("{}", encoding="utf-8")
+    (tmp_path / "rankings.json").write_text(json.dumps({"inputs_sha256": {"export": "0", "places": "0", "rule": "0"}}), encoding="utf-8")
     with pytest.raises(SystemExit, match=r"another export\.json"):
         score.main(write=False)
 

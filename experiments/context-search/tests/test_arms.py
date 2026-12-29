@@ -49,6 +49,8 @@ def test_the_counter_check_gives_every_passage_a_foreign_line_and_the_same_draw_
         ("Was gilt seit Juli 2026?", ["2026-07-01"]),
         ("Was gilt seit dem 1.1.2026?", ["2026-01-01"]),
         ("Was gilt ab 01.07.2023?", ["2023-07-01"]),
+        ("Was gilt ab 2026-07-01?", ["2026-07-01"]),
+        ("Was gilt ab 2026-02-01?", EDITIONS),
         ("Was änderte 2022?", ["2022-07-01", "2022-08-01"]),
         ("Was änderte zwischen Januar 2026 und Juli 2026?", ["2026-01-01", "2026-07-01"]),
         ("Was änderte von 2023 bis 2024?", EDITIONS),

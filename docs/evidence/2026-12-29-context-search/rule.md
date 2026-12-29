@@ -78,7 +78,7 @@ Described arms get counts and no test.
 
 ## The run
 
-It runs once and stores the full ranking of every arm and question. No run is repeated for a nicer number. If a defect forces a second run, the first is kept and the change is named. `score.py` computes every number from the stored rankings, the export and `places.json`, without a model.
+It runs once and stores the full ranking of every arm and question. No run is repeated for a nicer number. If a defect forces a second run, the first is kept and the change is named. `score.py` computes every number from the stored rankings, the export and `places.json`, without a model; it refuses if the export, `places.json`, `wilcoxon.py`, this file or itself is not what the run and the list below name.
 
 ## What is frozen
 
@@ -94,11 +94,11 @@ multilingual-e5-large at revision `3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3`; th
 c88d80b58d8d2ba2dcd4fcc40516fa9ab5ef4c8fbe011b2e5f066ebfbbb9ce09  experiments/context-search/data/line-instruction.txt
 1e487105564441e1668e426ad03b257bf7d37596a63dc5a5eeffdbab66d40a41  experiments/context-search/data/published-instruction.txt
 fa5734abac662f816658f0d5d05923a6d562f67a7742e41a95a802edf8c0b8f0  experiments/context-search/common.py
-2fc48699aa263d5baa67ee03528e974acce9eb3e731ea0699fad032bf632eb88  experiments/context-search/arms.py
+4a13b6f71f2e333d215d49c80aed1baa6876d0b0ceda087c574bd5ca298bfae5  experiments/context-search/arms.py
 898a00bc08188b96f06f4e7f509fe3012a40da85d8ac008db49237f1e052165d  experiments/context-search/lines.py
-cb130015cbcf1e761b2d143cf4af9d836ef84b2d98aea6d1146914b28e6af6e2  experiments/context-search/run.py
+e92615a490bf30765098a2f89bef32a774bf439df809439f0f3e76d5adfb5dad  experiments/context-search/run.py
 45eeb3ec89967e303909b846acc0332b71de96c7c9430aaa0aefe04ccdd23c86  experiments/context-search/wilcoxon.py
-c0cc7e07efc329a6a33e672523b4acf99c16738a80d98bca80d7a9443fc5883d  docs/evidence/2026-12-29-context-search/score.py
+fb351b52f30b3d280a963e7c3e02ce67a70dc747d52fd510716e73bbd0f84a4f  docs/evidence/2026-12-29-context-search/score.py
 7803c83d4f0a3a9e4bcdb94450587878b64d715fd6d77e8176fc50b9f3cf0d5a  tools/commentary_rag/retrieval.py
 2eee3d471606a7a685b6191ce2f209bc372a7db59152d0ad38f9a33482d9430c  tools/commentary_rag/run_eval.py
 2feff87ab40a2f8b6da60596c116a8e93a0fb2d06984ebdc26b427687ceb2fa3  services/ingestion/src/tarifhub_ingest/embeddings/embedder.py
