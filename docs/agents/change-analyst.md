@@ -68,7 +68,7 @@ The API, the console and the local model run as native processes.
   the stored runs, and the notebook in `notebooks/z6-change-analyst/`. The search model, the import of July and the answers
   of a model were not tried there. On Windows the API and the console were not tried: mock mode needs only Node.js (in
   PowerShell change into `apps/tarifguard` first), and the API needs WSL 2 with this folder inside its Linux file system.
-  On a Mac the Python installs need Apple silicon (the locked PyTorch has no package for Intel), as the LoRA experiment does.
+  On a Mac the Python installs need Apple silicon and macOS 14 or newer (the locked PyTorch has no package for Intel or an older macOS); the LoRA experiment needs Apple silicon too.
 
 ### Steps
 

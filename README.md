@@ -140,7 +140,7 @@ You need [Node.js](https://nodejs.org/) 22 with npm 10.
 2. The main page says «Noch kein vorbereiteter Vergleich gespeichert.» At <http://localhost:3000/change-analyst/vergleichsarm> choose «Fassung 1. Juli 2026 importieren»: a recorded import plays back in a few seconds.
 3. On the main page choose «Fragen»: the answer by code appears, with the reason the author approved; the four step boxes before it say «nicht gelaufen».
 
-A «Mock-Modus:» banner stands above every page; nothing is computed now. The six prepared questions and 19 other changed positions (1779.00, 1762.00) show answers recorded from the real API with the author's approvals. Model runs on the comparison page and by «Agent» are test data. On the product page the rest of the list answers «Antwort unbekannt»; of other numbers it knows a few (1021.00, 1999.00) and says it could not check the rest. `/change-analyst/gespeichert` lists twelve stored runs; four open (P04, P05, V01, V02). `/search`, `/explain`, `/coding-check` and `/review` show invented records. Ctrl-C stops it.
+A «Mock-Modus:» banner stands above every page; nothing is computed now. The six prepared questions and 19 other changed positions (1779.00, 1762.00) show answers recorded from the real API with the author's approvals. On the comparison page the runs for 4700.00 and 1368.00 are hand-written, others recorded; «Agent»'s searches are scripted. On the product page the rest of the list answers «Antwort unbekannt»; of other numbers it knows a few (1021.00, 1999.00) and says it could not check the rest. `/change-analyst/gespeichert` lists twelve stored runs; four open (P04, P05, V01, V02). `/search`, `/explain`, `/coding-check` and `/review` show invented records. Ctrl-C stops it.
 
 ### Before a real start
 
@@ -169,7 +169,7 @@ Both real routes need, once:
 
 **Memory and download.** The API holds about 3.8 GB for its search model, the local language model needs its own (M1 Pro, 32 GB). Download: see the table; the Ollama models are 2.5 and 6.6 GB.
 
-**Other systems.** The console was not tried on Windows: mock mode needs only Node.js (in PowerShell change into `apps/tarifguard` and run both npm commands there), the API needs WSL 2. On a Mac the notebook, both real routes and the LoRA experiment need Apple silicon.
+**Other systems.** The console was not tried on Windows: mock mode needs only Node.js (in PowerShell change into `apps/tarifguard` and run both npm commands there), the API needs WSL 2. On a Mac the notebook and both real routes need Apple silicon and macOS 14 or newer.
 
 ### Local route: no key, no cost
 
@@ -238,7 +238,7 @@ On the **main page** choose one of six prepared questions and «Fragen». With a
 
 On the **product page** the six prepared questions stand first, for example «4700.00 Auftragstaxe»; two of them join a pair of positions with +. Every other changed position is in the list below «Fragen» ([evidence](docs/evidence/2026-12-24-all-changed-positions.md)), and any other number can be typed into the search field; the page says what the files prove, for example that 1105 of the 1280 did not change ([evidence](docs/evidence/2026-12-25-position-lookup.md)). Above each answer: «Diese Antwort baut Code, kein Sprachmodell (KI), aus amtlichen Werten und Sätzen des BAG.» ([evidence, in German](docs/evidence/2026-12-27-plain-console.md)). It begins with what changed, in wording the author approved ([evidence](docs/evidence/2026-12-25-short-answers.md)), then values, texts of both editions and sentences of the commentary, linked to the original. For 164 of the 174 positions the commentary gives a reason, for 9 it only describes the change, for 1762.00 it names none.
 
-At 30 of the 174 positions workbook and PDF of July differ; the page shows both, deciding nothing ([evidence](docs/evidence/2026-12-25-list-notices.md)). The comparison reads the workbooks, so 6299.50, corrected in the PDF alone, is not among them and has its own note. The 2027 edition is not imported; it is reserved as test material ([ADR-036](docs/adr/036-evaluation-data-and-judges.md)).
+At 30 of the 174 positions workbook and PDF of July differ; the page shows both, deciding nothing ([evidence](docs/evidence/2026-12-25-list-notices.md)). The comparison reads the workbooks, so 6299.50, corrected in the PDF alone, is not among them and has its own note. The 2027 edition is not imported but reserved as test material ([ADR-036](docs/adr/036-evaluation-data-and-judges.md)).
 
 ## Boundary: the inherited base and the project work
 
