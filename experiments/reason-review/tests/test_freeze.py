@@ -55,6 +55,8 @@ def history(tmp_path, monkeypatch, steps=("rule", "judgement", "call")):
         elif step == "answers":
             config.ANSWERS.mkdir(parents=True)
             (config.ANSWERS / "S.jsonl").write_text("{}\n")
+        elif step == "answers taken away":
+            shutil.rmtree(config.ANSWERS)
         elif step == "call and more":
             freeze.CALL.write_text("# Call\n\n" + table(freeze.REPAIRED))
             (tmp_path / "more.txt").write_text("x")
@@ -144,6 +146,11 @@ def test_refused_when_call_v2_came_in_together_with_another_change(tmp_path, mon
 
 def test_refused_when_call_v2_came_in_after_an_answer_was_stored(tmp_path, monkeypatch, model):
     history(tmp_path, monkeypatch, ("rule", "judgement", "answers", "call"))
+    refused(model, "call-v2.md came in after an answer was stored")
+
+
+def test_refused_when_an_answer_was_stored_and_taken_away_before_call_v2_came_in(tmp_path, monkeypatch, model):
+    history(tmp_path, monkeypatch, ("rule", "judgement", "answers", "answers taken away", "call"))
     refused(model, "call-v2.md came in after an answer was stored")
 
 

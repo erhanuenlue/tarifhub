@@ -164,3 +164,37 @@ def test_the_search_does_not_start_without_freeze_or_with_too_few_judged_changes
     monkeypatch.setattr(models, "send", None)
     with pytest.raises(SystemExit, match="NOT RUN: 10 judged changes in learn, 0 in select"):
         optimise.main()
+
+
+def test_a_search_under_another_call_starts_with_nothing_of_this_one(folder, monkeypatch):
+    """Neither GEPA's own state nor a stored answer passes from one call to the next: the first search was discarded."""
+    here = optimise.log_dir()
+    assert here.parent == config.RUNS and here.name == f"gepa-{optimise.call()[:12]}"
+    send = Sender(BETTER)
+    optimise.read("ANWEISUNG", LEARN[0], send)
+    optimise.propose("ANWEISUNG", [], send)
+    stored = [json.loads(line) for file in sorted(optimise.FOLDER.glob("*.jsonl")) for line in file.read_text().splitlines()]
+    assert len(stored) == 2 and {record["call"] for record in stored} == {optimise.call()}
+
+    monkeypatch.setattr(freeze, "CALL", config.INSTRUCTIONS["hand"])  # another call
+    optimise._book.cache_clear()
+    assert optimise.log_dir() != here
+    before = len(send.asked)
+    with pytest.raises(freeze.Refused, match="readings.jsonl holds answers of another call"):
+        optimise.read("ANWEISUNG", LEARN[0], send)
+    with pytest.raises(freeze.Refused, match="writer.jsonl holds answers of another call"):
+        optimise.propose("ANWEISUNG", [], send)
+    with pytest.raises(freeze.Refused, match="holds answers of another call"):
+        optimise.check_books()
+    assert len(send.asked) == before
+
+
+def test_the_books_of_the_discarded_search_are_refused(folder, monkeypatch):
+    """Its answers carry no call at all, and their keys are those of today's requests."""
+    old = config.EVIDENCE / "discarded-search"
+    monkeypatch.setattr(optimise, "FOLDER", old)
+    optimise._book.cache_clear()
+    send = Sender(BETTER)
+    with pytest.raises(freeze.Refused, match="holds answers of another call"):
+        optimise.read(config.instruction("hand"), SELECT[0], send)
+    assert send.asked == [] and sorted(file.name for file in old.glob("*.jsonl")) == ["readings.jsonl", "writer.jsonl"]

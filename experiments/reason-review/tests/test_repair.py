@@ -7,9 +7,9 @@ import types
 
 import pytest
 from langgraph.checkpoint.memory import InMemorySaver
-from scripted import answer, reading, verdict
+from scripted import Script, answer, reading, verdict
 
-from reason_review import cases, config, flow, freeze, models, optimise, request
+from reason_review import cases, config, flow, freeze, models, optimise, request, view
 
 KNOWN = "A09"  # a change of the group learn
 SIDS = cases.sids(KNOWN)
@@ -216,6 +216,21 @@ def test_the_flow_and_the_search_ask_with_the_schema_of_the_section(tmp_path, mo
     optimise._book.cache_clear()
     optimise.read("ANWEISUNG", KNOWN, send)
     assert seen == [request.reader_schema(SIDS)] * 2 and not hasattr(request, "READER_SCHEMA")
+
+
+def test_a_live_run_keeps_every_answer_whole_also_the_critics_and_the_unreadable_ones(monkeypatch):
+    """The page has no book of answers beside the saved run, so the run itself keeps them. They are not shown and not traced."""
+    monkeypatch.setattr(config, "RUNS", config.RUNS / "whole")
+    readings = [answer("kein JSON") | {"response": {"id": "MSG_R1"}}, answer(reading(SIDS, ["S2"])) | {"response": {"id": "MSG_R2"}}]
+    verdicts = {"S2": [answer("kein JSON") | {"response": {"id": "MSG_C1"}}, answer(verdict("bleibt")) | {"response": {"id": "MSG_C2"}}]}
+    app = flow.build(Script(readings, verdicts), InMemorySaver())
+    flow.advance(app, "r", KNOWN, {})
+    snapshot = app.get_state(flow.config_of("r"))
+    kept = snapshot.values["answers"]
+    assert [a["response"]["id"] for a in kept] == ["MSG_R1", "MSG_R2", "MSG_C1", "MSG_C2"]
+    assert [(a["role"], a["round"], a["attempt"], a.get("sid")) for a in kept] == [("reader", 1, 1, None), ("reader", 1, 2, None), ("critic", 1, 1, "S2"), ("critic", 1, 2, "S2")]
+    assert [a["stop"] for a in kept] == ["stop"] * 4 and kept[0]["raw"] == "kein JSON"
+    assert "MSG_" not in json.dumps(view.view(snapshot)) and "MSG_" not in (config.RUNS / "spans.jsonl").read_text(encoding="utf-8")
 
 
 # --- the stored answers -------------------------------------------------------------------------------

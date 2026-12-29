@@ -116,6 +116,16 @@ def test_a_stored_answer_of_another_call_is_refused(tmp_path, monkeypatch):
         go("S", tmp_path, Sender())
 
 
+def test_no_arm_starts_while_any_arm_holds_an_answer_of_another_call(tmp_path):
+    go("S", tmp_path, Sender())
+    lines = [json.loads(line) for line in (tmp_path / "S.jsonl").read_text().splitlines()]
+    (tmp_path / "S.jsonl").write_text("".join(json.dumps({k: v for k, v in line.items() if k != "call"}) + "\n" for line in lines))
+    send = Sender()
+    with pytest.raises(freeze.Refused, match="stored answers of S belong to another call"):
+        go("L", tmp_path, send)  # L borrows nothing from S, and still does not start
+    assert send.asked == [] and not (tmp_path / "L.jsonl").exists()
+
+
 def test_the_runner_is_refused_when_the_freeze_is(tmp_path, monkeypatch):
     def no():
         raise freeze.Refused("not frozen")
