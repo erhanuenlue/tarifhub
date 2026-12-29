@@ -1289,6 +1289,19 @@ class Bench:
                 "reply": reply, "failure": failure, "call": call or {}, "sent_at": sent_at,
                 "answered_at": zr._now()}  # fmt: skip
 
+    @contextlib.contextmanager
+    def alone(self) -> Iterator[None]:
+        """One process at a time with this judge under this instruction; another judge has a folder and
+        a lock of its own. A second one would find a booked call without its reply and take it for a
+        failure that never happened."""
+
+        with (self.folder / "lock").open("a", encoding="utf-8") as held:
+            try:
+                fcntl.flock(held, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError as taken:
+                raise Refused(f"another process is at work with {self.folder.name}") from taken
+            yield
+
     def notes(self) -> list[dict]:
         """What was noted about its passes: a discarded one, or a cause after which it went on."""
         return rj._rows(self.folder, "notes")
@@ -1488,15 +1501,16 @@ def _judge(args: argparse.Namespace) -> None:
         raise Refused("the answers for the judges are not those of the first pass")
     path.write_bytes(made)
     bench = _bench(args.judge, args.instruction)
-    if args.discard or args.cause:
-        bench.note(args.number, "discarded" if args.discard else "went on", args.discard or args.cause,
-                   len(bench.units(path)))  # fmt: skip
-        if rj._complete(rj._rows(bench.folder, f"pass-{args.number}"), list(bench.units(path))):
-            print(f"noted; pass {args.number} was complete already")
-            return
-    with rj.silenced() as say:
-        bench.say = say
-        bench.run(path, args.number, head, begin=lambda: bound(rule_path.parent, head))
+    with bench.alone():
+        if args.discard or args.cause:
+            bench.note(args.number, "discarded" if args.discard else "went on", args.discard or args.cause,
+                       len(bench.units(path)))  # fmt: skip
+            if rj._complete(rj._rows(bench.folder, f"pass-{args.number}"), list(bench.units(path))):
+                print(f"noted; pass {args.number} was complete already")
+                return
+        with rj.silenced() as say:
+            bench.say = say
+            bench.run(path, args.number, head, begin=lambda: bound(rule_path.parent, head))
 
 
 def _bench(judge: str, name: str, root: Path | None = None) -> Bench:
@@ -1526,6 +1540,11 @@ def _judge_probe(args: argparse.Namespace) -> None:
     ):
         raise Refused("the probe takes invented answers only")
     bench = _bench(args.judge, args.instruction, RUN / "judge-probe")
+    with bench.alone():
+        _probe_judge(bench, path, items)
+
+
+def _probe_judge(bench: Bench, path: Path, items: Mapping[str, Mapping]) -> None:
     units = bench.units(path)
     done = len(rj._rows(bench.folder, "probe"))
     for unit, given in units.items():

@@ -682,6 +682,20 @@ def test_a_pass_stopped_by_its_last_call_holds_up_the_next_one_and_the_count(tmp
     assert sum(v["overall"] is None for v in judged["astra-6.3", "v0"][0].values()) == 3
 
 
+def test_a_second_process_with_the_same_judge_is_refused_and_another_judge_is_not(tmp_path: Path) -> None:
+    path, judges = _packet_file(tmp_path), Judges()
+    first = _bench(tmp_path, judges)
+    with first.alone():
+        with pytest.raises(zm.Refused, match="another process is at work with judge-astra-6.3-v0"):
+            with _bench(tmp_path, judges).alone():
+                pass
+        with _bench(tmp_path, judges, told="v1").alone(), _bench(tmp_path, judges, "luna").alone() as _:
+            _bench(tmp_path, judges, told="v1").run(path, 1, "head")
+    with _bench(tmp_path, judges).alone():  # free again
+        first.run(path, 1, "head")
+    assert {r["outcome"] for r in zm.rj._rows(first.folder, "pass-1")} == {"judged"}
+
+
 def test_three_technical_failures_in_a_row_stop_the_run(tmp_path: Path) -> None:
     judges = Judges({n: [429, "ja"] for n in ("n001", "n002", "n003")})
     bench, path = _bench(tmp_path, judges), _packet_file(tmp_path, _many())
@@ -802,7 +816,7 @@ def frozen(tmp_path: Path, monkeypatch):
     rule = folder / "rule.md"
     rule.write_text("".join(f"| {k} | `{v}` |\n" for k, v in zm.digests_of().items()))
     judges = Judges()
-    monkeypatch.setattr(zm, "_bench", lambda name, told, root=None: _bench(files / "run", judges, name, told))
+    monkeypatch.setattr(zm, "_bench", lambda name, told, root=None: _bench(root or files / "run", judges, name, told))
 
     def land(*paths: Path, push: bool = True) -> None:
         git("add", "-A")
@@ -946,6 +960,23 @@ def test_an_export_of_another_sheet_stops_every_pass(frozen, capsys) -> None:
     _deliver(frozen, 1, frozen.sheet.export(1, {}, bogen="xyz"))
     frozen.land()
     _says(frozen, capsys, "does not fit its sheet")
+
+
+def test_the_command_asks_nothing_while_the_judge_is_at_work(frozen, capsys) -> None:
+    _deliver(frozen, 1, frozen.sheet.export(1, {}))
+    frozen.land()
+    running = zm._bench("astra-6.3", "v0")
+    with running.alone():
+        _says(frozen, capsys, "another process is at work")
+        invented = json.loads((frozen.files / "run/packet.json").read_text()) | {"set_id": "invented"}
+        for item in invented["items"]:
+            item["question"], item["answer"]["claims"], item["cited_sources"] = "Neu?", [], []
+        (frozen.files / "x.json").write_text(json.dumps(invented))
+        probe = ("probe", "--judge", "astra-6.3", "--packet", str(frozen.files / "x.json"))
+        with zm._bench("astra-6.3", "v0", frozen.files / "run/judge-probe").alone():
+            assert zm.main(list(probe)) == 2
+            assert "another process is at work" in capsys.readouterr().out
+    assert frozen.judge() == 0
 
 
 def test_a_full_book_stops_every_pass(frozen, capsys, monkeypatch) -> None:

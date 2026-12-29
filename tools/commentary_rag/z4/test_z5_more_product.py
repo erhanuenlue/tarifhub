@@ -13,7 +13,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import answer_gate
+import claim_verifier
+import generation
 import second_check
+import section_reader
 import z5_more as zm
 import z5_more_product as zp
 
@@ -268,3 +271,93 @@ def test_an_explanation_is_read_with_the_asked_position(monkeypatch) -> None:
     assert set(seen["records"]) == {"a"}  # the asked commentary alone
     other = zp.through_gate(answer, one, "1779.00", kept, [], None)["gate"]["statements"][0]
     assert not other["released"] and other["cause"] == "foreign_reason"
+
+
+def _commentaries() -> tuple[dict, dict]:
+    """Every passage of the six commentaries as a kept ranking holds them, and the headings of their
+    chapters as the pinned PDFs print them."""
+
+    texts = json.loads(zm.TEXTS.read_text(encoding="utf-8"))["editions"]
+    passages, printed = {}, {}
+    for edition, text in texts.items():
+        titles = {s["number"]: s["title"] for s in text["sections"]}
+        for p in text["product_passages"]:
+            passages[p["id"]] = {
+                "passage_id": p["id"], "edition": edition, "page_label": str(p["page"]), "document_title": "Kommentar",
+                "section_title": titles.get(p["section"]), **{k: p[k] for k in ("page", "section", "text", "context")}}  # fmt: skip
+        chapter = "3. Redaktionelle Anpassungen" if edition in ("2022-07-01", "2026-01-01") else "3. Abgelehnte Anträge"
+        printed[text["source_sha256"]] = [
+            section_reader.Heading(3, "2", "2. Inhaltliche Änderungen"), section_reader.Heading(4, "3", chapter)]  # fmt: skip
+    return {"passages": passages, "rankings": {"a": ["2024-07-01/p5/s3.1/3", "2024-07-01/p3/s2.1/1"]}}, printed
+
+
+def test_exactly_14_passages_name_the_chapter_of_refused_applications() -> None:
+    kept, printed = _commentaries()
+    before = json.dumps(kept)
+    given = zp.as_a_model_gets_them(kept, printed)
+    assert json.dumps(kept) == before  # the passages the 161 requests are built from stay as they are
+    assert [sum(k.startswith(e) for k in given["refused"]) for e in ("2024", "2025", "2026-07")] == [7, 4, 3]
+    assert len(given["refused"]) == 14
+    for k in given["refused"]:
+        assert given["passages"][k]["section_title"] == f"Abgelehnte Anträge: {kept['passages'][k]['section_title']}"
+        assert given["passages"][k]["text"] == kept["passages"][k]["text"]
+    others = set(kept["passages"]) - set(given["refused"])
+    assert all(given["passages"][k]["section_title"] == kept["passages"][k]["section_title"] for k in others)
+
+
+def test_passages_without_that_chapter_are_refused_and_not_passed_over_in_silence() -> None:
+    kept, printed = _commentaries()
+    with pytest.raises(zm.Refused, match="0 passages name the chapter of refused applications, not 14"):
+        zp.as_a_model_gets_them(kept, {"another document": headings for headings in printed.values()})
+
+
+class _Reads:
+    """A judge of the source check that confirms everything and keeps the texts it was given."""
+
+    name, model, threshold, timeout_s = "luna", "stub/luna", 0.9, 5.0
+
+    def __init__(self) -> None:
+        self.texts: dict[str, str] = {}
+
+    def judge(self, items, texts):
+        """Every statement is supported."""
+        self.texts = dict(texts)
+        sure = {r: float(r == "supports") for r in claim_verifier.RELATIONS}
+        readings = {i.key: [claim_verifier.Reading(g, sure, None) for g in i.groups] for i in items}
+        return claim_verifier.JudgeRun(self.name, self.model, readings, 0.1, 0.001, calls=1, failed=0)
+
+
+def test_both_judges_read_the_chapter_in_the_passage_they_are_given() -> None:
+    kept, printed = _commentaries()
+    first, seen = _Reads(), {}
+
+    def ask(calls, envelopes):
+        seen.update(envelopes)
+        return {}
+
+    one = zm.Asked("main-a", "Frage?", ("2024-07-01",), "local")
+    refused, plain = kept["rankings"]["a"]
+    answer = {"status": "answered", "missing_evidence": [], "claims": [
+        {"text": "Der Antrag zu Ferritin im Praxislaboratorium betrifft die Grundversorgung.", "citations": [refused]},
+        {"text": "Das Screening erkennt Immundefekte früh.", "citations": [plain]}]}  # fmt: skip
+    given = zp.as_a_model_gets_them(kept, printed)
+    zp.through_gate(answer, one, "1314.00", given, [first], second_check.SecondCheck("enforced", ask))
+    for texts in (first.texts, seen):
+        assert 'abschnittstitel="Abgelehnte Anträge: ' in texts[refused]
+        assert "Abgelehnte Anträge" not in texts[plain]
+        assert texts[refused] == generation._passage(given["passages"][refused])
+
+
+def test_checks_made_without_the_chapter_are_set_aside_and_only_those(tmp_path: Path) -> None:
+    ledger = zm.Ledger("main-checks.jsonl", run=tmp_path / "run", copy=tmp_path / "copy")
+    rows = [{"answer": "main-a", "n": 1}, {"answer": "main-b", "n": 2}, {"answer": "main-c", "chapter_named": True}]
+    for row in rows:
+        ledger.keep(row)
+    kept = {"refused": ["r"], "rankings": {"a": ["x", "r"], "b": ["x", *"0123456789", "r"], "c": ["r"]}}
+    wanted = [zm.Asked(f"main-{n}", "?", ("2024-07-01",), "local") for n in "abc"]
+    assert zp.set_aside(ledger, kept, wanted) == 1  # for b it is no passage of the ten
+    assert ledger.rows == rows[1:]
+    for folder in ("run", "copy"):
+        assert zm.rj.zp.read_jsonl(tmp_path / folder / zp.ASIDE) == rows[:1]
+        assert zm.rj.zp.read_jsonl(tmp_path / folder / "main-checks.jsonl") == rows[1:]
+    assert zp.set_aside(ledger, kept, wanted) == 0

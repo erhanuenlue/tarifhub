@@ -10,9 +10,11 @@
   with what its checks said. A run that fails technically is asked once more at the end.
 * ``check`` sends the statements of the 72 main answers whose question names a position through the
   same release gate (``answer_gate``) with the product's own judges, as they are configured for the
-  route. These questions have no stored brief, so the gate compares nothing with the official lists;
-  its other code checks, the source check, the second check and the attribution to the asked position
-  run as in the product. A call without a usable reply is repeated once.
+  route. The judges read the passages as the product gives them: those of a chapter «Abgelehnte
+  Anträge» name it, which the generators of these answers were not told. These questions have no
+  stored brief, so the gate compares nothing with the official lists; its other code checks, the
+  source check, the second check and the attribution to the asked position run as in the product. A
+  call without a usable reply is repeated once.
 * ``numbers`` writes the further numbers of the sheet and, for this session alone, the closed list of
   statements with their check results. The same text with the same citations and positions stands once
   per route.
@@ -25,6 +27,7 @@ from __future__ import annotations
 import argparse
 import contextlib
 import functools
+import hashlib
 import json
 import os
 import subprocess
@@ -50,6 +53,8 @@ QUESTION_TIMEOUT_S = 900.0  # the product ends a question itself after 870 s
 LIMIT_USD = "40"  # the Claude route starts with a limit only
 # outcomes that say nothing about the answer; an abstention, an invalid or a cut answer is a result
 NO_RUN = frozenset({"provider_error", "timeout", "refused", "persistence_error", "spending_stop"})
+REFUSED = {"2024-07-01": 7, "2025-07-01": 4, "2026-07-01": 3}  # passages of a chapter «Abgelehnte Anträge»
+ASIDE = "main-checks-without-the-chapter.jsonl"
 MEASURED = ("auswahlen-p.json", "cases.json", "kontrollen.json")  # a probe names no position of these
 FIRST = {"confirmed": "supported", "withheld": "contradicted", "unconfirmed": "not_confirmed"}
 
@@ -272,6 +277,55 @@ def named_answers(held: Mapping, *, every: bool = True) -> dict[str, dict]:
     return zm.written(ledgers, wanted, zm._supplied(wanted))
 
 
+def printed_headings() -> dict[str, list]:
+    """The numbered headings of each commentary by its SHA-256, read from the pinned PDFs."""
+
+    import section_reader  # noqa: PLC0415 - only this step needs the product's checks
+
+    out = {}
+    for edition, text in json.loads(zm.TEXTS.read_text(encoding="utf-8"))["editions"].items():
+        data = (zm.FILES / "originale" / f"{edition}.pdf").read_bytes()
+        if hashlib.sha256(data).hexdigest() != text["source_sha256"]:
+            raise Refused(f"{edition}.pdf is not the pinned commentary")
+        out[text["source_sha256"]] = section_reader.headings(data)
+    return out
+
+
+def as_a_model_gets_them(kept: Mapping, printed: Mapping) -> dict:
+    """A copy of the ranking whose passages name the chapter «Abgelehnte Anträge» in their section
+    title, as the product gives them to every model, its judges included, since 6925c886
+    (``passage_links.under_refused``). The answers were written without it: the kept ranking stays."""
+
+    import passage_links  # noqa: PLC0415
+
+    texts = json.loads(zm.TEXTS.read_text(encoding="utf-8"))["editions"]
+    records = {k: {**p, "document_sha256": texts[p["edition"]]["source_sha256"]} for k, p in kept["passages"].items()}
+    named = passage_links.under_refused(records, printed)
+    refused = Counter(p["edition"] for k, p in named.items() if p is not records[k])
+    if refused != REFUSED:  # without a document's digest or its headings the function says nothing
+        raise Refused(f"{sum(refused.values())} passages name the chapter of refused applications, not {sum(REFUSED.values())}")
+    return {**kept, "passages": named, "refused": sorted(k for k, p in named.items() if p is not records[k])}
+
+
+def set_aside(ledger: zm.Ledger, kept: Mapping, wanted: Sequence[zm.Asked]) -> int:
+    """Moves the checks that were made before the passages named that chapter, where one of an
+    answer's ten passages belongs to it, into a file beside the ledger: they are made again."""
+
+    given = {w.question_id: set(kept["rankings"][zm._ranked_as(w)][:10]) for w in wanted}
+    old = [r for r in ledger.rows if not r.get("chapter_named") and given[r["answer"]] & set(kept["refused"])]
+    if not old:
+        return 0
+    stay = [r for r in ledger.rows if r not in old]
+    beside = zm.Ledger(ASIDE, run=ledger.folders[0], copy=ledger.folders[1])
+    for row in old:
+        beside.keep(row)
+    for folder in ledger.folders:
+        half = folder / f"{ledger.name}.part"
+        half.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in stay), encoding="utf-8")
+        os.replace(half, folder / ledger.name)
+    return len(old)
+
+
 def through_gate(  # noqa: PLR0913 - an answer, its question and who checks it
     answer: Mapping, one: zm.Asked, position: str, kept: Mapping, judges, second
 ) -> dict:
@@ -322,7 +376,10 @@ def _check(_args: argparse.Namespace) -> None:
     answers = named_answers(held, every=False)  # the others follow with the next call
     wanted = [w for w in zm.asked(held) if w.question_id in answers]
     position = {f"main-{c['id']}": c["position"] for c in held["cases"]}
+    kept = as_a_model_gets_them(kept, printed_headings())
     done = zm.Ledger("main-checks.jsonl")
+    if moved := set_aside(done, kept, [w for w in zm.asked(held) if w.question_id.startswith("main-")]):
+        print(f"{moved} answers are checked again: one of their passages names a chapter now")
     ready = {row["answer"] for row in done.rows}
     judges, off = claim_verifier.configured({**os.environ, "TARIFHUB_ANALYST_VERIFIER": "auto"})
     if off or not os.environ.get("OPENAI_API_KEY"):
@@ -338,7 +395,7 @@ def _check(_args: argparse.Namespace) -> None:
         if any(r["no_reply"] for r in read):
             protocols.append(run())
             read = merged(read, readings(protocols[1]))
-        done.keep({"answer": one.question_id, "route": one.generator, "readings": read,
+        done.keep({"answer": one.question_id, "route": one.generator, "chapter_named": True, "readings": read,
                    "protocols": protocols, "at": zm.zr._now()})  # fmt: skip
     rows = done.rows
     print(json.dumps({
@@ -443,12 +500,14 @@ def counts(run: Path) -> dict:
         }  # fmt: skip
     path = run / "main-checks.jsonl"
     rows = zm.rj.zp.read_jsonl(path) if path.exists() else []
+    aside = zm.rj.zp.read_jsonl(run / ASIDE) if (run / ASIDE).exists() else []
     out["checks of the main answers"] = {
         "answers": len(rows), "statements": sum(len(r["readings"]) for r in rows),
         "answers_checked_twice": sum(len(r["protocols"]) > 1 for r in rows),
         "without_a_usable_reply": dict(sorted(Counter(
             r["no_reply"] for row in rows for r in row["readings"] if r["no_reply"]).items())),
         "cost_usd": round(sum(cost(p) for r in rows for p in r["protocols"]), 6),
+        "made_again": {"answers": len(aside), "cost_usd": round(sum(cost(p) for r in aside for p in r["protocols"]), 6)},
     }  # fmt: skip
     return out
 
@@ -461,6 +520,7 @@ def spent(run: Path) -> float:
     return round(
         sum(found[r]["cost_usd"] + found[r]["checks_cost_usd"] for r in (zm.CLAUDE, zm.LOCAL))
         + found["checks of the main answers"]["cost_usd"]
+        + found["checks of the main answers"]["made_again"]["cost_usd"]
         + sum((r.get("cost_usd") or 0) + (cost(r) if r.get("answer") else 0) for r in probes if r), 6)  # fmt: skip
 
 
