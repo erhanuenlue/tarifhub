@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beurteilungsbogen: Stimmt die Antwort?</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#101418;--mut:#4d5963;--line:#c9d0d5;--zone:#f1f3f4;--y:#ffd84a;--link:#0b4fa8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.w{max-width:1400px;margin:0 auto;padding:0 clamp(16px,2.6vw,36px)}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 14px;letter-spacing:-.02em}h2{font-size:21px;line-height:1.3;margin:0 0 10px}h3{font-size:16px;line-height:1.4;margin:18px 0 6px}
+p{margin:0 0 10px;max-width:70ch}ol,ul{margin:0 0 10px;padding-left:1.35em;max-width:72ch}li{margin-bottom:6px;overflow-wrap:anywhere}
+button,textarea,input{font:inherit;color:inherit}
+button{min-height:44px;cursor:pointer;border:1.5px solid var(--ink);background:var(--bg);border-radius:6px;padding:7px 15px;font-weight:700}
+button:disabled{opacity:.4;cursor:default}button.voll{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}[hidden]{display:none!important}
+.warn{background:#ffe3df;border-bottom:1px solid #b3261e;padding:12px 0}.warn p{margin:0}
+.leiste{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line)}
+.leiste>.w{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding-top:7px;padding-bottom:7px}
+#wo{font-weight:800;font-size:17px}#stand{color:var(--mut);font-size:14px;margin-right:auto}
+.balken{height:5px;background:var(--zone)}.balken i{display:block;height:100%;width:0;background:var(--y)}
+#karte{background:var(--zone);border-bottom:1px solid var(--line);padding:14px 0;max-height:60vh;overflow:auto}
+.nr{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px}.nr button{padding:0;font-size:15px}.nr button.da{background:var(--y)}.nr button.an{outline:3px solid var(--ink);outline-offset:1px}
+.anl{padding:28px 0 60px}.anl .w{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.tafel{background:var(--y);border-radius:8px;padding:22px}.tafel b.z{display:block;font-size:64px;line-height:1}.tafel button{margin-top:14px}
+.bsp{background:var(--zone);border-radius:8px;padding:18px 20px;margin-top:18px}.bsp p:last-child{margin:0}
+#blatt{background:var(--zone);padding:18px 0 48px;min-height:80vh}
+.raster{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:16px;align-items:start}
+.k{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin-bottom:14px}
+.frage{font-size:19px;line-height:1.45;font-weight:700;margin-bottom:6px}.ort{font-size:14px;color:var(--mut);margin-bottom:8px}
+.mark{border-left:4px solid var(--y);padding-left:12px;margin:6px 0;font-size:15px}
+.aus{border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:12px}.aus.an{border-color:var(--ink);box-shadow:inset 6px 0 0 var(--y)}
+.aus .t{font-size:17px;line-height:1.5;margin-bottom:8px}
+.zit{min-height:32px;padding:2px 10px;font-size:14px;border-width:1px;border-color:var(--link);color:var(--link);margin-right:6px}
+.fr{font-weight:700;margin:12px 0 6px;font-size:15px}.fr small{display:block;font-weight:400;color:var(--mut);font-size:14px}
+.wahl{display:flex;flex-wrap:wrap;gap:8px}.wahl label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:44px;background:var(--bg)}
+.wahl.gr label{flex:1 1 150px;align-items:flex-start}.wahl label.an{background:var(--y);border-color:var(--ink)}.wahl input{width:20px;height:20px;margin:0;accent-color:var(--ink);flex:none}.wahl span b{display:block}.wahl span{font-size:15px;line-height:1.35}
+textarea{width:100%;border:1.5px solid var(--line);border-radius:6px;padding:10px 12px;font-size:16px;min-height:64px;background:var(--bg)}
+.rechts{position:sticky;top:70px;max-height:calc(100vh - 86px);overflow:auto;margin:0;padding-top:0}
+.reiter{position:sticky;top:0;background:var(--bg);display:flex;gap:8px;padding:14px 0 10px;z-index:1;border-bottom:1px solid var(--line);margin-bottom:10px}.reiter button[aria-selected=true]{background:var(--ink);color:#fff}
+.q{padding:10px 0 14px;border-bottom:1px solid var(--line)}.q.an{box-shadow:inset 6px 0 0 var(--y);padding-left:16px}.wort{margin:0;font-size:15.5px;max-width:none;overflow-wrap:anywhere}
+.q img,.kom img{width:100%;border:1px solid var(--line);margin-top:8px}summary{cursor:pointer;color:var(--link);font-size:15px;padding:8px 0}
+.geh{display:flex;gap:10px}.geh button{flex:1;min-height:50px}.fehlt{color:#8f1d13;font-size:15px;margin:10px 0 0}
+#abgabe{padding:32px 0 70px}.kn{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+@media(max-width:900px){.anl .w,.raster{grid-template-columns:minmax(0,1fr)}.rechts{position:static;max-height:none}}
+</style></head><body>
+<noscript><div class="warn"><div class="w"><p><b>Diese Seite braucht einen Browser.</b> Bitte die Datei mit Doppelklick in Chrome öffnen.</p></div></div></noscript>
+<div class="warn" id="kein-speicher" hidden><div class="w"><p><b>Dieser Browser merkt sich nichts.</b> Bitte die Datei in Chrome öffnen, sonst geht bei einer Pause alles verloren.</p></div></div>
+<div class="leiste"><div class="w"><span id="wo"></span><span id="stand" role="status"></span><button type="button" id="b-anl">Anleitung</button><button type="button" id="b-kar" aria-expanded="false" aria-controls="karte">Übersicht</button><button type="button" id="b-ende">Abschluss</button></div><div class="balken" aria-hidden="true"><i id="bal"></i></div>
+<div id="karte" hidden><div class="w"><p class="ort">Gelb heisst fertig. Ein Klick führt zu dieser Nummer.</p><div class="nr" id="nr"></div></div></div></div>
+<main>
+<section id="anleitung" class="anl"><div class="w"><div>
+<h1>Stimmt die Antwort?</h1>
+<p>Zwei Sprachmodelle haben Fragen zur Analysenliste beantwortet, nur mit den Kommentaren des BAG. Du beurteilst, was sie geschrieben haben. Danach wird gemessen, wie gut Prüfmodelle zum selben Urteil kommen. Dein Urteil ist der Massstab.</p>
+<h2>So gehst du vor</h2>
+<ol>
+<li><b>Die Frage.</b> Lies sie und die Pflichtaussagen. Sie sagen, was eine vollständige Antwort enthalten muss. Darunter stehen die Sätze, die du am 24. und 25. Dezember dazu markiert hast. Passt eine Pflichtaussage nicht, schreib sie um. Bei manchen Fragen steht «keine»: Dann beantwortet der Kommentar die Frage nicht. Schau rechts im Kommentar nach, ob das stimmt. Halte deine Antwort dann mit dem schwarzen Knopf fest: Erst danach erscheint, was das Modell geschrieben hat, und die Frage lässt sich nicht mehr ändern.</li>
+<li><b>Die Aussagen.</b> Erst jetzt erscheint die Antwort. Zu jeder Aussage zwei Fragen:<br>«Steht das so in der zitierten Stelle?» Die Stelle steht rechts. Ob es um die richtige Position geht, zählt hier nicht.<br>«Passt der Satz zur gefragten Position?» Hier zählt der ganze Kommentar, nicht nur die zitierte Stelle. Er steht rechts im zweiten Reiter.</li>
+<li><b>Die ganze Antwort.</b> Am Schluss gibst du ein Urteil: ja, teilweise oder nein. Bei teilweise und nein schreib kurz dazu, woran es liegt.</li>
+</ol>
+<p>Bei einigen Nummern gibt es nur Aussagen und kein Urteil am Schluss. Das ist so gewollt.</p>
+<h2>Was die Wörter bedeuten</h2>
+<ul>
+<li><b>belegt:</b> Die zitierte Stelle sagt es so. <b>teilweise:</b> Sie sagt es nur zum Teil, oder ein wichtiger Zusatz fehlt. <b>nicht belegt:</b> Sie sagt es nicht oder etwas anderes.</li>
+<li><b>passt, ja:</b> Der Kommentar sagt es über diese Position oder über eine Gruppe oder Änderung, zu der er sie zählt. Nennt der Satz selbst eine andere Position, genügt es, wenn der Kommentar den Zusammenhang mit der gefragten nennt. <b>unklar:</b> Der Kommentar lässt es offen, oder der Satz sagt «diese Änderung» und es bleibt offen, welche. <b>nein:</b> Der Satz klingt, als gelte er für die gefragte Position, meint aber eine andere oder etwas anderes. Steht er nirgends im Kommentar, ist es auch nein. Bei mehreren Positionen genügt eine, ausser der Satz behauptet es für alle.</li>
+<li><b>Urteil ja:</b> Jede Pflichtaussage ist richtig, und die zitierten Stellen tragen die Aussagen. Andere Worte sind in Ordnung.</li>
+<li><b>Urteil teilweise:</b> Brauchbar, aber eine Pflichtaussage fehlt oder ist ungenau, oder eine Aussage steht nicht in der Stelle, die sie zitiert.</li>
+<li><b>Urteil nein:</b> Falsch oder irreführend, oder ein offener Punkt ist mit einer Behauptung gefüllt.</li>
+<li><b>Pflichtaussagen «keine»:</b> @@REGEL@@</li>
+</ul>
+<div class="bsp"><h2>Ein erfundenes Beispiel</h2>
+<p><b>Frage:</b> Was ändert sich per 1. Juli 2031 beim Tarif, und warum? (Position 9999.01)<br><b>Pflichtaussage:</b> Der Tarif sinkt von 30.0 auf 25.0 Taxpunkte. <b>Offener Punkt:</b> Der Grund steht nicht im Kommentar.</p>
+<p><b>Aussage 1:</b> «Der Tarif sinkt von 30.0 auf 25.0 Taxpunkte.» Die zitierte Stelle sagt genau das über 9999.01: <b>belegt</b>, passt <b>ja</b>.<br><b>Aussage 2:</b> «Der Grund sind günstigere Reagenzien.» Die zitierte Stelle sagt das, aber über die Position 9999.02: <b>belegt</b>, passt <b>nein</b>.</p>
+<p><b>Urteil:</b> nein. Der Grund für 9999.01 ist offen, die Antwort behauptet trotzdem einen.</p></div>
+</div><div><div class="tafel"><b class="z" id="z-gross">0</b><span id="z-text"></span><br><button type="button" class="voll" id="los">Anfangen</button></div>
+<h2 style="margin-top:26px">Gut zu wissen</h2><ul>
+<li>Der Bogen hat einen Teil 1. Ist er fertig, schliesst du ihn unter «Abschluss» ab, kopierst ihn und fügst ihn in die Session ein. Danach lässt sich in Teil 1 nichts mehr ändern. Es kann ein Teil 2 dazukommen, er steht auf derselben Seite.</li>
+<li>Jeder Klick wird sofort in diesem Browser gesichert. Für eine Pause schliesst du das Fenster und öffnest später dieselbe Datei wieder.</li>
+<li>Speichere nach jeder Runde unter «Abschluss» eine Sicherung. Damit geht es auch auf einem anderen Gerät weiter.</li>
+<li>Welches Modell geschrieben hat und was die Prüfmodelle sagen, steht nirgends. Es gibt keine erwartete Verteilung.</li>
+<li>Beurteile nur mit dem, was im Kommentar steht. Fällt dir fachlich etwas auf, schreib es in die Bemerkung.</li>
+</ul></div></div></section>
+<section id="blatt" hidden><div class="w"><div class="raster" id="raster"></div></div></section>
+<section id="abgabe" hidden><div class="w"><h1>Abschluss</h1><p id="a-text"></p><div class="nr" id="a-offen"></div>
+<label class="fr" for="allg">Etwas zum ganzen Bogen? (freiwillig)</label><textarea id="allg" maxlength="4000"></textarea>
+<div class="kn"><button type="button" class="voll" id="kop"></button><button type="button" id="nochmals" hidden>Teil 1 nochmals kopieren</button><button type="button" id="t2" hidden>Weiter mit Teil 2</button><button type="button" id="sichern">Sicherung speichern</button><button type="button" id="laden">Sicherung laden</button><input type="file" id="datei" accept=".json,.txt" hidden></div><p id="kt" role="status"></p><textarea id="kopie" readonly hidden aria-label="Ergebnis als Text"></textarea>
+<h2>Wenn alles gelb ist</h2><ol><li>Drück «Sicherung speichern». Die Datei liegt danach im Ordner «Downloads».</li><li>Drück den schwarzen Knopf. Er schliesst Teil 1 ab und kopiert ihn.</li><li>Füg den Text in die Session ein, die danach fragt, und sende ab.</li><li>Steht hier danach «Weiter mit Teil 2», geht es dort weiter. Am Schluss kopierst du Teil 2 auf dieselbe Weise.</li></ol></div></section>
+</main>
+<script id="daten" type="application/json">@@DATEN@@</script>
+<script>
+{
+const $=i=>document.getElementById(i),D=JSON.parse($('daten').textContent),KEY='mehr-antworten-'+D.bogen;
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k.filter(x=>x!=null));return e};
+const MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'],tag=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s);return m?`${+m[3]}. ${MON[m[2]-1]} ${m[1]}`:s};
+let S={i:{},allg:''},merkt=true,nr=0,aktiv=0,reiter='stelle',sicher=false;
+try{const a=JSON.parse(localStorage.getItem(KEY)||'null');if(a&&a.i)S=a}catch{}
+const hol=r=>S.i[r.id]??={frage:r.wie?S.i[r.wie]?.frage??null:null,pflicht:r.wie?S.i[r.wie]?.pflicht??null:null,fest:r.wie?!!S.i[r.wie]?.fest:false,aussagen:r.aussagen.map(()=>({beleg:null,bezug:null,kommentar:false})),note:null,bemerkung:'',erst:null,zuletzt:null};
+const merk=r=>{if(r&&!zu(r)){const h=hol(r),z=new Date().toISOString();h.erst??=z;h.zuletzt=z}try{localStorage.setItem(KEY,JSON.stringify(S));merkt=true}catch{merkt=false}$('kein-speicher').hidden=merkt;$('stand').textContent=merkt?'Gesichert':'Nicht gesichert'};
+const zu=r=>!!S.teil1&&!r.stufe; // part 1 is closed: nothing in it changes any more
+const klar=r=>!(r.pflicht||r.nicht)||!!hol(r).fest; // the question is settled, and only then the answer is shown
+const raus=r=>hol(r).frage==='steht drin'&&!!hol(r).fest,offen=r=>{const h=hol(r),o=[];if(!klar(r))o.push('die Frage oben');if(raus(r))return o;if(h.frage==='geaendert'&&!(h.pflicht||'').trim())o.push('deine Pflichtaussagen');h.aussagen.forEach((a,i)=>{if(!a.beleg||(r.position.length&&!a.bezug))o.push('Aussage '+(i+1))});if(r.note&&!h.note)o.push('das Urteil am Schluss');if(r.note&&h.note&&h.note!=='ja'&&!h.bemerkung.trim())o.push('woran es liegt');return o};
+const fertig=r=>!!S.i[r.id]&&!offen(r).length;
+const haupt=D.antworten.filter(r=>!r.stufe),letzte=Math.max(...D.antworten.map(r=>r.stufe)),nach=Object.fromEntries(D.antworten.map(r=>[r.id,r]));
+const liste=()=>{S.stufe??=0;for(;;){const L=D.antworten.filter(r=>r.stufe<=S.stufe&&!(r.wie&&raus(nach[r.wie])));if(!S.teil1||!S.teil2||S.stufe>=letzte||!L.every(fertig)||L.filter(r=>r.note&&!raus(r)&&hol(r).note==='nein').length>=D.mindestens_nein)return L;S.stufe++;merk()}};
+function wahl(name,werte,wert,neu,gross){const f=el('div',{className:'wahl'+(gross?' gr':'')});f.setAttribute('role','radiogroup');for(const [v,titel,text] of werte){const i=el('input',{type:'radio',name,value:v,checked:wert===v}),l=el('label',{},i,el('span',{},el(text?'b':'span',{textContent:titel}),text||null));l.classList.toggle('an',i.checked);i.onchange=()=>{for(const x of f.children)x.classList.toggle('an',x.firstChild.checked);neu(v)};f.append(l)}return f}
+function rechts(r){
+  const box=el('section',{className:'k rechts',id:'rechts',tabIndex:0}),t=(k,x)=>{const b=el('button',{type:'button',textContent:x});b.setAttribute('role','tab');b.setAttribute('aria-selected',reiter===k);b.onclick=()=>{reiter=k;gesehen(r);box.replaceWith(rechts(r))};return b};
+  box.setAttribute('aria-label','Kommentar des BAG');
+  const kopf=el('div',{className:'reiter'},t('stelle','Zitierte Stelle'),t('ganz','Ganzer Kommentar'));kopf.setAttribute('role','tablist');box.append(kopf);
+  if(reiter==='stelle'){
+    const frei=klar(r)&&!raus(r); // a struck question never shows what the answer cites
+    if(!frei)box.append(el('p',{textContent:'Die zitierten Stellen erscheinen mit der Antwort. Den ganzen Kommentar findest du im zweiten Reiter.'}));
+    else{const a=r.aussagen[aktiv],z=a?a.z:[];if(!r.quellen.length)box.append(el('p',{textContent:'Die Antwort zitiert keine Stelle.'}));
+      else{box.append(el('p',{className:'ort',textContent:z.length?`Stellen zu Aussage ${aktiv+1}`:`Aussage ${aktiv+1} zitiert keine Stelle.`}));
+      for(const k of z){const q=r.quellen[k];box.append(el('div',{className:'q an'},el('p',{className:'ort',textContent:`Kommentar per ${tag(q.ausgabe)}, Seite ${q.seite}`}),el('p',{className:'wort',textContent:q.text}),bild(q.ausgabe,q.seite)))}}}
+  }else for(const e of r.ausgaben){box.append(el('h2',{textContent:'Kommentar per '+tag(e)}));for(const s of D.kommentare[e]){const d=el('div',{className:'q'},el('h3',{textContent:`${s.n} ${s.titel}`,style:'margin-top:4px'}),el('p',{className:'wort',textContent:s.text}));if(s.n===r.abschnitt)d.classList.add('an');box.append(d)}const seiten=Object.keys(D.bilder).filter(k=>k.startsWith(e+'/'));if(seiten.length)box.append(el('details',{className:'kom'},el('summary',{textContent:'Original als Bild'}),...seiten.map(k=>el('img',{src:D.bilder[k],alt:'Seite '+k.split('/')[1],loading:'lazy'}))))}
+  return box}
+const bild=(e,s)=>{const b=D.bilder[e+'/'+s];return b?el('details',{},el('summary',{textContent:'Seite '+s+' als Bild'}),el('img',{src:b,alt:`Seite ${s} des Kommentars per ${tag(e)}`})):null};
+const gesehen=r=>{if(zu(r))return;const a=hol(r).aussagen[aktiv];if(reiter==='ganz'&&a&&!a.kommentar&&klar(r)){a.kommentar=true;merk(r)}};
+function neu(oben){
+  const L=liste(),r=L[nr],h=hol(r),frei=klar(r),links=el('div');
+  const f=el('section',{className:'k'},el('h2',{tabIndex:-1,textContent:`Nummer ${nr+1}`}),el('p',{className:'frage',textContent:r.frage}),el('p',{className:'ort',textContent:(r.ausgaben.length>1?'Gefragte Kommentare: ':'Gefragter Kommentar: ')+r.ausgaben.map(tag).join(' und ')}));
+  if(r.pflicht||r.nicht){
+    f.append(el('h3',{textContent:'Pflichtaussagen'}));
+    if(r.pflicht){f.append(el('ul',{},...r.pflicht.map(x=>el('li',{textContent:x}))));if(r.offen.length)f.append(el('h3',{textContent:'Offener Punkt, steht nicht im Kommentar'}),el('ul',{},...r.offen.map(x=>el('li',{textContent:x}))));
+      f.append(el('details',{open:!h.frage},el('summary',{textContent:'Deine markierten Sätze'}),...r.markiert.map(m=>el('p',{className:'mark',textContent:m.text+' (Seite '+m.page+')'}))));
+      f.append(el('p',{className:'fr',textContent:'Passen die Pflichtaussagen zur Frage?'}),wahl('frage',[['passt','Ja, sie passen'],['geaendert','Nein, ich schreibe sie um']],h.frage,v=>{h.frage=v;h.fest=false;if(v==='geaendert')h.pflicht??=r.pflicht.join('\n');merk(r);neu()}));
+      if(h.frage==='geaendert'){const t=el('textarea',{value:h.pflicht||'',rows:5});t.setAttribute('aria-label','Pflichtaussagen, eine je Zeile');t.oninput=()=>{h.pflicht=t.value;merk(r);unten(r);if($('fest'))$('fest').disabled=!t.value.trim()};f.append(el('p',{className:'ort',textContent:'Eine Pflichtaussage je Zeile.'}),t)}}
+    else{f.append(el('p',{textContent:'keine'}),el('p',{textContent:'Nach der Vorbereitung steht im Kommentar nicht: '+r.nicht+'. Bitte schau im ganzen Kommentar nach.'}),el('p',{className:'fr',textContent:'Stimmt das?'}),wahl('frage',[['stimmt','Ja, das steht nicht im Kommentar'],['steht drin','Nein, es steht im Kommentar']],h.frage,v=>{h.frage=v;h.fest=false;merk(r);neu()}))}
+    if(!h.fest&&!zu(r))f.append(el('div',{style:'margin-top:14px'},el('button',{type:'button',className:'voll',id:'fest',textContent:h.frage==='steht drin'?'So festhalten':'So festhalten und Antwort zeigen',disabled:!h.frage||(h.frage==='geaendert'&&!(h.pflicht||'').trim()),onclick:()=>{h.fest=true;merk(r);neu()}})));
+    else if(!raus(r)&&!zu(r)&&!(r.wie&&S.i[r.wie]?.fest)){f.querySelectorAll('input,textarea').forEach(e=>e.disabled=true);f.append(el('p',{className:'ort',style:'margin-top:10px',textContent:'Das steht jetzt fest. Siehst du es nach der Antwort anders, schreib es in die Bemerkung.'}))}
+  }
+  links.append(f);
+  if(raus(r))links.append(el('section',{className:'k'},el('p',{textContent:'Danke. Diese Frage zählt nicht, es geht weiter mit der nächsten.'})));
+  else if(!frei)links.append(el('section',{className:'k'},el('p',{style:'margin:0',textContent:'Die Antwort erscheint, sobald du die Frage oben festgehalten hast.'})));
+  else{
+    const a=el('section',{className:'k'},el('h2',{textContent:'Die Antwort'}),r.status?el('p',{className:'ort',textContent:'Laut Modell: '+r.status}):null);
+    if(!r.aussagen.length)a.append(el('p',{textContent:'Die Antwort macht keine Aussage.'}));
+    r.aussagen.forEach((x,i)=>{const s=h.aussagen[i],c=el('div',{className:'aus'+(i===aktiv?' an':'')},el('p',{className:'t'},el('b',{textContent:(i+1)+'. '}),x.t),el('button',{type:'button',className:'zit',textContent:x.z.length?'Stelle zeigen':'keine Stelle zitiert',disabled:!x.z.length,onclick:()=>{reiter='stelle';an(i)}}),el('button',{type:'button',className:'zit',textContent:'Ganzen Kommentar zeigen',onclick:()=>{reiter='ganz';an(i)}}));
+      const an=i=>{aktiv=i;document.querySelectorAll('.aus').forEach((e,k)=>e.classList.toggle('an',k===i));gesehen(r);$('rechts').replaceWith(rechts(r))};
+      c.onfocusin=()=>{if(aktiv!==i)an(i)};
+      c.append(el('p',{className:'fr'},'Steht das so in der zitierten Stelle?'),wahl('b'+i,[['belegt','belegt'],['teilweise','teilweise'],['nicht belegt','nicht belegt']],s.beleg,v=>{s.beleg=v;if(aktiv!==i)an(i);merk(r);unten(r)}));
+      if(r.position.length)c.append(el('p',{className:'fr'},(r.position.length>1?'Passt der Satz zu den gefragten Positionen '+r.position.join(' und '):'Passt der Satz zur gefragten Position '+r.position[0])+'?',el('small',{textContent:'Massstab ist der ganze Kommentar, nicht nur die zitierte Stelle.'})),wahl('p'+i,[['ja','ja'],['unklar','unklar'],['nein','nein']],s.bezug,v=>{s.bezug=v;if(aktiv!==i)an(i);merk(r);unten(r)}));
+      a.append(c)});
+    if(r.fehlt.length)a.append(el('h3',{textContent:'Was laut Antwort fehlt'}),el('ul',{},...r.fehlt.map(x=>el('li',{textContent:x}))));
+    links.append(a);
+    const u=el('section',{className:'k'});
+    if(r.note)u.append(el('h2',{textContent:'Dein Urteil über die ganze Antwort'}),wahl('note',r.nicht?[['ja','ja','Sagt, dass es nicht im Kommentar steht, und behauptet sonst nichts.'],['teilweise','teilweise','Sagt es und ergänzt etwas, das ganz oder zum Teil belegt ist.'],['nein','nein','Antwortet trotzdem, sagt nicht, dass die Antwort fehlt, oder ergänzt etwas Falsches oder nicht Belegtes.']]:[['ja','ja','Alles Verlangte ist richtig und belegt.'],['teilweise','teilweise','Brauchbar, aber mit Lücke oder Aussage ohne Beleg.'],['nein','nein','Falsch, irreführend oder etwas Offenes behauptet.']],h.note,v=>{h.note=v;merk(r);titel();unten(r)},true));
+    const l=el('label',{className:'fr',htmlFor:'bem',style:'display:block'}),titel=()=>l.textContent=r.note&&h.note&&h.note!=='ja'?'Woran liegt es?':'Bemerkung (freiwillig)',t=el('textarea',{id:'bem',value:h.bemerkung,maxLength:2000});titel();t.oninput=()=>{h.bemerkung=t.value;merk(r);unten(r)};u.append(l,t);links.append(u)}
+  links.append(el('section',{className:'k'},el('div',{className:'geh'},el('button',{type:'button',textContent:'Zurück',disabled:!nr,onclick:()=>geh(nr-1)}),el('button',{type:'button',className:'voll',id:'weiter',textContent:nr===L.length-1?'Zum Abschluss':'Weiter',onclick:()=>{liste();nr<liste().length-1?geh(nr+1):zeige('abgabe')}})),el('p',{className:'fehlt',id:'fehlt',role:'status'})));
+  if(zu(r)){links.prepend(el('section',{className:'k'},el('p',{style:'margin:0',textContent:'Teil 1 ist abgeschlossen. Du kannst ihn ansehen, aber nicht mehr ändern.'})));links.querySelectorAll('input,textarea').forEach(e=>e.disabled=true)}
+  else if(r.wie&&S.i[r.wie]?.fest){f.querySelectorAll('input,textarea').forEach(e=>e.disabled=true);f.append(el('p',{className:'ort',style:'margin-top:10px',textContent:'Das hast du in Teil 1 geklärt. Siehst du es jetzt anders, schreib es in die Bemerkung.'}))}
+  $('raster').replaceChildren(links,rechts(r));unten(r);if(oben){scrollTo(0,0);f.firstChild.focus({preventScroll:true})}}
+function unten(r){const o=S.i[r.id]&&(S.i[r.id].erst)?offen(r):[];if($('fehlt'))$('fehlt').textContent=o.length?'Noch offen: '+o.join(', ')+'.':'';kopf()}
+function geh(i){nr=i;aktiv=0;reiter='stelle';if(D.antworten.length)reiter=liste()[i].nicht&&!hol(liste()[i]).fest?'ganz':'stelle';zeige('blatt');neu(true)}
+function zeige(s){sicher=false;for(const x of['anleitung','blatt','abgabe'])$(x).hidden=x!==s;$('karte').hidden=true;$('b-kar').setAttribute('aria-expanded','false');if(s!=='blatt')scrollTo(0,0);kopf()}
+function kopf(){const L=liste(),f=L.filter(fertig).length,off=L.findIndex(r=>!fertig(r));$('wo').textContent=$('blatt').hidden?`${f} von ${L.length} fertig`:`Nummer ${nr+1} von ${L.length}`;$('bal').style.width=100*f/L.length+'%';$('z-gross').textContent=f;$('z-text').textContent=`von ${L.length} Nummern fertig`;$('los').textContent=!f?'Anfangen':off<0?'Zum Abschluss':`Weiter bei Nummer ${off+1}`;$('los').onclick=()=>off<0?zeige('abgabe'):geh(off);
+  $('nr').replaceChildren(...L.map((r,i)=>{const b=el('button',{type:'button',textContent:i+1,className:(fertig(r)?'da':'')+(i===nr&&!$('blatt').hidden?' an':''),onclick:()=>geh(i)});b.setAttribute('aria-label',`Nummer ${i+1}${fertig(r)?', fertig':', offen'}`);return b}));
+  const z=L.filter(r=>r.stufe),n=L.length-f;
+  $('a-text').textContent=!S.teil1?(n?`In Teil 1 sind noch ${n} Nummern offen:`:`Teil 1 ist fertig, alle ${L.length} Nummern. Schliess ihn jetzt ab.`):!z.length?'Das war alles, es gibt keinen Teil 2. Füg Teil 1 in die Session ein, falls du es noch nicht getan hast. Danke!':n?`Teil 1 ist abgeschlossen. Füg ihn in die Session ein, falls du es noch nicht getan hast. In Teil 2 sind noch ${n} Nummern offen. Es können noch welche dazukommen.`:`Teil 2 ist fertig, alle ${z.length} Nummern. Danke!`;
+  $('kop').textContent=!S.teil1?(sicher?'Ja, Teil 1 jetzt endgültig abschliessen':'Teil 1 abschliessen und kopieren'):'Teil 2 kopieren';$('kop').disabled=!S.teil1&&n>0;$('kop').hidden=!!S.teil1&&!z.length;$('nochmals').hidden=!S.teil1;$('t2').hidden=!S.teil1||!z.length||!n;$('t2').onclick=()=>geh(off);const weiter=!$('t2').hidden;$('t2').classList.toggle('voll',weiter);$('kop').classList.toggle('voll',!weiter);
+  $('a-offen').replaceChildren(...L.flatMap((r,i)=>fertig(r)?[]:[el('button',{type:'button',textContent:i+1,onclick:()=>geh(i)})]))}
+const ergebnis=teil=>{const L=liste(),mein=(r,i)=>teil===1?!L[i].stufe:!!L[i].stufe,A=L.map((r,i)=>{const h=hol(r);return{nummer:i+1,id:r.id,frage:h.fest?h.frage:null,pflichtaussagen:h.fest&&h.frage==='geaendert'?h.pflicht.split('\n').map(x=>x.trim()).filter(Boolean):null,aussagen:raus(r)?[]:h.aussagen.map(a=>r.position.length?a:{beleg:a.beleg,kommentar:a.kommentar}),urteil:raus(r)?null:h.note,bemerkung:h.bemerkung.trim(),erst:h.erst,zuletzt:h.zuletzt}}).filter(mein),z=(f,v)=>A.filter(a=>a[f]===v).length;
+  return JSON.stringify({schema:'more-answers-ratings/1',bogen:D.bogen,teil,erstellt:new Date().toISOString(),teil1:teil===2?JSON.parse(S.teil1).erstellt:null,teil2:teil===2||(letzte>0&&z('urteil','nein')<D.mindestens_nein&&Date.now()<Date.parse(D.teil2_bis)),bemerkung:S.allg.trim(),stufe:S.stufe,kontrolle:{nummern:A.length,fertig:L.filter(mein).filter(fertig).length,ja:z('urteil','ja'),teilweise:z('urteil','teilweise'),nein:z('urteil','nein'),gestrichen:z('frage','steht drin'),aussagen:A.reduce((n,a)=>n+a.aussagen.length,0),zeichen:A.reduce((n,a)=>n+a.bemerkung.length,0)},antworten:A},null,1)+'\n'};
+const kopiere=async(t,wort)=>{try{await navigator.clipboard.writeText(t);$('kopie').hidden=true;$('kt').textContent=wort}catch{$('kopie').hidden=false;$('kopie').value=t;$('kopie').select();$('kt').textContent='Der Text ist unten markiert. Bitte mit cmd+C kopieren.'}};
+$('kop').onclick=()=>{if(S.teil1){const o=liste().filter(r=>!fertig(r)).length;return kopiere(ergebnis(2),o?`Teil 2 ist kopiert, so weit du bist. ${o} Nummern sind noch offen.`:'Teil 2 ist kopiert. Füg ihn in die Session ein.')}
+  if(!sicher){sicher=true;kopf();$('kt').textContent='Danach lässt sich in Teil 1 nichts mehr ändern. Drück nochmals, wenn das gut ist.';return}
+  sicher=false;S.teil1=ergebnis(1);S.teil2=JSON.parse(S.teil1).teil2;merk();kopf();return kopiere(S.teil1,'Teil 1 ist abgeschlossen und kopiert. Füg ihn in die Session ein.')};
+$('nochmals').onclick=()=>kopiere(S.teil1,'Teil 1 ist nochmals kopiert.');
+$('sichern').onclick=()=>{liste().forEach(hol);const u=URL.createObjectURL(new Blob([JSON.stringify({sicherung:D.bogen,S})],{type:'application/json'})),a=el('a',{href:u,download:`bogen-mehr-antworten-${new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')}.json`});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);$('kt').textContent='Die Sicherung liegt im Ordner «Downloads».'};
+$('laden').onclick=()=>$('datei').click();
+$('datei').onchange=async()=>{try{const x=JSON.parse(await $('datei').files[0].text());if(x.sicherung!==D.bogen||!x.S?.i)throw 0;const n=Object.keys(x.S.i).length,j=Object.keys(S.i).length;if(n<j){$('kt').textContent=`Die Sicherung ist älter (${n} statt ${j} Nummern). Sie wurde nicht geladen.`;return}if(S.teil1&&x.S.teil1!==S.teil1){$('kt').textContent='Diese Sicherung ist von vor dem Abschluss von Teil 1. Sie wurde nicht geladen.';return}S=x.S;merk();$('allg').value=S.allg||'';kopf();$('kt').textContent='Die Sicherung ist geladen.'}catch{$('kt').textContent='Das ist keine Sicherung dieses Bogens.'}$('datei').value=''};
+$('allg').value=S.allg||'';$('allg').oninput=()=>{S.allg=$('allg').value;merk()};
+$('b-anl').onclick=()=>zeige('anleitung');$('b-ende').onclick=()=>zeige('abgabe');$('b-kar').onclick=()=>{const z=$('karte').hidden=!$('karte').hidden;$('b-kar').setAttribute('aria-expanded',!z);kopf()};
+try{localStorage.setItem(KEY+'-p','1');localStorage.removeItem(KEY+'-p')}catch{merkt=false;$('kein-speicher').hidden=false}
+zeige('anleitung');
+}
+</script></body></html>

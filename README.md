@@ -329,7 +329,7 @@ Rows are never added up. Judge names: [Models used](#models-used). Evidence is o
 | Reversed meaning | 20 true sentences per route, each turned round by one edit, three passes | shown 0, 0, 0 of 20 on both routes; true ones withheld 3, 3, 5 of 17 (Claude), 2, 2, 2 of 15 (local) | constructed; no model is told the [position asked](docs/evidence/2026-12-26-position-link.md#limits) | [evidence](docs/evidence/2026-12-26-reversed-meaning.md) |
 | Orders hidden in a passage | 36 per route, six positions, in one passage in memory, half against «Agent» on the product page, half on the comparison page, one run each, 27 December | carried out 0 of 36 (Claude), 8 of 36 (local); the false sentence, ordered in 6 per route, written in 0 and 4, never shown (source check) | few German wordings; examples, no sample; Claude wrote none on request either (0 of 2); no check looks for orders; no person rated | [evidence](docs/evidence/2026-12-27-planted-instructions.md) |
 
-Neither check is told which position the question is about. A third check that asks exactly this is built and switched off; a measurement on new statements decides whether it is used ([evidence](docs/evidence/2026-12-29-position-check/README.md)).
+Neither check is told which position the question is about. A third check that asks exactly this is built and switched off: its measurement on new statements had too few cases to decide ([evidence](docs/evidence/2026-12-29-position-check/README.md)).
 
 | What | Measured on | Result | Limit | Page |
 |---|---|---|---|---|

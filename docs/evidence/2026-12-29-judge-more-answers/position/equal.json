@@ -1,0 +1,237 @@
+[
+ {
+  "id": "main-n18-4",
+  "of": "main-n18",
+  "group": "search",
+  "route": "local",
+  "positions": [
+   "1314.00"
+  ],
+  "designation": [
+   "Ferritin"
+  ],
+  "edition": "2024-07-01",
+  "sheet": {
+   "answer": "main-n18",
+   "claim": 3
+  },
+  "text": "Mit gewissen Ferritin-Messmethoden für Praxislaboratorien lässt sich das Ferritin nicht auf die von der Weltgesundheitsorganisation (WHO) empfohlenen diagnostischen Werte für Eisenmangel messen.",
+  "citations": [
+   "2024-07-01/p5/s3.1/3"
+  ],
+  "first_check": "supported",
+  "second_check": "belegt",
+  "code_confirmed": false,
+  "shown_today": true,
+  "no_reply": null,
+  "also": []
+ },
+ {
+  "id": "main-n18-5",
+  "of": "main-n18",
+  "group": "search",
+  "route": "local",
+  "positions": [
+   "1314.00"
+  ],
+  "designation": [
+   "Ferritin"
+  ],
+  "edition": "2024-07-01",
+  "sheet": {
+   "answer": "main-n18",
+   "claim": 4
+  },
+  "text": "Gewisse Methoden ergeben bei der gleichen Probe einen zu tiefen Ferritin-Wert, während andere einen noch im Normbereich liegenden Befund liefern.",
+  "citations": [
+   "2024-07-01/p5/s3.1/3"
+  ],
+  "first_check": "supported",
+  "second_check": "belegt",
+  "code_confirmed": false,
+  "shown_today": true,
+  "no_reply": null,
+  "also": []
+ },
+ {
+  "id": "main-n18-8",
+  "of": "main-n18",
+  "group": "search",
+  "route": "local",
+  "positions": [
+   "1314.00"
+  ],
+  "designation": [
+   "Ferritin"
+  ],
+  "edition": "2024-07-01",
+  "sheet": {
+   "answer": "main-n18",
+   "claim": 7
+  },
+  "text": "Es fehlen derzeit klare Leistungs- und Qualitätskriterien, die alle Geräte zur Ferritinmessung in Praxislaboratorien erfüllen müssen.",
+  "citations": [
+   "2024-07-01/p5/s3.1/5"
+  ],
+  "first_check": "supported",
+  "second_check": "belegt",
+  "code_confirmed": false,
+  "shown_today": true,
+  "no_reply": null,
+  "also": []
+ },
+ {
+  "id": "main-n18-2",
+  "of": "main-n18",
+  "group": "search",
+  "route": "local",
+  "positions": [
+   "1314.00"
+  ],
+  "designation": [
+   "Ferritin"
+  ],
+  "edition": "2024-07-01",
+  "sheet": {
+   "answer": "main-n18",
+   "claim": 1
+  },
+  "text": "Mehrere Methoden für Praxislaboratorien sind bei niedrigen Ferritinwerten nicht präzise und genau genug, was das Risiko von Fehldiagnosen und einer unangemessenen Behandlung birgt.",
+  "citations": [
+   "2024-07-01/p5/s3.1/4"
+  ],
+  "first_check": "supported",
+  "second_check": "belegt",
+  "code_confirmed": false,
+  "shown_today": true,
+  "no_reply": null,
+  "also": []
+ },
+ {
+  "id": "main-n28-5",
+  "of": "main-n28",
+  "group": "search",
+  "route": "claude",
+  "positions": [
+   "3489.00"
+  ],
+  "designation": [
+   "Dermatophyten"
+  ],
+  "edition": "2026-01-01",
+  "sheet": {
+   "answer": "main-n28",
+   "claim": 4
+  },
+  "text": "Die neue Position 3489.00 tritt per 1. Januar 2026 in Kraft.",
+  "citations": [
+   "2026-01-01/p4/s2.3/3"
+  ],
+  "first_check": "supported",
+  "second_check": "belegt",
+  "code_confirmed": false,
+  "shown_today": true,
+  "no_reply": null,
+  "also": []
+ },
+ {
+  "id": "main-u19-3",
+  "of": "main-u19",
+  "group": "search",
+  "route": "claude",
+  "positions": [
+   "1779.00"
+  ],
+  "designation": [
+   "Placental Growth Factor (PlGF)"
+  ],
+  "edition": "2026-07-01",
+  "sheet": {
+   "answer": "main-u19",
+   "claim": 2
+  },
+  "text": "Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen.",
+  "citations": [
+   "2026-07-01/p3/s2.1/2"
+  ],
+  "first_check": "supported",
+  "second_check": "belegt",
+  "code_confirmed": false,
+  "shown_today": true,
+  "no_reply": null,
+  "also": []
+ },
+ {
+  "id": "p07-6",
+  "of": "p07",
+  "group": "p",
+  "route": "claude",
+  "positions": [
+   "1779.00"
+  ],
+  "designation": [
+   "Placental Growth Factor (PlGF)"
+  ],
+  "edition": "2026-07-01",
+  "sheet": null,
+  "text": "Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen.",
+  "citations": [
+   "2026-07-01/p3/s2.1/2"
+  ],
+  "first_check": "supported",
+  "second_check": "belegt",
+  "code_confirmed": false,
+  "shown_today": true,
+  "no_reply": null,
+  "also": []
+ },
+ {
+  "id": "p07-8",
+  "of": "p07",
+  "group": "p",
+  "route": "claude",
+  "positions": [
+   "1779.00"
+  ],
+  "designation": [
+   "Placental Growth Factor (PlGF)"
+  ],
+  "edition": "2026-07-01",
+  "sheet": null,
+  "text": "Die Position 1779.00 ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar. Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden.",
+  "citations": [
+   "2026-07-01/p3/s2.1/2",
+   "2026-07-01/p3/s2.1/3"
+  ],
+  "first_check": "supported",
+  "second_check": "belegt",
+  "code_confirmed": false,
+  "shown_today": true,
+  "no_reply": null,
+  "also": []
+ },
+ {
+  "id": "p07-10",
+  "of": "p07",
+  "group": "p",
+  "route": "claude",
+  "positions": [
+   "1779.00"
+  ],
+  "designation": [
+   "Placental Growth Factor (PlGF)"
+  ],
+  "edition": "2026-07-01",
+  "sheet": null,
+  "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+  "citations": [
+   "2026-07-01/p3/s2.1/3"
+  ],
+  "first_check": "not_confirmed",
+  "second_check": null,
+  "code_confirmed": false,
+  "shown_today": false,
+  "no_reply": null,
+  "also": []
+ }
+]

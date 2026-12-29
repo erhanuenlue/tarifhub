@@ -1,0 +1,139 @@
+{
+ "format": "tarifhub-more-answers-afterwards-supplement/1",
+ "a_his_two_answers": {
+  "asked_about_a_position": {
+   "claude": {
+    "statements": 51,
+    "support": {
+     "belegt": 43,
+     "teilweise": 3,
+     "nicht belegt": 5
+    },
+    "table": {
+     "belegt": {
+      "ja": 43,
+      "unklar": 0,
+      "nein": 0
+     },
+     "teilweise": {
+      "ja": 3,
+      "unklar": 0,
+      "nein": 0
+     },
+     "nicht belegt": {
+      "ja": 0,
+      "unklar": 0,
+      "nein": 5
+     }
+    },
+    "supported_but_not_for_the_position": 0
+   },
+   "local": {
+    "statements": 44,
+    "support": {
+     "belegt": 26,
+     "teilweise": 9,
+     "nicht belegt": 9
+    },
+    "table": {
+     "belegt": {
+      "ja": 24,
+      "unklar": 2,
+      "nein": 0
+     },
+     "teilweise": {
+      "ja": 7,
+      "unklar": 0,
+      "nein": 2
+     },
+     "nicht belegt": {
+      "ja": 0,
+      "unklar": 0,
+      "nein": 9
+     }
+    },
+    "supported_but_not_for_the_position": 0
+   }
+  },
+  "shown_today": {
+   "statements_with_checks": {
+    "claude": 51,
+    "local": 44
+   },
+   "claude": {
+    "statements": 39,
+    "support": {
+     "belegt": 34,
+     "teilweise": 0,
+     "nicht belegt": 5
+    },
+    "table": {
+     "belegt": {
+      "ja": 34,
+      "unklar": 0,
+      "nein": 0
+     },
+     "teilweise": {
+      "ja": 0,
+      "unklar": 0,
+      "nein": 0
+     },
+     "nicht belegt": {
+      "ja": 0,
+      "unklar": 0,
+      "nein": 5
+     }
+    },
+    "supported_but_not_for_the_position": 0
+   },
+   "local": {
+    "statements": 21,
+    "support": {
+     "belegt": 13,
+     "teilweise": 0,
+     "nicht belegt": 8
+    },
+    "table": {
+     "belegt": {
+      "ja": 11,
+      "unklar": 2,
+      "nein": 0
+     },
+     "teilweise": {
+      "ja": 0,
+      "unklar": 0,
+      "nein": 0
+     },
+     "nicht belegt": {
+      "ja": 0,
+      "unklar": 0,
+      "nein": 8
+     }
+    },
+    "supported_but_not_for_the_position": 0
+   }
+  }
+ },
+ "d_not_supported": {
+  "not_supported": 14,
+  "numbers": [
+   2,
+   3,
+   4,
+   4,
+   5,
+   5,
+   6,
+   6,
+   7,
+   11,
+   12,
+   13,
+   14,
+   14
+  ],
+  "state_a_value": 14,
+  "of_these_with_checks": 14,
+  "code_confirmed": 13
+ }
+}

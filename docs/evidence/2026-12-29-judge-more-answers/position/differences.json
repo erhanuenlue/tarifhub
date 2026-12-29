@@ -1,0 +1,272 @@
+[
+ {
+  "id": "main-q05-7",
+  "route": "claude",
+  "positions": [
+   "6247.55"
+  ],
+  "by_the_author": "right",
+  "check": [
+   "no",
+   "no",
+   "no"
+  ],
+  "text": "Die BRCA1/2-Positionen 6241.55 und 6241.56 können in den präventiven Indikationen verrechnet werden."
+ },
+ {
+  "id": "main-q27-3",
+  "route": "local",
+  "positions": [
+   "1034.00"
+  ],
+  "by_the_author": "right",
+  "check": [
+   "no",
+   "no",
+   "no"
+  ],
+  "text": "Das Kriterium der Wirksamkeit ist nicht erfüllt, da die Evidenz für die klinische Validität, den klinischen Nutzen, die Sicherheit sowie die Wirksamkeit von GAAD unter Alltagsbedingungen im direkten Vergleich mit dem üblichen Verfahren fehlen."
+ },
+ {
+  "id": "p02-9",
+  "route": "claude",
+  "positions": [
+   "1245.00"
+  ],
+  "by_the_author": "not_applying",
+  "check": [
+   "confirmed",
+   "confirmed",
+   "confirmed"
+  ],
+  "text": "Die Kosteneinsparungen der nun beschlossenen Änderungen sollen in Zukunft ebenfalls überwacht werden. Zuvor wurden bereits mehrere tarifsenkende Massnahmen umgesetzt, darunter eine lineare Senkung sämtlicher Tarifpositionen um 10 % mit Ausnahme der Schnellen Analysen. Diese Massnahmen führten allein im Jahr 2023 zu Einsparungen von rund CHF 320 Millionen."
+ },
+ {
+  "id": "p04-7",
+  "route": "claude",
+  "positions": [
+   "1718.10"
+  ],
+  "by_the_author": "right",
+  "check": [
+   "open",
+   "open",
+   "open"
+  ],
+  "text": "Parallel läuft das Projekt transAL-2 planmässig weiter. Darin werden sämtliche Positionen der Analysenliste mit Ausnahme der Schnellen Analysen neu tarifiert."
+ },
+ {
+  "id": "p06-5",
+  "route": "claude",
+  "positions": [
+   "1777.00"
+  ],
+  "by_the_author": "right",
+  "check": [
+   "no",
+   "no",
+   "no"
+  ],
+  "text": "Die Position 1779.00 ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar. Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden."
+ },
+ {
+  "id": "p06-6",
+  "route": "claude",
+  "positions": [
+   "1777.00"
+  ],
+  "by_the_author": "right",
+  "check": [
+   "no",
+   "no",
+   "no"
+  ],
+  "text": "Die Risikoberechnung für die Präeklampsie gehört zur medizinischen Leistung der Gynäkologin oder des Gynäkologen. Sie kann nicht über eine Position der Analysenliste zu Lasten der OKP verrechnet werden."
+ },
+ {
+  "id": "p19-4",
+  "route": "local",
+  "positions": [
+   "1727.10"
+  ],
+  "by_the_author": "not_applying",
+  "check": [
+   "confirmed",
+   "confirmed",
+   "confirmed"
+  ],
+  "text": "Die Maßnahme soll sicherstellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt und jährlich rund CHF 85 Millionen eingespart werden."
+ },
+ {
+  "id": "p23-6",
+  "route": "local",
+  "positions": [
+   "1777.00"
+  ],
+  "by_the_author": "right",
+  "check": [
+   "no",
+   "no",
+   "no"
+  ],
+  "text": "Die Risikoberechnung für die Präeklampsie wird im Rahmen der medizinischen Leistung der Gynäkologin oder des Gynäkologen durchgeführt und kann nicht über eine Position der AL zu Lasten der OKP verrechnet werden."
+ },
+ {
+  "id": "p34-5",
+  "route": "local",
+  "positions": [
+   "1245.00",
+   "1777.00"
+  ],
+  "by_the_author": "not_applying",
+  "check": [
+   "no",
+   "no",
+   "confirmed"
+  ],
+  "text": "Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden."
+ },
+ {
+  "id": "p37-7",
+  "route": "claude",
+  "positions": [
+   "1314.00"
+  ],
+  "by_the_author": "right",
+  "check": [
+   "open",
+   "open",
+   "open"
+  ],
+  "text": "Eine eigene Begründung betrifft nur die Auftragstaxe: Vorsichtig geschätzt wurde bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet. Deshalb erscheint unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit eine Kürzung der Auftragstaxe um CHF 5.- sachgerecht."
+ },
+ {
+  "id": "p37-10",
+  "route": "claude",
+  "positions": [
+   "1314.00"
+  ],
+  "by_the_author": "right",
+  "check": [
+   "open",
+   "open",
+   "open"
+  ],
+  "text": "Zuvor wurden bei den Laboranalysen bereits mehrere tarifsenkende Massnahmen umgesetzt, darunter eine lineare Senkung sämtlicher Tarifpositionen um 10 % mit Ausnahme der Schnellen Analysen. Allein im Jahr 2023 führten diese Massnahmen bei einem Kostenvolumen der Analysenliste von knapp CHF 2 Milliarden zu Einsparungen von rund CHF 320 Millionen."
+ },
+ {
+  "id": "p38-10",
+  "route": "claude",
+  "positions": [
+   "1727.10"
+  ],
+  "by_the_author": "right",
+  "check": [
+   "open",
+   "open",
+   "open"
+  ],
+  "text": "Zuvor wurden bei den Laboranalysen bereits mehrere tarifsenkende Massnahmen umgesetzt, darunter eine lineare Senkung sämtlicher Tarifpositionen um 10 % mit Ausnahme der Schnellen Analysen. Allein im Jahr 2023 führten diese Massnahmen zu Einsparungen von rund CHF 320 Millionen."
+ },
+ {
+  "id": "p39-6",
+  "route": "claude",
+  "positions": [
+   "1374.00"
+  ],
+  "by_the_author": "right",
+  "check": [
+   "no",
+   "no",
+   "no"
+  ],
+  "text": "Die Kürzung der Auftragstaxe um CHF 5.- wird gesondert begründet: Vorsichtig geschätzt wurde bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet. Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint die Kürzung um CHF 5.- sachgerecht."
+ },
+ {
+  "id": "p39-8",
+  "route": "claude",
+  "positions": [
+   "1374.00"
+  ],
+  "by_the_author": "right",
+  "check": [
+   "open",
+   "open",
+   "open"
+  ],
+  "text": "Gleichzeitig läuft das Projekt transAL-2 planmässig weiter. Darin werden sämtliche Positionen der Analysenliste neu tarifiert, ausser den Schnellen Analysen."
+ },
+ {
+  "id": "p39-10",
+  "route": "claude",
+  "positions": [
+   "1374.00"
+  ],
+  "by_the_author": "right",
+  "check": [
+   "open",
+   "open",
+   "open"
+  ],
+  "text": "Zuvor wurden bei den Laboranalysen bereits mehrere tarifsenkende Massnahmen umgesetzt: die Senkung des Tarifs für PCR-Analysen, die Limitierung der Kostenübernahme bei den Vitamin-D-Analysen und die lineare Senkung sämtlicher Tarifpositionen um 10 %, ausser den Schnellen Analysen. Allein im Jahr 2023 führten sie bei einem Kostenvolumen von knapp CHF 2 Milliarden zu Einsparungen von rund CHF 320 Millionen."
+ },
+ {
+  "id": "p40-7",
+  "route": "claude",
+  "positions": [
+   "1749.00"
+  ],
+  "by_the_author": "right",
+  "check": [
+   "open",
+   "open",
+   "open"
+  ],
+  "text": "Gleichzeitig läuft das Projekt transAL-2 planmässig weiter. In diesem Projekt werden sämtliche Positionen der Analysenliste neu tarifiert, mit Ausnahme der Schnellen Analysen."
+ },
+ {
+  "id": "p42-3",
+  "route": "claude",
+  "positions": [
+   "1245.00",
+   "1777.00"
+  ],
+  "by_the_author": "right",
+  "check": [
+   "by_code",
+   "by_code",
+   "by_code"
+  ],
+  "text": "Nach Anhörung des Ausschusses Analysenliste der EAMGK-AL hat das EDI entschieden, den Tarif der Auftragstaxe um 5 TP und die Tarife der 10 umsatzstärksten Analysepositionen um 10 bzw. 20 % zu reduzieren."
+ },
+ {
+  "id": "p42-6",
+  "route": "claude",
+  "positions": [
+   "1245.00",
+   "1777.00"
+  ],
+  "by_the_author": "right",
+  "check": [
+   "no",
+   "no",
+   "no"
+  ],
+  "text": "Die Kürzung der Auftragstaxe um CHF 5.- wird gesondert begründet: Vorsichtig geschätzt wurde bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet. Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint diese Kürzung sachgerecht."
+ },
+ {
+  "id": "p44-7",
+  "route": "local",
+  "positions": [
+   "1374.00",
+   "1446.10"
+  ],
+  "by_the_author": "not_applying",
+  "check": [
+   "confirmed",
+   "confirmed",
+   "confirmed"
+  ],
+  "text": "Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden."
+ }
+]

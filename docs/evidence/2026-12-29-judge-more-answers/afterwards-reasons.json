@@ -1,0 +1,10 @@
+{
+ "what": "The rated answers in which every statement is «belegt» and the verdict is not `ja`, sorted by what the author's remark says. The sorting was done by Claude, not by the author, from his remarks in ratings-1.json and ratings-2.json, before any verdict of a judge was read.",
+ "reasons": {
+  "says that the answer is missing and adds something supported": [8, 30, 34, 68, 71, 85, 123, 125, 128, 135, 161, 176, 178, 182, 183, 184, 185, 186, 187, 190],
+  "does not say that the commentary leaves the question open": [55],
+  "the text on what is missing claims something the commentary does not say": [168, 191, 219],
+  "leaves open whether it holds for the asked position, though the commentary says so": [157],
+  "a date the question asks for is missing, or another date stands in its place": [203, 217]
+ }
+}

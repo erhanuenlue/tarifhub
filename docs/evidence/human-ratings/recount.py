@@ -1,4 +1,4 @@
-"""Counts the committed sheets behind entries 9 to 17, 21 to 43 and 46 to 48 and compares them with the page.
+"""Counts the committed sheets behind entries 9 to 17, 21 to 43 and 46 to 49 and compares them with the page.
 
     python3 docs/evidence/human-ratings/recount.py
 
@@ -25,7 +25,7 @@ sides are held to the hashes committed before the verdict.
 Entries 38 to 40 and 42 are counted by the recount of their evidence page, which holds each export to the draw, to the hashes of that round and to the numbers
 in his message. Entry 41 is counted from his answers to the sheet of sentences, entry 43 by the recount of its page, which runs the rule's own script again.
 Entry 46 is counted like entry 28, from the one line of his verdict. Entry 47 is counted from his export beside the cases of the experiment.
-Entry 48 is counted from his export alone.
+Entry 48 is counted from his export alone. Entry 49 is counted from his three exports with the keys of the two sheets.
 """
 
 from __future__ import annotations
@@ -65,6 +65,7 @@ PLAIN = EVIDENCE / "2026-12-27-plain-console"
 REVIEW = EVIDENCE / "2026-12-28-reason-review"
 CASES = EVIDENCE.parents[1] / "experiments/reason-review/data/cases.json"
 CONTEXT = EVIDENCE / "2026-12-29-context-search"
+MORE = EVIDENCE / "2026-12-29-judge-more-answers"
 PLACES = EVIDENCE / "2026-12-16-source-place"
 FRESH = EVIDENCE / "2026-12-17-judge-v2-evaluation/live"
 S2 = JUDGE / "erhan/facts-guard-mixed-erhan-final.md"
@@ -1272,7 +1273,50 @@ def entry_48():
     yield SECTION, "; ".join(f"{name} {kinds[key]}" for key, name in names.items())
 
 
-ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), *range(21, 44), 46, 47, 48)}
+
+def entry_49():
+    """Every number of both sheets, by the set its answer belongs to: his verdict on the answer, his two answers on each statement."""
+    sets, exports = defaultdict(list), {}
+    for key, answers, files in (("bogen.key.json", "answers.json", ("ratings-1.json", "ratings-2.json")),
+                                ("position/supplement.key.json", "position/supplement-answers.json", ("position/ratings-supplement.json",))):
+        ident = {i["id"]: i["answer"] for i in data(MORE / key)["items"]}
+        kind = {a["id"]: a["set"] if len(files) == 2 else "supplement" for a in data(MORE / answers)["answers"]}
+        for name in files:
+            exports[name] = data(MORE / name)
+            same(f"entry 49: the sheet of {name}", exports[name]["bogen"], data(MORE / key)["sheet"])
+            for r in exports[name]["antworten"]:
+                sets[kind[ident[r["id"]]]].append(r)
+    verdicts = {name: Counter(r["urteil"] for r in sets[name]) for name in ("main", "reserve")}
+    marks = {name: [a for r in rows for a in r["aussagen"]] for name, rows in sets.items()}
+    asked = {q["id"] for f in ("set-a.json", "set-b.json") for q in data(SEARCH / f)["questions"]}
+    cases = data(MORE / "cases.json")["cases"]
+
+    yield SECTION, f"Teil 1 mit {len(exports['ratings-1.json']['antworten'])} Nummern"
+    yield SECTION, f"{len(sets['main'])} Antworten auf {len(cases)} Fragen mit {len(marks['main'])} Aussagen"
+    yield BOTH, f"{len(sets['product'])} Antworten des Produkts mit {len(marks['product'])} Aussagen"
+    yield BOTH, f"{len(marks['control'])} konstruierte Aussagen"
+    yield SECTION, f"Teil 2 mit {len(sets['reserve'])} weiteren Antworten auf dieselben Fragen, {len(marks['reserve'])} Aussagen"
+    yield SECTION, f"{len(sets['supplement'])} Antworten des Produkts, {len(marks['supplement'])} Aussagen"
+    yield ROW, f"{len(sets['main'])} und {len(sets['reserve'])} Antworten mit {len(marks['main'])} und {len(marks['reserve'])} Aussagen"
+    yield ROW, f"Zusatz: {len(sets['supplement'])} Antworten mit {len(marks['supplement'])} Aussagen"
+    known = sum(c["id"] in asked for c in cases)
+    yield SECTION, f"{known} der Fragen stammen aus den Einträgen 35 und 36, {len(cases) - known} entwarf ein Modell"
+    yield OVERLAP, f"Eintrag 49 stellt {known} Fragen aus den Einträgen 35 und 36"
+    every = [r for name in ("main", "reserve") for r in sets[name]]
+    same("entry 49: no question struck", sum(r["frage"] == "steht drin" for r in every), 0)
+    yield SECTION, f"bei {sum(r['frage'] == 'geaendert' for r in sets['main'])} Frage schrieb er die Pflichtaussage um"
+    for name, where in (("main", "ie 100"), ("reserve", "ie 60")):
+        v = verdicts[name]
+        said = f"{v['ja']} ja, {v['teilweise']} teilweise, {v['nein']} nein"
+        yield ROW, f"{where}: {said}"
+        yield SECTION, f"{where} {'Antworten' if name == 'main' else 'weiteren'}: {said}"
+    for name, words in (("main", "der 100 Antworten"), ("reserve", "der 60 weiteren"), ("product", "des Produkts"), ("control", "konstruiert"), ("supplement", "des Zusatzes")):
+        of = Counter(a["beleg"] for a in marks[name])
+        elsewhere = sum(a["beleg"] == "belegt" and a.get("bezug") == "nein" for a in marks[name])
+        yield SECTION, f"| {words} | {of['belegt']} | {of['teilweise']} | {of['nicht belegt']} | {elsewhere} |"
+
+
+ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), *range(21, 44), 46, 47, 48, 49)}
 
 
 # --- the comparison ----------------------------------------------------------------------------------

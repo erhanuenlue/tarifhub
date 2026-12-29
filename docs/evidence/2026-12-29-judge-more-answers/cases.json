@@ -1,0 +1,2550 @@
+{
+ "schema": "more-answers-cases/1",
+ "seed": "more-answers-2026-12-28",
+ "inputs_sha256": {
+  "set-a.json": "2c5b427b6497bbcdb3a5d9f355a41f2c4b83147b995da7656d6a5d460c44de37",
+  "set-b.json": "eecbf76fc76c17772b1b023213af353d84c36f69a41a4a4e2734d20cf9a56276",
+  "texts.json": "09b028a379217b79448fe01a1a58b4c58ab6c35af29d560db5351f6f10631b12"
+ },
+ "cases": [
+  {
+   "id": "q01",
+   "group": "set-a",
+   "edition": "2022-07-01",
+   "section": "2.1",
+   "position": "3186.10",
+   "designation": "SARS-Coronavirus-2 (SARS-CoV-2), zusätzlicher Keim",
+   "question": "Wir suchen SARS-CoV-2 zusammen mit anderen Erregern im gleichen Ansatz. Warum gibt es dafür eine zweite, eigene Position? (Position 3186.10, SARS-Coronavirus-2 (SARS-CoV-2), zusätzlicher Keim)",
+   "statements": [
+    "Der Nachweis eines Erregers ist im Multiplex-Ansatz weniger aufwendig als im Monoplex-Ansatz und wird deshalb anders vergütet.",
+    "Darum gibt es zu jedem Keim eine Position für den ersten und eine für einen zusätzlichen Keim. Für SARS-CoV-2 fehlte die zweite bisher."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 3,
+     "text": "Da der Aufwand für den Nachweis eines Erregers innerhalb eines Multiplex-Ansatzes geringer ist als derjenige in einem Monoplex-Ansatz, wird der Erregernachweis, je nach Art des Reaktionsansatzes, unterschiedlich vergütet."
+    },
+    {
+     "page": 3,
+     "text": "In der Analysenliste sind deshalb zu jedem Keim die beiden Positionen xxxx.00 «Erreger Y, 1 Keim oder 1. Keim» und xxxx.10 Erreger Y, zusätzlicher Keim» aufgeführt."
+    },
+    {
+     "page": 3,
+     "text": "Eine Ausnahme war bisher der Nachweis von SARS-CoV-2 mittels Nukleinsäureamplifikation zu dem es in der Analysenliste nur die Position «3186.00 SARS-Coronavirus-2 (SARS-CoV2), 1 Keim oder 1. Keim» gab."
+    },
+    {
+     "page": 3,
+     "text": "Das EDI hat entschieden, dass die Position «3186.10 SARS-Coronavirus-2 (SARS-CoV-2), zusätzlicher Keim» ab dem 1. Juli 2022 eine Pflichtleistung der OKP ist."
+    }
+   ],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 4
+   }
+  },
+  {
+   "id": "q02",
+   "group": "set-a",
+   "edition": "2022-07-01",
+   "section": "2.2",
+   "position": "1776.00",
+   "designation": "Hyperphosphoryliertes Tau-Protein (P-Tau)",
+   "question": "Müssen wir bei Verdacht auf Demenz noch eine bestimmte Reihenfolge der Untersuchungen einhalten, bevor wir P-Tau im Liquor verrechnen dürfen? (Position 1776.00, Hyperphosphoryliertes Tau-Protein (P-Tau))",
+   "statements": [
+    "Nein. Die Limitation, welche die Reihenfolge der Untersuchungen festlegte, ist ab 1. Juli 2022 aufgehoben."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 3,
+     "text": "Durch Limitationen in der Analysenliste war die Reihenfolge der Untersuchungen bisher festgelegt."
+    },
+    {
+     "page": 3,
+     "text": "Das EDI hat entschieden diese Limitation ab dem 1. Juli 2022 aufzuheben."
+    }
+   ],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 4
+   }
+  },
+  {
+   "id": "q03",
+   "group": "set-a",
+   "edition": "2022-07-01",
+   "section": "2.3",
+   "position": "1562.00",
+   "designation": "Metanephrin plus Normetanephrin, frei und konjugiert",
+   "question": "Die alte Position für Metanephrin plus Normetanephrin gibt es nicht mehr. Was nehmen wir stattdessen, und wofür ist welche Position gedacht? (Position 1562.00, Metanephrin plus Normetanephrin, frei und konjugiert)",
+   "statements": [
+    "1562.00 wird durch 1563.00 «freie Metanephrine» und 1564.00 «Metanephrine gesamt» ersetzt.",
+    "1563.00 (im Plasma) ist die Erstlinienanalyse.",
+    "1564.00 (im Plasma oder Urin) ist der Bestätigungstest, oder die Erstlinienanalyse, wenn die freien Metanephrine im Plasma nicht bestimmt werden können."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 4,
+     "text": "Die Position 1562.00 «Metanephrin plus Normetanephrin, frei und konjugiert» ist veraltet."
+    },
+    {
+     "page": 4,
+     "text": "Auf der Grundlage der Leitlinien für die klinische Praxis der Gesellschaft für Endokrinologie und in Absprache mit den betroffenen Fachgesellschaften wird sie gestrichen und durch die Positionen 1563.00 «freie Metanephrine» im Plasma als Erstlinienanalyse und 1564.00 «Metanephrine, gesamt» im Plasma oder Urin als Bestätigungstest oder Erstlinienanalyse, wenn die freien Metanephrine im Plasma nicht bestimmt werden können, ersetzt."
+    }
+   ],
+   "route": "local",
+   "reserve": null
+  },
+  {
+   "id": "q04",
+   "group": "set-a",
+   "edition": "2022-07-01",
+   "section": "2.3",
+   "position": "1563.00",
+   "designation": "Freie Metanephrine",
+   "question": "Wir bestimmen freie Metanephrine im Plasma. Warum verlangt die Kasse für die Messung von Methoxytyramin eine besonders empfindliche Methode? (Position 1563.00, Freie Metanephrine)",
+   "statements": [
+    "Methoxytyramin zirkuliert nur in sehr geringen Mengen im Blut.",
+    "Die Vergütung der Position 1563.00 ist deshalb auf hochempfindliche Methoden beschränkt."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 4,
+     "text": "Die Ergänzung von Methoxytyramin, einem Metaboliten von Dopamin, zu den freien Metanephrinen im Plasma (Position 1563.00) verbessert deren Leistung bei der Diagnose und Überwachung von Phäochromozytomen und Paragangliomen leicht."
+    },
+    {
+     "page": 4,
+     "text": "Da es sich um einen Biomarker handelt, der in sehr geringen Mengen im Blut zirkuliert, ist die Vergütung der Position 1563.00 beschränkt auf Quantifizierungsmethoden von Methoxytyramin, die hochempfindlich, aber teurer sind."
+    }
+   ],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 2
+   }
+  },
+  {
+   "id": "q05",
+   "group": "set-a",
+   "edition": "2022-07-01",
+   "section": "2.4",
+   "position": "6247.55",
+   "designation": "Seltene erbliche Tumorkrankheiten welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch und/oder erlaubt die Ermittlung der Trägerschaft bei Verdacht auf das Vorliegen einer Prädisposition für eine familiäre Krebskrankheit nach Art. 12d Bst. f KLV. f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
+   "question": "Dürfen wir die Analyse auf seltene erbliche Tumorkrankheiten auch zur Vorsorge verrechnen, und um welche Gene geht es? (Position 6247.55, Seltene erbliche Tumorkrankheiten welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch und/oder erlaubt die Ermittlung der Trägerschaft bei Verdacht auf das Vorliegen einer Prädisposition für eine familiäre Krebskrankheit nach Art. 12d Bst. f KLV. f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich)",
+   "statements": [
+    "Ja, die Position ist auf präventive Indikationen ausgeweitet.",
+    "Es geht um die Gene STK11, PTEN, CDH1 und PALB2."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 4,
+     "text": "Entsprechend dem neuen Referenzdokument zu Artikel 12d Buchstabe d Punkt 1 KLV werden die folgenden AL-Positionen auf präventive Indikationen ausgeweitet: - 6243.55 und 6243.56 für die Mutation TP53, die für das Li-Fraumeni-Syndrom verantwortlich ist, - 6247.55 und 6247.56 für seltene hereditäre Neoplasien, zu denen die Mutationen STK11, PTEN, CDH1 und PALB2 gehören."
+    }
+   ],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 4
+   }
+  },
+  {
+   "id": "q06",
+   "group": "set-a",
+   "edition": "2022-07-01",
+   "section": "2.5",
+   "position": "1636.00",
+   "designation": "Proteinfraktionen",
+   "question": "Welche Labors dürfen die Protein-Elektrophorese neu verrechnen? (Position 1636.00, Proteinfraktionen)",
+   "statements": [
+    "Die Laboratorien für klinische Immunologie."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 5,
+     "text": "Da die Laboratorien für klinische Immunologie in der Regel die Verträglichkeitsproben für feste Organe durchführen, können sie neu die Positionen 1530.00 und 1531.00 zu Lasten der OKP abrechnen."
+    },
+    {
+     "page": 5,
+     "text": "Diese Laboratorien können neu auch die Protein-Elektrophoresen in Rechnung stellen (Positionen 1636.00 und 1637.00)."
+    }
+   ],
+   "route": "local",
+   "reserve": null
+  },
+  {
+   "id": "q07",
+   "group": "set-a",
+   "edition": "2022-07-01",
+   "section": "2.7",
+   "position": "1006.00",
+   "designation": "Vitamin D",
+   "question": "Bei unserer Patientin liegt eine Indikation aus der Positivliste vor. Wie oft dürfen wir die Vitamin-D-Bestimmung zur Verlaufskontrolle verrechnen? (Position 1006.00, Vitamin D)",
+   "statements": [
+    "Höchstens einmal pro drei Monate."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 6,
+     "text": "Zudem darf die Position 1006.00 bei diesen Indikationen als Verlaufskontrolle maximal einmal pro drei Monate verrechnet werden."
+    }
+   ],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 3
+   }
+  },
+  {
+   "id": "q08",
+   "group": "set-a",
+   "edition": "2022-07-01",
+   "section": "2.6",
+   "position": "1901.10",
+   "designation": "Hochspezialisierte biochemische Protein-/Enzymaktivitätsbestimmung für seltene angeborene Stoffwechselkrankheit (Orphan Disease), welche folgende Kriterien aufweist: a. Genbasierte Prävalenz der Krankheit 1:2‘000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die biochemische Analyse wird zur Diagnose oder zur Verlaufskontrolle durchgeführt. f. Die diagnostische Sensitivität zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
+   "question": "Warum wurde bei den Enzymtests für seltene angeborene Stoffwechselkrankheiten die Angabe zum Probenmaterial geändert? (Position 1901.10, Hochspezialisierte biochemische Protein-/Enzymaktivitätsbestimmung für seltene angeborene Stoffwechselkrankheit (Orphan Disease), welche folgende Kriterien aufweist: a. Genbasierte Prävalenz der Krankheit 1:2‘000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die biochemische Analyse wird zur Diagnose oder zur Verlaufskontrolle durchgeführt. f. Die diagnostische Sensitivität zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich)",
+   "statements": [
+    "Die Begriffe «humanes Gewebe» und «humane Zellen» liessen Interpretationsspielraum."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 5,
+     "text": "Der Wortlaut der Rubrik «Analysematerial» der Positionen 1901.00 - 1901.40 wird angepasst, da die Begriffe «humanes Gewebe» und «humane Zellen» Interpretationsspielraum bieten."
+    }
+   ],
+   "route": "local",
+   "reserve": null
+  },
+  {
+   "id": "q09",
+   "group": "set-a",
+   "edition": "2022-07-01",
+   "section": "3.2",
+   "position": "3422.00",
+   "designation": "Diphtherie-Toxin",
+   "question": "Was hat sich beim Diphtherie-Toxin in der Rubrik «Resultat» geändert? (Position 3422.00, Diphtherie-Toxin)",
+   "statements": [
+    "Der Begriff «positiv» wird durch «qualitativ» ersetzt."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 6,
+     "text": "Ebenso die Rubrik «Resultat», wo der Begriff «positiv» durch «qualitativ» ersetzt wird."
+    }
+   ],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 3
+   }
+  },
+  {
+   "id": "q10",
+   "group": "set-a",
+   "edition": "2023-07-01",
+   "section": "2.1",
+   "position": "3565.00",
+   "designation": "Bakterielle DNA (16S rRNA Gen)",
+   "question": "Können wir die bakterielle Breitspektrum-PCR schon am ersten Tag verrechnen, oder müssen wir das Kulturergebnis abwarten? Für welche Proben gilt das? (Position 3565.00, Bakterielle DNA (16S rRNA Gen))",
+   "statements": [
+    "Nicht am ersten Tag: Verlangt ist ein negativer Bakterienkulturnachweis nach zwei Tagen.",
+    "Es gilt nur für Proben aus primär sterilen Körperkompartimenten."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 3,
+     "text": "Gemäss dem aktuellen Stand des Wissens ist die Analyse nur bei Kultur negativen Proben aus primär sterilen Körperkompartimenten gerechtfertigt."
+    },
+    {
+     "page": 3,
+     "text": "Um die Anwendung dieser Analyse auf die relevantesten klinischen Situationen zu beschränken, wird sie auf einen negativen Bakterienkulturnachweis nach zwei Tagen eingeschränkt."
+    }
+   ],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 5
+   }
+  },
+  {
+   "id": "q11",
+   "group": "set-a",
+   "edition": "2023-07-01",
+   "section": "2.2",
+   "position": "6605.64",
+   "designation": "Molekulare Genotypisierung humaner leukozytärer Antigene (human leucocyte antigen, HLA), Lokus A, B, C, DRB1, DRB3/4/5, DQA1, DQB1, DPA1 und DPB1",
+   "question": "Wie oft dürfen wir die molekulare HLA-Typisierung je nach Auflösung pro Primärprobe verrechnen? Können wir die serologische Typisierung zusätzlich abrechnen? (Position 6605.64, Molekulare Genotypisierung humaner leukozytärer Antigene (human leucocyte antigen, HLA), Lokus A, B, C, DRB1, DRB3/4/5, DQA1, DQB1, DPA1 und DPB1)",
+   "statements": [
+    "Höchstens 9 Mal bei niedriger bis mittlerer Auflösung und höchstens 14 Mal bei hoher Auflösung.",
+    "Die serologische Typisierung (1419.00 und 1420.00) ist nicht zusätzlich verrechenbar."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 4,
+     "text": "Die Position 6605.64 wird wie folgt geändert: - Sie ist nicht mehr mit den Positionen zur serologischen HLA-Typisierung (1419.00 und 1420.00) kumulierbar, und - Der Auflösungsgrad wird bei der maximalen Anzahl der Male berücksichtigt, die die Position 6605.64 pro Primärprobe verrechnet werden kann (max. 9 bei niedriger bis mittlerer Auflösung bzw. 14 bei hoher Auflösung)."
+    }
+   ],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 5
+   }
+  },
+  {
+   "id": "q12",
+   "group": "set-a",
+   "edition": "2023-07-01",
+   "section": "2.3",
+   "position": "3188.00",
+   "designation": "SARS-Coronavirus-2 (SARS-CoV-2), Genotypisierung",
+   "question": "Warum reicht eine erneute SARS-CoV-2-Infektion oder eine Infektion nach der Impfung allein nicht mehr aus, um die Genotypisierung zu verrechnen? (Position 3188.00, SARS-Coronavirus-2 (SARS-CoV-2), Genotypisierung)",
+   "statements": [
+    "Bei einer Reinfektion oder einer Infektion nach Impfung ist keine Genotypisierung mehr erforderlich, weil diese Situationen zur Norm geworden sind."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 4,
+     "text": "Im Zeitraum vom 1. Januar 2022 bis zum 1. Januar 2023 haben sich die Epidemiologie und die Behandlung (Analysen, Therapien) der SARS-CoV-2-Infektion stark verändert, so dass es notwendig wurde, die klinischen Situationen zu anzupassen, in denen die Position 3188.00 von den Laboratorien verrechnet werden darf: - Bei SARS-CoV2-Reinfektion oder SARS-CoV2-Infektion nach Impfung ist keine Genotypisierung mehr erforderlich, da diese Situationen zur Norm geworden sind. - Es gibt neue Therapiemodalitäten gegen SARS-CoV-2 Diese Änderungen tangieren den Umstand nicht, dass die Position 3188.00 bis zum 31. Dezember 2023 befristet ist, damit dann entschieden werden kann, ob sie nach diesem Datum weiterhin in der AL stehen soll."
+    }
+   ],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 2
+   }
+  },
+  {
+   "id": "q13",
+   "group": "set-a",
+   "edition": "2024-07-01",
+   "section": "2.1",
+   "position": "1368.00",
+   "designation": "Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), die schweren angeborenen Immundefekte und Spinale Muskelatrophien",
+   "question": "Ist das Neugeborenen-Screening auf schwere Immundefekte immer noch befristet? (Position 1368.00, Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), die schweren angeborenen Immundefekte und Spinale Muskelatrophien)",
+   "statements": [
+    "Nein, seit dem 1. Juli 2024 ist es zeitlich unbeschränkt."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 3,
+     "text": "Das NGS auf SCID steht ab dem 1. Juli 2024 zeitlich unbeschränkt in der Position 1368.00."
+    }
+   ],
+   "route": "local",
+   "reserve": null
+  },
+  {
+   "id": "q14",
+   "group": "set-a",
+   "edition": "2024-07-01",
+   "section": "2.3",
+   "position": "1649.00",
+   "designation": "Retikulozyten, automatisiert",
+   "question": "Welche Praxislabors dürfen die automatisierte Retikulozytenzählung neu selbst über die Grundversicherung abrechnen? (Position 1649.00, Retikulozyten, automatisiert)",
+   "statements": [
+    "Die Praxislaboratorien der Ärztinnen und Ärzte mit dem Weiterbildungstitel Hämatologie und medizinische Onkologie."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 4,
+     "text": "Die Vergütung der automatisierten Methode wird auf die Praxislaboratorien der Ärztinnen und Ärzte mit dem Weiterbildungstitel Hämatologie und medizinische Onkologie erweitert, da bereits viele diese anerkannte und etablierte Methode in ihrem Praxislaboratorium implementiert haben."
+    }
+   ],
+   "route": "local",
+   "reserve": null
+  },
+  {
+   "id": "q15",
+   "group": "set-a",
+   "edition": "2024-07-01",
+   "section": "3.1",
+   "position": "1314.00",
+   "designation": "Ferritin",
+   "question": "Können wir die Ferritinbestimmung in unserem Hausarztlabor neu zulasten der OKP verrechnen? (Position 1314.00, Ferritin)",
+   "statements": [
+    "Nein, der Antrag wurde abgelehnt."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 5,
+     "text": "Der Antrag auf die Möglichkeit, das Ferritin zulasten der OKP in den Praxislaboratorien zu bestimmen, wurde abgelehnt, da die Kriterien der Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit derzeit nicht erfüllt sind, dies in Anbetracht der folgenden Punkte: - Die Ferritin-Ergebnisse hängen von der angewandten Methode ab und können nicht methodenübergreifend verglichen werden, so dass bei Verlaufskontrollen das Ferritin immer mit der gleichen Methode gemessen werden sollte."
+    }
+   ],
+   "route": "local",
+   "reserve": null
+  },
+  {
+   "id": "q16",
+   "group": "set-a",
+   "edition": "2024-07-01",
+   "section": "3.2",
+   "position": "1368.00",
+   "designation": "Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), die schweren angeborenen Immundefekte und Spinale Muskelatrophien",
+   "question": "Nach der Tarifkürzung 2022 wurde beantragt, den Tarif fürs Neugeborenen-Screening nochmals zu prüfen. Wie wurde über den Antrag entschieden und warum? (Position 1368.00, Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), die schweren angeborenen Immundefekte und Spinale Muskelatrophien)",
+   "statements": [
+    "Der Antrag wurde abgelehnt.",
+    "Grund: Die Tarife aller Positionen werden im Projekt transAL-2 revidiert."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 6,
+     "text": "Für den Tarif der Position 1368.00 wurde eine Reevaluation beantragt, da seit der linearen Reduktion der Tarife der Analysenliste-Positionen um 10% per 1. August 2022 der Tarif für das NGS nicht mehr kostendeckend sei."
+    },
+    {
+     "page": 6,
+     "text": "Die Reevaluation wurde deshalb abgelehnt, da die Tarife aller Positionen der Analysenliste, inklusive dieser, im Rahmen des Projektes transAL-2 revidiert werden."
+    }
+   ],
+   "route": "local",
+   "reserve": null
+  },
+  {
+   "id": "q17",
+   "group": "set-a",
+   "edition": "2024-07-01",
+   "section": "2.4",
+   "position": "6241.55",
+   "designation": "Hereditärer Brust- und Eierstockkrebs, Gene BRCA1 und BRCA2",
+   "question": "Unter welchen Voraussetzungen übernimmt die Grundversicherung den BRCA-Test, wenn wir damit abklären, ob eine gezielte Krebstherapie infrage kommt? (Position 6241.55, Hereditärer Brust- und Eierstockkrebs, Gene BRCA1 und BRCA2)",
+   "statements": [
+    "Die Abklärung muss einer zielgerichteten medikamentösen Therapie dienen, die bei einer Keimbahnmutation der BRCA-Gene eingesetzt wird.",
+    "Diese Therapie muss von der OKP vergütet werden."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 4,
+     "text": "In der Analysenliste fungieren die Positionen 6241.55, 6241.56 und 6241.60 «Hereditärer Brust- und Eierstockkrebs, Gene BRCA1 und BRCA2» zum Nachweis von Keimbahnmutationen bei Verdacht auf das Vorliegen einer Prädisposition für eine familiäre Krebserkrankung bei Patienten und Patientinnen und deren Angehörigen ersten Grades."
+    },
+    {
+     "page": 4,
+     "text": "Die Kostenübernahme der Analysen durch die OKP wird neu erweitert auf zielgerichtete medikamentöse Therapien, welche bei Vorliegen einer Keimbahnmutation der BRCA Gene eingesetzt werden und von der OKP vergütet werden."
+    }
+   ],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 2
+   }
+  },
+  {
+   "id": "q18",
+   "group": "set-a",
+   "edition": "2024-07-01",
+   "section": "4.1",
+   "position": "6700.90",
+   "designation": "Ersttrimester-Test als pränatale Risikoabklärung für Trisomie 21, 18 und 13: pregnancy-associated plasma protein-A (PAPP-A) und freies β-Human Choriongonadotropin (β-HCG) mit informatischer Auswertung und Risikoberechnung",
+   "question": "Welches Wort wurde beim Ersttrimester-Test in der Analysentechnik ersetzt, und warum? (Position 6700.90, Ersttrimester-Test als pränatale Risikoabklärung für Trisomie 21, 18 und 13: pregnancy-associated plasma protein-A (PAPP-A) und freies β-Human Choriongonadotropin (β-HCG) mit informatischer Auswertung und Risikoberechnung)",
+   "statements": [
+    "«Biochemische Dosierung» wurde durch «Biochemische Bestimmung» ersetzt.",
+    "Grund: Der bisherige Begriff ist nicht gebräuchlich."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 6,
+     "text": "Risikoabklärung für Trisomie 21, 18 und 13»: Umformulierung der Analysentechnik in der deutschen Version Der Begriff «Biochemische Dosierung» für die Analysentechnik der Positionen 6700.90 und 6701.90 ist nicht gebräuchlich."
+    },
+    {
+     "page": 6,
+     "text": "Folglich wird er durch den Ausdruck «Biochemische Bestimmung» ersetzt."
+    }
+   ],
+   "route": "local",
+   "reserve": null
+  },
+  {
+   "id": "q19",
+   "group": "set-a",
+   "edition": "2025-07-01",
+   "section": "2.2",
+   "position": "1619.00",
+   "designation": "Procalcitonin",
+   "question": "Was ist beim Procalcitonin mit «sensitive Methode» jetzt genau gemeint? (Position 1619.00, Procalcitonin)",
+   "statements": [
+    "Eine Methode mit einer Quantifizierungsgrenze (LoQ) unter 0.1 μg/l."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 3,
+     "text": "Daher wird die Formulierung von «Sensitive Methode (<0.1μg/l)» auf «Sensitive Methode mit einer Quantifizierungsgrenze (LoQ) < 0.1μg/l» präzisiert."
+    }
+   ],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 2
+   }
+  },
+  {
+   "id": "q20",
+   "group": "set-a",
+   "edition": "2025-07-01",
+   "section": "3.1",
+   "position": "1619.00",
+   "designation": "Procalcitonin",
+   "question": "Eine Praxis will Procalcitonin selbst messen. Bezahlt das die Krankenkasse? (Position 1619.00, Procalcitonin)",
+   "statements": [
+    "Nein, der Antrag für das Praxislaboratorium wurde abgelehnt."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 4,
+     "text": "Da die Kriterien Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit derzeit nicht erfüllt sind, wird der Antrag auf Verrechnung der Procalcitonin-Messung im Praxislaboratorium zulasten der OKP abgelehnt."
+    }
+   ],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 3
+   }
+  },
+  {
+   "id": "q21",
+   "group": "set-a",
+   "edition": "2025-07-01",
+   "section": "4.1",
+   "position": "3340.00",
+   "designation": "Nachweis eines bestimmten Bakteriums",
+   "question": "Wir aktualisieren unseren Laborkatalog. Welche Sprachfassung der Kumulierbarkeitsregel beim Nachweis eines bestimmten Bakteriums wurde korrigiert und wie lautet der korrigierte Ausdruck? (Position 3340.00, Nachweis eines bestimmten Bakteriums)",
+   "statements": [
+    "Korrigiert wurde die italienische Fassung.",
+    "Der korrigierte Ausdruck lautet «un’altra cultura batteriologica»."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 5,
+     "text": "sprachliche Korrektur der Kumulierbarkeit in der italienischen Version In der italienischen Fassung der Positionen 3340.00 und 3341.00 ist der Teil «una altra cultura bacteriologica» orthographisch nicht korrekt."
+    },
+    {
+     "page": 5,
+     "text": "Er wird durch «un’altra cultura batteriologica» ersetzt."
+    }
+   ],
+   "route": "local",
+   "reserve": null
+  },
+  {
+   "id": "q22",
+   "group": "set-a",
+   "edition": "2026-01-01",
+   "section": "2.1",
+   "position": "1583.01",
+   "designation": "Okkultes Blut",
+   "question": "Bis zu welchem Alter zahlt die Kasse den Stuhltest zur Darmkrebsvorsorge, und in welchem Abstand? (Position 1583.01, Okkultes Blut)",
+   "statements": [
+    "Bis 74 Jahre.",
+    "Alle zwei Jahre."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 3,
+     "text": "Aus diesem Grund hat das EDI beschlossen, das Höchstalter für die Darmkrebsvorsorge von 69 auf 74 Jahre anzuheben."
+    },
+    {
+     "page": 3,
+     "text": "Eine der Methoden zur Früherkennung von Darmkrebs ist die Untersuchung auf okkultes Blut im Stuhl alle zwei Jahre."
+    },
+    {
+     "page": 3,
+     "text": "Diese Untersuchung kann von medizinischen Laboratorien über die Position 1583.00 und von Praxislaboratorien über die Position 1583.01 zu Lasten der OKP abgerechnet werden."
+    }
+   ],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 4
+   }
+  },
+  {
+   "id": "q23",
+   "group": "set-a",
+   "edition": "2026-01-01",
+   "section": "2.3",
+   "position": "3489.00",
+   "designation": "Dermatophyten",
+   "question": "Die PCR auf Hautpilze ist negativ. Dürfen wir auf derselben Probe noch eine Kultur machen und verrechnen? (Position 3489.00, Dermatophyten)",
+   "statements": [
+    "Ja, bei einem negativen Resultat kann die andere Analysentechnik auf derselben Probe zulasten der OKP verrechnet werden."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 4,
+     "text": "Da PCR und Kultur zum Teil ergänzend wirken, ist in den Positionen definiert, dass bei unklaren und negativen Resultaten die jeweils andere Analysentechnik auf derselben Probe zu Lasten der OKP verrechnet werden kann."
+    }
+   ],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 2
+   }
+  },
+  {
+   "id": "q24",
+   "group": "set-a",
+   "edition": "2026-01-01",
+   "section": "3.1",
+   "position": "6604.50",
+   "designation": "Molekulare Genotypisierung der foetalen erythrozytären Antigene (HEA) RH1 (D), KEL1 (K), RH2 (C), Rh3 (E), Rh4 (c), JK1 (Jka), der foetalen thrombozytären Antigene HPA-1a, HPA-5b und anderer foetalen Antigene",
+   "question": "Wir lassen fetale Blutgruppenantigene im Ausland bestimmen. An welche Regelung wird der Passus zu ausländischen Labors angepasst? (Position 6604.50, Molekulare Genotypisierung der foetalen erythrozytären Antigene (HEA) RH1 (D), KEL1 (K), RH2 (C), Rh3 (E), Rh4 (c), JK1 (Jka), der foetalen thrombozytären Antigene HPA-1a, HPA-5b und anderer foetalen Antigene)",
+   "statements": [
+    "An die entsprechende Regelung der anderen genetischen Positionen der Analysenliste."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 4,
+     "text": "Die Regelung zu ausländischen Laboratorien der Position 6604.50 Molekulare Genotypisierung der foetalen erythrozytären Antigene (HEA) RH1 (D), KEL1 (K), RH2 (C), Rh3 (E), Rh4 (c), JK1 (Jka), der foetalen thrombozytären Antigene HPA-1a, HPA-5b und anderer foetalen Antigene wird an die diesbezügliche Regelung der anderen genetischen Positionen der AL angeglichen."
+    }
+   ],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 2
+   }
+  },
+  {
+   "id": "q25",
+   "group": "set-a",
+   "edition": "2026-07-01",
+   "section": "2.1",
+   "position": "1779.00",
+   "designation": "Placental Growth Factor (PlGF)",
+   "question": "Bei welchen Schwangeren dürfen wir den neuen PlGF-Wert verrechnen? (Position 1779.00, Placental Growth Factor (PlGF))",
+   "statements": [
+    "Bei asymptomatischen Schwangeren im ersten Trimester, zum Screening auf Präeklampsie."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 3,
+     "text": "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt."
+    }
+   ],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 2
+   }
+  },
+  {
+   "id": "q26",
+   "group": "set-a",
+   "edition": "2026-07-01",
+   "section": "2.4",
+   "position": "4707.10",
+   "designation": "Zuschlag für jede Analyse, die das Suffix C aufweist",
+   "question": "Wie viele Taxpunkte dürfen wir für die Zuschläge 4707.10 und 4707.20 zusammen pro Tag höchstens verrechnen, und warum wurde die Grenze gesenkt? (Position 4707.10, Zuschlag für jede Analyse, die das Suffix C aufweist)",
+   "statements": [
+    "Höchstens 13 Taxpunkte pro Tag.",
+    "Grund ist die Tarifkürzung der Auftragstaxe."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 4,
+     "text": "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst."
+    }
+   ],
+   "route": "local",
+   "reserve": null
+  },
+  {
+   "id": "q27",
+   "group": "set-a",
+   "edition": "2026-07-01",
+   "section": "3.1",
+   "position": "1034.00",
+   "designation": "Alpha-1-Fetoprotein (AFP)",
+   "question": "Die Praxis fragt nach dem GAAD-Test zur Früherkennung von Leberzellkrebs, in den auch der AFP-Wert einfliesst. Übernimmt die Grundversicherung diesen Test samt Risikoberechnung? (Position 1034.00, Alpha-1-Fetoprotein (AFP))",
+   "statements": [
+    "Nein, der Antrag auf Aufnahme von GAAD samt Risikobewertung wurde abgelehnt."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 8,
+     "text": "Da die Kriterien Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit nicht erfüllt sind, wird der Antrag auf Neuaufnahme von GAAD zur Früherkennung des HCC inklusive Risikobewertung zulasten der OKP abgelehnt."
+    }
+   ],
+   "route": "local",
+   "reserve": null
+  },
+  {
+   "id": "q28",
+   "group": "set-a",
+   "edition": "2026-07-01",
+   "section": "2.3",
+   "position": "6243.56",
+   "designation": "Li-Fraumeni-Syndrom",
+   "question": "Welches Dokument gilt neu für die Hochdurchsatz-Sequenzierung, und warum musste es überarbeitet werden? (Position 6243.56, Li-Fraumeni-Syndrom)",
+   "statements": [
+    "Die aktualisierten «Bonnes Pratiques» für die klinische Anwendung der Hochdurchsatz-Sequenzierung.",
+    "Grund sind die technologischen Fortschritte und die gestiegenen Anforderungen seit 2014."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 4,
+     "text": "Aktualisierung des Referenzdokumentes «Bonnes Pratiques» Die «Bonnes Pratiques - Für die klinische Anwendung der Hochdurchsatz-Sequenzierung (HDS)» werden von der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) erstellt."
+    },
+    {
+     "page": 4,
+     "text": "Eine Aktualisierung war notwendig, um den technologischen Fortschritten und gestiegenen Anforderungen seit 2014 gerecht zu werden."
+    },
+    {
+     "page": 4,
+     "text": "In der AL wird die Referenzierung in den entsprechenden Positionen1 angepasst."
+    }
+   ],
+   "route": "local",
+   "reserve": null
+  },
+  {
+   "id": "q29",
+   "group": "set-a",
+   "edition": "2022-07-01",
+   "section": "2.7",
+   "position": "1006.00",
+   "designation": "Vitamin D",
+   "question": "Beim Check-up soll Vitamin D rein vorsorglich mitbestimmt werden. Können wir das der Grundversicherung verrechnen? (Position 1006.00, Vitamin D)",
+   "statements": [
+    "Nein, als präventive Leistung wird die Position 1006.00 nicht von der OKP übernommen."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 6,
+     "text": "Insbesondere wird die Position 1006.00 als präventive Leistung nicht von der OKP übernommen."
+    }
+   ],
+   "route": "local",
+   "reserve": null
+  },
+  {
+   "id": "q30",
+   "group": "set-a",
+   "edition": "2022-07-01",
+   "section": "2.5",
+   "position": "1530.00",
+   "designation": "Leukozyten-Verträglichkeitsprobe, weitere Spender",
+   "question": "Wir prüfen in der klinischen Immunologie die Verträglichkeit für eine Organtransplantation. Welche Position rechnen wir für den ersten Spender ab und welche für jeden weiteren? (Position 1530.00, Leukozyten-Verträglichkeitsprobe, weitere Spender)",
+   "statements": [
+    "1531.00 für den ersten Spender.",
+    "1530.00 für jeden weiteren Spender."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 5,
+     "text": "1530.00 «Leukozyten-Verträglichkeit, jeder weitere Spender», 1531.00 «Leukozyten-Verträglichkeit, erster Spender», 1636.00 «Protein-Elektrophorese», 1637.00 «Protein-Elektrophorese nach Anreicherung», Korrekturen in der Rubrik «Analysetechnik» der Positionen 1530.00 «Leukozyten-Verträglichkeit, jeder weitere Spender», 1531.00 «Leukozyten-Verträglichkeit, erster Spender», 1637.00 «Protein-Elektrophorese nach Anreicherung» und Streichung der Positionen 1326.00 «Fibronectin», 1369.00 «Haemopexin», 1422.00 «Homocystein» und 6700.90/6701.90 «Ersttrimester-Test» aus dem Laborbereich Klinische Immunologie."
+    },
+    {
+     "page": 5,
+     "text": "Da die Laboratorien für klinische Immunologie in der Regel die Verträglichkeitsproben für feste Organe durchführen, können sie neu die Positionen 1530.00 und 1531.00 zu Lasten der OKP abrechnen."
+    }
+   ],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 5
+   }
+  },
+  {
+   "id": "q31",
+   "group": "set-a",
+   "edition": "2023-07-01",
+   "section": "2.1",
+   "position": "3566.00",
+   "designation": "Bakterielle DNA (16S rRNA Gen)",
+   "question": "Wie wird die 16S-PCR bei einem stationären Patienten abgegolten, und können wir sie auch bei einem ambulanten Auftrag über die Grundversicherung abrechnen? (Position 3566.00, Bakterielle DNA (16S rRNA Gen))",
+   "statements": [
+    "Stationär fällt sie unter die DRG-Fallpauschale.",
+    "Ambulant kann sie zulasten der OKP verrechnet werden."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 3,
+     "text": "Die Analyse Bakterielle DNA (16S rRNA Gen) kommt meistens im stationären Setting zur Anwendung, kann aber manchmal auch im ambulanten Bereich notwendig sein."
+    },
+    {
+     "page": 3,
+     "text": "In der Schweiz wird sie bereits seit vielen Jahren im stationären Bereich eingesetzt, wo sie unter die DRG-Fallpauschale fällt."
+    },
+    {
+     "page": 3,
+     "text": "Mit der Aufnahme auf die Analysenliste kann die Bakterielle DNA (16S rRNA Gen) auch im ambulanten Bereich zu Lasten der obligatorischen Krankenpflegeversicherung verrechnet werden."
+    }
+   ],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 3
+   }
+  },
+  {
+   "id": "q32",
+   "group": "set-a",
+   "edition": "2023-07-01",
+   "section": "2.2",
+   "position": "6605.64",
+   "designation": "Molekulare Genotypisierung humaner leukozytärer Antigene (human leucocyte antigen, HLA), Lokus A, B, C, DRB1, DRB3/4/5, DQA1, DQB1, DPA1 und DPB1",
+   "question": "Wir stellen die Abrechnung der molekularen HLA-Typisierung um. Ab welchem Datum gelten die neuen Höchstzahlen pro Primärprobe und das Verbot, die Serologie zusätzlich zu verrechnen? (Position 6605.64, Molekulare Genotypisierung humaner leukozytärer Antigene (human leucocyte antigen, HLA), Lokus A, B, C, DRB1, DRB3/4/5, DQA1, DQB1, DPA1 und DPB1)",
+   "statements": [
+    "Ab dem 1. Juli 2023."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 4,
+     "text": "Die Position 6605.64 wird wie folgt geändert: - Sie ist nicht mehr mit den Positionen zur serologischen HLA-Typisierung (1419.00 und 1420.00) kumulierbar, und - Der Auflösungsgrad wird bei der maximalen Anzahl der Male berücksichtigt, die die Position 6605.64 pro Primärprobe verrechnet werden kann (max. 9 bei niedriger bis mittlerer Auflösung bzw. 14 bei hoher Auflösung)."
+    },
+    {
+     "page": 4,
+     "text": "Die so geänderte Position 6605.64 tritt am 1. Juli 2023 in Kraft."
+    }
+   ],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 3
+   }
+  },
+  {
+   "id": "q33",
+   "group": "set-a",
+   "edition": "2024-07-01",
+   "section": "2.3",
+   "position": "1648.00",
+   "designation": "Retikulozyten, inkl. Heinz-Körper-Nachweis, manuell",
+   "question": "Wir zählen die Retikulozyten inzwischen am Automaten. Wann müssen wir noch von Hand zählen können und unter welcher Position läuft die manuelle Zählung? (Position 1648.00, Retikulozyten, inkl. Heinz-Körper-Nachweis, manuell)",
+   "statements": [
+    "Bei unklaren Resultaten mit der automatisierten Methode.",
+    "Unter der Position 1648.00."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 4,
+     "text": "Die Retikulozytenzählung kann entweder automatisiert (Position 1649.00 «Retikulozyten, automatisiert») oder manuell (1648.00 «Retikulozyten, manuell») erfolgen."
+    },
+    {
+     "page": 4,
+     "text": "Die automatisierte Methode ersetzt tendenziell die manuelle, letztere muss jedoch bei unklaren Resultaten mit der automatisierten Methode weiterhin durchgeführt werden können."
+    }
+   ],
+   "route": "local",
+   "reserve": null
+  },
+  {
+   "id": "q34",
+   "group": "set-a",
+   "edition": "2024-07-01",
+   "section": "3.1",
+   "position": "1314.00",
+   "designation": "Ferritin",
+   "question": "Bei derselben Probe liegt das Ferritin in der Praxis zu tief und bei uns im Normbereich. Kann das an unterschiedlichen Messmethoden liegen und was heisst das für die nächste Verlaufskontrolle? (Position 1314.00, Ferritin)",
+   "statements": [
+    "Ja, gewisse Methoden ergeben bei der gleichen Probe einen zu tiefen Wert, andere einen im Normbereich.",
+    "Bei Verlaufskontrollen sollte immer mit der gleichen Methode gemessen werden."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 5,
+     "text": "Der Antrag auf die Möglichkeit, das Ferritin zulasten der OKP in den Praxislaboratorien zu bestimmen, wurde abgelehnt, da die Kriterien der Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit derzeit nicht erfüllt sind, dies in Anbetracht der folgenden Punkte: - Die Ferritin-Ergebnisse hängen von der angewandten Methode ab und können nicht methodenübergreifend verglichen werden, so dass bei Verlaufskontrollen das Ferritin immer mit der gleichen Methode gemessen werden sollte."
+    },
+    {
+     "page": 5,
+     "text": "Gewisse Methoden ergeben bei der gleichen Probe einen zu tiefen Ferritin-Wert, während andere einen noch im Normbereich liegenden Befund liefern."
+    },
+    {
+     "page": 5,
+     "text": "Dieses Problem betrifft auch bestimmte Ferritin-Messmethoden für Praxislaboratorien."
+    }
+   ],
+   "route": "local",
+   "reserve": null
+  },
+  {
+   "id": "q35",
+   "group": "set-a",
+   "edition": "2025-07-01",
+   "section": "3.1",
+   "position": "1619.00",
+   "designation": "Procalcitonin",
+   "question": "Eine Hausarztpraxis schickt uns eine Probe für Procalcitonin. Unter welcher Position und mit wie vielen Taxpunkten können wir die Bestimmung als Auftragslabor abrechnen? (Position 1619.00, Procalcitonin)",
+   "statements": [
+    "Unter der Position 1619.00 mit 75.6 Taxpunkten."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 4,
+     "text": "Sie kann auch dann zulasten der OKP verrechnet werden, wenn sie in einem medizinischen Auftragslaboratorium erfolgt (Position 1245.00). - Procalcitonin: Diese Analyse kann nicht zulasten der OKP verrechnet werden, wenn sie in einem Praxislaboratorium durchgeführt wird."
+    },
+    {
+     "page": 4,
+     "text": "Dies ist nur möglich, wenn sie in einem medizinischen Auftragslaboratorium erfolgt (Position 1619.00, 75.6 Taxpunkte)."
+    }
+   ],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 5
+   }
+  },
+  {
+   "id": "q36",
+   "group": "set-a",
+   "edition": "2026-01-01",
+   "section": "2.1",
+   "position": "1583.00",
+   "designation": "Okkultes Blut",
+   "question": "Beim Stuhltest zur Darmkrebsvorsorge sehe ich zwei Daten. Seit wann gilt die höhere Altersgrenze in der KLV und ab wann gelten die angepassten Limitationen in der Analysenliste? (Position 1583.00, Okkultes Blut)",
+   "statements": [
+    "In der KLV seit dem 1. Juli 2025.",
+    "In der Analysenliste ab dem 1. Januar 2026."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 3,
+     "text": "Aus diesem Grund hat das EDI beschlossen, das Höchstalter für die Darmkrebsvorsorge von 69 auf 74 Jahre anzuheben."
+    },
+    {
+     "page": 3,
+     "text": "Die entsprechende Änderung von Artikel 12e Buchstabe d KLV ist am 1. Juli 2025 in Kraft getreten."
+    },
+    {
+     "page": 3,
+     "text": "Die Limitationen der Positionen werden gemäss der Änderung von Artikel 12e Buchstabe d KLV angepasst."
+    },
+    {
+     "page": 3,
+     "text": "Diese Änderungen treten per 1. Januar 2026 in Kraft."
+    }
+   ],
+   "route": "local",
+   "reserve": null
+  },
+  {
+   "id": "q37",
+   "group": "set-a",
+   "edition": "2026-01-01",
+   "section": "3.1",
+   "position": "6206.60",
+   "designation": "Seltene Krankheiten von Blut, Gerinnung, Immunsystem welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
+   "question": "Wir aktualisieren den Laborkatalog für seltene Blut- und Gerinnungskrankheiten. Mit welchen anderen Positionen wurden die Hinweise zur Hochdurchsatz-Sequenzierung abgestimmt? (Position 6206.60, Seltene Krankheiten von Blut, Gerinnung, Immunsystem welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich)",
+   "statements": [
+    "Mit den Hochdurchsatz-Sequenzierungspositionen für seltene genetische Krankheiten anderer Gewebe."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 4,
+     "text": "Die Anmerkungen zur Hochdurchsatz-Sequenzierungsposition 6206.60 Seltene Krankheiten von Blut, Gerinnung, Immunsystem … werden auf diejenigen der Hochdurchsatz-Sequenzierungspositionen für seltene genetische Krankheiten anderer Gewebe abgestimmt."
+    }
+   ],
+   "route": "local",
+   "reserve": null
+  },
+  {
+   "id": "q38",
+   "group": "set-a",
+   "edition": "2026-07-01",
+   "section": "2.3",
+   "position": "6247.56",
+   "designation": "Seltene erbliche Tumorkrankheiten welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch und/oder erlaubt die Ermittlung der Trägerschaft bei Verdacht auf das Vorliegen einer Prädisposition für eine familiäre Krebskrankheit nach Artikel 12d Buchstabe f KLV. f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
+   "question": "Eine Patientin möchte nach der Hochdurchsatz-Sequenzierung ihre Ergebnisse sehen. Welche Befunde kann sie laut den überarbeiteten «Bonnes Pratiques» auf Wunsch einsehen? (Position 6247.56, Seltene erbliche Tumorkrankheiten welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch und/oder erlaubt die Ermittlung der Trägerschaft bei Verdacht auf das Vorliegen einer Prädisposition für eine familiäre Krebskrankheit nach Artikel 12d Buchstabe f KLV. f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich)",
+   "statements": [
+    "Die Befunde, die sie gemäss Einverständniserklärung erfahren möchte."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 4,
+     "text": "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+    }
+   ],
+   "route": "local",
+   "reserve": null
+  },
+  {
+   "id": "q39",
+   "group": "set-a",
+   "edition": "2026-07-01",
+   "section": "4.1",
+   "position": "6500.50",
+   "designation": "Pharmakogenetische Analyse",
+   "question": "Wir übernehmen die Limitationen für die Pharmakogenetik aus Excel. Was war in Punkt 4 der deutschen Fassung falsch und wird das auch in unserer Excel-Version korrigiert? (Position 6500.50, Pharmakogenetische Analyse)",
+   "statements": [
+    "Das Wort «und» stand zweimal.",
+    "Ja, der Fehler wird auch im Excel-Format behoben."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 8,
+     "text": "In der deutschen Fassung der AL steht unter Punkt 4 der Limitationen der Positionen 6500.50, 6500.51, 6500.53, 6500.56 das Wort «und» zweimal."
+    },
+    {
+     "page": 8,
+     "text": "Der Fehler wird im PDF- und im ExcelFormat der AL behoben."
+    }
+   ],
+   "route": "local",
+   "reserve": null
+  },
+  {
+   "id": "q40",
+   "group": "set-a",
+   "edition": "2026-07-01",
+   "section": "2.2",
+   "position": "1653.00",
+   "designation": "RH und KEL1-Phänotyp, Bestimmung der RH2 (C), Rh3 (E), Rh4 (c), RH5 (e) und KEL1 (K) Antigene",
+   "question": "Wir aktualisieren die Arbeitsanweisung für die Bestimmung des RH- und KEL1-Phänotyps. Seit wann gilt die neue Fassung der Empfehlungen und ab wann verweist die Analysenliste darauf? (Position 1653.00, RH und KEL1-Phänotyp, Bestimmung der RH2 (C), Rh3 (E), Rh4 (c), RH5 (e) und KEL1 (K) Antigene)",
+   "statements": [
+    "Die neue Fassung gilt seit dem 1. Februar 2026.",
+    "Die Analysenliste verweist ab dem 1. Juli 2026 darauf."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 3,
+     "text": "1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben."
+    },
+    {
+     "page": 3,
+     "text": "Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+    },
+    {
+     "page": 4,
+     "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft."
+    }
+   ],
+   "route": "local",
+   "reserve": null
+  },
+  {
+   "id": "n01",
+   "group": "set-b",
+   "edition": "2022-07-01",
+   "section": "2.1",
+   "position": null,
+   "designation": null,
+   "question": "Unser Gerät sucht mehrere Erreger in einem Durchgang. Warum wird das pro Erreger nicht gleich bezahlt wie ein Einzeltest?",
+   "statements": [
+    "Der Aufwand je Erreger ist im Multiplex-Ansatz geringer als im Monoplex-Ansatz."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 3,
+     "text": "Der Nachweis von Infektionserregern mittels Nukleinsäure-Amplifikation kann sowohl in einem Monoplex-Ansatz erfolgen, d.h. pro Reaktionsansatz wird ein einzelner Erreger nachgewiesen, als auch in einem Multiplex-Ansatz, wobei mehrere Erreger in einem ReaktionsAnsatz nachgewiesen werden."
+    },
+    {
+     "page": 3,
+     "text": "Da der Aufwand für den Nachweis eines Erregers innerhalb eines Multiplex-Ansatzes geringer ist als derjenige in einem Monoplex-Ansatz, wird der Erregernachweis, je nach Art des Reaktionsansatzes, unterschiedlich vergütet."
+    }
+   ],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 4
+   }
+  },
+  {
+   "id": "n02",
+   "group": "set-b",
+   "edition": "2022-07-01",
+   "section": "2.2",
+   "position": "1774.00",
+   "designation": "Amyloid Beta 1-42 (Aβ42)",
+   "question": "Von einer Patientin mit Verdacht auf Demenz gibt es schon ein PET des Gehirns. Was bringt die Untersuchung des Nervenwassers zusätzlich? (Position 1774.00, Amyloid Beta 1-42 (Aβ42))",
+   "statements": [
+    "Die Aussagen von Liquormarkern und FDG-PET sind teilweise überlappend und teilweise ergänzend."
+   ],
+   "open_points": [
+    "Welche zusätzliche Information die Liquoruntersuchung liefert."
+   ],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 3,
+     "text": "Da die Aussagen von Liquormarkern und FDG-PET teilweise überlappend und teilweise ergänzend sind, ist ein schrittweises Vorgehen vorgesehen."
+    }
+   ],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 4
+   }
+  },
+  {
+   "id": "n03",
+   "group": "set-b",
+   "edition": "2022-07-01",
+   "section": "2.3",
+   "position": null,
+   "designation": null,
+   "question": "Welche Analysen zur Abklärung eines Neuroblastoms wurden angepasst, und ändert sich ihr Preis?",
+   "statements": [
+    "Angepasst wurden 1011.00, 1424.00, 1489.00 und 1742.00.",
+    "Der Tarif ändert sich nicht."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 4,
+     "text": "- Neue Positionen 1563.00 «freie Metanephrine» und 1564.00 «Metanephrine gesamt», - Anpassung der Positionen 1011.00 «5-Hydroxyindolacetat (HIA), 1424.00 «Homovanillinsäure (HVA)», 1489.00 «Katecholamine» und 1742.00 «Vanillinmandelsäure (VMA)» an den aktuellen Stand der Wissenschaft und der Labortechnik. - Streichung der Position 1562.00 «Metanephrin plus Normetanephrin, frei und konjugiert»."
+    },
+    {
+     "page": 4,
+     "text": "Die Positionen 1011.00, 1424.00, 1489.00 und 1742.00 für die Diagnose von Neuroblastomen werden parallel dazu ohne Tarifänderung aktualisiert."
+    }
+   ],
+   "route": "local",
+   "reserve": null
+  },
+  {
+   "id": "n04",
+   "group": "set-b",
+   "edition": "2022-07-01",
+   "section": "2.4",
+   "position": null,
+   "designation": null,
+   "question": "Bei welchen Genmutationen ausser BRCA1 und BRCA2 geht man von einem erhöhten Brustkrebsrisiko aus? Seit wann gilt das für die Vorsorge nach KLV?",
+   "statements": [
+    "STK11, TP53, PTEN, CDH1 und PALB2.",
+    "Seit dem 1. Januar 2021."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 4,
+     "text": "Per 1. Januar 2021 hat das EDI das Referenzdokument zur Brustkrebsvorsorge in Artikel 12d Buchstabe d Punkt 1 der KLV aktualisiert."
+    },
+    {
+     "page": 4,
+     "text": "Demnach gelten die Genmutationen STK11, TP53, PTEN, CDH1 und PALB2 ebenso wie die Genmutationen BRCA 1 und 2 als erhöhte Risikofaktoren für Brustkrebs."
+    }
+   ],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 4
+   }
+  },
+  {
+   "id": "n05",
+   "group": "set-b",
+   "edition": "2022-07-01",
+   "section": "2.5",
+   "position": null,
+   "designation": null,
+   "question": "Welche Analysen können Labors für klinische Immunologie nicht mehr abrechnen, und warum nicht?",
+   "statements": [
+    "Fibronectin (1326.00), Haemopexin (1369.00), Homocystein (1422.00) und Ersttrimester-Test (6700.90/6701.90).",
+    "Grund: Dieser Laborbereich führt sie nicht durch."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 5,
+     "text": "Da die Positionen 1326.00 «Fibronectin», 1369.00 «Haemopexin», 1422.00 «Homocystein» und 6700.90/6701.90 «Ersttrimester-Test» nicht von diesem Laborbereich durchgeführt werden, werden sie daraus gestrichen."
+    }
+   ],
+   "route": "local",
+   "reserve": null
+  },
+  {
+   "id": "n06",
+   "group": "set-b",
+   "edition": "2022-07-01",
+   "section": "2.6",
+   "position": null,
+   "designation": null,
+   "question": "Welche Begriffe waren beim Probenmaterial für die Enzymtests auf seltene Stoffwechselkrankheiten zu ungenau?",
+   "statements": [
+    "«Humanes Gewebe» und «humane Zellen»."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 5,
+     "text": "Der Wortlaut der Rubrik «Analysematerial» der Positionen 1901.00 - 1901.40 wird angepasst, da die Begriffe «humanes Gewebe» und «humane Zellen» Interpretationsspielraum bieten."
+    }
+   ],
+   "route": "local",
+   "reserve": null
+  },
+  {
+   "id": "n07",
+   "group": "set-b",
+   "edition": "2022-07-01",
+   "section": "2.7",
+   "position": null,
+   "designation": null,
+   "question": "Wann bezahlt die Grundversicherung eine Laboranalyse, die nur der Vorsorge dient?",
+   "statements": [
+    "Nur wenn die Analysenliste sie ausdrücklich als Massnahme der Prävention aufführt.",
+    "Zusätzlich muss sie in Artikel 12d oder 12e der KLV aufgeführt sein."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 5,
+     "text": "Grundsätzlich gelten Laboranalysen, die der Prävention (Artikel 26 des Bundesgesetzes über die Krankenversicherung [KVG]) dienen, nur dann als Pflichtleistung der OKP, wenn sie in der Analysenliste ausdrücklich als Massnahme der Prävention und in Artikel 12d oder 12e der KLV aufgeführt sind."
+    }
+   ],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 3
+   }
+  },
+  {
+   "id": "n08",
+   "group": "set-b",
+   "edition": "2022-07-01",
+   "section": "3.1",
+   "position": null,
+   "designation": null,
+   "question": "Warum heisst der Antikörpertest auf Kinderlähmung in der Analysenliste jetzt anders?",
+   "statements": [
+    "Die Bezeichnung wird an die neue Struktur der Analysenliste angepasst, die seit dem 1. Januar 2021 in Kraft ist."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 6,
+     "text": "Die Bezeichnung der Position wird an die neue Struktur der Analysenliste, die seit dem 1. Januar 2021 in Kraft ist, angepasst."
+    }
+   ],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 2
+   }
+  },
+  {
+   "id": "n09",
+   "group": "set-b",
+   "edition": "2022-07-01",
+   "section": "3.2",
+   "position": null,
+   "designation": null,
+   "question": "Was müssen wir beim Nachweis des Diphtheriegifts in unserem Laborkatalog anpassen?",
+   "statements": [
+    "Die Bezeichnung der Position wird angepasst.",
+    "In der Rubrik «Resultat» wird «positiv» durch «qualitativ» ersetzt."
+   ],
+   "open_points": [
+    "Der neue Wortlaut der Bezeichnung."
+   ],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 6,
+     "text": "Die Bezeichnung der Position wird angepasst."
+    },
+    {
+     "page": 6,
+     "text": "Ebenso die Rubrik «Resultat», wo der Begriff «positiv» durch «qualitativ» ersetzt wird."
+    }
+   ],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 2
+   }
+  },
+  {
+   "id": "n10",
+   "group": "set-b",
+   "edition": "2022-07-01",
+   "section": "3.3",
+   "position": null,
+   "designation": null,
+   "question": "Was hat sich bei den Tests auf das Magenbakterium in der Analysenliste geändert?",
+   "statements": [
+    "Die Version des Epidemiengesetzes, auf die sich die Positionen beziehen, wurde aktualisiert."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 6,
+     "text": "13C-Harnstoff» Die Version des Epidemiengesetzes, auf die sich diese Positionen beziehen, wurde aktualisiert."
+    }
+   ],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 5
+   }
+  },
+  {
+   "id": "n11",
+   "group": "set-b",
+   "edition": "2023-07-01",
+   "section": "2.1",
+   "position": "3565.00",
+   "designation": "Bakterielle DNA (16S rRNA Gen)",
+   "question": "Der Patient bekommt schon Antibiotika, und die Kultur bleibt leer. Kann die PCR trotzdem noch Bakterien finden? (Position 3565.00, Bakterielle DNA (16S rRNA Gen))",
+   "statements": [
+    "Ja, sie weist auch Bakterien nach, die durch eine Antibiotika-Behandlung abgestorben sind."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 3,
+     "text": "Die bakterielle Breitspektrum-PCR (Bakterielle DNA (16S rRNA Gen)) amplifiziert die DNA von bakteriellen Krankheitserregern."
+    },
+    {
+     "page": 3,
+     "text": "Im Gegensatz zur Bakterienkultur, welche nur lebende Bakterien nachweisen kann, können mit diesem Verfahren auch Bakterien nachgewiesen werden, die durch eine Antibiotika-Behandlung abgestorben sind oder aus anderen Gründen mit den üblichen Kulturmethoden nicht nachweisbar sind."
+    }
+   ],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 3
+   }
+  },
+  {
+   "id": "n12",
+   "group": "set-b",
+   "edition": "2023-07-01",
+   "section": "2.2",
+   "position": null,
+   "designation": null,
+   "question": "Was bringt es bei einer Transplantation, wenn Spender und Empfänger gut zusammenpassen?",
+   "statements": [
+    "Es gibt weniger Komplikationen, Transplantatabstossungen und Rezidive."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 4,
+     "text": "Ein hoher Kompatibilitätsgrad ermöglicht eine Reduzierung der mit der Transplantation verbundenen Komplikationen, der Transplantatabstossungen und der Rezidive."
+    }
+   ],
+   "route": "local",
+   "reserve": null
+  },
+  {
+   "id": "n13",
+   "group": "set-b",
+   "edition": "2023-07-01",
+   "section": "2.3",
+   "position": null,
+   "designation": null,
+   "question": "Wer hat die Corona-Analysen bis Ende 2022 bezahlt, und ab wann galten dafür die Positionen der Analysenliste?",
+   "statements": [
+    "Der Bund.",
+    "Die Positionen galten de facto ab dem 1. Januar 2023."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 4,
+     "text": "Position 3188.00 SARS-Coronavirus-2 (SARS-CoV-2), Genotypisierung: Änderung betreffend die klinischen Situationen, in denen zu Lasten der OKP verrechnet werden darf 2.3 Da die Kosten der Analysen auf SARS-CoV-2 bis zum 31. Dezember 2022 im Rahmen der Covid-19Verordnung 3 vom Bund übernommen wurden, traten die am 1. Januar 2022 in die AL aufgenommenen Positionen zu SARS-CoV-2 de facto am 1. Januar 2023 (Datum der Aufhebung der Kostenübernahme durch den Bund) in Kraft."
+    }
+   ],
+   "route": "local",
+   "reserve": null
+  },
+  {
+   "id": "n14",
+   "group": "set-b",
+   "edition": "2024-07-01",
+   "section": "2.1",
+   "position": "1368.00",
+   "designation": "Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), die schweren angeborenen Immundefekte und Spinale Muskelatrophien",
+   "question": "Was bringt es den Kindern, dass schwere Immundefekte schon kurz nach der Geburt gesucht werden? (Position 1368.00, Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), die schweren angeborenen Immundefekte und Spinale Muskelatrophien)",
+   "statements": [
+    "Vorbeugende Massnahmen und Therapien können früher beginnen.",
+    "Die Prognose verbessert sich, mit niedrigerer Mortalität und Morbidität."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 3,
+     "text": "Das Neugeborenen-Screening (NGS) auf SCID führt dank eines klar definierten Screening-Ablaufs zu früheren, zuverlässigen Diagnosen von schweren angeborenen Immundefekten."
+    },
+    {
+     "page": 3,
+     "text": "Die Anzahl falschpositiver Resultate wird tief gehalten, Bestätigungstests werden rasch durchgeführt und Betroffene beziehungsweise deren Familien eng begleitet."
+    },
+    {
+     "page": 3,
+     "text": "Aufgrund der früheren Erkennung der Betroffenen können vorbeugende Massnahmen sowie Therapien früher gestartet werden."
+    },
+    {
+     "page": 3,
+     "text": "Im Vergleich mit der Zeit vor dem Neugeborenen-Screening auf SCID wird die Prognose durch eine niedrigere Mortalität und Morbidität verbessert."
+    }
+   ],
+   "route": "local",
+   "reserve": null
+  },
+  {
+   "id": "n15",
+   "group": "set-b",
+   "edition": "2024-07-01",
+   "section": "2.2",
+   "position": null,
+   "designation": null,
+   "question": "Gibt es bei spinaler Muskelatrophie im Säuglingsalter schon Medikamente, und übernimmt die Grundversicherung die Kosten?",
+   "statements": [
+    "Ja, es gibt erste spezifische, krankheitsmodifizierende Medikamente.",
+    "Die OKP übernimmt sie."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 3,
+     "text": "In den letzten Jahren haben die ersten spezifischen Behandlungen zu einem Paradigmenwechsel in der Therapie und Betreuung dieser Personen geführt."
+    },
+    {
+     "page": 3,
+     "text": "Diese krankheitsmodifizierenden Medikamente werden von der OKP übernommen."
+    }
+   ],
+   "route": "local",
+   "reserve": null
+  },
+  {
+   "id": "n16",
+   "group": "set-b",
+   "edition": "2024-07-01",
+   "section": "2.3",
+   "position": null,
+   "designation": null,
+   "question": "Ein Patient hat Blutarmut. Was verrät die Zahl seiner jungen roten Blutkörperchen?",
+   "statements": [
+    "Sie zeigt, ob genügend rote Blutkörperchen gebildet werden.",
+    "Sie erlaubt eine Einschätzung zur Ursache der Blutarmut."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 4,
+     "text": "Retikulozyten sind frisch gebildete rote Blutkörperchen."
+    },
+    {
+     "page": 4,
+     "text": "Die Menge der Retikulozyten im Blut gibt Aufschlüsse darüber, ob genügend rote Blutkörperchen gebildet werden."
+    },
+    {
+     "page": 4,
+     "text": "Eine Einschätzung zur Ursache einer Blutarmut erlaubt die Zahl der Retikulozyten im Blut."
+    }
+   ],
+   "route": "local",
+   "reserve": null
+  },
+  {
+   "id": "n17",
+   "group": "set-b",
+   "edition": "2024-07-01",
+   "section": "2.4",
+   "position": "6241.60",
+   "designation": "Hereditärer Brust- und Eierstockkrebs, Gene BRCA1 und BRCA2",
+   "question": "Warum braucht es bei manchen Tumoren einen Gentest, bevor wir einen PARP-Hemmer einsetzen? (Position 6241.60, Hereditärer Brust- und Eierstockkrebs, Gene BRCA1 und BRCA2)",
+   "statements": [
+    "PARP-Inhibitoren wirken besonders gut, wenn eine BRCA-Genveränderung vorliegt.",
+    "Darum ist ihr Nachweis bei einigen Tumorerkrankungen eine Vorbedingung."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 4,
+     "text": "PARP Inhibitoren wirken besonders gut, wenn eine BRCA Genveränderung vorliegt."
+    },
+    {
+     "page": 4,
+     "text": "Aus diesem Grund ist bei einigen Tumorerkrankungen für den wirksamen Einsatz dieser Medikamente der Nachweis einer BRCA Genveränderung in der Keimbahn oder im Tumor eine Vorbedingung."
+    }
+   ],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 3
+   }
+  },
+  {
+   "id": "n18",
+   "group": "set-b",
+   "edition": "2024-07-01",
+   "section": "3.1",
+   "position": "1314.00",
+   "designation": "Ferritin",
+   "question": "Ein Praxisgerät misst genau genug. Warum hat man die Analyse nicht einfach für dieses eine Gerät zugelassen? (Position 1314.00, Ferritin)",
+   "statements": [
+    "Das ergäbe ein Monopol und würde die wirtschaftliche Freiheit der anderen Hersteller erheblich einschränken.",
+    "Das dafür nötige überwiegende öffentliche Interesse lässt sich derzeit nicht belegen."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 5,
+     "text": "Die Beschränkung auf einen einzigen Hersteller würde zu einem Monopol einer privaten Organisation und zu einer erheblichen Einschränkung der wirtschaftlichen Freiheit anderer Hersteller von In-vitro-Diagnostika führen."
+    },
+    {
+     "page": 5,
+     "text": "Die Wettbewerbsneutralität des Staates würde in einem solchen Fall das Vorliegen eines überwiegenden öffentlichen Interesses erfordern."
+    },
+    {
+     "page": 5,
+     "text": "Beim derzeitigen Stand der technisch-wissenschaftlichen Erkenntnisse lässt sich dies nicht belegen."
+    },
+    {
+     "page": 5,
+     "text": "Die Durchführung der Analyse auf das Gerät eines einzigen Herstellers zu beschränken ist daher nicht zulässig."
+    }
+   ],
+   "route": "local",
+   "reserve": null
+  },
+  {
+   "id": "n19",
+   "group": "set-b",
+   "edition": "2024-07-01",
+   "section": "3.2",
+   "position": "1368.00",
+   "designation": "Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), die schweren angeborenen Immundefekte und Spinale Muskelatrophien",
+   "question": "Welches Labor in der Schweiz macht das Neugeborenen-Screening? (Position 1368.00, Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), die schweren angeborenen Immundefekte und Spinale Muskelatrophien)",
+   "statements": [
+    "Das Neugeborenen-Screening Labor am Universitäts-Kinderspital Zürich."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 6,
+     "text": "Das Neugeborenen-Screening wird in der Schweiz im Neugeborenen-Screening Labor am Universitäts-Kinderspital Zürich durchgeführt."
+    }
+   ],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 4
+   }
+  },
+  {
+   "id": "n20",
+   "group": "set-b",
+   "edition": "2024-07-01",
+   "section": "4.1",
+   "position": null,
+   "designation": null,
+   "question": "Messen wir beim Ersttrimester-Test zur Abschätzung des Trisomierisikos jetzt anders, oder hat sich nur die Bezeichnung geändert?",
+   "statements": [
+    "Geändert hat sich nur die Bezeichnung: «Biochemische Dosierung» heisst neu «Biochemische Bestimmung»."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 6,
+     "text": "Risikoabklärung für Trisomie 21, 18 und 13»: Umformulierung der Analysentechnik in der deutschen Version Der Begriff «Biochemische Dosierung» für die Analysentechnik der Positionen 6700.90 und 6701.90 ist nicht gebräuchlich."
+    },
+    {
+     "page": 6,
+     "text": "Folglich wird er durch den Ausdruck «Biochemische Bestimmung» ersetzt."
+    }
+   ],
+   "route": "local",
+   "reserve": null
+  },
+  {
+   "id": "n21",
+   "group": "set-b",
+   "edition": "2025-07-01",
+   "section": "2.1",
+   "position": null,
+   "designation": null,
+   "question": "Warum kann das Labor, das in der Schweiz die Neugeborenen testet, seine Kosten nicht mit anderen Analysen oder mehr Proben decken?",
+   "statements": [
+    "Das Labor führt nur diese eine Analyse durch, andere Analysen können sie nicht mitfinanzieren.",
+    "Die Menge ist an die Geburtenzahl gebunden und lässt sich nicht ausweiten."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 3,
+     "text": "Das Neugeborenen-Screening wird in der Schweiz nur im Neugeborenen-Screening Labor am Universitäts-Kinderspital in Zürich angeboten, welches nur diese Analyse durchführt."
+    },
+    {
+     "page": 3,
+     "text": "Sie führen aber auch dazu, dass zur Überbrückung der Finanzierung bis zum Abschluss des Projektes transAL-2 eine Querfinanzierung durch andere Analysen oder eine Mengenausweitung, da die Analysenmenge an die Geburtenzahl gebunden ist, nicht möglich ist."
+    }
+   ],
+   "route": "local",
+   "reserve": null
+  },
+  {
+   "id": "n22",
+   "group": "set-b",
+   "edition": "2025-07-01",
+   "section": "2.2",
+   "position": null,
+   "designation": null,
+   "question": "Was war bei der Vorgabe zur Messmethode für Procalcitonin unklar, und auf welche Fachgesellschaft stützt sich das BAG bei der Präzisierung?",
+   "statements": [
+    "Der Bezug der sensitiven Methode war nicht eindeutig.",
+    "Auf die Schweizerische Gesellschaft für Klinische Chemie (SGKC)."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 3,
+     "text": "Die Beschränkung der Analysetechnik in Position 1619.00 ist unklar, da der Bezug der sensitiven Methode nicht eindeutig ist."
+    },
+    {
+     "page": 3,
+     "text": "Gemäss der Schweizerischen Gesellschaft für Klinische Chemie (SGKC) basiert sie auf der Quantifizierungsgrenze (LoQ)."
+    }
+   ],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 3
+   }
+  },
+  {
+   "id": "n23",
+   "group": "set-b",
+   "edition": "2025-07-01",
+   "section": "3.1",
+   "position": null,
+   "designation": null,
+   "question": "Wie oft stecken Viren hinter akuten Infekten der unteren Atemwege, und nützen dann Antibiotika?",
+   "statements": [
+    "Bei etwa 70 % dieser Infektionen.",
+    "Nein, dann sind Antibiotika wirkungslos."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 4,
+     "text": "Akute Infektionen der unteren Atemwege sind ein häufiger Grund für Arztbesuche."
+    },
+    {
+     "page": 4,
+     "text": "Etwa 70 % dieser Infektionen werden durch Viren verursacht."
+    },
+    {
+     "page": 4,
+     "text": "In diesen Fällen sind Antibiotika wirkungslos."
+    }
+   ],
+   "route": "local",
+   "reserve": null
+  },
+  {
+   "id": "n24",
+   "group": "set-b",
+   "edition": "2025-07-01",
+   "section": "4.1",
+   "position": null,
+   "designation": null,
+   "question": "Unser Labor im Tessin nutzt die italienische Fassung. In welchen Positionen war die Stelle über eine weitere Bakterienkultur falsch geschrieben?",
+   "statements": [
+    "In den Positionen 3340.00 und 3341.00."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 5,
+     "text": "sprachliche Korrektur der Kumulierbarkeit in der italienischen Version In der italienischen Fassung der Positionen 3340.00 und 3341.00 ist der Teil «una altra cultura bacteriologica» orthographisch nicht korrekt."
+    }
+   ],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 5
+   }
+  },
+  {
+   "id": "n25",
+   "group": "set-b",
+   "edition": "2025-07-01",
+   "section": "4.2",
+   "position": null,
+   "designation": null,
+   "question": "Wie stand «eine Vergiftung» früher in der italienischen Analysenliste, und wie heisst es jetzt?",
+   "statements": [
+    "Früher «una avvelenamento», jetzt «un avvelenamento»."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 5,
+     "text": "italienischen Version In der italienischen Fassung der Position 1690.00 ist der Teil «una avvelenamento» orthographisch nicht korrekt."
+    },
+    {
+     "page": 5,
+     "text": "Er wird durch «un avvelenamento» ersetzt."
+    }
+   ],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 5
+   }
+  },
+  {
+   "id": "n26",
+   "group": "set-b",
+   "edition": "2026-01-01",
+   "section": "2.1",
+   "position": "1583.00",
+   "designation": "Okkultes Blut",
+   "question": "Warum wurde die Altersgrenze für die Darmkrebsvorsorge erhöht? (Position 1583.00, Okkultes Blut)",
+   "statements": [
+    "Weil das Alter ein wichtiger Risikofaktor für Darmkrebs ist."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 3,
+     "text": "Artikel 12e Buchstabe d KLV Das Alter ist ein wichtiger Risikofaktor für Darmkrebs."
+    },
+    {
+     "page": 3,
+     "text": "Aus diesem Grund hat das EDI beschlossen, das Höchstalter für die Darmkrebsvorsorge von 69 auf 74 Jahre anzuheben."
+    }
+   ],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 5
+   }
+  },
+  {
+   "id": "n27",
+   "group": "set-b",
+   "edition": "2026-01-01",
+   "section": "2.2",
+   "position": null,
+   "designation": null,
+   "question": "Wie kam der neue Tarif für Procalcitonin zustande, und wie viele Taxpunkte können wir ab Januar 2026 verrechnen?",
+   "statements": [
+    "Die Schweizerische Gesellschaft für Klinische Chemie wies die Kosten aus, sie wurden plausibilisiert und daraus wurde der Tarif berechnet.",
+    "63.3 Taxpunkte."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 3,
+     "text": "Aufgrund von Anhaltspunkten, dass die Position 1619.00 übertarifiert ist, hat die Schweizerische Gesellschaft für Klinische Chemie die detaillierten Kosten transparent ausgewiesen."
+    },
+    {
+     "page": 3,
+     "text": "Diese wurden plausibilisiert und resultieren in einem neu berechneten Tarif von 63.3 TP."
+    },
+    {
+     "page": 3,
+     "text": "Bei dieser Tarifanpassung handelt sich um eine Übergangslösung bis zum Zeitpunkt des Inkrafttretens der im Rahmen des Projekts transAL-2 überarbeiteten Tarife aller Positionen der AL."
+    },
+    {
+     "page": 3,
+     "text": "Diese Änderung tritt per 1. Januar 2026 in Kraft."
+    }
+   ],
+   "route": "local",
+   "reserve": null
+  },
+  {
+   "id": "n28",
+   "group": "set-b",
+   "edition": "2026-01-01",
+   "section": "2.3",
+   "position": "3489.00",
+   "designation": "Dermatophyten",
+   "question": "Wie lange wartet die Ärztin auf das Resultat der PCR, und wie lange wäre es bei einer Kultur? (Position 3489.00, Dermatophyten)",
+   "statements": [
+    "Die PCR liefert das Resultat innert 24 bis 48 Stunden.",
+    "Die Kultur kann 4 bis 6 Wochen dauern."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 4,
+     "text": "Die Dermatophyten-PCR liefert innert 24-48h Resultate, ungleich schneller zur Kultur, welche 4-6 Wochen dauern kann."
+    }
+   ],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 4
+   }
+  },
+  {
+   "id": "n29",
+   "group": "set-b",
+   "edition": "2026-01-01",
+   "section": "3.1",
+   "position": null,
+   "designation": null,
+   "question": "Wir haben Facharzttitel und Links aus der Analysenliste in unseren Katalog übernommen. Müssen wir sie für Januar 2026 prüfen?",
+   "statements": [
+    "Facharzttitel wurden vereinheitlicht, Links zu Referenzdokumenten aktualisiert und vereinheitlicht, per 1. Januar 2026."
+   ],
+   "open_points": [
+    "Ob das Labor zu einer Prüfung verpflichtet ist."
+   ],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 4,
+     "text": "Weitere redaktionelle Änderungen werden vorgenommen, darunter eine Vereinheitlichung der Facharzttitel, die Angleichung von Rechtszitaten, die Aktualisierung von Krankheitsbezeichnungen, die Aktualisierung und Vereinheitlichung der Links zu Referenzdokumenten, die Vereinheitlichung des Inhaltsverzeichnisses sowie Korrekturen an Rechtschreibung, Grammatik und Formatierung."
+    },
+    {
+     "page": 4,
+     "text": "Diese Änderungen treten per 1. Januar 2026 in Kraft."
+    }
+   ],
+   "route": "local",
+   "reserve": null
+  },
+  {
+   "id": "n30",
+   "group": "set-b",
+   "edition": "2026-01-01",
+   "section": "3.2",
+   "position": null,
+   "designation": null,
+   "question": "Welches Studium braucht jemand neu, um ein Spitallabor oder ein Auftragslabor zu leiten?",
+   "statements": [
+    "Einen konsekutiven Master-Abschluss.",
+    "In Medizin, Zahnmedizin, Veterinärmedizin, Pharmazie, Chemie, Biologie, Mikrobiologie, Biochemie oder einem gleichwertigen Fach im Bereich der Life Sciences."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 5,
+     "text": "Spitallaboratorien, die für den Eigenbedarf des Spitals Analysen durchführen und Laboratorien, die im Auftrag eines anderen zugelassenen Leistungserbringers neben den Analysen der Grundversorgung weitere Analysen durchführen, sind nur zugelassen, wenn sie unter der Leitung einer spezifisch ausgebildeten Person stehen (Art. 54 Abs. 2 und 3 Bst. a der Verordnung über die Krankenversicherung [KVV; SR 832.102])."
+    },
+    {
+     "page": 5,
+     "text": "Neu wird im Weiterbildungsreglement präzisiert (Anpassung per 1. Juli 2024), dass die Hochschulausbildung einen konsekutiven Master-Abschluss in Medizin, Zahnmedizin, Veterinärmedizin, Pharmazie, Chemie, Biologie, Mikrobiologie, Biochemie oder einem gleichwertigen Fach im Bereich der Life Sciences umfassen muss."
+    }
+   ],
+   "route": "local",
+   "reserve": null
+  },
+  {
+   "id": "n31",
+   "group": "set-b",
+   "edition": "2026-07-01",
+   "section": "2.1",
+   "position": "1779.00",
+   "designation": "Placental Growth Factor (PlGF)",
+   "question": "Der Ersttrimestertest zeigt ein erhöhtes Risiko für Präeklampsie. Welche Massnahme zur Vorbeugung nennt das BAG? (Position 1779.00, Placental Growth Factor (PlGF))",
+   "statements": [
+    "Die Verabreichung von niedrig dosiertem Aspirin."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 3,
+     "text": "Dank der Früherkennung von Schwangeren mit Präeklampsie-Risiko kann der Schwangerschaftsverlauf für Mutter und Fötus verbessert werden."
+    },
+    {
+     "page": 3,
+     "text": "Prophylaktische therapeutische Massnahmen wie die Verabreichung von niedrig dosiertem Aspirin können die Krankheits- und Sterblichkeitslast senken."
+    }
+   ],
+   "route": "local",
+   "reserve": null
+  },
+  {
+   "id": "n32",
+   "group": "set-b",
+   "edition": "2026-07-01",
+   "section": "2.2",
+   "position": null,
+   "designation": null,
+   "question": "Wer gibt die Empfehlungen heraus, nach denen wir das Blut vor einer Transfusion untersuchen?",
+   "statements": [
+    "Die SVMT und die B-CH SRK."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 3,
+     "text": "1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben."
+    },
+    {
+     "page": 3,
+     "text": "Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+    }
+   ],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 4
+   }
+  },
+  {
+   "id": "n33",
+   "group": "set-b",
+   "edition": "2026-07-01",
+   "section": "2.3",
+   "position": "6260.56",
+   "designation": "Mitochondriale Zytopathien",
+   "question": "Wir finden eine Genvariante, deren Bedeutung unklar ist. Macht das neue Referenzdokument dazu genauere Vorgaben? (Position 6260.56, Mitochondriale Zytopathien)",
+   "statements": [
+    "Ja, der Umgang mit Varianten von unklarer klinischer Bedeutung wurde präzisiert."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 4,
+     "text": "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+    }
+   ],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 3
+   }
+  },
+  {
+   "id": "n34",
+   "group": "set-b",
+   "edition": "2026-07-01",
+   "section": "2.4",
+   "position": "1718.10",
+   "designation": "Thyreotropin (TSH)",
+   "question": "Warum wurde gerade der Tarif für das TSH gekürzt? (Position 1718.10, Thyreotropin (TSH))",
+   "statements": [
+    "TSH gehört zu den zehn umsatzstärksten Analysepositionen.",
+    "Diese profitieren am stärksten von Skaleneffekten, Automatisation und Zentralisierung."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 5,
+     "text": "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen: Bezeichnung Pos.-Nr. Kürzung um (in %) Vitamin D 1006.00 20 Holotranscobalamin (Holo TC) 1727.10 20 Vitamin B12 bzw. Cobalamin 1749.00 20 C-reaktives Protein (CRP) 1245.00 10 Ferritin 1314.00 10 Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten 1374.00 10 Spezifisches IgE oder IgG, Einzelallergene oder Allergenmischungen ohne Unterscheidung einzelner spezifischer IgE/IgG 1446.10 10 Thyreotropin (TSH) 1718.10 10 Urin, nativ oder konserviert inkl. Keimzählung 3333.00 10 Chlamydia trachomatis, 1 Keim oder 1. Keim 3396.00 10 Die Gründe für die Tarifsenkungen sind folgende:"
+    },
+    {
+     "page": 5,
+     "text": "Die Skaleneffekte, welche sich durch diese Mengenausweitung bei den Laboranalysen ergeben, werden möglichst verursachergerecht bei den umsatzstärksten automatisierten Analysen abgebildet."
+    },
+    {
+     "page": 5,
+     "text": "Nebst den Skaleneffekten profitieren diese Analysen am stärksten von der fortgeschrittenen Automatisation und der zunehmenden Zentralisierung der Laborlandschaft."
+    }
+   ],
+   "route": "local",
+   "reserve": null
+  },
+  {
+   "id": "n35",
+   "group": "set-b",
+   "edition": "2026-07-01",
+   "section": "2.5",
+   "position": null,
+   "designation": null,
+   "question": "Was kann beim Neugeborenen-Screening für das Labor mehr Büroarbeit verursachen?",
+   "statements": [
+    "Rückfragen, weil Neugeborene häufig noch keinen Vornamen und manchmal keinen endgültigen Nachnamen haben.",
+    "Viele Papierrechnungen an die Eltern, weil die Neugeborenen noch keine Krankenversicherung haben."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 6,
+     "text": "Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, jedoch nicht quantifizierbar: Neugeborene müssen für eine einmalige Analyse erfasst werden und haben häufig noch keine Vor- und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt."
+    },
+    {
+     "page": 6,
+     "text": "Ebenso weisen die Antragstellenden einen hohen Anteil an Papierrechnungen zum Versand an die Eltern aus, da die Neugeborenen noch über keine Krankenversicherung verfügen."
+    }
+   ],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 5
+   }
+  },
+  {
+   "id": "n36",
+   "group": "set-b",
+   "edition": "2026-07-01",
+   "section": "2.6",
+   "position": null,
+   "designation": null,
+   "question": "Gibt es zur Analysenliste ein neues Handbuch, ab wann gilt es, und warum wurde es überarbeitet?",
+   "statements": [
+    "Ja, das Handbuch wurde revidiert (Version 2.0) und gilt ab dem 1. Juli 2026.",
+    "Grund sind die geltenden gesetzlichen Vorgaben und die geltende Verwaltungspraxis."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 7,
+     "text": "Das EDI hat beschlossen es zu revidieren (Version 2.0), um den geltenden gesetzlichen Vorgaben und der geltenden Verwaltungspraxis Rechnung zu tragen."
+    },
+    {
+     "page": 7,
+     "text": "Die Änderungen treten per 1. Juli 2026 in Kraft."
+    }
+   ],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 2
+   }
+  },
+  {
+   "id": "n37",
+   "group": "set-b",
+   "edition": "2026-07-01",
+   "section": "3.1",
+   "position": null,
+   "designation": null,
+   "question": "Welche Untersuchungen sind in der Schweiz bei Leberzirrhose zur Früherkennung eines Leberzellkarzinoms üblich?",
+   "statements": [
+    "Ultraschall, mit oder ohne die Analyse Alpha-Fetoprotein (AFP, Position 1034.00)."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 7,
+     "text": "Die Früherkennung des HCC wird in der Schweiz gemäss Guideline aktuell mittels Ultraschalls +/- der Analyse Alpha-Fetoprotein (AFP, Position 1034.00) bei Menschen mit Leberzirrhose oder -fibrose verschiedener Ursachen gemacht."
+    }
+   ],
+   "route": "local",
+   "reserve": null
+  },
+  {
+   "id": "n38",
+   "group": "set-b",
+   "edition": "2026-07-01",
+   "section": "4.1",
+   "position": null,
+   "designation": null,
+   "question": "Was fehlte in der deutschen Fassung beim Verweis auf das Medizinalberufegesetz?",
+   "statements": [
+    "Die Ziffer 8."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 8,
+     "text": "In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8 in den Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11)."
+    }
+   ],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 5
+   }
+  },
+  {
+   "id": "n39",
+   "group": "set-b",
+   "edition": "2026-07-01",
+   "section": "4.2",
+   "position": null,
+   "designation": null,
+   "question": "Warum verweist die Analysenliste nicht mehr auf Artikel 48 des Krankenversicherungsgesetzes?",
+   "statements": [
+    "Artikel 48 KVG wurde aufgehoben."
+   ],
+   "open_points": [],
+   "not_stated": null,
+   "marked": [
+    {
+     "page": 8,
+     "text": "In diesem Rahmen wurde Artikel 48 KVG aufgehoben."
+    },
+    {
+     "page": 8,
+     "text": "Der entsprechende Verweis in Artikel 28 Absatz 3 KLV und in der AL muss demzufolge angepasst werden."
+    }
+   ],
+   "route": "local",
+   "reserve": null
+  },
+  {
+   "id": "u01",
+   "group": "not-answered",
+   "edition": "2022-07-01",
+   "section": "2.1",
+   "position": "3186.10",
+   "designation": "SARS-Coronavirus-2 (SARS-CoV-2), zusätzlicher Keim",
+   "question": "Wie viele Taxpunkte erhalten wir für SARS-CoV-2 als zusätzlichen Keim? (Position 3186.10, SARS-Coronavirus-2 (SARS-CoV-2), zusätzlicher Keim)",
+   "statements": [],
+   "open_points": [],
+   "not_stated": "der Tarif der Position",
+   "marked": [],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 1
+   }
+  },
+  {
+   "id": "u02",
+   "group": "not-answered",
+   "edition": "2022-07-01",
+   "section": "2.3",
+   "position": "1563.00",
+   "designation": "freie Metanephrine",
+   "question": "Ab welchem Wert der freien Metanephrine besteht der Verdacht auf ein Phäochromozytom? (Position 1563.00, freie Metanephrine)",
+   "statements": [],
+   "open_points": [],
+   "not_stated": "ein Grenzwert",
+   "marked": [],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 1
+   }
+  },
+  {
+   "id": "u03",
+   "group": "not-answered",
+   "edition": "2022-07-01",
+   "section": "2.7",
+   "position": "1006.00",
+   "designation": "Vitamin D",
+   "question": "Ab welchem Blutwert gilt ein Vitamin-D-Mangel? (Position 1006.00, Vitamin D)",
+   "statements": [],
+   "open_points": [],
+   "not_stated": "ein Grenzwert",
+   "marked": [],
+   "route": "local",
+   "reserve": {
+    "route": "claude",
+    "step": 1
+   }
+  },
+  {
+   "id": "u04",
+   "group": "not-answered",
+   "edition": "2022-07-01",
+   "section": "3.1",
+   "position": "3147.00",
+   "designation": "Poliovirus, Ig",
+   "question": "Wie lautet die neue Bezeichnung der Position im genauen Wortlaut? (Position 3147.00, Poliovirus, Ig)",
+   "statements": [],
+   "open_points": [],
+   "not_stated": "der neue Wortlaut",
+   "marked": [],
+   "route": "local",
+   "reserve": {
+    "route": "claude",
+    "step": 1
+   }
+  },
+  {
+   "id": "u05",
+   "group": "not-answered",
+   "edition": "2022-07-01",
+   "section": "2.6",
+   "position": "1901.10",
+   "designation": "Hochspezialisierte biochemische Protein-/Enzymaktivitätsbestimmung für seltene angeborene Stoffwechselkrankheit (Orphan Disease)",
+   "question": "Welcher Text steht neu in der Rubrik «Analysematerial»? (Position 1901.10, Hochspezialisierte biochemische Protein-/Enzymaktivitätsbestimmung für seltene angeborene Stoffwechselkrankheit (Orphan Disease))",
+   "statements": [],
+   "open_points": [],
+   "not_stated": "der neue Wortlaut",
+   "marked": [],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 1
+   }
+  },
+  {
+   "id": "u06",
+   "group": "not-answered",
+   "edition": "2023-07-01",
+   "section": "2.1",
+   "position": "3565.00",
+   "designation": "Bakterielle DNA (16S rRNA Gen)",
+   "question": "Wie lange dauert es, bis das Resultat der Breitspektrum-PCR vorliegt? (Position 3565.00, Bakterielle DNA (16S rRNA Gen))",
+   "statements": [],
+   "open_points": [],
+   "not_stated": "die Dauer bis zum Resultat",
+   "marked": [],
+   "route": "local",
+   "reserve": {
+    "route": "claude",
+    "step": 1
+   }
+  },
+  {
+   "id": "u07",
+   "group": "not-answered",
+   "edition": "2023-07-01",
+   "section": "2.3",
+   "position": "3188.00",
+   "designation": "SARS-Coronavirus-2 (SARS-CoV-2), Genotypisierung",
+   "question": "Welche neuen Medikamente gegen SARS-CoV-2 sind gemeint, wenn von neuen Therapien die Rede ist? (Position 3188.00, SARS-Coronavirus-2 (SARS-CoV-2), Genotypisierung)",
+   "statements": [],
+   "open_points": [],
+   "not_stated": "die Namen der Therapien",
+   "marked": [],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 1
+   }
+  },
+  {
+   "id": "u08",
+   "group": "not-answered",
+   "edition": "2023-07-01",
+   "section": "2.2",
+   "position": "6605.64",
+   "designation": "Molekulare Genotypisierung humaner leukozytärer Antigene (HLA)",
+   "question": "Warum liegt die Höchstzahl bei hoher Auflösung genau bei 14 und nicht höher? (Position 6605.64, Molekulare Genotypisierung humaner leukozytärer Antigene (HLA))",
+   "statements": [],
+   "open_points": [],
+   "not_stated": "der Grund für die Zahl 14",
+   "marked": [],
+   "route": "local",
+   "reserve": {
+    "route": "claude",
+    "step": 1
+   }
+  },
+  {
+   "id": "u09",
+   "group": "not-answered",
+   "edition": "2024-07-01",
+   "section": "2.2",
+   "position": "1368.00",
+   "designation": "Neugeborenen-Screening",
+   "question": "Wie viele Kinder kommen in der Schweiz pro Jahr mit einer spinalen Muskelatrophie zur Welt? (Position 1368.00, Neugeborenen-Screening)",
+   "statements": [],
+   "open_points": [],
+   "not_stated": "eine Fallzahl",
+   "marked": [],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 1
+   }
+  },
+  {
+   "id": "u10",
+   "group": "not-answered",
+   "edition": "2024-07-01",
+   "section": "2.3",
+   "position": "1649.00",
+   "designation": "Retikulozyten, automatisiert",
+   "question": "Mit wie vielen Taxpunkten kann das Praxislabor die automatisierte Zählung abrechnen? (Position 1649.00, Retikulozyten, automatisiert)",
+   "statements": [],
+   "open_points": [],
+   "not_stated": "der Tarif der Position",
+   "marked": [],
+   "route": "local",
+   "reserve": {
+    "route": "claude",
+    "step": 1
+   }
+  },
+  {
+   "id": "u11",
+   "group": "not-answered",
+   "edition": "2024-07-01",
+   "section": "2.4",
+   "position": "6241.60",
+   "designation": "Hereditärer Brust- und Eierstockkrebs, Gene BRCA1 und BRCA2",
+   "question": "Wie heissen die zwei PARP-Inhibitoren, die in der Schweiz vergütet werden? (Position 6241.60, Hereditärer Brust- und Eierstockkrebs, Gene BRCA1 und BRCA2)",
+   "statements": [],
+   "open_points": [],
+   "not_stated": "die Namen der zwei Medikamente",
+   "marked": [],
+   "route": "local",
+   "reserve": {
+    "route": "claude",
+    "step": 1
+   }
+  },
+  {
+   "id": "u12",
+   "group": "not-answered",
+   "edition": "2024-07-01",
+   "section": "3.1",
+   "position": "1314.00",
+   "designation": "Ferritin",
+   "question": "Von welchem Hersteller stammt der Ferritin-Test, der als präzise genug gilt? (Position 1314.00, Ferritin)",
+   "statements": [],
+   "open_points": [],
+   "not_stated": "der Name des Herstellers",
+   "marked": [],
+   "route": "local",
+   "reserve": {
+    "route": "claude",
+    "step": 1
+   }
+  },
+  {
+   "id": "u13",
+   "group": "not-answered",
+   "edition": "2025-07-01",
+   "section": "2.1",
+   "position": "1368.00",
+   "designation": "Neugeborenen-Screening",
+   "question": "Wie viele Taxpunkte galten für das Neugeborenen-Screening unmittelbar vor der Erhöhung? (Position 1368.00, Neugeborenen-Screening)",
+   "statements": [],
+   "open_points": [],
+   "not_stated": "der frühere Tarif",
+   "marked": [],
+   "route": "local",
+   "reserve": {
+    "route": "claude",
+    "step": 1
+   }
+  },
+  {
+   "id": "u14",
+   "group": "not-answered",
+   "edition": "2025-07-01",
+   "section": "2.2",
+   "position": "1619.00",
+   "designation": "Procalcitonin",
+   "question": "Welche Geräte erreichen die verlangte Quantifizierungsgrenze? (Position 1619.00, Procalcitonin)",
+   "statements": [],
+   "open_points": [],
+   "not_stated": "die Namen von Geräten",
+   "marked": [],
+   "route": "local",
+   "reserve": {
+    "route": "claude",
+    "step": 1
+   }
+  },
+  {
+   "id": "u15",
+   "group": "not-answered",
+   "edition": "2025-07-01",
+   "section": "3.1",
+   "position": "1619.00",
+   "designation": "Procalcitonin",
+   "question": "Welche Institution leitet das Forschungsprojekt, in dessen Rahmen der Antrag für die Praxislabors gestellt wurde? (Position 1619.00, Procalcitonin)",
+   "statements": [],
+   "open_points": [],
+   "not_stated": "der Name der Institution",
+   "marked": [],
+   "route": "local",
+   "reserve": {
+    "route": "claude",
+    "step": 1
+   }
+  },
+  {
+   "id": "u16",
+   "group": "not-answered",
+   "edition": "2026-01-01",
+   "section": "2.1",
+   "position": "1583.01",
+   "designation": "Okkultes Blut",
+   "question": "Wie viele Taxpunkte erhält das Praxislabor für den Test auf okkultes Blut im Stuhl? (Position 1583.01, Okkultes Blut)",
+   "statements": [],
+   "open_points": [],
+   "not_stated": "der Tarif der Position",
+   "marked": [],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 1
+   }
+  },
+  {
+   "id": "u17",
+   "group": "not-answered",
+   "edition": "2026-01-01",
+   "section": "2.2",
+   "position": "1619.00",
+   "designation": "Procalcitonin",
+   "question": "Welchen Anteil haben die Reagenzien an den Kosten, aus denen der neue Tarif berechnet wurde? (Position 1619.00, Procalcitonin)",
+   "statements": [],
+   "open_points": [],
+   "not_stated": "die Aufteilung der Kosten",
+   "marked": [],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 1
+   }
+  },
+  {
+   "id": "u18",
+   "group": "not-answered",
+   "edition": "2026-01-01",
+   "section": "2.3",
+   "position": "3489.00",
+   "designation": "Dermatophyten",
+   "question": "Wie viele Taxpunkte erhalten wir für die neue Dermatophyten-PCR? (Position 3489.00, Dermatophyten)",
+   "statements": [],
+   "open_points": [],
+   "not_stated": "der Tarif der Position 3489.00 (genannt sind nur 3417.00 und 3418.00)",
+   "marked": [],
+   "route": "local",
+   "reserve": {
+    "route": "claude",
+    "step": 1
+   }
+  },
+  {
+   "id": "u19",
+   "group": "not-answered",
+   "edition": "2026-07-01",
+   "section": "2.1",
+   "position": "1779.00",
+   "designation": "Placental Growth Factor (PlGF)",
+   "question": "Ab welchem PlGF-Wert gilt das Risiko für eine Präeklampsie als erhöht? (Position 1779.00, Placental Growth Factor (PlGF))",
+   "statements": [],
+   "open_points": [],
+   "not_stated": "ein Grenzwert",
+   "marked": [],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 1
+   }
+  },
+  {
+   "id": "u20",
+   "group": "not-answered",
+   "edition": "2026-07-01",
+   "section": "2.4",
+   "position": "3396.00",
+   "designation": "Chlamydia trachomatis, 1 Keim oder 1. Keim",
+   "question": "Wie oft wurde diese Analyse im Jahr 2023 verrechnet? (Position 3396.00, Chlamydia trachomatis, 1 Keim oder 1. Keim)",
+   "statements": [],
+   "open_points": [],
+   "not_stated": "die Anzahl Verrechnungen",
+   "marked": [],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 1
+   }
+  },
+  {
+   "id": "u21",
+   "group": "not-answered",
+   "edition": "2026-07-01",
+   "section": "3.1",
+   "position": "1034.00",
+   "designation": "Alpha-Fetoprotein (AFP)",
+   "question": "Welche Firma stellt den GAAD-Test her, in den auch der AFP-Wert einfliesst? (Position 1034.00, Alpha-Fetoprotein (AFP))",
+   "statements": [],
+   "open_points": [],
+   "not_stated": "der Name der Firma",
+   "marked": [],
+   "route": "claude",
+   "reserve": {
+    "route": "local",
+    "step": 1
+   }
+  }
+ ]
+}
