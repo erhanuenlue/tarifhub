@@ -1797,7 +1797,8 @@ DESCRIPTIONS = {
     "data/": "datierte Manifeste der BAG-Dokumente mit SHA-256",
     "db/": "Datenbankschema",
     "docs/": "Dokumentation der Projektarbeit: Architektur, ADR, Nachweise, Bilder",
-    "experiments/": "Versuch neben dem Produkt: Leser, Gegenleser und Mensch suchen den Grund einer Tarifänderung; ein zweiter Versuch misst die Suche mit einer Kontextzeile",
+    "experiments/": "Versuch neben dem Produkt: Leser, Gegenleser und Mensch suchen den Grund einer Tarifänderung; "
+    "ein zweiter Versuch misst die Suche mit einer Kontextzeile",
     "notebooks/": "ausgeführtes Notebook Z6 mit seinen Eingaben",
     "scripts/": "Startskripte",
     "services/": "Dienste der Plattform",
