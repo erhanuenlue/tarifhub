@@ -83,6 +83,7 @@ The table lists every record that a page of this documentation refers to: first 
 | 2026-12-28 | [28. Dezember 2026 · Eine Seite zeigt, wie das KI-System arbeitet](2026-12-28-ai-engineering-console.md) |
 | 2026-12-28 | [gpt-6.3-astra judges the answers of December again](2026-12-28-judge-remeasure/README.md) |
 | 2026-12-28 | [Reader, critic and a rewritten instruction: which sentences give the reason?](2026-12-28-reason-review.md) |
+| 2026-12-29 | [Search with a context line: does it find the right passage earlier?](2026-12-29-context-search.md) |
 
 <!-- evidence-records:end -->
 
