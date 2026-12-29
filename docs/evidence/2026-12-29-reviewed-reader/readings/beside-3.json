@@ -1,0 +1,82 @@
+{
+ "schema": "reviewed-reader-readings/1",
+ "arm": "beside",
+ "pass": 3,
+ "readings": [
+  {
+   "edition": "2026-07-01",
+   "section": "2.2",
+   "group": "G15",
+   "positions": [
+    "1012.00",
+    "1013.00",
+    "1281.10",
+    "1288.00",
+    "1653.00",
+    "1744.00",
+    "1745.00"
+   ],
+   "status": "read",
+   "reasons": [
+    "S2"
+   ],
+   "statements": [
+    "S2"
+   ]
+  },
+  {
+   "edition": "2026-07-01",
+   "section": "2.4",
+   "group": "G12",
+   "positions": [
+    "4700.00"
+   ],
+   "status": "read",
+   "reasons": [
+    "S5",
+    "S9",
+    "S3",
+    "S8"
+   ],
+   "statements": [
+    "S5",
+    "S9"
+   ]
+  },
+  {
+   "edition": "2026-07-01",
+   "section": "2.5",
+   "group": "G4",
+   "positions": [
+    "1368.00"
+   ],
+   "status": "read",
+   "reasons": [
+    "S17",
+    "S12",
+    "S18",
+    "S19",
+    "S20"
+   ],
+   "statements": [
+    "S17"
+   ]
+  },
+  {
+   "edition": "2026-07-01",
+   "section": "2.5",
+   "group": "G12",
+   "positions": [
+    "4700.00"
+   ],
+   "status": "read",
+   "reasons": [
+    "S8"
+   ],
+   "statements": [
+    "S16",
+    "S17"
+   ]
+  }
+ ]
+}
