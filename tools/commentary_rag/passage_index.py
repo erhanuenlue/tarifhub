@@ -1385,6 +1385,11 @@ CREATE TABLE IF NOT EXISTS {p}pointer (
     kind TEXT PRIMARY KEY CHECK (kind IN ('development', 'evaluation')),
     revision_id INTEGER NOT NULL REFERENCES {p}revision (revision_id)
 );
+CREATE TABLE IF NOT EXISTS {p}stated_date (
+    document_sha256 TEXT NOT NULL,
+    effective_date TEXT NOT NULL,
+    PRIMARY KEY (document_sha256, effective_date)
+);
 CREATE INDEX IF NOT EXISTS passage_document ON {p}passage (document_sha256)
 """
 
@@ -1730,6 +1735,7 @@ class PassageIndex:
         with self._db.transaction():
             self._check_stored_dates(unlocked)  # again under the lock: another ingest may have
             locks = self._locks(sources, exclusions)  # recorded these bytes since the first check
+            self._store_dates(sources)
             return self._publish_development(
                 sources, locks, parsed, exclusions, note, embedded
             )
@@ -1781,6 +1787,7 @@ class PassageIndex:
         )
         with self._db.transaction():
             self._check_stored_dates(sources)  # again under the lock, as in ingest
+            self._store_dates(sources)
             return self._publish_evaluation(
                 sources, reasons, parsed, exclusions, frozen_sha, note, embedded
             )
@@ -1832,12 +1839,36 @@ class PassageIndex:
         stated: dict[str, set[str]] = {}
         for s in sources:
             stated.setdefault(s.sha256, set()).update(s.effective_dates)
-        for sha, dates in stated.items():
-            for row in self._db.rows(
-                "SELECT effective_dates FROM {p}document WHERE document_sha256 = %s", (sha,)
-            ):
-                dates.update(json.loads(row["effective_dates"]))
-        return {sha: exclusions.lock(sha, sorted(dates)) for sha, dates in stated.items()}
+        return {
+            sha: exclusions.lock(sha, sorted(dates | self._stored_dates(sha)))
+            for sha, dates in stated.items()
+        }
+
+    def _stored_dates(self, sha: str) -> set[str]:
+        """Every effective date the index knows for these bytes: those of the document row and those
+        any ingest has stated, also of a document that a lock kept out."""
+
+        dates = {
+            r["effective_date"]
+            for r in self._db.rows(
+                "SELECT effective_date FROM {p}stated_date WHERE document_sha256 = %s", (sha,)
+            )
+        }
+        for row in self._db.rows(
+            "SELECT effective_dates FROM {p}document WHERE document_sha256 = %s", (sha,)
+        ):
+            dates.update(json.loads(row["effective_dates"]))
+        return dates
+
+    def _store_dates(self, sources: Sequence[Source]) -> None:
+        """Keep the effective dates this ingest states, beside the document row, which is written once:
+        a date can be added, and no later ingest takes one back."""
+
+        self._db.executemany(
+            "INSERT INTO {p}stated_date (document_sha256, effective_date) VALUES (%s, %s) "
+            "ON CONFLICT DO NOTHING",
+            sorted({(s.sha256, d) for s in sources for d in s.effective_dates}),
+        )
 
     def _check_stored_dates(self, sources: Sequence[Source]) -> None:
         """Refuse when the index holds another publication date for a source's bytes.
@@ -2078,9 +2109,7 @@ class PassageIndex:
             if action == "added" and stored is not None:
                 new_documents[sha] = stored
         for sha, document in sorted(members.items()):
-            lock = locks.get(sha) or exclusions.lock(
-                sha, json.loads(document["effective_dates"])
-            )
+            lock = locks.get(sha) or exclusions.lock(sha, sorted(self._stored_dates(sha)))
             if lock is not None and sha not in removed:
                 removed.add(sha)
                 outcomes = [o for o in outcomes if o.document_sha256 != sha]
