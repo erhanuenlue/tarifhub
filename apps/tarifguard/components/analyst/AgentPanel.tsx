@@ -14,7 +14,7 @@ import {
   type PositionBrief,
   type Problem,
   CHECK_LABEL,
-  CODE_CHECKS_TEXT,
+  codeChecksText,
   HOW_LABEL,
   MARK_LABEL,
   markMeaning,
@@ -538,7 +538,7 @@ function Answer({
       <NotReleased verification={v} openPoints={openPoints} />
       <div className="space-y-1 rounded-md border border-line px-3 py-2 text-xs text-body" data-testid="agent-verification">
         {verificationText(v) ? <p className="text-success" data-testid="agent-headline">{verificationText(v)}</p> : null}
-        <p className="text-muted" data-testid="agent-code-checks">{CODE_CHECKS_TEXT}</p>
+        <p className="text-muted" data-testid="agent-code-checks">{codeChecksText(run.replay)}</p>
         <ul className="space-y-0.5">
           {v.checks.map((c) => (
             <li key={c.position} data-testid="agent-check">

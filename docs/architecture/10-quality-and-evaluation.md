@@ -1016,6 +1016,7 @@ One function decides, and one objection withholds a statement ([chapter 4, "Comp
 - **The source check** asks two models whether the cited passages state the statement: luna (`gpt-6-luna`) and astra (`gpt-6.3-astra`, low effort). Each gives a value, and both have to reach 0.9.
 - **The second check (V1b)** asks astra at high effort, which has to quote its evidence and answer ten check points before it decides. It can only withhold what the source check released.
 - **The attribution,** again code, withholds an explanation that rests only on sections about other positions.
+- **The checks of the text and its amounts,** code as well, withhold a statement that breaks off or holds a mark of the prompt, and one that repeats an amount which its passage gives to another position or names only as a proposal. They came after every measurement of this section, so no figure here was made with them ([text and amounts](../evidence/2026-12-29-text-and-amounts.md)).
 - **A third check** has its place behind these and is switched off on both routes. It would be told the position asked about, which the two judges are not. Its measurement on new statements could not decide. Its rule asks, per route, for at least ten statements that the checks in use let through and that do not apply to the position asked about; by the author's verdicts of 29 December 2026 there were 2 of 179 on the Claude route and 7 of 106 on the local one ([the check on the asked position](../evidence/2026-12-29-position-check/README.md)).
 
 Where a person judged a statement, the verdict is the author's: «belegt» (supported), «teilweise» (partly supported), «nicht belegt» or «unbelegt» (not supported). "Not fully supported" means partly supported or not supported. Two measurements below have another reference and say so: the choice of the two models rests on labels of the session that wrote the code, and the sentences with a reversed meaning are false by construction and were judged by nobody.
@@ -1728,6 +1729,7 @@ Evidence pages, by date (titles as on the pages, German where the page is German
 - [The judges against 100 more answers the author rated](../evidence/2026-12-29-judge-more-answers/README.md), with [the measurement of the check on the asked position](../evidence/2026-12-29-judge-more-answers/position/README.md)
 - [Does the statement apply to the asked position? A third check, built and switched off](../evidence/2026-12-29-position-check/README.md)
 - [Each judged reason says what the author found](../evidence/2026-12-29-reason-marks.md)
+- [29 December 2026 · Whole statements, and amounts with what the source says of them](../evidence/2026-12-29-text-and-amounts.md)
 - [Erhans Bewertungen, Prüfungen und Freigaben](../evidence/human-ratings.md), the inventory of every human rating
 
 Method pages: [Changes since the interim reports](../method/changes-since-interim-reports.md), [Research on the open problems](../method/research-on-open-problems.md).

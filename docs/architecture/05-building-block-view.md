@@ -131,8 +131,9 @@ A statement of the model reaches the reader only through one function, `gate` in
 | 5. Number guard | `number_guard.py` | Every number, date and position number has to be printed where the reader is sent. What the header of a passage says (edition, title, page, section) does not count, with one narrow exception for a section number. |
 | 6. Second check | `second_check.py`, with the judge of `judge_v2.py` | One stronger model reads each statement that would be shown on the judges' word (variant V1b). It can only withhold. |
 | 7. Attribution | `attribution.py` | Code reads the remaining statements in their order and withholds an explanation that stands beside the wrong position. It can only withhold. |
+| 8. Text and amounts | `statement_text.py`, `amount_context.py` | Code withholds a statement whose text is broken off or holds a mark of the prompt, and one that repeats an amount which the cited passage gives to another position or names only as a proposal. |
 
-A statement confirmed by code is not put to the second check, and the attribution leaves it alone. Only after these steps does the gate choose the reason that a reader sees for each withheld statement. That choice releases nothing. A third check has its place behind these seven steps. It would be told the position asked about, and it is switched off on both routes; its setting stands in `position_check.json` ([the check on the asked position](../evidence/2026-12-29-position-check/README.md)).
+A statement confirmed by code is not put to the second check, and steps 7 and 8 leave it alone. Only after these steps does the gate choose the reason that a reader sees for each withheld statement. That choice releases nothing. A third check has its place behind these steps. It would be told the position asked about, and it is switched off on both routes; its setting stands in `position_check.json` ([the check on the asked position](../evidence/2026-12-29-position-check/README.md)).
 
 The gate fails closed: without a key for the judges, or when every judge fails, only statements confirmed by code are shown. Which judges run stands in `claim_verifier.json` (by default `openai/gpt-6-luna` and `openai/gpt-6.3-astra`), the setting of the second check in `second_check.json`. Passing the gate is no proof: the judges can agree on a wrong statement ([release gate](../agents/change-analyst.md)). What each check stops, with an example, stands in [chapter 8](08-crosscutting-concepts.md#what-each-check-stops).
 
@@ -300,7 +301,7 @@ It has run three times with models: a smoke run on an invented development set o
 
 ## Map of the commentary tool
 
-[`tools/commentary_rag/`](../../tools/commentary_rag/) holds 95 Python modules directly in the folder, counted on 29 December 2026 without the tests (`test_*.py`) and their set-up file `conftest.py`. Start with these five:
+[`tools/commentary_rag/`](../../tools/commentary_rag/) holds 102 Python modules directly in the folder, counted on 29 December 2026 without the tests (`test_*.py`) and their set-up file `conftest.py`. Start with these five:
 
 - `change_brief.py`: what changed for a position, from official files and without a language model.
 - `evidence_answer.py`: the answer of the product page, built by code.
@@ -348,6 +349,8 @@ Each module stands once in the table. The third column shortens the first senten
 | Release gate and judges | `second_check.py` | the second check on top of the gate |
 | Release gate and judges | `judge_v2.py` | the judge behind the second check: a verdict with quoted evidence |
 | Release gate and judges | `attribution.py` | whether a statement stands beside the position its passages are about |
+| Release gate and judges | `statement_text.py` | whether the text of a statement is whole and free of technical marks |
+| Release gate and judges | `amount_context.py` | whose an amount in a statement is, and whether it was decided or only proposed |
 | Release gate and judges | `position_link.py` | where the commentary names the asked position; decides nothing |
 | Release gate and judges | `position_check.py` | the third check: whether a statement applies to the position asked about; off on both routes |
 | Release gate and judges | `position_tie.py` | where the commentary ties the cited passages to that position, for the third check; off on both routes |

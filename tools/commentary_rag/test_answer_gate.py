@@ -62,7 +62,9 @@ def claim(text: str, *citations: str) -> dict:
     return {"text": text, "citations": list(citations)}
 
 
-def gate(claims, missing=(), by=None, positions=(TAXE, SCREENING), off=None):
+def gate(  # noqa: PLR0913 - one answer and what a test changes about it
+    claims, missing=(), by=None, positions=(TAXE, SCREENING), off=None, last=answer_gate.RECORDED
+):
     """The gate without its second check, which test_second_check.py holds."""
     return answer_gate.gate(
         {"status": "answered", "claims": list(claims), "missing_evidence": list(missing)},
@@ -76,6 +78,7 @@ def gate(claims, missing=(), by=None, positions=(TAXE, SCREENING), off=None):
         judges=judges() if by is None else by,
         off_reason=off,
         second=second_check.BASELINE,
+        last=last,
     )
 
 
@@ -596,12 +599,30 @@ VIOLATIONS = {  # each part of the console's sentence, with a claim every judge 
         claim("Die Passagen belegen keine Änderung der Position 4700.00.", S25_5),
         "brief_unconfirmed",
     ),
+    "ob ihr Text vollständig ist und keine technischen Zeichen enthält": (
+        claim(f"{SAVES.rstrip('.')} (<passage id=", S24_3),
+        "broken_text",
+    ),
+    "ob die Quelle einen Betrag einer anderen Position zuordnet": (
+        claim("Der Ausgangspunkt der Rechnung war ein plausibilisierter Tarif von 59.4 TP.", S25_5),
+        "unclear_subject",
+        (TAXE,),  # the passage says it of 1368.00
+    ),
+    "ob die Quelle einen Betrag nur als Vorschlag nennt": (
+        claim("Es sollen jährlich rund CHF 85 Millionen eingespart werden.", S24_3),
+        "amount_proposed",
+        (TAXE,),
+    ),
 }
 
 
-@pytest.mark.parametrize(("statement", "cause"), VIOLATIONS.values(), ids=VIOLATIONS)
-def test_each_check_the_console_names_stops_a_violation_the_judges_let_through(statement, cause):
-    assert refused(gate([statement]))["Aussage 1"][1] == cause
+@pytest.mark.parametrize("violation", VIOLATIONS.values(), ids=VIOLATIONS)
+def test_each_check_the_console_names_stops_a_violation_the_judges_let_through(violation):
+    statement, cause, positions = (*violation, (TAXE, SCREENING))[:3]
+
+    gated = gate([statement], positions=positions, last=answer_gate.PRODUCT)
+
+    assert refused(gated)["Aussage 1"][1] == cause
 
 
 def test_the_console_names_exactly_the_checks_tested_here():
