@@ -36,6 +36,7 @@ STATUS = {
     "budget": "Kostengrenze erreicht: feste Reihenfolge",
     "books_other_limit": "Kostengrenze geändert, die Kostenbücher gelten noch für die alte: feste Reihenfolge",
     "books_unreadable": "Kostenbücher nicht lesbar: feste Reihenfolge",
+    "books_unwritable": "Kostenbücher nicht beschreibbar: feste Reihenfolge",
     "input_too_long": "Anfrage zu lang: feste Reihenfolge",
     "timeout": "Zeitlimit erreicht: feste Reihenfolge",
     "late": "Ergebnis nach dem Zeitlimit: feste Reihenfolge",
@@ -48,11 +49,12 @@ STATUS = {
 }
 Status = Literal[
     "ordered", "nothing_to_order", "not_configured", "budget", "books_other_limit", "books_unreadable",
-    "input_too_long", "timeout", "late", "provider_error", "model_mismatch", "refused_by_model",
+    "books_unwritable", "input_too_long", "timeout", "late", "provider_error", "model_mismatch", "refused_by_model",
     "incomplete", "not_a_permutation", "protocol_error",
 ]
 TECHNICAL = frozenset({
     "not_configured", "timeout", "late", "provider_error", "model_mismatch", "books_other_limit", "books_unreadable",
+    "books_unwritable",
 })
 ORIGINS = {"model": "Reihenfolge vom Modell geordnet", "fixed": "Feste Reihenfolge (Code)"}
 
@@ -271,7 +273,7 @@ def run(  # noqa: PLR0913 - the run's inputs, each from one place
         cost, basis = 0.0, "lokal, keine Kosten"
     else:  # sent, not priceable: the provider may have billed it, so its ceiling stays committed
         cost, basis = reserved, "nicht messbar"
-    books.settle(run_id, 1, cost, basis, usage)
+    settled = books.settle(run_id, 1, cost, basis, usage)
     raw = data.get("usage") if isinstance(data, dict) and isinstance(data.get("usage"), dict) else None
     steps.append(agent_search.Step(
         number=1, model=settings.model,
@@ -282,6 +284,8 @@ def run(  # noqa: PLR0913 - the run's inputs, each from one place
         latency_ms=latency, cost_usd=None if basis == "nicht messbar" else cost, cost_basis=basis,
         stop=agent_search._stop(data) if isinstance(data, dict) else "none",
     ))
+    if not settled:  # the call stays booked at its reservation
+        return done("books_unwritable")
     if reply.failure == "timeout":
         return done("timeout")
     if reply.failure is not None:

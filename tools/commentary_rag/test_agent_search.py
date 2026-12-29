@@ -8,7 +8,9 @@ writes to its ledger, never its internals. Expected costs are worked by hand fro
 
 from __future__ import annotations
 
+import contextlib
 import json
+import resource
 import sys
 import threading
 import time
@@ -418,6 +420,80 @@ def test_a_reservation_fits_one_limit_beside_what_the_routes_other_ledgers_commi
 
     damaged = agent_search.Books(path=tmp_path / "ledger.jsonl", limit_usd=100.0, elsewhere=unreadable)
     assert (run(send, tmp_path, books=damaged).outcome, send.bodies) == ("books_unreadable", [])
+
+
+@contextlib.contextmanager
+def full_disk(file: Path, room: int = 0):
+    """No file of this process may grow past ``file`` as it stands plus ``room`` bytes: a line that
+    does not fit fails as it does on a full disk, what fits of it written."""
+    soft, hard = resource.getrlimit(resource.RLIMIT_FSIZE)
+    resource.setrlimit(resource.RLIMIT_FSIZE, ((file.stat().st_size if file.exists() else 0) + room, hard))
+    try:
+        yield
+    finally:
+        resource.setrlimit(resource.RLIMIT_FSIZE, (soft, hard))
+
+
+def opened(tmp_path: Path, limit: float = 100.0) -> agent_search.Books:
+    """Books an earlier run opened and settled at USD 0.25."""
+    books = agent_search.Books(path=tmp_path / "ledger.jsonl", limit_usd=limit)
+    assert books.reserve("as-earlier", 1, 0.5)
+    assert books.settle("as-earlier", 1, 0.25, "usage", None)
+    return books
+
+
+@pytest.mark.parametrize("cause", ["lock", "full", "full after a part of the line"])
+def test_books_that_cannot_be_written_admit_no_call_and_stay_as_they_are(tmp_path, cause):
+    books = opened(tmp_path)
+    before = books.path.read_bytes()
+    if cause == "lock":  # nobody can open it, whatever the user's rights
+        books = agent_search.Books(path=books.path, limit_usd=100.0, lock=tmp_path / "a-folder")
+        (tmp_path / "a-folder").mkdir()
+    send = Script()
+    room = 20 if cause.startswith("full after") else 0
+    with contextlib.nullcontext() if cause == "lock" else full_disk(books.path, room):
+        facts = run(send, tmp_path, books=books)
+    assert (facts.outcome, facts.outcome_text, facts.technical) == (
+        "books_unwritable", "Kostenbücher nicht beschreibbar: kein weiterer Modellaufruf", True)
+    assert (facts.steps, facts.cost_usd, send.bodies) == ([], 0.0, [])  # not sent, so nothing to pay
+    assert books.path.read_bytes() == before  # no half line: the books stay readable
+    assert opened_again(books).reserve("as-later", 1, 1.0)  # and go on once the disk has room
+
+
+def opened_again(books: agent_search.Books) -> agent_search.Books:
+    return agent_search.Books(path=books.path, limit_usd=books.limit_usd)
+
+
+def test_new_books_that_cannot_be_written_are_not_left_behind_empty(tmp_path):
+    """An emptied file would read as damaged books that lost what they committed."""
+    send = Script()
+    with full_disk(tmp_path / "ledger.jsonl", 20):
+        facts = run(send, tmp_path)
+    assert (facts.outcome, send.bodies) == ("books_unwritable", [])
+    assert not (tmp_path / "ledger.jsonl").exists()
+    assert run(Script(message([{"type": "text", "text": "FERTIG"}], "end_turn")), tmp_path).outcome == "finished"
+
+
+def test_a_paid_call_whose_settlement_cannot_be_written_keeps_its_facts_and_its_reservation(tmp_path):
+    books = opened(tmp_path)
+
+    class Filling(Script):
+        """The disk is full by the time the answer is there."""
+
+        def __call__(self, body, timeout):
+            reply = super().__call__(body, timeout)
+            context.enter_context(full_disk(books.path))
+            return reply
+
+    with contextlib.ExitStack() as context:
+        send = Filling(message(tool_use("1368.00 Begründung"), "tool_use"), message([], "end_turn"))
+        facts = run(send, tmp_path, books=books)
+    assert (facts.outcome, facts.technical, len(send.bodies)) == ("books_unwritable", True, 1)
+    (step,) = facts.steps  # what the provider reported is kept
+    assert (step.cost_usd, step.cost_basis, facts.cost_usd, facts.cost_complete) == (0.008, "usage", 0.008, True)
+    # the books keep the call at its reservation: 1,100 input tokens (the count and its 10 % margin) at
+    # USD 8 per million and 32,000 output tokens at USD 20 per million, times 1.1, beside the earlier 0.25
+    assert books.committed() == round(0.25 + 0.71368, 6)
 
 
 def test_the_product_ledger_counts_as_its_own_reader_counts_it(tmp_path):

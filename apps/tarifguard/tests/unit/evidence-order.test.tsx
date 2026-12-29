@@ -82,6 +82,8 @@ describe("the order's facts and content", () => {
     ["local", "books_other_limit", "Kostengrenze geändert, die Kostenbücher gelten noch für die alte: feste Reihenfolge (technischer Fehler, kein Ergebnis)"],
     ["claude", "books_unreadable", "Kostenbücher nicht lesbar: feste Reihenfolge (technischer Fehler, kein Ergebnis)"],
     ["local", "books_unreadable", "Kostenbücher nicht lesbar: feste Reihenfolge (technischer Fehler, kein Ergebnis)"],
+    ["claude", "books_unwritable", "Kostenbücher nicht beschreibbar: feste Reihenfolge (technischer Fehler, kein Ergebnis)"],
+    ["local", "books_unwritable", "Kostenbücher nicht beschreibbar: feste Reihenfolge (technischer Fehler, kein Ergebnis)"],
     ["claude", "input_too_long", "Anfrage zu lang: feste Reihenfolge"],
   ] as const)("on the route %s says why no call was admitted: %s", (route, status, text) => {
     const refused = {

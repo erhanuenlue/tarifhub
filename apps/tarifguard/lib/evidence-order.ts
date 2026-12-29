@@ -22,6 +22,7 @@ export const ORDER_STATUS = {
   budget: "Kostengrenze erreicht: feste Reihenfolge",
   books_other_limit: "Kostengrenze geändert, die Kostenbücher gelten noch für die alte: feste Reihenfolge",
   books_unreadable: "Kostenbücher nicht lesbar: feste Reihenfolge",
+  books_unwritable: "Kostenbücher nicht beschreibbar: feste Reihenfolge",
   input_too_long: "Anfrage zu lang: feste Reihenfolge",
   timeout: "Zeitlimit erreicht: feste Reihenfolge",
   late: "Ergebnis nach dem Zeitlimit: feste Reihenfolge",
@@ -41,6 +42,7 @@ const TECHNICAL: ReadonlySet<OrderStatus> = new Set<OrderStatus>([
   "model_mismatch",
   "books_other_limit",
   "books_unreadable",
+  "books_unwritable",
 ]);
 export const ORIGINS = { model: "Reihenfolge vom Modell geordnet", fixed: "Feste Reihenfolge (Code)" } as const;
 

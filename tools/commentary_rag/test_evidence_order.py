@@ -261,6 +261,22 @@ def test_an_ordering_sent_and_not_answered_keeps_its_reservation(tmp_path, failu
     assert agent_search.Books(path=tmp_path / "ledger.jsonl", limit_usd=100.0).committed() == 0.712712
 
 
+def test_an_ordering_whose_settlement_cannot_be_written_keeps_the_fixed_order_and_its_facts(tmp_path, monkeypatch):
+    def full(event: dict, name: str = "settle") -> None:
+        if event["event"] == name:
+            raise OSError(28, "No space left on device")
+
+    write = agent_search._append
+    monkeypatch.setattr(agent_search, "_append", lambda path, event: (full(event), write(path, event)))
+    answer = doubled("pair-a")
+    ordered, facts = order(answer, Model(reverse), tmp_path)
+    assert (ordered, facts.status, facts.technical) == (answer, "books_unwritable", True)
+    assert facts.status_text == "Kostenbücher nicht beschreibbar: feste Reihenfolge"
+    assert (facts.cost_usd, facts.cost_complete) == (0.0048, True)  # what the provider reported is kept
+    # the books keep the call at its reservation
+    assert agent_search.Books(path=tmp_path / "ledger.jsonl", limit_usd=100.0).committed() == 0.712712
+
+
 def test_an_ordering_measured_by_its_usage_has_a_complete_cost(tmp_path):
     _, facts = order(doubled("pair-a"), Model(reverse), tmp_path)
     assert (facts.cost_usd, facts.cost_complete) == (0.0048, True)

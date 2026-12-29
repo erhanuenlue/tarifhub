@@ -2177,7 +2177,6 @@ def _agent_run(
             max_rounds=evidence_search.SearchLimits().max_rounds - len(follow_ups)
         )
         folder = runs_dir() / "agent" / run_id
-        books.ledger.parent.mkdir(parents=True, exist_ok=True)
         spending = evidence_agent.Spending(
             ledger=books.ledger, baseline=None, baseline_sha256=None, artifacts=folder
         )
@@ -3662,7 +3661,9 @@ def _comparison_hold(books: evidence_agent.ProductBooks, route: str, case: str,
     as it is held, which the loop's admission holds back beside its own worst case. The hold is
     given back when the attempt ends; a free route holds nothing and reads the steps' ledgers
     under the route's lock. Books the route refuses (damaged, or kept under another limit than
-    the configured one) raise ``ValueError`` before anything is written, which refuses the run."""
+    the configured one, or not writable) raise ``ValueError`` before anything is written, which
+    refuses the run. A hold that cannot be given back stays booked, the higher amount: the run's
+    answer goes on, and the server's log names it."""
     kept = _route(books, route)
     worst = evidence_agent.CONDITIONS["agent"].calls * evidence_agent._ceiling(
         books.pricing, evidence_agent.MAX_INPUT_TOKENS, config) / 1_000_000
@@ -3673,7 +3674,9 @@ def _comparison_hold(books: evidence_agent.ProductBooks, route: str, case: str,
     try:
         yield beside
     finally:
-        kept.settle(_HOLD, case, 0, 0.0, "freigegeben", None)
+        if not kept.settle(_HOLD, case, 0, 0.0, "freigegeben", None):
+            _TERMINAL.warning("The books cannot be written: USD %s held for %s stay booked in %s",
+                              worst, case, kept.ledgers[_HOLD].name)
 
 
 def _shown(answer: evidence_answer.EvidenceAnswer) -> list[tuple[str, frozenset[str]]]:
