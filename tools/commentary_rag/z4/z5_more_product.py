@@ -251,7 +251,7 @@ def readings(protocol: Mapping) -> list[dict]:
         out.append({
             "index": n,
             "first_check": FIRST[first[n]["outcome"]] if n in first else None,
-            "second_check": (asked.get("answer") or {}).get("verdict") if asked.get("state") == "answered" else None,
+            "second_check": (asked.get("answer") or {}).get("urteil") if asked.get("state") == "answered" else None,
             "code_confirmed": row["confirmed_by"] == "brief",
             "shown_today": row["released"],
             "cause": row["cause"],

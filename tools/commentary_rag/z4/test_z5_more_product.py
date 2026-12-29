@@ -31,7 +31,7 @@ def _protocol(*statements: dict, answer: dict | None = None) -> dict:
                 "luna": {"relation": relation, "reason": None if relation else "timeout"}}})  # fmt: skip
         if state := s.get("second", "answered"):
             second.append({"where": "claims", "index": n, "state": state, "error": None if state != "failed" else "busy",
-                           "answer": {"verdict": s.get("verdict", "belegt")} if state == "answered" else None})  # fmt: skip
+                           "answer": {"urteil": s.get("verdict", "belegt")} if state == "answered" else None})  # fmt: skip
         rows.append({"where": "claims", "index": n, "released": s.get("released", True), "cause": None,
                      "confirmed_by": s.get("by", "judges")})  # fmt: skip
     return {
