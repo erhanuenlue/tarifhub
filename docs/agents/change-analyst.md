@@ -51,7 +51,7 @@ The API, the console and the local model run as native processes.
   poppler") and the test suite does not start; without `pdftoppm` a page image answers 503 "Darstellung nicht
   verfügbar"; without `pdfinfo` a page request fails with a server error.
 - [uv](https://docs.astral.sh/uv/getting-started/installation/) 0.11 or newer, and Node.js 22 with npm 10.
-- Ollama, running (`brew install ollama` and `brew services start ollama`, or the app from ollama.com), and two models, each pulled once. For the section reading of
+- Ollama, running (`brew install ollama` installs it and `brew services start ollama` starts it in the background; the app from ollama.com does the same while it is open; without a running Ollama the models cannot be fetched), and two models, each pulled once. For the section reading of
   every import, on both routes (2.5 GB): `ollama pull qwen3:4b-instruct-2507-q4_K_M`. For the agent, the model order and the
   comparison page of route A below (6.6 GB): `ollama pull qwen3.5:9b-q4_K_M`; `ollama list` shows it with the ID
   `56671c2ab938`. Optional integrity check of the first: `ls ~/.ollama/models/blobs | grep 85e4a5b7` shows the blob
