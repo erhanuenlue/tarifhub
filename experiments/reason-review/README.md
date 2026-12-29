@@ -26,6 +26,10 @@ A program ([GEPA](https://github.com/gepa-ai/gepa)) then rewrites the reader's i
 model, the critic and the new instruction help is measured by a rule that was fixed first:
 [rule.md](../../docs/evidence/2026-12-28-reason-review/rule.md).
 
+The rule never changed. The technical call was repaired once afterwards, before any model had read a section of the measurement: the
+small model is now asked so that the answer form binds from its first token, and a reading has exactly one entry per sentence. What was
+wrong, how it was proven and what changed stands in [call-v2.md](../../docs/evidence/2026-12-28-reason-review/call-v2.md).
+
 ## Look at it
 
 **Without a key and without Ollama:** open `page/index.html` as a file. It shows stored runs, marked «gespeichert» with
@@ -58,12 +62,13 @@ with the pinned PDFs; the PDFs are not in Git, so elsewhere it is skipped by nam
 ## Measure it
 
 ```bash
-uv run --no-sync python -m reason_review.optimise       # GEPA, about three hours
+uv run --no-sync python -m reason_review.optimise       # GEPA, one to two hours
 uv run --no-sync python -m reason_review.runner S       # one arm; then L, SC, SG and the described ones
 python3 ../../docs/evidence/2026-12-28-reason-review/score.py
 ```
 
-The first two refuse to send anything of an untouched section while a frozen file differs, the judgement is missing or the tree is dirty.
+The first two refuse to send anything of an untouched section while a frozen file differs from what `rule.md` and `call-v2.md` list, the
+judgement is missing or the tree is dirty.
 The last one needs no model: it recounts every number from the stored answers.
 
 ## What is where
