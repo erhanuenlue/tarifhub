@@ -118,7 +118,8 @@ details summary { cursor: pointer; }
 pre { margin-top: 8px; white-space: pre-wrap; font: 400 14px/21px "JetBrains Mono", monospace; }
 
 /* the measurement */
-.rule { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 56px; margin-top: 30px; }
+.fixed { margin-top: 28px; }
+.rule { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 56px; margin-top: 18px; }
 .rule h3 { margin-bottom: 4px; }
 .compared { margin-top: 26px; }
 .compared + .compared { margin-top: 30px; }

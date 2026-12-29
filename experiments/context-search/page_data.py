@@ -3,8 +3,8 @@
     python3 .scratch/60/allein.py scripts/analyst python experiments/context-search/page_data.py practice   rank the 48 practice questions
     python3 experiments/context-search/page_data.py build                                                   write page/stored.js
 
-Until the judged questions are in, the page shows the practice questions; after the run it shows the measured ones, with the
-numbers of results.json. Nothing here is part of the measurement.
+The page shows the measured questions with the numbers of results.json. Before the run it showed the 48 practice questions; how
+many tokens e5 reads with the line in front still comes from that file. Nothing here is part of the measurement.
 """
 
 from __future__ import annotations
@@ -63,11 +63,6 @@ def question(qid: str, text: str, choices: list, rankings: dict[str, list[int]],
     }
 
 
-def practice_questions(ids: list[str]) -> list[dict]:
-    held = load(DATA / "practice.json")["rankings"]
-    return [question(q["id"], q["question"], q["selections"], held[q["id"]], ids) for q in load(DATA / "dev-questions.json")["questions"]]
-
-
 def measured_questions(rankings: dict, export: dict) -> list[dict]:
     places, held = load(DATA / "places.json"), {}
     for row in rankings["rows"]:
@@ -88,14 +83,11 @@ def measured_questions(rankings: dict, export: dict) -> list[dict]:
 
 def build(evidence: Path = EVIDENCE) -> dict:
     """Everything the page shows, from the stored files alone."""
-    choice, shown = load(DATA / "choice.json")["chosen"], load(DATA / "practice.json")
-    lines, headings, held = load(DATA / f"lines-{choice}.json")["lines"], load(DATA / "headings.json"), passages()
-    measured = (evidence / "results.json").exists()
-    rankings = load(evidence / "rankings.json") if measured else None
-    results = load(evidence / "results.json") if measured else None
+    choice, tokens = load(DATA / "choice.json")["chosen"], load(DATA / "practice.json")["tokens"]
+    lines, headings = load(DATA / f"lines-{choice}.json")["lines"], load(DATA / "headings.json")
+    rankings, results = load(evidence / "rankings.json"), load(evidence / "results.json")
     return {
-        "stage": "measured" if measured else "practice",
-        "date": rankings["started"][:10] if measured else shown["date"],
+        "date": rankings["started"][:10],
         "documents": {edition: d["source_url"] for edition, d in load(DATA / "documents.json").items()},
         "instruction": (DATA / {"ours": "line-instruction.txt", "published": "published-instruction.txt"}[choice]).read_text(encoding="utf-8").strip(),
         "most_words": 90 if choice == "ours" else None,
@@ -104,14 +96,14 @@ def build(evidence: Path = EVIDENCE) -> dict:
                 **{k: p[k] for k in ("id", "edition", "page", "section", "text")},
                 "line": lines[p["id"]]["line"],
                 "heading": headings[p["id"]],
-                "tokens": shown["tokens"][p["id"]],
+                "tokens": tokens[p["id"]],
                 "foreign": lines[p["id"]]["foreign_numbers"],
                 "written": {k: lines[p["id"]]["attempts"][-1][k] for k in ("model", "seconds")},
             }
-            for p in held
+            for p in passages()
         ],
-        "questions": measured_questions(rankings, load(evidence / "export.json")) if measured else practice_questions([p["id"] for p in held]),
-        "results": {k: v for k, v in results.items() if k != "questions"} if measured else None,
+        "questions": measured_questions(rankings, load(evidence / "export.json")),
+        "results": {k: v for k, v in results.items() if k != "questions"},
     }
 
 

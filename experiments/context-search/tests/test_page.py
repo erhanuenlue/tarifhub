@@ -34,11 +34,19 @@ def test_the_page_shows_the_original_without_a_word_of_the_line():
 
 
 def test_the_page_shows_the_numbers_of_the_results():
-    if STORED["stage"] == "practice":
-        pytest.skip("not measured yet")
     results = load(page_data.EVIDENCE / "results.json")
     assert {q["id"]: (q["read"]["today"], q["read"]["line"]) for q in STORED["questions"]} == {qid: (q["T"], q["K"]) for qid, q in results["questions"].items()}
     assert STORED["results"]["decision"] == results["decision"]
+
+
+def test_a_struck_question_is_nowhere_on_the_page():
+    struck = [task["frage"] for task in load(page_data.EVIDENCE / "export.json")["tasks"].values() if task["gestrichen"]]
+    assert struck and not any(text in json.dumps(STORED, ensure_ascii=False) for text in struck)
+
+
+def test_the_lines_beside_the_result_are_the_ones_the_search_read():
+    for name in ("lines-ours.json", "lines-published.json", "lines-local.json"):
+        assert (page_data.EVIDENCE / name).read_bytes() == (page_data.DATA / name).read_bytes()
 
 
 def test_needed_passages_are_those_that_complete_the_answer_first():

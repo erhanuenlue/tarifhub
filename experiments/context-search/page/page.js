@@ -52,6 +52,8 @@ function added(question, passage) {
     return seen.add(low);
   });
 }
+/** The first words for the short preview, without the list marks a passage may begin with («- - o nicht traumatische …»). */
+const preview = (text) => text.replace(/^(?:[-•]\s+|o\s+)+/, "");
 const quoted = (list) => list.map((w) => `«${w}»`).join(", ");
 
 function tile(kind, term, name, note, button) {
@@ -95,7 +97,7 @@ function hit(p, rank, needed, question) {
       { type: "button", class: "hit" + (needed ? " needed" : ""), onclick: () => openPassage(p, question, needed), "data-passage": p.id },
       el("span", { class: "value" }, String(rank)),
       el("span", { class: "place" }, place(p)),
-      el("span", { class: "start" }, p.text),
+      el("span", { class: "start" }, preview(p.text)),
       needed ? el("span", { class: "need" }, "gebraucht") : null,
     ),
   );
@@ -144,7 +146,7 @@ function why(question) {
 }
 
 /** Whose counts these are and from when: true also while a live search stands beside them. */
-const counted = () => `${D.questions.length} ${D.stage === "practice" ? "Übungsfragen, von einem Modell geschrieben" : "Fragen der Messung"}, gespeichert am ${date(D.date)}`;
+const counted = () => `${D.questions.length} Fragen der Messung, gespeichert am ${date(D.date)}`;
 
 function chooser(current) {
   return el(
@@ -172,10 +174,10 @@ function showSearch(id) {
   const input = el("input", { type: "text", name: "frage", maxlength: "400", "aria-label": "Eigene Frage", placeholder: "Eigene Frage eintippen", disabled: !state.live, value: typed ? question.text : null, autocomplete: "off" });
   const form = el("form", { onsubmit: (event) => { event.preventDefault(); void ask(input.value); } }, input, el("button", { class: "button", disabled: !state.live || !state.ready }, "Suchen"));
   const hint = !state.live ? "Eigene Fragen gehen, wenn die Seite über serve.py läuft." : !state.ready ? "Die Suche lädt noch, rund 20 Sekunden." : null;
-  const origin = typed ? "Eigene Frage, eben auf diesem Computer gesucht" : D.stage === "practice" ? "Übungsfrage, von einem Modell geschrieben" : question.self_written ? "Frage des Autors" : "Frage aus der Messung";
+  const origin = typed ? "Eigene Frage, eben auf diesem Computer gesucht" : question.self_written ? "Frage der Messung, vom Autor geschrieben" : "Frage der Messung, von einem Modell vorgeschlagen";
   const sides = question.needed && String([...question.needed.today].sort()) !== String([...question.needed.line].sort());
   foot(
-    question.read ? `«Gebraucht» heisst: Diese Stelle gehört zur Antwort. Festgelegt hat das ${D.stage === "practice" ? "ein Modell, niemand hat es geprüft" : "der Autor, bevor gesucht wurde"}. ` : "",
+    question.read ? `«Gebraucht» heisst: Diese Stelle gehört zur Antwort. Festgelegt hat das der Autor, bevor gesucht wurde. ` : "",
     "Ein Klick auf eine Stelle zeigt ihre Zeile und das Original. ",
     TODAY_MEANS,
   );
@@ -195,7 +197,7 @@ function showSearch(id) {
         {},
         form,
         el("p", { class: "way" }, el("button", { type: "button", class: "link", "aria-expanded": String(state.choosing), "aria-controls": "choose", onclick: () => { state.choosing = !state.choosing; draw(); document.querySelector("[aria-controls=choose]").focus(); } }, state.choosing ? "Auswahl schliessen" : `Aus ${D.questions.length} Fragen wählen`)),
-        state.choosing ? null : el("p", { class: "small", "data-testid": "groups" }, `${counted()}. Mit der Zeile ${GROUPS.map(([, , belongs], i) => ["früher gefunden: ", "gleich: ", "später: "][i] + D.questions.filter(belongs).length).join(", ")}`),
+        state.choosing ? null : el("p", { class: "small", "data-testid": "groups" }, `${counted()}. Mit der Zeile ${GROUPS.map(([, , belongs], i) => ["früher gefunden:\u00a0", "gleich:\u00a0", "später:\u00a0"][i] + D.questions.filter(belongs).length).join(", ")}`),
         hint ? el("p", { class: "small", "data-testid": "hint" }, hint) : null,
       ),
     ),
@@ -314,22 +316,29 @@ const OTHERS = {
   "T-dates": "Suche heute, ein Datum in der Frage grenzt die Ausgabe ein",
 };
 
-function showRule() {
-  foot("Noch nicht gemessen. " + TODAY_MEANS);
+/** How many of the questions count, and that the rule came first. */
+function counting({ tasks, counted: valid }) {
+  const struck = tasks - valid;
+  return `Die Regel stand fest, bevor die Fragen da waren. Von ${tasks} Fragen zählen ${valid}` + (struck ? `, ${struck === 1 ? "eine wurde" : `${struck} wurden`} gestrichen.` : ".");
+}
+
+function rule(sheet) {
   const part = (title, ...text) => el("section", {}, el("h3", {}, title), text.map((t) => el("p", {}, t)));
-  return [
-    el("section", { class: "head" }, el("h1", {}, "Hilft die Zeile wirklich?"), el("p", { class: "about" }, "Noch nicht gemessen. Hier steht die Regel, festgelegt bevor die Fragen da sind.")),
+  return el(
+    "details",
+    { class: "fixed", "data-testid": "rule" },
+    el("summary", { class: "link" }, "Die Regel im Einzelnen"),
     el(
       "div",
-      { class: "rule", "data-testid": "rule" },
-      part("Die Fragen", "Sechzig Fragen, von einem Modell vorgeschlagen oder vom Autor selbst geschrieben. Zu jeder kreuzt er an, welche Sätze die Antwort braucht, ohne die Suche zu sehen."),
+      { class: "rule" },
+      part("Die Fragen", `${sheet.proposed} Fragen hat ein Modell vorgeschlagen, ${sheet.self_written} hat der Autor selbst geschrieben. Zu jeder hat er angekreuzt, welche Sätze die Antwort braucht, ohne die Suche zu sehen.`),
       part("Die Zahl", COUNTED),
       part("Erster Vergleich: Zeile gegen heute", "Muss man mit der Kontextzeile weniger Stellen lesen als mit der Suche heute?"),
-      part("Zweiter Vergleich: Zeile gegen Überschrift", "Und weniger als mit einer Überschrift, die Code gratis davorsetzt? Sonst braucht es das Modell vielleicht nicht. Er zählt nur, wenn der erste etwas zeigt."),
+      part("Zweiter Vergleich: Zeile gegen Überschrift", "Und weniger als mit einer Überschrift, die Code gratis davorsetzt? Sonst bräuchte es das Modell vielleicht nicht. Er zählte nur, falls der erste etwas zeigt."),
       part("Wann etwas gezeigt ist", SHOWN),
-      part("Wann nicht", "Mit weniger als 30 Fragen wird nichts getestet, nur beschrieben. «Nicht gezeigt» ist auch ein Ergebnis, heisst aber nicht, dass beide gleich gut sind."),
+      part("Wann nicht", "Mit weniger als 30 Fragen wäre nichts getestet worden, nur beschrieben. «Nicht gezeigt» hiesse nicht, dass beide gleich gut sind."),
     ),
-  ];
+  );
 }
 
 function headline(decision) {
@@ -342,7 +351,7 @@ function headline(decision) {
 }
 
 function verdict(test, other) {
-  const p = test.p < 0.0001 ? "p unter 0.0001" : `p = ${test.p.toFixed(4)}`;
+  const p = test.p < 0.0001 ? "p\u00a0unter\u00a00.0001" : `p\u00a0=\u00a0${test.p.toFixed(4)}`;
   if (test.role === "hint only") return `Nur ein Hinweis, weil der erste Vergleich nichts zeigt (${p}).`;
   if (!test.shown) return `Ein Vorteil ist nicht gezeigt (${p}).`;
   return test.direction === "fewer" ? `Ein Vorteil der Kontextzeile ist gezeigt (${p}).` : `Gezeigt ist ein Nachteil der Kontextzeile gegenüber ${other} (${p}).`;
@@ -363,12 +372,11 @@ function compared(title, counts, sentence, id) {
 
 function showMeasurement() {
   const R = D.results;
-  if (!R) return showRule();
   foot(`Gemessen am ${date(D.date)}. ${TODAY_MEANS}`);
   const { decision } = R;
   const arms = [["Suche heute", R.all.arms.T], ["Mit Überschrift", R.all.arms.U], ["Mit Kontextzeile", R.all.arms.K], ...Object.entries(R.described_only).map(([arm, found]) => [OTHERS[arm], found])];
   return [
-    el("section", { class: "head" }, el("h1", { "data-testid": "headline" }, headline(decision)), el("p", { class: "about" }, el("span", { class: "state stored" }, "gespeichert"), `${R.sheet.counted} Fragen, ${date(D.date)}. ${COUNTED}`)),
+    el("section", { class: "head" }, el("h1", { "data-testid": "headline" }, headline(decision)), el("p", { class: "about" }, el("span", { class: "state stored" }, "gespeichert"), `${date(D.date)}. ${counting(R.sheet)}`), el("p", { class: "about" }, COUNTED)),
     compared("Zeile gegen heute", R.all.K_against_T, decision.tested ? verdict(decision.B1_K_against_T, "der Suche heute") : "Nur beschrieben, nicht getestet.", "b1"),
     compared("Zeile gegen Überschrift: Braucht es dafür ein Modell?", R.all.K_against_U, decision.tested ? verdict(decision.B2_K_against_U, "der Überschrift") : "Nur beschrieben, nicht getestet.", "b2"),
     el("p", { class: "small", style: "margin-top:14px" }, SHOWN),
@@ -383,6 +391,7 @@ function showMeasurement() {
         el("tbody", {}, arms.map(([name, found]) => el("tr", {}, el("td", {}, name), [found.mean.toFixed(1), `${found.first_5} von ${found.questions}`, `${found.first_10} von ${found.questions}`].map((v) => el("td", { class: "number" }, el("span", { class: "value" }, v)))))),
       )),
     ),
+    rule(R.sheet),
   ];
 }
 

@@ -2,7 +2,7 @@
 
 A passage taken out of its document often does not say what it is about. "This application is rejected" names neither the test nor the year. In this experiment a model reads a whole commentary of the Federal Office of Public Health (BAG) once and writes one line per passage that says where it belongs. The search then reads the line and the passage; a reader is only ever shown the original. The method is Contextual Retrieval, published by Anthropic in September 2024.
 
-Two questions are measured, in this order: does the line help against today's search, and does it help against a heading that code puts in front for free? The rule was fixed before the questions were in: [rule.md](../../docs/evidence/2026-12-29-context-search/rule.md).
+Two questions are measured, in this order: does the line help against today's search, and does it help against a heading that code puts in front for free? The rule was fixed before the questions were in: [rule.md](../../docs/evidence/2026-12-29-context-search/rule.md). What came out: [the evidence page](../../docs/evidence/2026-12-29-context-search.md).
 
 The product and its index do not change. This folder is an experiment beside them ("Versuch" in German).
 
@@ -43,7 +43,7 @@ Only one step ever needs a key: writing the lines (`lines.py ours` and `lines.py
 | `page/`, `page_data.py`, `serve.py` | the page, its stored data and its small server |
 | `tests/` | offline: no key, no network, no model |
 
-`score.py`, which computes every number, lies beside the rule in the evidence folder.
+`score.py`, which computes every number, lies beside the rule in the evidence folder. So does `afterwards.py`, which only counts two groups of questions that were not part of the rule.
 
 ```bash
 scripts/analyst python -m pytest experiments/context-search/tests -q --disable-socket --allow-unix-socket
