@@ -69,10 +69,10 @@ von sieben Dokumenten des BAG und `QUELLE.md` mit ihrer Herkunft; sie sind Fremd
 |---|---|---:|---:|---:|---:|---:|---:|---|
 | `.claude/` | übernommen, angepasst | 4 | 0 | 4 | 0 | 66 | 23 | Agenten-Einrichtung der Entwicklungssitzungen (Vorbereitung und Wartung) |
 | `.github/` | erweitert | 5 | 1 | 1 | 3 | 355 | 30 | CI |
-| `apps/` | erweitert | 314 | 51 | 32 | 231 | 151457 | 1128 | Konsole TarifGuard und zwei Platzhalter |
+| `apps/` | erweitert | 314 | 51 | 32 | 231 | 151932 | 1128 | Konsole TarifGuard und zwei Platzhalter |
 | `data/` | neu | 8 | 0 | 0 | 8 | 805 | 0 | datierte Manifeste der BAG-Dokumente mit SHA-256 |
 | `db/` | übernommen, angepasst | 3 | 0 | 3 | 0 | 8 | 10 | Datenbankschema |
-| `docs/` | erweitert | 1264 | 4 | 2 | 1258 | 1287671 | 65 | Dokumentation der Projektarbeit: Architektur, ADR, Nachweise, Bilder |
+| `docs/` | erweitert | 1266 | 4 | 2 | 1260 | 1287748 | 65 | Dokumentation der Projektarbeit: Architektur, ADR, Nachweise, Bilder |
 | `experiments/` | neu | 87 | 0 | 0 | 87 | 34981 | 0 | Versuch neben dem Produkt: Leser, Gegenleser und Mensch suchen den Grund einer Tarifänderung; ein zweiter Versuch misst die Suche mit einer Kontextzeile |
 | `notebooks/` | neu | 175 | 0 | 0 | 175 | 122250 | 0 | ausgeführtes Notebook Z6 mit seinen Eingaben |
 | `praesentation/` | neu | 18 | 0 | 0 | 18 | 7646 | 0 |  |
@@ -80,7 +80,7 @@ von sieben Dokumenten des BAG und `QUELLE.md` mit ihrer Herkunft; sie sind Fremd
 | `services/` | erweitert | 157 | 114 | 30 | 13 | 6694 | 237 | Dienste der Plattform |
 | `tools/` | erweitert | 411 | 2 | 3 | 406 | 273347 | 3 | Werkzeuge; darin der Change Analyst |
 | Dateien im Wurzelverzeichnis | erweitert | 12 | 1 | 6 | 5 | 684 | 146 |  |
-| **Summe** | | 2462 | 174 | 83 | 2205 | 1886069 | 1648 | |
+| **Summe** | | 2464 | 174 | 83 | 2207 | 1886621 | 1648 | |
 
 ## Module unter `tools/`, `services/` und `apps/`
 
@@ -88,7 +88,7 @@ von sieben Dokumenten des BAG und `QUELLE.md` mit ihrer Herkunft; sie sind Fremd
 |---|---|---:|---:|---:|---:|---:|---:|---|
 | `apps/kassenflow/` | übernommen, angepasst | 16 | 11 | 5 | 0 | 372 | 324 |  |
 | `apps/meldepilot/` | übernommen, angepasst | 16 | 11 | 5 | 0 | 372 | 324 |  |
-| `apps/tarifguard/` | erweitert | 282 | 29 | 22 | 231 | 150713 | 480 | Konsole; im Projekt die Seite `/change-analyst` |
+| `apps/tarifguard/` | erweitert | 282 | 29 | 22 | 231 | 151188 | 480 | Konsole; im Projekt die Seite `/change-analyst` |
 | `services/ingestion/` | erweitert | 84 | 53 | 19 | 12 | 5430 | 127 | Import und Einfrieren; im Projekt datierter Import mehrerer Ausgaben und Ausgabenvergleich |
 | `services/intelligence/` | übernommen, angepasst | 29 | 25 | 4 | 0 | 11 | 11 | TarifIQ, Regelprüfungen ohne Sprachmodell |
 | `services/mcp/` | übernommen, angepasst | 10 | 7 | 3 | 0 | 87 | 71 | MCP-Server mit lesenden Werkzeugen |
