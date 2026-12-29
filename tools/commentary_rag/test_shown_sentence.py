@@ -1,8 +1,8 @@
 """The sentences of the judged reading and of January 2026, as the page shows them.
 
 The word boxes are written down here as the two commentaries print them (documents 0d335bd46ade and
-fe1856df9f7d, read on 29 December 2026); ``test_the_boxes_are_those_of_the_originals`` compares them with
-the originals where these lie on the machine."""
+fe1856df9f7d, read on 29 December 2026). The test checks the sections and document hashes offline
+and compares the boxes directly with each original available on the machine."""
 
 import hashlib
 import json
@@ -136,15 +136,19 @@ def test_without_the_document_the_sentence_is_given_as_stored():
     assert ss.with_shown({"status": "error"}, lambda sha256: JULY) == {"status": "error"}
 
 
-def test_the_boxes_are_those_of_the_originals():
-    folder, seen = ROOT / "data/raw/bag/al", 0
-    for edition, sha256 in (("2026-01-01", "0d335bd46ade"), ("2026-07-01", "fe1856df9f7d")):
-        for path in (folder / edition).glob("Kommentar*.pdf"):
-            data = path.read_bytes()
-            if not hashlib.sha256(data).hexdigest().startswith(sha256):
-                continue
-            boxes = ss.printed(data)
-            assert set(BOXES[edition].headings) <= set(boxes.headings) and BOXES[edition].markers == boxes.markers
-            seen += 1
-    if not seen:
-        pytest.skip("the two commentaries are not on this machine")
+@pytest.mark.parametrize("edition", BOXES)
+def test_boxes_match_the_pinned_sections_and_any_installed_original(edition):
+    manifest = json.loads((ROOT / "data/manifests/bag-al.json").read_text(encoding="utf-8"))
+    entry = next(e for e in manifest["editions"] if e["effective_date"] == edition)
+    doc = next(d for d in entry["documents"] if d["kind"] == "commentary_pdf")
+    inputs = json.loads((ROOT / "docs/evidence/2026-12-29-reviewed-reader/inputs.json").read_text(encoding="utf-8"))
+    sections = next(s["sections"] for s in inputs["steps"] if s["edition"] == edition)
+    assert {s["document_sha256"] for s in sections} == {doc["sha256"]}
+    assert [s["number"] for s in sections] == [h.number for h in BOXES[edition].headings]
+
+    path = ROOT / doc["path"]
+    if path.is_file():
+        data = path.read_bytes()
+        assert hashlib.sha256(data).hexdigest() == doc["sha256"]
+        boxes = ss.printed(data)
+        assert set(BOXES[edition].headings) <= set(boxes.headings) and BOXES[edition].markers == boxes.markers

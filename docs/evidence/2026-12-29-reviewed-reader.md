@@ -181,6 +181,8 @@ The Claude review also identified the repeated verdict and missing newline. It f
 
 After the freeze, 47 verified public identifiers received line-specific Gitleaks exceptions (`7fed81d5`). The untracked API helper was also adjusted to use the separate tariff database for the demo copy. No frozen file changed and no measured pass was repeated.
 
+On GitHub the display test skipped its comparison when the original PDFs were absent, which failed the check that every test runs. It now checks both document hashes and section lists against the pinned inputs offline and still compares the word boxes with each available PDF. Both paths passed locally. This affected only the test.
+
 The [probe and pass totals](2026-12-29-reviewed-reader/run-totals.json) show the returned model name `claude-sonnet-5-6` for both roles. The probe covered three learning changes, including the longest request. All eight probe calls and all 640 calls in the passes ended with `end_turn` on the first attempt. No probe or pass was discarded. The three passes took 653 seconds (0.1814 hours) together, with up to four changes in parallel. The elapsed time excludes the probe. Cost uses the prices in the frozen reader.
 
 | Run | Reader calls | Critic calls | Input tokens | Output tokens | USD |
