@@ -377,6 +377,10 @@ Zeitgrenzen von je 600 Sekunden, vier Suchen, sechs Aufrufe des Modells.
   nach vier Suchen. Ein zweiter Versuch, der allein mehr als 600 Sekunden braucht, endet ohne Antwort.
 - Es bleibt: Die Konsole wartet 900 Sekunden. Käme die Antwort des zweiten Versuchs später, wären ihre Aufrufe verbucht, zu sehen
   wäre sie nicht. Das folgt aus dem Code, ein Test dazu lief nicht.
+- **Nachtrag vom 29. Dezember 2026: behoben.** Eine Frage endet jetzt 870 Sekunden nach ihrem Eingang, Warten, beide Versuche und
+  Prüfung zusammen. Der erste Versuch behält seine 600 Sekunden, der zweite bekommt den Rest. Entscheid von Erhan am 28. Dezember
+  ([ADR-026](../adr/026-commentary-evidence-search.md), Notiz vom 29. Dezember). Der Test oben heisst jetzt
+  `test_one_deadline_holds_for_the_whole_question_and_the_two_searches_for_each_attempt`.
 
 **B2: behoben.** Die Antwort des Dienstes, die Laufdatei und das technische Protokoll (Trace) zählen die Suchen des Modells über alle
 Versuche und nennen zu jeder Suche den Versuch. Die Seite sagt «höchstens zwei Suchen je Versuch», zeigt die Summe und führt die

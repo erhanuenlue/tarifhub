@@ -5,7 +5,8 @@ today's release gate (``answer_gate``), in the mode the server sets for its rout
 * ``shadow``: it is asked, and what it would have done goes into the run record only.
 * ``enforced``: a statement the judges of the source check released is shown only with a usable
   «belegt» of the second judge. No key, an error, a timeout, an answer cut off or outside the
-  schema, a quote that is not in the cited passage: each withholds it.
+  schema, a quote that is not in the cited passage: each withholds it. So does a verdict that is
+  not there when the question's own time is over (``left``).
 
 It can only withhold (``judge_v2.on_top``). Asked is every statement the gate releases on the judges'
 word, with the passages it cites as the answering model read them; never one the code confirmed, one
@@ -21,7 +22,7 @@ from __future__ import annotations
 import json
 import time
 from collections.abc import Callable, Mapping, Sequence
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, wait
 from dataclasses import asdict, dataclass, field, replace
 from functools import cache
 from pathlib import Path
@@ -200,9 +201,12 @@ def configured(
     *,
     client: httpx.Client | None = None,
     sleep: Callable[[float], object] = time.sleep,
+    left: Callable[[], float] | None = None,
 ) -> SecondCheck:
     """The second check the server's environment sets for its ``route``. An unknown mode is refused;
-    without its key the check stays in force and every statement it would ask about fails."""
+    without its key the check stays in force and every statement it would ask about fails. ``left``
+    says how many seconds of the question's time are left; without it only each call's own timeout
+    holds."""
     mode = (env.get(SWITCH) or "").strip() or load()["modes"][route]
     if mode not in MODES:
         raise ValueError(f"{SWITCH}: unknown mode {mode}")
@@ -219,7 +223,7 @@ def configured(
         "user_message": jv.USER_MESSAGE,
     }
     key = env.get(chosen.key) or None
-    return SecondCheck(mode, _Judge(chosen, key, client or cv.shared_client(), sleep), about)
+    return SecondCheck(mode, _Judge(chosen, key, client or cv.shared_client(), sleep, left), about)
 
 
 @dataclass(frozen=True)
@@ -231,11 +235,21 @@ class _Judge:
     key: str | None
     client: httpx.Client
     sleep: Callable[[float], object]
+    left: Callable[[], float] | None = None
 
     def __call__(self, calls: Sequence[jv.Call], envelopes: Mapping[str, str]) -> dict[str, Asked]:
-        with ThreadPoolExecutor(max_workers=min(load()["workers"], len(calls))) as pool:
-            replies = pool.map(lambda call: self._one(call, envelopes), calls)
-            return dict(zip((c.id for c in calls), replies, strict=True))
+        """What came back per statement by the time the question's own is over: a call not begun by
+        then is never sent, one still on its way has no verdict, and nobody waits for it."""
+        pool = ThreadPoolExecutor(max_workers=min(load()["workers"], len(calls)))
+        try:
+            replies = {call.id: pool.submit(self._one, call, envelopes) for call in calls}
+            wait(replies.values(), timeout=None if self.left is None else max(0.0, self.left()))
+            return {
+                key: reply.result() if reply.done() else self._failed("timeout")
+                for key, reply in replies.items()
+            }
+        finally:
+            pool.shutdown(wait=False, cancel_futures=True)
 
     def _one(self, call: jv.Call, envelopes: Mapping[str, str]) -> Asked:
         if self.key is None:

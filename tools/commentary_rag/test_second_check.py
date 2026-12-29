@@ -11,6 +11,8 @@ from __future__ import annotations
 import json
 import math
 import sys
+import threading
+import time
 from dataclasses import fields
 from pathlib import Path
 
@@ -227,6 +229,49 @@ def test_one_call_that_fails_is_named_beside_the_ones_that_ran():
         "überschritten); sie sind "
         "nicht übernommen."
     )
+
+
+def test_the_question_s_time_ends_the_check_whatever_the_provider_still_does():
+    """One reply is there in time, one call hangs, one is still waiting for a free line: the page gets
+    its answer when the question's time is over, and only the first statement is confirmed."""
+    release, begun = threading.Event(), threading.Event()
+    other = "Der Wert der Position 4700.00 hat Kosten."
+
+    class Hanging(Provider):
+        """Keeps the call about ``COSTS`` until the test lets it go."""
+
+        def handle(self, request):
+            if json.loads(json.loads(request.content)["messages"][1]["content"])["aussage"] == COSTS:
+                begun.set()
+                release.wait(20)
+            return super().handle(request)
+
+    provider = Hanging()
+    second = sc.configured({**KEY, sc.SWITCH: "enforced"}, "claude", client=provider.client,
+                           sleep=lambda s: None, left=lambda: 1.0)
+    calls = [jv.Call("a", SAVES, (S24_3,)), jv.Call("b", COSTS, (S24_3,)), jv.Call("c", other, (S24_3,))]
+    envelopes = {S24_3: generation._passage(RECORDS[S24_3])}
+    try:
+        with pytest.MonkeyPatch.context() as one_line:
+            one_line.setitem(sc.load(), "workers", 1)
+            started = time.monotonic()
+            replies = second.ask(calls, envelopes)
+            took = time.monotonic() - started
+    finally:
+        release.set()
+    assert begun.is_set() and took < 5
+    assert {k: r.verdict.error for k, r in replies.items()} == {"a": None, "b": "timeout", "c": "timeout"}
+    assert replies["a"].verdict.answer is not None and replies["b"].verdict.answer is None
+    assert other not in {s["told"]["aussage"] for s in provider.sent}  # not begun, so never sent
+
+
+def test_no_time_left_asks_nobody_for_long_and_shows_nothing_on_the_judges_word():
+    second = sc.configured({**KEY, sc.SWITCH: "enforced"}, "claude",
+                           client=httpx.Client(transport=httpx.MockTransport(lambda r: time.sleep(2))),
+                           sleep=lambda s: None, left=lambda: -5.0)
+    gated = gate(second)
+    assert released(gated) == {"Aussage 2": "brief"}
+    assert all("Zeitlimit überschritten" in row["reason"] for row in gated.verification["not_released"])
 
 
 def test_an_error_nobody_foresaw_is_no_verdict_either(monkeypatch):

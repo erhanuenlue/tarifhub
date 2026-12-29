@@ -35,6 +35,7 @@ import claim_verifier
 import generation
 import local_provider
 import product_evidence
+import second_check
 from test_change_brief import JAN, JUL, _tree
 from test_change_brief import brief as cli_brief
 from test_change_brief import env  # noqa: F401 - the shared repository fixture
@@ -957,41 +958,113 @@ def test_a_run_with_one_attempt_keeps_its_numbers_and_its_trace_line(api, monkey
     )
 
 
-@pytest.mark.parametrize(
-    ("seconds", "searches", "ends", "took", "asked"),
-    [
-        (400, {}, ("answer", None), 800, 0),
-        (150, {"high": 2, "low": 2}, ("answer", None), 900, 4),
-        # the second attempt alone passes 600 seconds: its own deadline ends it
-        (250, {"high": 1, "low": 2}, ("deadline", "after_generation"), 1250, 3),
-    ],
-)
-def test_the_deadline_and_the_two_searches_hold_for_each_attempt_and_not_for_the_question(  # noqa: PLR0913 - two fixtures and the case
-    api, monkeypatch, seconds, searches, ends, took, asked
-):
-    """Audit of 22 December 2026, B1, pinned as it is: a question asked again after an answer lost to
-    thinking gets AGENT_BUDGET_S (600 seconds) and two searches anew (ADR-026, addendum)."""
-    now = [0.0]
+def _timed(monkeypatch, seconds: float, *, searches: dict[str, int] | None = None, before: float = 0.0):
+    """Claude lost to thinking at ``high``, every generation call taking ``seconds`` of a stand-in clock
+    that shows ``before`` seconds once the request is in; the clock, the model and what each call was
+    allowed to take."""
+    now, allowed = [0.0], []
     claude = ThinkingClaude(exhausted={"high"}, searches=searches)
 
     def slow(request: httpx.Request) -> httpx.Response:
-        """The scripted model, every generation call of which takes ``seconds``."""
-        if not request.url.path.endswith("/count_tokens"):
-            now[0] += seconds
+        """The scripted model; a call allowed less than it takes ends at its limit."""
+        if request.url.path.endswith("/count_tokens"):
+            return claude(request)
+        limit = request.extensions["timeout"]["read"]
+        allowed.append(limit)
+        now[0] += min(seconds, limit)
+        if seconds > limit:
+            raise httpx.ReadTimeout("the stand-in's limit", request=request)
         return claude(request)
 
     _claude(monkeypatch, slow)
+    ticks = iter([0.0])  # the first reading is the request's arrival
     monkeypatch.setattr(
-        analyst_api, "time", SimpleNamespace(monotonic=lambda: now[0], perf_counter=time.perf_counter)
+        analyst_api,
+        "time",
+        SimpleNamespace(monotonic=lambda: next(ticks, before + now[0]), perf_counter=time.perf_counter),
     )
-    run = api.post(
-        "/api/v1/agent-runs", json={"positions": ["4700.00"], "from": JAN, "to": JUL}
-    ).json()
-    assert analyst_api.AGENT_BUDGET_S == 600.0 < took
+    return now, claude, allowed
+
+
+ASKED = {"positions": ["4700.00"], "from": JAN, "to": JUL}
+
+
+@pytest.mark.parametrize(
+    ("seconds", "searches", "ends", "took", "allowed"),
+    [
+        # the first attempt keeps its 600 seconds; the second gets what is left of the question's 750
+        (300, {}, ("answer", None), 600, [600, 450]),
+        (120, {"high": 2, "low": 2}, ("answer", None), 720, [600, 480, 360, 390, 270, 150]),
+        (400, {}, ("deadline", "after_generation"), 750, [600, 350]),
+        # nothing was lost to thinking: a first attempt over its own deadline is not asked again
+        (700, {}, ("deadline", "after_generation"), 600, [600]),
+    ],
+)
+def test_one_deadline_holds_for_the_whole_question_and_the_two_searches_for_each_attempt(  # noqa: PLR0913 - two fixtures and the case
+    api, monkeypatch, seconds, searches, ends, took, allowed
+):
+    """Audit of 22 December 2026, B1: a question asked again after an answer lost to thinking had
+    another 600 seconds, more than the console waits for. The searches stay those of each attempt."""
+    now, claude, given = _timed(monkeypatch, seconds, searches=searches)
+    run = api.post("/api/v1/agent-runs", json=ASKED).json()
     assert (run["outcome"], run["detail"]) == ends, run
-    assert now[0] == took
-    assert claude.efforts == [e for e in ("high", "low") for _ in range(searches.get(e, 0) + 1)]
-    assert len(claude.efforts) - 2 == asked
+    assert (now[0], given) == (took, allowed)
+    asked = {e: claude.efforts.count(e) - 1 for e in set(claude.efforts)}
+    assert all(asked[e] <= searches.get(e, 0) for e in asked)
+    # the deadline pinned with the books is the attempt's, as before: earlier books stay valid
+    assert all(r["budget_s"] == 600.0 for r in _records(run))
+
+
+def _records(run: dict) -> list[dict]:
+    """The loop's own record of every attempt, from the run record."""
+    kept = json.loads((analyst_api.runs_dir() / f"{run['run_id']}.json").read_text(encoding="utf-8"))
+    return [*kept["earlier_records"], kept["record"]]
+
+
+def test_the_console_waits_longer_than_a_question_can_take():
+    """The question's time holds the checks too; what is left over is for the way there and back."""
+    route = Path(analyst_api.__file__).parents[2] / "apps/tarifguard/app/api/analyst/[...path]/route.ts"
+    (waits,) = re.findall(r"^const AGENT_TIMEOUT_MS = ([\d_]+);", route.read_text(encoding="utf-8"), re.MULTILINE)
+    assert analyst_api.QUESTION_S + 30 <= int(waits.replace("_", "")) / 1000
+    assert analyst_api.AGENT_BUDGET_S < analyst_api.QUESTION_S - analyst_api.CHECK_S
+    # the checks' own time holds one full call of the second check beside the source check
+    slowest = max(j.timeout_s for j in claim_verifier.configured({"OPENAI_API_KEY": "k", "TYPESAFE_API_KEY": "k"})[0])
+    assert slowest + claim_verifier.GRACE + second_check.variant().timeout_s <= analyst_api.CHECK_S
+
+
+def test_a_second_attempt_without_time_for_it_is_not_sent_and_the_page_is_told(api, monkeypatch):
+    """The answer lost to thinking came after 595 seconds of a question that had waited for 100."""
+    now, claude, given = _timed(monkeypatch, 595, before=100)
+    run = api.post("/api/v1/agent-runs", json=ASKED).json()
+    assert (run["outcome"], run["detail"]) == ("incomplete_generation", "stop_max_tokens")
+    assert (claude.efforts, given) == (["high"], [600])
+    assert [a["effort"] for a in run["attempts"]] == ["high"]
+    assert run["notice"] == (
+        "Keine Antwort: Claude hat das Ausgabelimit von 32'000 Tokens mit Nachdenken ausgeschöpft, bevor die "
+        "Antwort vollständig war. Für einen zweiten Versuch reichte die Zeit nicht. Der Versuch ist verbucht."
+    )
+
+
+def test_a_question_whose_time_went_by_waiting_is_refused_before_anything_is_sent_or_booked(api, monkeypatch, tmp_path):
+    books = tmp_path / "books"
+    monkeypatch.setenv("TARIFHUB_ANALYST_BOOKS", str(books))
+    _, claude, given = _timed(monkeypatch, 1, before=700)
+    refused = api.post("/api/v1/agent-runs", json=ASKED)
+    assert (refused.status_code, refused.json()["title"]) == (503, "Zu lange gewartet, das Modell wurde nicht gefragt")
+    assert refused.json()["detail"] == "Die Frage kann neu gestellt werden. Es ist nichts verbucht."
+    assert (claude.efforts, given) == ([], [])
+    assert not books.exists() or not [p for p in books.iterdir() if not p.name.endswith(".lock")]
+
+
+def test_a_run_behind_another_one_waits_no_longer_than_its_question_has_time(api, monkeypatch):
+    claude = ThinkingClaude(exhausted=set())
+    _claude(monkeypatch, claude)
+    # 0.2 seconds to wait, then an attempt would have less than it needs
+    monkeypatch.setattr(analyst_api, "QUESTION_S", analyst_api.CHECK_S + analyst_api.ATTEMPT_MIN_S + 0.2)
+    with analyst_api._AGENT_LOCK:
+        refused = api.post("/api/v1/agent-runs", json=ASKED)
+    assert (refused.status_code, refused.json()["title"]) == (503, "Zu lange gewartet, das Modell wurde nicht gefragt")
+    assert claude.efforts == []
 
 
 def test_a_second_attempt_that_no_longer_fits_the_limit_is_refused_unbooked_and_shown(

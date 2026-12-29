@@ -83,6 +83,7 @@ def run(  # noqa: PLR0913 - keyword-only options of one run
     the_task=None,
     condition="agent",
     client=None,
+    **more,
 ):
     retriever, passages, _ = world()
     return evidence_agent.run_case(
@@ -95,7 +96,7 @@ def run(  # noqa: PLR0913 - keyword-only options of one run
         spending=spending,
         config=config,
         condition=condition,
-        product=books,
+        **{"product": books} | more,
     )
 
 
@@ -116,6 +117,31 @@ def priced(pricing_model: str) -> generation.Pricing:
             )
         }
     )
+
+
+@pytest.mark.parametrize(("within", "outcome", "named"), [
+    (250.0, ("deadline", "after_generation"), {"within_s": 250.0}),
+    (600.0, ("answer", None), {}),  # as much as the attempt's own: the record is the one of before
+    (900.0, ("answer", None), {}),
+])
+def test_a_shared_time_ends_an_attempt_earlier_and_leaves_the_pinned_budget(
+    tmp_path, books_folder, within, outcome, named
+):
+    books, spending = product(tmp_path, pricing=priced(generation.MODEL))
+    provider = Provider(Clock(), (300, final(("Die Pauschale gilt.", ["jul/k"]))))
+    result = run(provider, books, spending, within_s=within)
+    assert (result.outcome, result.detail) == outcome
+    assert result.record["budget_s"] == ledger(books)[0]["time_budget_s"] == 600.0
+    assert {k: v for k, v in result.record.items() if k == "within_s"} == named
+
+
+@pytest.mark.parametrize("within", [0, -1.0, float("nan"), float("inf"), True])
+def test_a_shared_time_is_a_number_of_seconds_and_belongs_to_the_product_books(tmp_path, books_folder, within):
+    books, spending = product(tmp_path)
+    with pytest.raises(ValueError, match="a shared time"):
+        run(Provider(Clock()), books, spending, within_s=within)
+    with pytest.raises(ValueError, match="a shared time"):  # a research cell keeps its whole budget
+        run(Provider(Clock()), books, spending, within_s=10.0, product=None)
 
 
 def test_a_product_run_books_only_its_own_ledger_and_pins_it(tmp_path, books_folder):

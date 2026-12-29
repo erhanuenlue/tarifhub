@@ -71,7 +71,7 @@ from datetime import UTC, date, datetime
 from functools import partial
 from pathlib import Path
 from typing import Annotated, Literal
-from collections.abc import Iterator, Sequence
+from collections.abc import Callable, Iterator, Sequence
 from urllib.parse import quote
 
 import httpx
@@ -1416,11 +1416,19 @@ _RUN_THREADS = CapacityLimiter(40)  # the runs' own threads, beside the 40 the s
 _PROGRESS = run_progress.Registry()  # what the runs a page follows have done so far, in memory alone
 logging.getLogger("uvicorn.access").addFilter(run_progress.NoToken())
 _LOADED: dict[tuple, object] = {}  # the verified corpus and e5, per manifest and holdout lock
-# The deadline in seconds. On the comparison page the Claude route may ask a question twice
-# (CLAUDE_EFFORTS below): the deadline is that of one attempt, not of the question (pinned with the
-# product books), and so are the two searches, the service's own counted in those of each attempt.
-# On the product page it is that of one run of each model step, the search and the ordering.
+# The deadline in seconds of one attempt (pinned with the product books), and on the product page of
+# one run of each model step, the search and the ordering. The two searches are those of each attempt,
+# the service's own counted in them.
 AGENT_BUDGET_S = 600.0
+# The time of a whole question on the comparison page, from its arrival to the end of its checks, below
+# the 900 seconds the console waits (AGENT_TIMEOUT_MS in the console's Analyst route): the wait for an
+# earlier run, every attempt (the Claude route may ask twice, CLAUDE_EFFORTS below) and the checks share
+# it (ADR-026, note of 29 December 2026; decided by Erhan on 28 December). CHECK_S of it is kept for the
+# checks; a first attempt that waited for nothing has its 600 seconds, the second what is left. An
+# attempt that would have less than ATTEMPT_MIN_S is not begun: it would pay for a call it cannot read.
+QUESTION_S = 870.0
+CHECK_S = 120.0
+ATTEMPT_MIN_S = 60.0
 # The Claude route's efforts, in order (#179). Claude Opus 5.5 takes no thinking budget
 # (``budget_tokens`` is a 400): effort is its only control, and thinking counts toward
 # ``max_tokens``, a limit the model is not told about. At the research settings' uncapped ``max``
@@ -1597,12 +1605,13 @@ def answer_problems(outcome: str, responses: list, supplied: list) -> dict[str, 
 
 
 def _configured(
-    heard: run_progress.Silent = run_progress.SILENT,
+    heard: run_progress.Silent = run_progress.SILENT, left: Callable[[], float] | None = None
 ) -> tuple[tuple, tuple, second_check.SecondCheck]:
     """The provider, the source check's judges (#176) and the second check (#184) in the mode the
     server sets for the provider's route; no request can set it. A wrong switch is refused here,
     before any model call. Where the page asked for the run's progress, the provider's client and one
-    wrapper of the checks' shared client report to ``heard``."""
+    wrapper of the checks' shared client report to ``heard``. ``left`` is what is left of the
+    question's time, which the second check keeps to."""
     provider = _provider(heard) if heard.on else _provider()
     listening = heard.client(claim_verifier.shared_client)  # nothing without a recorder
     try:
@@ -1610,7 +1619,7 @@ def _configured(
     except ValueError as exc:
         raise _Refusal(503, "Quellenprüfung falsch eingestellt", str(exc)) from None
     try:
-        second = second_check.configured(os.environ, provider[0]["route"], **listening)
+        second = second_check.configured(os.environ, provider[0]["route"], left=left, **listening)
     except ValueError as exc:
         raise _Refusal(503, "Zweite Prüfung falsch eingestellt", str(exc)) from None
     return provider, judges, second
@@ -1952,12 +1961,37 @@ def _search_model_ready() -> bool:
     return bool(embedder._cached_embedder.cache_info().currsize)
 
 
+def _waited_too_long() -> _Refusal:
+    """The refusal of a question whose time went by before a model was asked: nothing is booked."""
+    return _Refusal(
+        503,
+        "Zu lange gewartet, das Modell wurde nicht gefragt",
+        "Die Frage kann neu gestellt werden. Es ist nichts verbucht.",
+    )
+
+
+@contextlib.contextmanager
+def _generating(heard: run_progress.Silent, within_s: float) -> Iterator[None]:
+    """The one generation at a time, waited for at most ``within_s`` seconds."""
+    try:
+        with run_progress.one_at_a_time(_AGENT_LOCK, heard, within_s):
+            yield
+    except run_progress.StillHeld:
+        raise _waited_too_long() from None
+
+
 def _agent_run(
     body: AgentRunRequest, run_id: str, heard: run_progress.Silent = run_progress.SILENT
 ) -> tuple[FreshAgentRun, evidence_agent.CaseResult]:
     """The response behind the release gate, and the loop's own result for the trace. ``heard`` is told
     each step where the page asked for the run's progress; it decides nothing."""
+    arrived = time.monotonic()
     started = time.perf_counter()
+
+    def left() -> float:
+        """The seconds of the question's time that are left."""
+        return QUESTION_S - (time.monotonic() - arrived)
+
     created = datetime.now(UTC).isoformat(timespec="seconds")
     if not 1 <= len(body.positions) <= _MAX_POSITIONS:
         raise _Refusal(
@@ -1997,9 +2031,9 @@ def _agent_run(
         positions, excerpts, revision, quotes, places = _persisted(
             body.comparison, bags, body, approved
         )
-        configured = _configured(heard)
+        configured = _configured(heard, left)
     else:
-        configured = _configured(heard)  # a fresh brief runs the e5 model: a wrong switch is refused first
+        configured = _configured(heard, left)  # a fresh brief runs the e5 model: a wrong switch is refused first
         quotes = []
         try:
             with (
@@ -2031,7 +2065,7 @@ def _agent_run(
         }
     (provider, client, config, books), (judges, unjudged), second = configured
     index = None
-    with run_progress.one_at_a_time(_AGENT_LOCK, heard):
+    with _generating(heard, left() - CHECK_S - ATTEMPT_MIN_S):
         if heard.on and not _search_model_ready():
             heard.add("loading")
         with _E5_LOCK:
@@ -2191,6 +2225,11 @@ def _agent_run(
                     run_id if not attempts else f"{run_id}-{effort}"
                 )  # one case ID per attempt
                 attempt = config if effort is None else replace(config, effort=effort)
+                within = left() - CHECK_S
+                if within < ATTEMPT_MIN_S:
+                    if attempts:
+                        break  # the lost answer stays lost; the notice says why it was not asked again
+                    raise _waited_too_long()
                 if attempts:
                     heard.add("again")
                 with (
@@ -2215,6 +2254,7 @@ def _agent_run(
                         matrix_rest_usd=steps,
                         limits=limits,
                         product=books,
+                        within_s=within,
                     )
                 attempts.append((effort, result))
                 if (result.outcome, result.detail) != LOST_TO_THINKING:
@@ -2338,8 +2378,14 @@ def _agent_run(
         if effort is not None
     ]
     notice = None
-    if (result.outcome, result.detail) == LOST_TO_THINKING and len(tried) > 1:
-        allowance = f"{config.max_tokens:,}".replace(",", "'")
+    allowance = f"{config.max_tokens:,}".replace(",", "'")
+    if (result.outcome, result.detail) == LOST_TO_THINKING and len(tried) == 1:
+        notice = (
+            f"Keine Antwort: Claude hat das Ausgabelimit von {allowance} Tokens mit Nachdenken "
+            "ausgeschöpft, bevor die Antwort vollständig war. Für einen zweiten Versuch reichte die "
+            "Zeit nicht. Der Versuch ist verbucht."
+        )
+    elif (result.outcome, result.detail) == LOST_TO_THINKING and tried:
         efforts_tried = ", dann ".join(a["effort"] for a in tried)
         notice = (
             f"Keine Antwort: Claude hat das Ausgabelimit von {allowance} Tokens in "

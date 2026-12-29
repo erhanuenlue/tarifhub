@@ -255,12 +255,18 @@ def ending(recorder: Silent, code: Callable[[BaseException], str]) -> Iterator[N
     recorder.add("done")  # nothing, where the run has named its failure already
 
 
+class StillHeld(TimeoutError):
+    """An earlier run still held the model when the waiting run's time was over."""
+
+
 @contextlib.contextmanager
-def one_at_a_time(lock: Any, recorder: Silent) -> Iterator[None]:
-    """``with lock``, saying first that the run waits where another one holds it."""
+def one_at_a_time(lock: Any, recorder: Silent, within_s: float) -> Iterator[None]:
+    """``with lock``, saying first that the run waits where another one holds it; ``StillHeld`` when it
+    is not free ``within_s`` seconds later."""
     if not lock.acquire(blocking=False):
         recorder.add("waiting")
-        lock.acquire()
+        if not lock.acquire(timeout=max(0.0, within_s)):
+            raise StillHeld
     try:
         yield
     finally:
