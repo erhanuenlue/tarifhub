@@ -1,0 +1,27 @@
+{
+ "program": "same_answers.py record and compare",
+ "base": "0f5e724f29ee0a86679908b52816234ea8d48eb1",
+ "branch_commit": "9764e935d69fb9ecda0023c25a503995ffcec0e0",
+ "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+ "main": {
+  "answers": 719,
+  "answer_checksums_sha256": "939131e73cd3bb659fe7f3a3a2daae25c795cade7859df41f64be40930808892",
+  "runs": 12,
+  "runs_shown": 12,
+  "positions": 174,
+  "stored_reading_sha256": "c100d0fb97989e066becfac39e4dbe74836cd0aa1a939b41983f6a7ddf5916bb",
+  "sentences_shown_otherwise": 0
+ },
+ "branch": {
+  "answers": 719,
+  "answer_checksums_sha256": "939131e73cd3bb659fe7f3a3a2daae25c795cade7859df41f64be40930808892",
+  "runs": 12,
+  "runs_shown": 12,
+  "positions": 174,
+  "stored_reading_sha256": "c100d0fb97989e066becfac39e4dbe74836cd0aa1a939b41983f6a7ddf5916bb",
+  "sentences_shown_otherwise": 267
+ },
+ "identical_answers": 719,
+ "positions_with_identical_stored_reading": 174,
+ "checksum_format": "SHA-256 of UTF-8 json.dumps with ensure_ascii=False and sort_keys=True over the record field sha256 or reading"
+}
