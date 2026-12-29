@@ -446,7 +446,7 @@
   },
   {
    "id": "a22-filter",
-   "slide": "A2.2",
+   "slide": "A4",
    "text": "im Messindex mit 16 Kommentaren: Ohne ihn stammten 22 von 40 Passagen aus einer anderen Fassung, mit ihm 0 von 35. Ein Fall fragt nach beiden Fassungen und fehlt bei den 35.",
    "sources": [
     {
@@ -492,7 +492,7 @@
   },
   {
    "id": "a22-t23",
-   "slide": "A2.2",
+   "slide": "A4",
    "text": "23. Dezember",
    "sources": [
     {
@@ -4415,10 +4415,7 @@
   {
    "id": "s8-falsch",
    "slide": "8",
-   "text": "5 von 20 weiteren Antworten fand ich falsch. astra nannte keine davon falsch, auch die neuere Version nicht.",
-   "derived": {
-    "5": "«five»"
-   },
+   "text": "Nur fünf von 20 weiteren Antworten fand ich falsch. astra nannte keine davon falsch, auch die neuere Version nicht.",
    "sources": [
     {
      "path": "docs/evidence/2026-12-28-judge-remeasure/README.md",
@@ -4461,7 +4458,7 @@
   {
    "id": "s8-faelle",
    "slide": "8",
-   "text": "Fallstudien, geprüft am 11. Dezember 2026, Fachperson am 26. (ohne jev und luna). Beim Nachmessen waren die Ergebnisse bekannt.",
+   "text": "Fallstudien, geprüft am 11. Dezember 2026, Fachperson am 26. (ohne jev und luna).",
    "sources": [
     {
      "path": "docs/evidence/2026-12-11-z4-primary-run.md",
@@ -6675,6 +6672,187 @@
      "line": 14,
      "quote": "On 19 December the author judged 71 statements the gate had let through, its second check included: 36 supported, 31 partly, 4 not, so 35 of 71 were not fully supported",
      "sha256": "7e3ef92ddef296610da3221a1613f7bb0752a506d77a92643c83f528013f184d"
+    }
+   ],
+   "reread_after": "freeze"
+  },
+  {
+   "id": "a22-kopf",
+   "slide": "A2.2",
+   "text": "21. Dezember, Agent mit Claude 24. Dezember, Agent mit Qwen3.5-9B, lokal",
+   "derived": {
+    "21": "21 December",
+    "24": "24 December",
+    "3.5": "Qwen3.5-9B",
+    "9": "Qwen3.5-9B"
+   },
+   "sources": [
+    {
+     "path": "docs/evidence/2026-12-21-search-ways/README.md",
+     "line": 378,
+     "quote": "| Claude API, `claude-opus-5-5` | 13 bis 22, Median 17.5 | 87/114 | 112/114 | 109/114 | 114/114 |",
+     "sha256": "32adae374948f42c8253395a6f6a560dedd316fd2e718c409aa7547e92a105ff"
+    },
+    {
+     "path": "docs/evidence/2026-12-24-local-model-switch.md",
+     "line": 188,
+     "quote": "| Qwen3.5-9B | 11 to 15, median 13.5 | 129 of 210 | 153 of 210 | 177 of 210 |",
+     "sha256": "1be175311dcc6b552a476c09a2fcf818c46b2315b37e3a7c510e6e4d5c8fb3a0"
+    }
+   ],
+   "reread_after": "freeze"
+  },
+  {
+   "id": "a22-zehn",
+   "slide": "A2.2",
+   "text": "Einfache Suche, zehn Stellen 87 von 114 129 von 210",
+   "sources": [
+    {
+     "path": "docs/evidence/2026-12-21-search-ways/README.md",
+     "line": 378,
+     "quote": "| Claude API, `claude-opus-5-5` | 13 bis 22, Median 17.5 | 87/114 | 112/114 | 109/114 | 114/114 |",
+     "sha256": "32adae374948f42c8253395a6f6a560dedd316fd2e718c409aa7547e92a105ff"
+    },
+    {
+     "path": "docs/evidence/2026-12-24-local-model-switch.md",
+     "line": 188,
+     "quote": "| Qwen3.5-9B | 11 to 15, median 13.5 | 129 of 210 | 153 of 210 | 177 of 210 |",
+     "sha256": "1be175311dcc6b552a476c09a2fcf818c46b2315b37e3a7c510e6e4d5c8fb3a0"
+    }
+   ],
+   "reread_after": "freeze"
+  },
+  {
+   "id": "a22-agent",
+   "slide": "A2.2",
+   "text": "Agent 112 von 114 153 von 210",
+   "sources": [
+    {
+     "path": "docs/evidence/2026-12-21-search-ways/README.md",
+     "line": 378,
+     "quote": "| Claude API, `claude-opus-5-5` | 13 bis 22, Median 17.5 | 87/114 | 112/114 | 109/114 | 114/114 |",
+     "sha256": "32adae374948f42c8253395a6f6a560dedd316fd2e718c409aa7547e92a105ff"
+    },
+    {
+     "path": "docs/evidence/2026-12-24-local-model-switch.md",
+     "line": 188,
+     "quote": "| Qwen3.5-9B | 11 to 15, median 13.5 | 129 of 210 | 153 of 210 | 177 of 210 |",
+     "sha256": "1be175311dcc6b552a476c09a2fcf818c46b2315b37e3a7c510e6e4d5c8fb3a0"
+    }
+   ],
+   "reread_after": "freeze"
+  },
+  {
+   "id": "a22-gleich",
+   "slide": "A2.2",
+   "text": "gleich viele Stellen wie der Agent 109 von 114 177 von 210",
+   "sources": [
+    {
+     "path": "docs/evidence/2026-12-21-search-ways/README.md",
+     "line": 378,
+     "quote": "| Claude API, `claude-opus-5-5` | 13 bis 22, Median 17.5 | 87/114 | 112/114 | 109/114 | 114/114 |",
+     "sha256": "32adae374948f42c8253395a6f6a560dedd316fd2e718c409aa7547e92a105ff"
+    },
+    {
+     "path": "docs/evidence/2026-12-24-local-model-switch.md",
+     "line": 188,
+     "quote": "| Qwen3.5-9B | 11 to 15, median 13.5 | 129 of 210 | 153 of 210 | 177 of 210 |",
+     "sha256": "1be175311dcc6b552a476c09a2fcf818c46b2315b37e3a7c510e6e4d5c8fb3a0"
+    }
+   ],
+   "reread_after": "freeze"
+  },
+  {
+   "id": "a22-mehr",
+   "slide": "A2.2",
+   "text": "mit Claude im Median 17.5 Stellen statt zehn. Mit gleich vielen findet die einfache Suche fast gleich viel oder mehr. Nachträglich gerechnet. Die gezeigte Antwort war in allen Läufen dieselbe. Zeit am 21. Dezember, Median je Frage: 0.3 s ohne Agent, 7.2 s mit Claude.",
+   "derived": {
+    "0.3": "0.314 s",
+    "7.2": "7.155 s",
+    "21": "21 December"
+   },
+   "sources": [
+    {
+     "path": "docs/evidence/2026-12-21-search-ways/README.md",
+     "line": 378,
+     "quote": "| Claude API, `claude-opus-5-5` | 13 bis 22, Median 17.5 | 87/114 | 112/114 | 109/114 | 114/114 |",
+     "sha256": "32adae374948f42c8253395a6f6a560dedd316fd2e718c409aa7547e92a105ff"
+    },
+    {
+     "path": "docs/evidence/2026-12-21-search-ways/README.md",
+     "line": 47,
+     "quote": "| Claude API, einfach, ohne Modell | 18/18 | 87/114 | entfallen | entfallen | 0.314 s | 0 |",
+     "sha256": "32adae374948f42c8253395a6f6a560dedd316fd2e718c409aa7547e92a105ff"
+    },
+    {
+     "path": "docs/evidence/2026-12-21-search-ways/README.md",
+     "line": 48,
+     "quote": "| Claude API, Agent LIVE | 18/18 | 112/114 | 12/28 | 16/28 | 7.155 s | 1.293448 |",
+     "sha256": "32adae374948f42c8253395a6f6a560dedd316fd2e718c409aa7547e92a105ff"
+    },
+    {
+     "path": "docs/evidence/2026-12-24-local-model-switch.md",
+     "line": 182,
+     "quote": "- **With the same number of passages the simple search finds more.** *Added on 29 December 2026, counted afterwards from the stored runs",
+     "sha256": "1be175311dcc6b552a476c09a2fcf818c46b2315b37e3a7c510e6e4d5c8fb3a0"
+    }
+   ],
+   "reread_after": "freeze"
+  },
+  {
+   "id": "a22-tage",
+   "slide": "A2.2",
+   "text": "Am 24. Dezember waren mehr Sätze freigegeben, darum 210. Das lokale Modell vom 21. Dezember, Qwen3-4B, fand nicht mehr als die einfache Suche, 87.",
+   "derived": {
+    "24": "24 December",
+    "21": "21 December",
+    "87": "87 of 114 with ten passages, search-ways line 46",
+    "3": "Qwen3-4B",
+    "4": "Qwen3-4B"
+   },
+   "sources": [
+    {
+     "path": "docs/evidence/2026-12-24-local-model-switch.md",
+     "line": 188,
+     "quote": "| Qwen3.5-9B | 11 to 15, median 13.5 | 129 of 210 | 153 of 210 | 177 of 210 |",
+     "sha256": "1be175311dcc6b552a476c09a2fcf818c46b2315b37e3a7c510e6e4d5c8fb3a0"
+    },
+    {
+     "path": "docs/architecture/10-quality-and-evaluation.md",
+     "line": 902,
+     "quote": "The answers held more approved sentences than on 21 December",
+     "sha256": "062cb1df4ddb5a8d7851ccb7913e2492a0ffa654d937d5d7f2b5130a02abf237"
+    },
+    {
+     "path": "docs/evidence/2026-12-21-search-ways/README.md",
+     "line": 126,
+     "quote": "Das Modell `qwen3:4b-instruct-2507-q4_K_M` lief nativ mit Ollama 0.40.10.",
+     "sha256": "32adae374948f42c8253395a6f6a560dedd316fd2e718c409aa7547e92a105ff"
+    }
+   ],
+   "reread_after": "freeze"
+  },
+  {
+   "id": "f26-gleich-viele",
+   "slide": "F26",
+   "derived": {
+    "21": "21 December",
+    "24": "24 December",
+    "3.5": "Qwen3.5-9B",
+    "9": "Qwen3.5-9B"
+   },
+   "sources": [
+    {
+     "path": "docs/evidence/2026-12-21-search-ways/README.md",
+     "line": 378,
+     "quote": "| Claude API, `claude-opus-5-5` | 13 bis 22, Median 17.5 | 87/114 | 112/114 | 109/114 | 114/114 |",
+     "sha256": "32adae374948f42c8253395a6f6a560dedd316fd2e718c409aa7547e92a105ff"
+    },
+    {
+     "path": "docs/evidence/2026-12-24-local-model-switch.md",
+     "line": 188,
+     "quote": "| Qwen3.5-9B | 11 to 15, median 13.5 | 129 of 210 | 153 of 210 | 177 of 210 |",
+     "sha256": "1be175311dcc6b552a476c09a2fcf818c46b2315b37e3a7c510e6e4d5c8fb3a0"
     }
    ],
    "reread_after": "freeze"

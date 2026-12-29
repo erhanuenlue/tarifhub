@@ -316,11 +316,12 @@ supports it, exactly as written in the passage's id attribute.</pre><span class=
 <text class="tx" x="303.885" y="549" font-size="20">Durchgang 2 und 3</text>
 <circle class="f-ground s-ink" cx="518.818" cy="542" r="10" stroke-width="2.5"/>
 <text class="tx" x="541.818" y="549" font-size="20">gemessen an einer Fachperson</text>
-<path class="s-line" d="M64 575H1216" stroke-width="1.5"/>
-<text class="ink b" x="64" y="607" font-size="20">5 von 20 weiteren Antworten fand ich falsch.</text>
-<text class="ink" x="504.795" y="607" font-size="20">astra nannte keine davon falsch, auch die neuere Version nicht.</text>
-<text class="q" x="64" y="638" font-size="18">Bestanden: Kappa ab 0.6 und höchstens 4 von 20 eingebauten Fehlern angenommen. Neuere Version: 3 von 3 Durchgängen.</text>
-<text class="q" x="64" y="662" font-size="18">Fallstudien, geprüft am 11. Dezember 2026, Fachperson am 26. (ohne jev und luna). Beim Nachmessen waren die Ergebnisse bekannt.</text>
+<path class="s-line" d="M64 566H1216" stroke-width="1.5"/>
+<text class="ink b" x="64" y="594" font-size="20">Nur fünf von 20 weiteren Antworten fand ich falsch.</text>
+<text class="ink" x="574" y="594" font-size="20">astra nannte keine davon falsch, auch die neuere Version nicht.</text>
+<text class="q" x="64" y="620" font-size="18">Nachträglich ausgezählt. Bestanden: Kappa ab 0.6 und höchstens 4 von 20 eingebauten Fehlern angenommen.</text>
+<text class="q" x="64" y="642" font-size="18">Neuere Version: 3 von 3 Durchgängen. Beim Nachmessen waren die Ergebnisse bekannt.</text>
+<text class="q" x="64" y="664" font-size="18">Fallstudien, geprüft am 11. Dezember 2026, Fachperson am 26. (ohne jev und luna).</text>
 <path class="s-line" d="M862 146V550" stroke-width="1.5"/>
 <text class="ink b" x="902" y="166" font-size="26">Und wir zwei Menschen?</text>
 <text class="tx" x="902" y="202" font-size="20">Dieselben 20 Antworten:</text>
@@ -511,12 +512,18 @@ supports it, exactly as written in the passage's id attribute.</pre><span class=
 
 <section class="slide anhang" id="folie-A2.2" data-nr="A2.2" data-zeit="" data-arc42="10#simple-search-and-agent-on-the-product-page">
 <h2>Suche und Agent: Findet ein anderer Weg mehr?</h2>
-<div class="inhalt">
-<div class="zwei"><div><h3>Alle Belegsätze unter den ersten fünf Treffern</h3>
+<div class="inhalt klein">
+<div class="zwei" style="grid-template-columns:460px 1fr;gap:0 32px"><div><h3>Alle Belegsätze unter den ersten fünf Treffern</h3>
 <svg viewBox="0 0 556 130" role="img" aria-label="Drei Suchen, Fragen von 76: nur Stichwörter 68, heutige Suche 73, mit Reranker 74." style="margin:10px 0 12px"><g class="skala" data-null="170" data-voll="430" data-max="76"><text x="0" y="25" style="font:400 20px Inter;fill:#475569">nur Stichwörter</text><rect class="balken" style="fill:#BAE6FD" data-beleg="a22-stichwort" data-wert="68" x="170" y="0" width="232.632" height="36" rx="4"/><text x="444" y="26" style="font:400 20px Inter;fill:#0C4A6E">68 von 76</text><text x="0" y="71" style="font:600 20px Inter;fill:#0C4A6E">heutige Suche</text><rect class="balken" style="fill:#0C4A6E" data-beleg="a22-heute" data-wert="73" x="170" y="46" width="249.737" height="36" rx="4"/><text x="444" y="72" style="font:600 20px Inter;fill:#0C4A6E">73 von 76</text><text x="0" y="117" style="font:400 20px Inter;fill:#475569">mit Reranker</text><rect class="balken" style="fill:#BAE6FD" data-beleg="a22-reranker" data-wert="74" x="170" y="92" width="253.158" height="36" rx="4"/><text x="444" y="118" style="font:400 20px Inter;fill:#0C4A6E">74 von 76</text></g></svg>
 <p><b>Kein klarer Unterschied</b> nach der vorher festgelegten Regel, darum bleibt die heutige Suche. Die Fragen waren für sie leicht: Nur 3 blieben offen. Schwierigere Fragen: A8.</p><p>Mittlerer Recall@5 der heutigen Suche: 0.985. Das entspricht Context Recall. 25. Dezember 2026, sechs Kommentare des BAG, Fragen mit KI entworfen und vor der ersten Suche eingefroren, Belegsätze vom Autor markiert.</p></div><div><h3>Agent</h3>
-<p>Erweiterter Agent, der zuerst aufschreibt, was noch fehlt (29. November): 18 von 19 Fällen gelöst, gleich viele wie ohne diesen Schritt und wie die einfache Suche.</p>
-<h3 style="margin-top:28px">Filter auf die Fassung, 23. Dezember</h3><p>Acht Entwicklungsfälle, im Messindex mit 16 Kommentaren: Ohne ihn stammten 22 von 40 Passagen aus einer anderen Fassung, mit ihm 0 von 35. Ein Fall fragt nach beiden Fassungen und fehlt bei den 35.</p></div></div>
+<p style="margin-bottom:4px">Gefundene Sätze, sechs Entwicklungsfragen, je drei Läufe</p>
+<table class="klein eng"><thead><tr><th style="width:292px"></th><th style="width:170px">21. Dezember, Agent mit Claude</th><th>24. Dezember, Agent mit Qwen3.5-9B, lokal</th></tr></thead><tbody>
+<tr><td>Einfache Suche, zehn Stellen</td><td class="z">87 von 114</td><td class="z">129 von 210</td></tr>
+<tr><td>Agent</td><td class="z">112 von 114</td><td class="z">153 von 210</td></tr>
+<tr><td>Einfache Suche, gleich viele Stellen wie der Agent</td><td class="z">109 von 114</td><td class="z">177 von 210</td></tr></tbody></table>
+<p style="margin:6px 0">Der Agent bekam mehr zu lesen, mit Claude im Median 17.5 Stellen statt zehn. Mit gleich vielen findet die einfache Suche fast gleich viel oder mehr. Nachträglich gerechnet. Die gezeigte Antwort war in allen Läufen dieselbe. Zeit am 21. Dezember, Median je Frage: 0.3 s ohne Agent, 7.2 s mit Claude.</p>
+<p style="margin-bottom:6px">Die zwei Tage sind kein Vergleich der Modelle: Am 24. Dezember waren mehr Sätze freigegeben, darum 210. Das lokale Modell vom 21. Dezember, <span style="white-space:nowrap">Qwen3-4B</span>, fand nicht mehr als die einfache Suche, 87.</p>
+<p>Erweiterter Agent, der zuerst aufschreibt, was noch fehlt (29. November): 18 von 19 Fällen gelöst, gleich viele wie ohne diesen Schritt und wie die einfache Suche.</p></div></div>
 </div>
 <footer><span class="wort"><i>tarif</i><b>hub</b></span><span class="name">Change Analyst</span><span class="kapitel"><!-- gen:arc42 -->arc42, Kapitel <a href="../docs/architecture/10-quality-and-evaluation.md#simple-search-and-agent-on-the-product-page">10</a><!-- /gen --></span><span class="nr">A2.2</span><span class="weg"></span></footer>
 </section>
@@ -568,12 +575,13 @@ supports it, exactly as written in the passage's id attribute.</pre><span class=
 
 <section class="slide anhang" id="folie-A4" data-nr="A4" data-zeit="" data-arc42="3,4,5">
 <h2>Woher die Daten kommen, und welches Modell wobei hilft</h2>
-<div class="inhalt">
-<table><thead><tr><th style="width:270px">Aufgabe</th><th style="width:330px">Modell</th><th style="width:130px">läuft bei</th><th>warum</th></tr></thead><tbody>
+<div class="inhalt klein">
+<table class="klein eng"><thead><tr><th style="width:270px">Aufgabe</th><th style="width:330px">Modell</th><th style="width:130px">läuft bei</th><th>warum</th></tr></thead><tbody>
 <tr><td><b>Nachsuchen und Entwurf</b>, in der Demo</td><td><code>claude-opus-5-5</code></td><td>Anthropic</td><td>das stärkere Modell für die Demo</td></tr>
 <tr><td><b>Nachsuchen und Entwurf</b>, ohne Cloud</td><td><code>qwen3.5:9b-q4_K_M</code></td><td>eigener Mac</td><td>ohne Schlüssel und ohne Kosten; hielt am 24. Dezember vier Grenzen, die vor dem Lauf feststanden</td></tr>
 <tr><td><b>Suchen</b> nach Bedeutung</td><td><code>intfloat/multilingual-e5-large</code></td><td>eigener Mac</td><td>findet Umschreibungen, die Wortsuche findet Nummern</td></tr>
-<tr><td><b>Prüfen</b>, was ein Modell schreibt</td><td><code>gpt-6-luna</code> und <code>gpt-6.3-astra</code><br><code>jev-1.14.0</code> nur auf Wunsch</td><td>OpenAI<br>TypeSafe</td><td>luna und astra nach einer Regel gewählt, die vorher feststand</td></tr></tbody></table><p style="margin:12px 0 18px">Die vier Grenzen: gültige Antworten, Zeit, Speicher, damalige Produktseite unverändert.</p><ul class="punktliste"><li><b>Das Produkt sucht in den zwei Kommentaren von 2026.</b> Der Index für Messungen enthält 16, von 2021 bis 2026.</li><li><b>Jede Datei ist festgehalten:</b> Adresse und Prüfsumme (SHA-256) stehen im Repository.</li><li><b>Die Prüffragen waren eingefroren,</b> bevor der erste Lauf darauf startete. Entwickelt wurde an anderen Beispielen.</li><li><b>An die Anbieter geht nur öffentliches Material des BAG:</b> Frage, Werte und Passagen. Prüfmodelle bekommen die Sätze des Modells mit ihren Passagen. Keine Personendaten.</li></ul>
+<tr><td><b>Prüfen</b>, was ein Modell schreibt</td><td><code>gpt-6-luna</code> und <code>gpt-6.3-astra</code><br><code>jev-1.14.0</code> nur auf Wunsch</td><td>OpenAI<br>TypeSafe</td><td>luna und astra nach einer Regel gewählt, die vorher feststand</td></tr></tbody></table><p style="margin:8px 0 10px">Die vier Grenzen: gültige Antworten, Zeit, Speicher, damalige Produktseite unverändert.</p><ul class="punktliste"><li><b>Das Produkt sucht in den zwei Kommentaren von 2026.</b> Der Index für Messungen enthält 16, von 2021 bis 2026.</li><li><b>Jede Datei ist festgehalten:</b> Adresse und Prüfsumme (SHA-256) stehen im Repository.</li><li><b>Die Prüffragen waren eingefroren,</b> bevor der erste Lauf darauf startete. Entwickelt wurde an anderen Beispielen.</li><li><b>An die Anbieter geht nur öffentliches Material des BAG:</b> Frage, Werte und Passagen. Prüfmodelle bekommen die Sätze des Modells mit ihren Passagen. Keine Personendaten.</li></ul>
+<h3 style="margin:8px 0 0;font-size:20px">Filter auf die Fassung, 23. Dezember</h3><p>Acht Entwicklungsfälle, im Messindex mit 16 Kommentaren: Ohne ihn stammten 22 von 40 Passagen aus einer anderen Fassung, mit ihm 0 von 35. Ein Fall fragt nach beiden Fassungen und fehlt bei den 35.</p>
 </div>
 <footer><span class="wort"><i>tarif</i><b>hub</b></span><span class="name">Change Analyst</span><span class="kapitel"><!-- gen:arc42 -->arc42, Kapitel <a href="../docs/architecture/03-context-and-scope.md">3</a> und <a href="../docs/architecture/04-solution-strategy.md">4</a> und <a href="../docs/architecture/05-building-block-view.md">5</a><!-- /gen --></span><span class="nr">A4</span><span class="weg"></span></footer>
 </section>
