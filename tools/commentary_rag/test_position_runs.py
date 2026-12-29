@@ -168,3 +168,28 @@ def test_the_class_and_the_request_of_every_known_statement_are_the_recorded_one
 
     assert develop.requests() == json.loads(develop.REQUESTS.read_text(encoding="utf-8"))
     assert [c["code_class"] for c in develop.cases()] == [r["class"] for r in develop.requests().values()]
+
+
+def test_the_products_request_differs_from_the_measured_one_in_the_section_title_alone():
+    """The product's records hold the whole heading of a section, texts.json its first line. Class, evidence and the rest of
+    the request are the same, and the first passage of each section prints the whole heading in both."""
+    import re  # noqa: PLC0415
+
+    import develop  # noqa: PLC0415
+    import passage_links  # noqa: PLC0415
+    import section_reader  # noqa: PLC0415
+    import test_all_changed_positions as product  # noqa: PLC0415 - the recorded passages of the product
+
+    records = product.INPUTS["records"]
+    printed = {next(iter(records.values()))["document_sha256"]: [section_reader.Heading(7, "3", "3. Abgelehnte Anträge")]}
+    given = passage_links.under_refused(records, printed)
+    names = json.loads(develop.CASES.read_text(encoding="utf-8"))["designations"]
+    title = re.compile(r'abschnittstitel="[^"]*"')
+    differing = 0
+    for row, measured in zip(develop.cases(), runner.development(K1), strict=True):
+        case = pc.Case(row["id"], row["text"], tuple(row["citations"]), tuple((p, names[p]) for p in row["positions"]))
+        own = pc.prepare(case, given, K1)
+        assert (own.kind, list(own.envelopes)) == (measured.kind, list(measured.envelopes))
+        assert {k: title.sub("", e) for k, e in own.envelopes.items()} == {k: title.sub("", e) for k, e in measured.envelopes.items()}
+        differing += own.sha256 != measured.sha256
+    assert differing > 0  # sections 2.1, 2.2, 2.3 and 2.5 have a heading of more than one line

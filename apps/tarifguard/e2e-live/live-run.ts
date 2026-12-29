@@ -57,6 +57,19 @@ export function accounting(record: Record<string, any>): { accounts: Account[]; 
       cost_usd: tried.reduce((sum: number, a: { cost_usd?: number }) => sum + (a.cost_usd ?? 0), 0),
     });
   }
+  const third = record.position_check ?? {};
+  if (third.mode && third.mode !== "baseline") {
+    const statements: { cost_usd?: number; attempts?: { error?: string | null }[] }[] = third.statements ?? [];
+    const tried = statements.flatMap((s) => s.attempts ?? []);
+    accounts.push({
+      provider: "openai",
+      who: `third check ${third.question} ${third.model} (${third.mode})`,
+      requests: tried.length,
+      attempts: tried.length,
+      failed: tried.filter((a) => a.error).length,
+      cost_usd: statements.reduce((sum, s) => sum + (s.cost_usd ?? 0), 0),
+    });
+  }
   const by_provider: Record<string, { requests: number; attempts: number; cost_usd: number }> = {};
   for (const a of accounts) {
     const sum = (by_provider[a.provider] ??= { requests: 0, attempts: 0, cost_usd: 0 });
