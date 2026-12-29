@@ -14,14 +14,10 @@ The Swiss Federal Office of Public Health (BAG) publishes the Analysenliste, the
 
 Two kinds of people use it:
 
-- **A reader** has to understand a change of the Analysenliste between two dated editions. The reader picks one changed position or a prepared pair and reads the answer in the browser. The task itself is told in [chapter 1](01-introduction-and-goals.md#the-users-task).
+- **A reader** has to understand a change of the Analysenliste between two dated editions. The reader picks one changed position or a prepared pair and reads the answer in the browser; on the main page the reader also sees, step by step, how the AI system works on a prepared question. The task itself is told in [chapter 1](01-introduction-and-goals.md#the-users-task).
 - **The author, Erhan,** operates the installation: he provisions it, starts the import and sets the route. He also approves the commentary sentences the product page may show ([ADR-037](../adr/037-evidence-answer.md)) and rates answers as the human reference of the evaluation ([ADR-036](../adr/036-evaluation-data-and-judges.md)).
 
-The drawing shows the Change Analyst between its users, the BAG, the model providers and the two parts of the inherited base it uses.
-
-![The Change Analyst explains, it sets no tariff value](../diagrams/context.svg)
-
-*The Change Analyst between its reader, its author, the sources of the Swiss Federal Office of Public Health (BAG) and the model providers of both routes, on the records and the console of the inherited base. Two things stay outside: setting tariff values and legal advice. State of 27 December 2026.*
+Two things stay outside: setting tariff values and legal advice ([out of scope](#out-of-scope)). The table names every neighbour.
 
 | Neighbour | What the Change Analyst gets from it | What it gives to it |
 |---|---|---|
@@ -31,7 +27,7 @@ The drawing shows the Change Analyst between its users, the BAG, the model provi
 | Hugging Face | the search model e5 in one pinned revision, fetched once | nothing but the request for these files |
 | Ollama on the same machine | readings of commentary sections during an import; on the local route also the work of the answering model | public commentary text and official changes, as [listed below](#model-providers) |
 | Claude API, on the Claude route only | the work of the answering model | the same kind of text, as listed below |
-| OpenAI API, on the comparison page only and only with a key | verdicts of the judges | single statements with the passages they cite |
+| OpenAI API, on the main page and the comparison page only, and only with a key | verdicts of the judges | single statements with the passages they cite |
 
 The boundary to the inherited base is drawn in [chapter 2](02-constraints-and-boundary.md#inherited-base). The rest of this chapter describes the other neighbours.
 
@@ -68,24 +64,26 @@ This says which route is used where. It does not say that one of them answers be
 
 **On the product page no model writes the answer, on either route.** Code builds it ([ADR-037](../adr/037-evidence-answer.md)). With the defaults «Einfache Suche» and «Feste Reihenfolge» the page calls no model at all. A model works there only when the reader chooses «Agent» or «Modell ordnet».
 
+**On the main page a click on «Fragen» asks a model,** when one is configured. It starts one run of the comparison arm's agent on the route the API is set to. The question, the checked facts and the passages then go to that model, and the statements with their passages to the judges, by default to the OpenAI API and only with a key. On the Claude route each click costs money; on the local route only the checks do. The answer that code builds stands there first and needs no model.
+
 The table lists every step that asks a model, and what that step sends:
 
 | Step | What is sent | Local route | Claude route |
 |---|---|---|---|
 | Product page, «Agent»: decide whether to search again | the question code built, the edition it searches, the passages of the first search, then the passages of each further search | Ollama, same machine | Claude API |
 | Product page, «Modell ordnet»: propose an order | the question and the approved sentences with their position and role | Ollama, same machine | Claude API |
-| Comparison page: write an answer | the question, the editions it concerns, the official changes from the brief, the passages | Ollama, same machine | Claude API |
-| Comparison page: source check | each statement the code checks left standing, with the passages it cites | the judges' provider, by default the OpenAI API, with a key | the same |
-| Comparison page: second check | each statement the judges confirmed that is still to be shown after the place check and the number guard, with the passages it cites | OpenAI API, with a key | OpenAI API, with a key |
+| Comparison arm, on the comparison page and on the main page: search further and write statements | the question, the editions it concerns, the official changes from the brief, the passages | Ollama, same machine | Claude API |
+| Comparison arm, on both pages: source check | each statement the code checks left standing, with the passages it cites | the judges' provider, by default the OpenAI API, with a key | the same |
+| Comparison arm, on both pages: second check | each statement the judges confirmed that is still to be shown after the place check and the number guard, with the passages it cites | OpenAI API, with a key | OpenAI API, with a key |
 | Import: section reader | one section of the commentary and the official changes it may concern | Ollama, same machine | Ollama, same machine |
 
 Three things follow from it:
 
-- **The local route alone does not keep everything on the machine.** If the server holds a key for a judge, the checks of the comparison page send statements and passages to that judge's provider on this route too: to `api.openai.com` with the default judges, to `api.typesafe.ai` when the setting names that judge. Without any such key nothing leaves the machine there, and the page shows only statements that code confirmed. The setting `TARIFHUB_ANALYST_VERIFIER=off` makes this explicit ([source check](../agents/change-analyst.md#the-source-check-both-routes-off-without-a-key)).
+- **The local route alone does not keep everything on the machine.** If the server holds a key for a judge, the checks of the comparison arm send statements and passages to that judge's provider on this route too, from the comparison page and from the main page: to `api.openai.com` with the default judges, to `api.typesafe.ai` when the setting names that judge. Without any such key nothing leaves the machine there, and both pages show only statements that code confirmed. The setting `TARIFHUB_ANALYST_VERIFIER=off` makes this explicit ([source check](../agents/change-analyst.md#the-source-check-both-routes-off-without-a-key)).
 - **The Claude route still needs Ollama.** The section reader of the import always asks the local model ([route B](../agents/change-analyst.md#route-b-claude-through-the-api-your-key-a-dollar-limit)).
 - **The passages are public text of the BAG.** The judges get neither the question nor the brief nor the records.
 
-The source check asks `gpt-6-luna` and `gpt-6.3-astra` by default. A third judge, `typesafe/jev-1.14.0`, runs only when the setting names it and its key is set; statements and passages then go to `api.typesafe.ai` as well. The second check asks `gpt-6.3-astra`. The judges are set in [`tools/commentary_rag/claim_verifier.json`](../../tools/commentary_rag/claim_verifier.json), the model of the second check in [`tools/commentary_rag/judge_v2.json`](../../tools/commentary_rag/judge_v2.json). What each check stops is told in [chapter 8](08-crosscutting-concepts.md#what-each-check-stops). Variable names are in [environment.md](../agents/environment.md#change-analyst-variables).
+The source check asks `gpt-6-luna` and `gpt-6.3-astra` by default. A third judge, `typesafe/jev-1.14.0`, runs only when the setting names it and its key is set; statements and passages then go to `api.typesafe.ai` as well. The second check asks `gpt-6.3-astra`. The judges are set in [`tools/commentary_rag/claim_verifier.json`](../../tools/commentary_rag/claim_verifier.json), the model of the second check in [`tools/commentary_rag/judge_v2.json`](../../tools/commentary_rag/judge_v2.json). A third check exists and is off on both routes; switched on, it would send the statement, the asked positions and the passages to the OpenAI API ([the check on the asked position](../evidence/2026-12-29-position-check/README.md)). What each check stops is told in [chapter 8](08-crosscutting-concepts.md#what-each-check-stops). Variable names are in [environment.md](../agents/environment.md#change-analyst-variables).
 
 **The search model stays local.** The model e5, which turns text into vectors for the search, runs inside the API and sends nothing.
 
@@ -93,15 +91,16 @@ The source check asks `gpt-6-luna` and `gpt-6.3-astra` by default. A third judge
 
 ## Interfaces
 
-**Console pages.** The reader meets the Change Analyst in five kinds of page. Their texts are German.
+**Console pages.** The reader meets the Change Analyst in six kinds of page. Their texts are German.
 
 | Page | What it shows |
 |---|---|
-| `/change-analyst` | the product page: the evidence answer to a changed position or a prepared pair |
+| `/change-analyst` | the main page: the steps of the AI system in three views, with an excerpt of the evidence answer |
+| `/change-analyst/alle-aenderungen` | the product page: the evidence answer to a changed position or a prepared pair |
 | `/change-analyst/vergleichsarm` | the comparison page: import, comparison, brief per position, and the comparison arm «Modell schreibt (Vergleichsweg)» |
 | `/change-analyst/gespeichert` | the list of the twelve stored runs of 20 December 2026 |
 | `/change-analyst/gespeichert/<run>` | one stored run of the product page |
-| `/change-analyst/vergleichsarm/gespeichert/<run>` | one stored run of the comparison page |
+| `/change-analyst/vergleichsarm/gespeichert/<run>` | one stored run of the comparison page; the main page opens one of them, V02, in its own view |
 
 No page takes a question in free text. The fields take position numbers or filter a list, and code builds the question ([ADR-037](../adr/037-evidence-answer.md)).
 
@@ -111,7 +110,7 @@ No page takes a question in free text. The fields take position numbers or filte
 
 | Method | Path | What it gives | What it writes |
 |---|---|---|---|
-| GET | `/health` | whether the API is ready | nothing |
+| GET | `/health` | whether the API is ready, and from its settings the route, the model and whether one is configured; it does not say that a call would succeed | nothing |
 | GET | `/editions` | the editions of the manifest with their documents and hashes | nothing |
 | GET | `/brief` | the change brief for chosen positions and two editions | one run record |
 | GET | `/sources/{sha256}` | the original with this hash | nothing |
@@ -129,7 +128,8 @@ No page takes a question in free text. The fields take position numbers or filte
 | POST | `/evidence-answers/{answer_id}/search` | the same answer with the ranks of the simple search | nothing |
 | POST | `/evidence-answers/{answer_id}/agent` | the same answer with the search decision of the agent | the books of the route |
 | POST | `/evidence-answers/{answer_id}/order` | the same answer, its sentences possibly in the order of a model | the books of the route |
-| POST | `/agent-runs` | an answer of the comparison arm after the release gate | a run record and the books of the route |
+| POST | `/agent-runs` | an answer of the comparison arm after the release gate, for the comparison page and the main page; with the optional field `progress`, a random UUID of the page, the run can be followed | a run record and the books of the route |
+| GET | `/agent-runs/progress/{token}` | the steps of the run with this UUID, without a statement, a citation or a verdict | nothing; the steps stay in memory, for 30 minutes after the run at most |
 | POST | `/imports` | starts the import of an approved edition | the tariff records and the store, see below |
 
 **The API is read-only towards the tariff, with one exception.** `POST /imports` starts the import of an edition the manifest pins ([ADR-035](../adr/035-edition-import-section-reading.md)). The tariff records are written by the manifest import alone, in a child process that gets no `ANTHROPIC_API_KEY` and the stub embedder. The job itself writes its steps, the comparison, the briefs, the section readings and the passage index into its own store. The request holds the date of an edition and nothing else. The steps are told in the [runtime view](06-runtime-view.md#edition-import-from-the-browser), the stores in the [deployment view](07-deployment-view.md#stores).
@@ -157,6 +157,7 @@ No page takes a question in free text. The fields take position numbers or filte
 - [ADR-035](../adr/035-edition-import-section-reading.md): the import and the section reader
 - [ADR-036](../adr/036-evaluation-data-and-judges.md): the data and the judges of the evaluation
 - [ADR-037](../adr/037-evidence-answer.md): the evidence answer of the product page
+- [One page shows how the AI system works, in German](../evidence/2026-12-28-ai-engineering-console.md): the main page
 - [Change Analyst: commands](../agents/change-analyst.md) and [environment variables](../agents/environment.md)
 - [Where the BAG's Excel file and its PDF differ](../evidence/2026-12-25-list-notices.md)
 - [Usage rights of the BAG texts](../evidence/2026-12-03-z3-change-extractor.md#usage-rights-of-the-bag-texts)

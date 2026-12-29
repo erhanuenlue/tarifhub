@@ -6,11 +6,11 @@ Previous: [Research on the open problems](method/research-on-open-problems.md) Â
 
 <!-- page-navigation-top:end -->
 
-This page tells how the project got from a first search to an answer built by code. It gives numbers, turning points and lessons.
+This page tells how the project got from a first search to a pipeline whose AI steps are measured one by one, and to an answer built by code. It gives numbers, turning points and lessons.
 
 ## What this page covers
 
-The Swiss Federal Office of Public Health (BAG) publishes a list of laboratory tests, each with a position number and a tariff, and a commentary on its changes. The project answers what changed for a position and why. On its product page code builds the answer; on a comparison page a model writes it.
+The Swiss Federal Office of Public Health (BAG) publishes a list of laboratory tests, each with a position number and a tariff, and a commentary on its changes. The project answers what changed for a position and why. A model finds and drafts, code and other models check each statement, and code builds the valid answer. The main page `/change-analyst` shows these steps side by side; the product page holds the whole answer built by code, and on a comparison page a model writes it. The main page came on 28 December, after the account below ends; until then the product page stood at that address.
 
 The project builds on the inherited base (commit 530f850), described in [chapter 2, "Inherited base"](architecture/02-constraints-and-boundary.md#inherited-base). This account ends with commit e493352e of 27 December 2026. The page [CAS AI Engineering: the steps of the project work](agents/cas-ai-engineering.md) lists the pull requests, with its date.
 
@@ -72,7 +72,7 @@ On 15 December the author decided to show [only statements that the checks confi
 
 ### Simple search stays the default
 
-On 21 December [the shown answer stayed the same](evidence/2026-12-21-search-ways/README.md) in 36 of 36 agent runs on six prepared questions. Where passages were missing, the agent found more evidence for the shown sentences in 9 of 9 runs with `claude-opus-5-5`, in 0 of 9 with Qwen3-4B. By a rule fixed beforehand simple search stays the default.
+On 21 December [the shown answer stayed the same](evidence/2026-12-21-search-ways/README.md) in 36 of 36 agent runs on six prepared questions. Where passages were missing, the agent found more evidence for the shown sentences in 9 of 9 runs with `claude-opus-5-5`, in 0 of 9 with Qwen3-4B. Claude also read more passages; given as many, the simple search closes 22 of the 27 gaps that Claude closed 25 of. By a rule fixed beforehand simple search stays the default.
 
 ### Supported, complete, useful
 
@@ -108,7 +108,7 @@ Code builds the line only between two positions named in the question ([`tools/c
 
 ## Challenges
 
-- **Statements of a model were often not fully supported.** Of 45 statements of Qwen3.5-9B, 36 released and 9 others, the author [objected to 12](evidence/human-ratings.md#31-45-aussagen-des-neuen-lokalen-modells-blatt-45-24-dezember-2026) on 24 December, 11 of them as [partly supported](evidence/2026-12-24-local-model-switch/blind-sheet.md): the core holds, but an essential detail is missing, sharpened or tied to the wrong thing.
+- **Statements of a model were often not fully supported.** Of 45 statements of Qwen3.5-9B, 36 that the source check had released and 9 others, the author [objected to 12](evidence/human-ratings.md#31-45-aussagen-des-neuen-lokalen-modells-blatt-45-24-dezember-2026) on 24 December, 11 of them as [partly supported](evidence/2026-12-24-local-model-switch/blind-sheet.md): the core holds, but an essential detail is missing, sharpened or tied to the wrong thing.
 - **The models that check had to be checked themselves.** Against the whole commentary the author found [3 of 25 shown statements](evidence/human-ratings.md#10-25-gezeigte-aussagen-bogen-s4-15-dezember-2026) partly supported on 15 December; both checking models had confirmed all three.
 - **Suitable training material was scarce.** The LoRA comparison rests on [17 development entries](evidence/2026-12-23-z3-dataset-v2.md), all of one kind of change.
 

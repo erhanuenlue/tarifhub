@@ -6,11 +6,11 @@ Previous: [7. Deployment view](07-deployment-view.md) · [Contents](../index.md)
 
 <!-- page-navigation-top:end -->
 
-Some rules hold in more than one part of the Change Analyst. This chapter takes them one by one: what the rule is, where the code enforces it, and one example. Each rule says which of the two pages it is about: the product page, where code builds the answer, or the comparison page, where a model writes it (the comparison arm).
+Some rules hold in more than one part of the Change Analyst. This chapter takes them one by one: what the rule is, where the code enforces it, and one example. Each rule says which path it is about: the answer that code builds, on the product page and as an excerpt on the main page, or the comparison arm, where a model writes and a release gate decides what is shown, on the comparison page and on the main page.
 
 ## Evidence model
 
-A reader of the product page `/change-analyst` should be able to check every line at its source. So the evidence answer (Belegantwort) holds only what has a source in an original of the Federal Office of Public Health (BAG), and a fixed notice wherever something is missing.
+A reader of the product page `/change-analyst/alle-aenderungen` should be able to check every line at its source. So the evidence answer (Belegantwort) holds only what has a source in an original of the Federal Office of Public Health (BAG), and a fixed notice wherever something is missing.
 
 ### What counts as evidence on the product page
 
@@ -36,6 +36,8 @@ A sentence always stands under a role, so that a description is not read as a re
 | `vorgeschichte` | «Vorgeschichte laut Kommentar, kein aktueller Entscheid» |
 
 Where the commentary describes a change and gives no reason, the page says so: «Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür.»
+
+A line written by a model may steer a search, but it is never shown as evidence: the page of the [experiment with a context line](../evidence/2026-12-29-context-search.md) labels it everywhere and shows the original in full.
 
 ### What ties a sentence to a position
 
@@ -118,7 +120,7 @@ With the new rule the check walks through 1886 places, and none is open: 1146 ar
 
 ### The release gate of the comparison arm
 
-On the comparison page `/change-analyst/vergleichsarm` a model writes the answer. Its statements reach the reader only through one function, `gate` in [`tools/commentary_rag/answer_gate.py`](../../tools/commentary_rag/answer_gate.py). A statement is shown only when it is confirmed: by the judges of the source check, or by code against the change brief ([`tools/commentary_rag/brief_confirmation.py`](../../tools/commentary_rag/brief_confirmation.py)), where every sentence of the statement has one of a few fixed forms and repeats facts of the brief. Everything else stands under «Nicht übernommen» with a number, a mark and a plain reason, never with its wording.
+On the comparison arm a model writes: on the comparison page `/change-analyst/vergleichsarm` its answer, on the main page a draft beside the answer. Its statements reach the reader of either page only through one function, `gate` in [`tools/commentary_rag/answer_gate.py`](../../tools/commentary_rag/answer_gate.py). A statement is shown only when it is confirmed: by the judges of the source check, or by code against the change brief ([`tools/commentary_rag/brief_confirmation.py`](../../tools/commentary_rag/brief_confirmation.py)), where every sentence of the statement has one of a few fixed forms and repeats facts of the brief. Everything else is named with its number and a plain reason, never with its wording: on the comparison page under «Nicht übernommen», on the main page in the step «Prüfung».
 
 The table follows the order in which the code decides:
 
@@ -134,6 +136,7 @@ The table follows the order in which the code decides:
 - **A code-confirmed statement** needs no judge's support; the judges read it all the same. The number guard reads it with the official line it was confirmed by, the second check is not asked about it, and the attribution leaves it as it is. If a judge reads it as contradicted, it is withheld all the same.
 - **The second check can only withhold.** It is switched on for both routes, and no request can change that. On the local route it stays on by the author's decision, which he fixed before the measurement of 24 December 2026. One of its rules failed there, so it is no passed measurement ([rules 4 and 5](../evidence/2026-12-24-local-model-switch.md#rules-4-and-5)). The figures stand in [chapter 10, "Release gate of the comparison arm"](10-quality-and-evaluation.md#release-gate-of-the-comparison-arm).
 - **The reason releases nothing.** Which reason a reader sees is chosen last. It says what a check could or could not confirm.
+- **A third check stops nothing today.** It is told the position asked about, which the two judges are not. It is built, frozen and switched off on both routes, and it was not measured on new statements ([the check on the asked position](../evidence/2026-12-29-position-check/README.md)).
 
 **Example.** Both judges once confirmed a local model's statement that a passage "directly names" the date 1 July 2026. The date stands only in the title of the document, which the judges read with the passage. Since 15 December 2026 the number guard therefore accepts a number or a date only where the text of the cited passage prints it ([ADR-030](../adr/030-change-analyst-api.md), addendum of that day).
 
@@ -141,11 +144,11 @@ The mark «bestätigt» (confirmed) is not a proof. The judges can agree on a wr
 
 **An order inside a passage.** Every passage reaches the model as untrusted data, and its instruction tells it to ignore whatever in a passage reads like an order. On the local route that sentence alone does not hold: in a measurement of 27 December 2026 the local model carried out 8 of 36 orders written into a passage. The false sentence it wrote in 4 of 6 runs was held back by the source check each time, although the judges read the changed passage too. No check looks for such an order in a passage, and none tells the reader that one was there: [chapter 10, "Orders hidden in a passage"](10-quality-and-evaluation.md#orders-hidden-in-a-passage) ([orders in a passage](../evidence/2026-12-27-planted-instructions.md)).
 
-**The line below a statement.** Under each shown statement of a new run that cites a passage, a grey line begins with «Zur Quelle, nicht zur Aussage: » and says where the cited section names the position asked about, or that the code does not find it there ([`tools/commentary_rag/position_link.py`](../../tools/commentary_rag/position_link.py)). The judges are not told that position, so the reader is. The line is about the source and confirms nothing: a false statement gets the line of the true one that cites the same passage ([position link](../evidence/2026-12-26-position-link.md)).
+**The line below a statement.** On both pages, under each shown statement of a new run that cites a passage, a grey line begins with «Zur Quelle, nicht zur Aussage: » and says where the cited section names the position asked about, or that the code does not find it there ([`tools/commentary_rag/position_link.py`](../../tools/commentary_rag/position_link.py)). The judges are not told that position, so the reader is. The line is about the source and confirms nothing: a false statement gets the line of the true one that cites the same passage ([position link](../evidence/2026-12-26-position-link.md)).
 
 ### The checks of the product page
 
-No model writes a sentence of the evidence answer, so there is no judge and no release gate on this path. Its checks are other ones:
+No model writes a sentence of the evidence answer, so there is no judge and no release gate on this path, neither for the whole answer on the product page nor for the excerpt on the main page. Its checks are other ones:
 
 | Check | What it stops | Where |
 |---|---|---|
@@ -168,9 +171,11 @@ A system that is tuned on its own test questions looks better than it is. The pr
 
 - **The family split.** The split groups commentary sections into families by the positions they name and gives each family one role, so that training, development and test share no family. The frozen split holds 15 train, 4 dev and 5 test families from before 2026 ([ADR-034](../adr/034-change-extractor.md)). Training for the LoRA experiment reads train families only. A development question set never names a test family, and the frozen primary set asks about the five test families only ([ADR-036](../adr/036-evaluation-data-and-judges.md)). The split keeps this text out of recorded development runs and development indexes; it does not undo that text of two of the five test sections stood in tracked code before the split was frozen ([chapter 11, "Limits of the evidence"](11-risks-and-limits.md#limits-of-the-evidence)).
 - **The questions of Z4.** Claude drafted the 20 questions. The author checked them himself, by hand, and released them on 8 December 2026. They were frozen the same day, before any run on them. A changed set does not run. The question file stays local, and only its freeze record is published.
+- **The changes of the experiment on reasons.** 66 changes are split by section into 24 to learn from, 12 to choose on and 30 for the measurement; no section serves two groups. The rule of the measurement was frozen before the author's judgement came in. The model call was repaired afterwards, before a model read one of the 30. Code sends none of them to a model while a frozen file differs ([rule](../evidence/2026-12-28-reason-review/rule.md)).
+- **The questions of the experiment with a context line.** 60 questions on nine commentaries, 59 of them counted. A model proposed 45, of which the author took 34 unchanged, reworded 10 and struck 1; he wrote the other 15. The lines, the instructions and the rule were on GitHub before the questions were in the repository ([rule](../evidence/2026-12-29-context-search/rule.md)).
 - **The slot for 2027.** This material is test material and never development material ([ADR-036](../adr/036-evaluation-data-and-judges.md#2027-material-as-curated-test-material-9-dec-2026)). Which edition the product knows and which it does not stands in [chapter 3](03-context-and-scope.md#bag-sources).
 
-**Where it is enforced:** the holdout lock in [`tools/commentary_rag/holdout.py`](../../tools/commentary_rag/holdout.py) keeps protected material out of the product. It is checked before a document is opened, and it locks an edition as a whole and its documents by their SHA-256. The passage index leaves locked sections out ([ADR-031](../adr/031-passage-index.md)).
+**Where it is enforced:** the holdout lock in [`tools/commentary_rag/holdout.py`](../../tools/commentary_rag/holdout.py) keeps protected material out of the product. It is checked before a document is opened, and it locks an edition as a whole and its documents by their SHA-256. The passage index leaves locked sections out, and it keeps every effective date that was once stated for a document: the seal for sources from 2027 on judges by all of them ([ADR-031](../adr/031-passage-index.md), note of 29 December 2026).
 
 **Example.** Whoever asks the API to import a listed edition that holds a test family gets 409 with the title «Fassung gesperrt», before anything of that edition is read. If the split itself cannot be read or its bytes differ from the freeze record, the answer is 503 «Sperrliste nicht lesbar»: without a readable lock no original is opened.
 
@@ -184,14 +189,14 @@ A paid model call can go wrong in a loop, and a crash can hide what was already 
 |---|---|---|
 | Research, Phases 2 and 3 | cited answers and the first agent comparison | USD 100 together ([ADR-026](../adr/026-commentary-evidence-search.md)) |
 | Research, Phase 4 | the extension of the agent | USD 40, its own books ([ADR-028](../adr/028-phase4-books.md)) |
-| Product | the comparison arm, the agent's search and the model order, with books of their own per route | `TARIFHUB_ANALYST_LIMIT_USD` on route B; the local route costs nothing and has the limit 0 |
+| Product | the comparison arm, whose books also take every run of the main page, the agent's search and the model order, with books of their own per route | `TARIFHUB_ANALYST_LIMIT_USD` on route B; the local route costs nothing and has the limit 0 |
 | Z4 | the generator, and the judges of each provider in a ledger of their own | one cap per provider, set by the author; a raised cap is recorded with who decided it and why ([ADR-036](../adr/036-evaluation-data-and-judges.md)) |
 
-**Where it is enforced:** [`tools/commentary_rag/evidence_agent.py`](../../tools/commentary_rag/evidence_agent.py) for the agent's research books and the comparison arm, `Books` and `Route` in [`tools/commentary_rag/agent_search.py`](../../tools/commentary_rag/agent_search.py) for the model steps of the product page, and [`tools/commentary_rag/z4/z4_books.py`](../../tools/commentary_rag/z4/z4_books.py) for Z4. A damaged ledger is refused and not repaired. Product runs never read or write the research books.
+**Where it is enforced:** [`tools/commentary_rag/evidence_agent.py`](../../tools/commentary_rag/evidence_agent.py) for the agent's research books and the comparison arm, `Books` and `Route` in [`tools/commentary_rag/agent_search.py`](../../tools/commentary_rag/agent_search.py) for the model steps of the product page, and [`tools/commentary_rag/z4/z4_books.py`](../../tools/commentary_rag/z4/z4_books.py) for Z4. A damaged ledger is refused and not repaired. When the books cannot be written, no model is asked and the page says so; an answer that was already paid is kept, and its call stays booked at its reservation. Product runs never read or write the research books.
 
 **Example.** Before one attempt on the comparison arm is sent on route B, its worst case must fit the limit: three calls of USD 1.4784 each, USD 4.4352 together. With less, the attempt ends as `refused` with `admission_budget`, and nothing is sent ([route B](../agents/change-analyst.md#route-b-claude-through-the-api-your-key-a-dollar-limit)). When the first answer is lost to thinking, the service asks a second time, and that attempt needs the same room again.
 
-**Two limits of the books.** The ceiling is the application's own calculation from recorded prices, not a bound that the provider's billing guarantees. And one kind of paid call stands in no ledger: the checks of the comparison page. For the runs of 20 December 2026 their cost comes from the records of the runs, as row Z-24 of the [changes since the interim reports](../method/changes-since-interim-reports.md) says.
+**Two limits of the books.** The ceiling is the application's own calculation from recorded prices, not a bound that the provider's billing guarantees. And one kind of paid call stands in no ledger: the checks of the comparison arm, for a run of either page. For the runs of 20 December 2026 their cost comes from the records of the runs, as row Z-24 of the [changes since the interim reports](../method/changes-since-interim-reports.md) says.
 
 ## Mock, replay and live
 
@@ -199,13 +204,15 @@ A reader must see whether a text was produced now, played back or made up for a 
 
 | Label | What it means | Where a reader sees it |
 |---|---|---|
-| Mock | stored test data of the console, no service and no model behind it | route C: a banner that begins with «Mock-Modus:»; the chip «Mock» on an evidence answer; the chip «Mock-Antwort (Testdaten, nicht erzeugt)» on a hand-written run of the comparison arm |
-| Replay | a recorded run, shown again | the stored runs of 20 December 2026 with the label «GESPEICHERT», their route, model, date and run ID; in the data `mode` «Wiedergabe» on an evidence answer and `replay: true` on a run of the comparison arm; the chip «gespeicherte Antwort (Wiedergabe)», also on a recorded run that route C plays back |
-| Live | built or generated by this request | `mode` «LIVE» on an evidence answer; the chip «neu erzeugt» on a run of the comparison arm |
+| Mock | stored test data of the console, no service and no model behind it; for the six prepared questions answers recorded with the author's approvals in force | route C: a banner that begins with «Mock-Modus:», on every page; on the main page «Mock, kein Sprachmodell» beside the button; the chip «Mock» on an evidence answer; the chip «Mock-Antwort (Testdaten, nicht erzeugt)» on a hand-written run of the comparison arm |
+| Replay | a recorded run, shown again | the stored runs of 20 December 2026 with the label «GESPEICHERT», their route, model, date and run ID; in the data `mode` «Wiedergabe» on an evidence answer and `replay: true` on a run of the comparison arm; the chip «gespeicherte Antwort (Wiedergabe)», also on a recorded run that route C plays back; on the main page the tag «GESPEICHERT» on the stored run V02 |
+| Live | built or generated by this request | `mode` «LIVE» on an evidence answer; the chip «neu erzeugt» on a run of the comparison page; the tag «LIVE» on a run of the main page |
 
 **Where it is enforced:** the banner appears only when the API's health answer says `mock: true`, which only the mock sends ([`apps/tarifguard/components/MockNotice.tsx`](../../apps/tarifguard/components/MockNotice.tsx)). The API itself has no mock provider. [`tools/commentary_rag/stored_runs.py`](../../tools/commentary_rag/stored_runs.py) reads committed files only, each pinned by its SHA-256, and changes nothing in them except the label. No model, provider, judge, store or ledger is on that path.
 
-**Live says nothing about a model.** An evidence answer of the product page is live because code built it for this request; it also carries «ohne Modell».
+**Live says nothing about a model.** An evidence answer of the product page is live because code built it for this request; it also carries «ohne Modell». On the main page the tag belongs to the run of the model, and its released statements stand on a surface labelled «KI-Text, kein Abrechnungswert» and are never called an answer.
+
+**A progress message is no label and no result.** While a run of the main page goes on, the server says which steps it has passed. Such a message never carries the wording of a statement, what it cites, a verdict or a probability.
 
 **Example.** A stored file whose hash differs is not shown. The list says «Nicht gezeigt: eine gespeicherte Datei dieses Laufs weicht von ihrer Prüfsumme ab».
 
@@ -220,7 +227,7 @@ A trace shows one run step by step: which step ran when, for how long, and with 
 | Evidence answer and simple search on the product page | none: code builds them | nothing |
 | The agent's search beside it | one, root span `analyst.agent_search` | outcome, number of searches and the cost of the step; no word of the question or of the model, and no span per search |
 | The model order beside it | one, root span `analyst.evidence_order` | status, in how many groups the order changed and the cost of the step |
-| An answer on the comparison arm | one, root span `analyst.agent_run` | the question and the model's raw answer, before the release gate; a search span holds the search words |
+| An answer on the comparison arm, for the comparison page or the main page | one, root span `analyst.agent_run` | the question and the model's raw answer, before the release gate; a search span holds the search words |
 | Source check and second check of that answer | one common span, `claim_verifier.check` | the cost of both checks, in two fields |
 | Change brief for freely chosen positions | one, root span `analyst.brief` | the selection and the text of a refusal |
 | Edition import | one per job, root span `analyst.import` | the job ID and the edition |
@@ -238,6 +245,8 @@ When something needed for a safe answer is missing, damaged or changed, the syst
 |---|---|---|
 | An original on disk no longer has the SHA-256 of the manifest | 409 «Quelle weicht ab», and the reader gets no link to it | `verified` in [`tools/commentary_rag/analyst_api.py`](../../tools/commentary_rag/analyst_api.py) |
 | The frozen split is missing, unreadable or changed | 503 «Sperrliste nicht lesbar», no original is opened | [`tools/commentary_rag/holdout.py`](../../tools/commentary_rag/holdout.py) |
+| The cost books cannot be written | no model is asked: «Kostenbücher nicht beschreibbar» on the product page; what is already paid is kept and stays booked at its reservation | `Books` in [`tools/commentary_rag/agent_search.py`](../../tools/commentary_rag/agent_search.py) |
+| The time of a question on the comparison arm is over | nothing more is sent, and a statement without a verdict is withheld | `QUESTION_S` in [`tools/commentary_rag/analyst_api.py`](../../tools/commentary_rag/analyst_api.py) |
 | The second check of the comparison arm has no key, times out or returns something unusable | the statements it was asked about are withheld, and a notice says why | [`tools/commentary_rag/second_check.py`](../../tools/commentary_rag/second_check.py) |
 | The product page receives something that is no evidence answer | it is never drawn: «Antwort nicht lesbar: sie entspricht nicht dem Format evidence-answer/1 und wird nicht gezeigt» | `parseEvidenceAnswer` in [`apps/tarifguard/lib/evidence.ts`](../../apps/tarifguard/lib/evidence.ts) |
 | The second approvals file touches a decision of the first beyond the two rows it may replace | the whole file grants nothing, and only the first file counts | `second_problem` and `merged` in [`tools/commentary_rag/evidence_answer.py`](../../tools/commentary_rag/evidence_answer.py) |
@@ -252,7 +261,7 @@ When something needed for a safe answer is missing, damaged or changed, the syst
 | Variable | What it is for |
 |---|---|
 | `ANTHROPIC_API_KEY` | the model of route B, and the generator of Z4 |
-| `OPENAI_API_KEY` | the judges luna and astra and the second check on the comparison arm, and judges of Z4 |
+| `OPENAI_API_KEY` | the judges luna and astra and the second check of the comparison arm, on the comparison page and on the main page, and judges of Z4 |
 | `TYPESAFE_API_KEY` | the judge jev, which the product asks only when it is named in the settings, and a judge of Z4 |
 | `GEMINI_API_KEY` | judges of Z4 and the measurement of the second judge; the product never uses it |
 
@@ -264,8 +273,8 @@ The commentary test suite deletes the three judge keys from its environment, so 
 
 - **Product page with its defaults:** nothing goes to a model provider. No key and no model is on this path.
 - **Local route without a judge key:** nothing leaves the machine.
-- **Comparison arm with a judge key, on either route:** each statement that is checked and its passages of the public commentary go to the provider of the judge. The question, the brief and the records do not.
-- **Route B:** the question that code builds and the passages of the commentary go to the Claude API, on the comparison arm with the checked facts of the brief. On the product page this happens only when a reader chooses «Agent» or «Modell ordnet».
+- **Comparison arm with a judge key, on either route, from the comparison page or the main page:** each statement that is checked and its passages of the public commentary go to the provider of the judge. The question, the brief and the records do not.
+- **Route B:** the question that code builds and the passages of the commentary go to the Claude API, on the comparison arm with the checked facts of the brief. On the main page this happens with every click on «Fragen» when the Claude route is set and has its key. On the product page it still happens only with «Agent» or «Modell ordnet».
 
 Which provider gets what stands in [chapter 3](03-context-and-scope.md#model-providers).
 
@@ -278,8 +287,8 @@ The [invariant](02-constraints-and-boundary.md#constraints) says: no AI computes
 - **Values come from records.** Every official value of a change brief or an answer comes from the frozen records, and code compares the two editions. The position look-up beside an answer reads the tax points of a position from the workbook of the later edition, by code. Even where a model writes, on the comparison arm, the official change stands above its text as «Amtliche Änderung (aus dem Brief, nicht vom Modell)».
 - **The import runs without a key.** The browser starts an import, and the tariff values enter through the manifest import in a child process of their own. That process gets no `ANTHROPIC_API_KEY` and the stub embedder, which is no model, so no AI step can run there (`import_tariffs` in [`tools/commentary_rag/edition_import.py`](../../tools/commentary_rag/edition_import.py), [ADR-035](../adr/035-edition-import-section-reading.md)).
 - **The commentary tool lives outside the services.** Search, agent and answers stand in [`tools/commentary_rag/`](../../tools/commentary_rag/) and not in `services/`, so the guard that keeps model clients out of the services did not have to be loosened ([ADR-025](../adr/025-commentary-retrieval.md)). The change brief reads the tariff records through a read-only connection.
-- **The section reader links sentences.** During the import a local model reads the commentary and answers with sentence numbers only. Code takes the quotes from the numbered sentences. No tariff value depends on this step, and the evidence answer does not use it: an error shows on the comparison page only. How often it is right was measured, with a poor result: [chapter 10, "Section reader of the import"](10-quality-and-evaluation.md#section-reader-of-the-import).
-- **On the product page no model writes, checks or releases anything.** With «Agent» a model decides whether to search again and with which words. With «Modell ordnet» it may reorder sentences of one position, or of the part on both positions, within one role. Neither changes which values, texts or sentences are shown ([ADR-037](../adr/037-evidence-answer.md)).
+- **The section reader links sentences.** During the import a local model reads the commentary and answers with sentence numbers only. Code takes the quotes from the numbered sentences. No tariff value depends on this step, and the evidence answer does not use it: an error is displayed on the comparison page only. The linked sentences also stand first among the passages a model gets on the comparison arm, on the main page too. How often it is right was measured, with a poor result: [chapter 10, "Section reader of the import"](10-quality-and-evaluation.md#section-reader-of-the-import).
+- **No model writes, checks or releases anything in the answer.** This holds for the product page and for the excerpt on the main page. With «Agent» a model decides whether to search again and with which words. With «Modell ordnet» it may reorder sentences of one position, or of the part on both positions, within one role; a sentence that points back moves with the one before it. Neither changes which values, texts or sentences are shown ([ADR-037](../adr/037-evidence-answer.md)).
 
 **Example.** No commentary sentence names position 6107.35. Section 4.1 explains its change by content: a digit was missing, and SR 11.11 became SR 811.11. When the import's model links a sentence of that section to the change, code takes the quote, its page and its document from the numbered sentence. That the text changed comes from the two workbooks, and the tax points come from the frozen records.
 
@@ -305,6 +314,8 @@ Evidence:
 - [Short answers](../evidence/2026-12-25-short-answers.md), [second round](../evidence/2026-12-25-second-round-fixes.md), [list notices](../evidence/2026-12-25-list-notices.md) and [position look-up](../evidence/2026-12-25-position-lookup.md), 25 December 2026
 - [Position link](../evidence/2026-12-26-position-link.md) and [model traces, in German](../evidence/2026-12-26-model-traces/README.md), 26 December 2026
 - [Orders in a passage](../evidence/2026-12-27-planted-instructions.md), 27 December 2026
+- [The main page, in German](../evidence/2026-12-28-ai-engineering-console.md), 28 December 2026
+- [Known faults repaired](../evidence/2026-12-29-known-faults-repaired.md), [the check on the asked position](../evidence/2026-12-29-position-check/README.md) and [search with a context line](../evidence/2026-12-29-context-search.md), 29 December 2026
 
 Other pages:
 
