@@ -72,6 +72,24 @@ Evidence label: **reproduced, then tested**. Each fault was reproduced in code f
 - **The next import** reads the three passages under «Abgelehnte Anträge» as one more section reading with the heading, one model call. The stored comparison stays as it is.
 - **The recount of the re-measurement** gives the same result with the command before and after the correction: `results.json` and `specialist.json` are byte for byte those of 28 December, counted with the version that measured (`992eefdd`) and with the corrected one (`871b285a`).
 
+## Real runs on 29 December
+
+The tests ask no model. So each page was used once in a browser with the real service, the real originals and real models, on the author's Mac, at 1280 x 720 and at 390 pixels width.
+
+| What was done | Model | Time | Cost in USD |
+| --- | --- | ---: | ---: |
+| Main page, 4700.00 with 1368.00 | `claude-opus-5-5`, with both checks | 59.7 s | 0.65 |
+| Product page with «Modell ordnet», 4700.00 with 1368.00, three times | `claude-opus-5-5` | 5.9 to 10.4 s | 0.066 together |
+| Product page with «Modell ordnet», 6203.56, three times | `claude-opus-5-5` | 5.4 to 6.9 s | 0.025 together |
+| Product page with «Modell ordnet», 4700.00 with 1368.00, once | `qwen3.5:9b-q4_K_M`, local | 103.5 s | 0 |
+
+- **Main page:** progress from the first second, 15 statements written, 8 shown, the line beside the source, a normal end. The books hold both calls of the answering model at USD 0.146. The two checks cost the rest and stand in the run's record.
+- **«Modell ordnet» with Claude:** the answer moved by 0 pixels in every run. No sentence stood without the one it points back to. Two of the six runs repeat an earlier one, because the first look at the position came only after the order.
+- **The local model** gave no complete order. The page kept the fixed one and said so. In this run the answer moved, because the list above it came late: the fault in the table above. After the correction the first question after a start was asked again at both widths, without a model, and the answer stayed.
+- **The explained words, «Belege» and an original with «%»** open as described, at 4700.00 and 1368.00.
+- **Cost books in a folder without the right to write:** no model was asked and nothing was written. The product page says it in German. The main page shows the title «Lauf verweigert» and below it the service's English text, `books_unwritable: the route's books cannot be written`.
+- **Main page at 390 pixels:** looked at with this refusal and with a recorded run of the test service, not with a second paid run.
+
 ## Not repaired here
 
 The training data of the LoRA experiment were corrected by hand on 23 December, and the code still derives the old labels
