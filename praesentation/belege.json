@@ -80,9 +80,9 @@
     },
     {
      "path": "docs/method/changes-since-interim-reports.md",
-     "line": 20,
+     "line": 22,
      "quote": "30 held-out questions over at least 8 change families | 20 questions in 5 families, four per family, frozen on 8 Dec 2026",
-     "sha256": "d9ee0dfe339c8c9ef842d61f5be95544c559920d28681d69be30b2de5200f8f6"
+     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
     },
     {
      "path": "docs/evidence/2026-12-11-z4-primary-run.md",
@@ -143,9 +143,9 @@
     },
     {
      "path": "docs/method/changes-since-interim-reports.md",
-     "line": 20,
+     "line": 22,
      "quote": "30 held-out questions over at least 8 change families | 20 questions in 5 families, four per family, frozen on 8 Dec 2026",
-     "sha256": "d9ee0dfe339c8c9ef842d61f5be95544c559920d28681d69be30b2de5200f8f6"
+     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
     }
    ],
    "reread_after": "freeze"
@@ -191,9 +191,9 @@
    "sources": [
     {
      "path": "docs/method/changes-since-interim-reports.md",
-     "line": 20,
+     "line": 22,
      "quote": "30 held-out questions over at least 8 change families | 20 questions in 5 families, four per family, frozen on 8 Dec 2026",
-     "sha256": "d9ee0dfe339c8c9ef842d61f5be95544c559920d28681d69be30b2de5200f8f6"
+     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
     },
     {
      "path": "docs/adr/036-evaluation-data-and-judges.md",
@@ -778,9 +778,9 @@
    "sources": [
     {
      "path": "docs/method/changes-since-interim-reports.md",
-     "line": 71,
+     "line": 73,
      "quote": "So the comparison of the three variants within this run stands as a description, with the limits of the first row of the table (no test of a difference).",
-     "sha256": "d9ee0dfe339c8c9ef842d61f5be95544c559920d28681d69be30b2de5200f8f6"
+     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
     }
    ],
    "reread_after": "phase 2"
@@ -835,9 +835,9 @@
    "sources": [
     {
      "path": "README.md",
-     "line": 342,
+     "line": 338,
      "quote": "| run on 9 to 11 December 2026:",
-     "sha256": "3b599776d5974dee36faa2fc47c4d965e08f1a8b01ed28085c715ad1891e0b2c"
+     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
     }
    ],
    "reread_after": "freeze"
@@ -851,25 +851,25 @@
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 10,
      "quote": "| Unit | The gold entry (sentence and position): 17, all of one kind of change (`text`) |",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     },
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 39,
      "quote": "| seed 0 | 2 of 17 | 0 of 17 | -0.118 | 0.079 | 0.000 | -0.079 |",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     },
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 40,
      "quote": "| seed 1 | 0 of 17 | 7 of 17 | +0.412 | 0.000 | 0.269 | +0.269 |",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     },
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 41,
      "quote": "| seed 2 | 1 of 17 | 10 of 17 | +0.529 | 0.000 | 0.310 | +0.310 |",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     }
    ],
    "derived": {
@@ -887,7 +887,7 @@
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 39,
      "quote": "| seed 0 | 2 of 17 | 0 of 17 | -0.118 | 0.079 | 0.000 | -0.079 |",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     }
    ],
    "derived": {
@@ -904,7 +904,7 @@
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 40,
      "quote": "| seed 1 | 0 of 17 | 7 of 17 | +0.412 | 0.000 | 0.269 | +0.269 |",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     }
    ],
    "derived": {
@@ -921,7 +921,7 @@
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 41,
      "quote": "| seed 2 | 1 of 17 | 10 of 17 | +0.529 | 0.000 | 0.310 | +0.310 |",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     }
    ],
    "derived": {
@@ -938,19 +938,19 @@
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 89,
      "quote": "| V2 seed 1 | 0.269 | 0.412 | 0.311 |",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     },
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 90,
      "quote": "| V2 seed 2 | 0.310 | 0.540 | 0.409 |",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     },
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 85,
      "quote": "| V1 seed 0 | 0.079 | 0.118 | 0.079 |",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     }
    ],
    "derived": {
@@ -967,13 +967,13 @@
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 204,
      "quote": "| Training, at most three codes (used), V1 | 66 | 11 | 80 | 19 |",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     },
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 205,
      "quote": "| Training, at most three codes (used), V2 | 65 | 8 | 82 | 20 |",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     }
    ],
    "reread_after": "freeze"
@@ -987,13 +987,13 @@
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 164,
      "quote": "| Rows checked | 28 | 104 | 132 |",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     },
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 197,
      "quote": "V2 is V1 with these judgements. V2 keeps 129 of the 132 rows.",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     }
    ],
    "derived": {
@@ -1011,13 +1011,13 @@
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 204,
      "quote": "| Training, at most three codes (used), V1 | 66 | 11 | 80 | 19 |",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     },
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 197,
      "quote": "V2 is V1 with these judgements. V2 keeps 129 of the 132 rows.",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     }
    ],
    "derived": {
@@ -1035,7 +1035,7 @@
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 26,
      "quote": "| base model | 0 of 17 | 4 of 17 | 0 | 5 of 11 |",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     }
    ],
    "reread_after": "freeze"
@@ -1067,7 +1067,7 @@
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 3,
      "quote": "**The result is «nicht entscheidbar» (not decidable):** two of the three V2 adapters find far more changes than their V1",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     }
    ],
    "reread_after": "freeze"
@@ -1081,7 +1081,7 @@
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 242,
      "quote": "> **besser:** in both measures every seed's difference is above 0 and the mean difference is at least 0.05, no V2 seed has fewer",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     }
    ],
    "reread_after": "freeze"
@@ -1095,13 +1095,13 @@
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 9,
      "quote": "| Data | Development sentences only, no test sentence: 11 sentences with at most three position codes, from 4 families |",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     },
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 10,
      "quote": "| Unit | The gold entry (sentence and position): 17, all of one kind of change (`text`) |",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     }
    ],
    "reread_after": "freeze"
@@ -1115,7 +1115,7 @@
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 320,
      "quote": "- **Little material.** 17 gold entries in 4 families, 11 of them in one family. Only one kind of change.",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     }
    ],
    "reread_after": "freeze"
@@ -1127,9 +1127,9 @@
    "sources": [
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
-     "line": 342,
+     "line": 344,
      "quote": "- **The adapters may stand close to a tie between answering and abstaining.**",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     }
    ],
    "reread_after": "freeze"
@@ -1143,7 +1143,7 @@
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 12,
      "quote": "| Route | Live runs of local models on one Mac (Apple M1 Pro, 32 GB) on 23 December 2026, no provider, USD 0 |",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     }
    ],
    "reread_after": "freeze"
@@ -1155,9 +1155,9 @@
    "sources": [
     {
      "path": "docs/method/changes-since-interim-reports.md",
-     "line": 20,
+     "line": 22,
      "quote": "30 held-out questions over at least 8 change families | 20 questions in 5 families, four per family, frozen on 8 Dec 2026",
-     "sha256": "d9ee0dfe339c8c9ef842d61f5be95544c559920d28681d69be30b2de5200f8f6"
+     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
     }
    ],
    "reread_after": "phase 2"
@@ -1169,15 +1169,15 @@
    "sources": [
     {
      "path": "docs/method/changes-since-interim-reports.md",
-     "line": 59,
+     "line": 61,
      "quote": "\"Unexposed\" says only that no recorded model run and no development snapshot held a test family's text (ADR-036, Consequences).",
-     "sha256": "d9ee0dfe339c8c9ef842d61f5be95544c559920d28681d69be30b2de5200f8f6"
+     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
     },
     {
      "path": "docs/method/changes-since-interim-reports.md",
-     "line": 20,
+     "line": 22,
      "quote": "30 held-out questions over at least 8 change families | 20 questions in 5 families, four per family, frozen on 8 Dec 2026",
-     "sha256": "d9ee0dfe339c8c9ef842d61f5be95544c559920d28681d69be30b2de5200f8f6"
+     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
     }
    ],
    "reread_after": "phase 2"
@@ -1189,15 +1189,15 @@
    "sources": [
     {
      "path": "docs/method/changes-since-interim-reports.md",
-     "line": 41,
+     "line": 43,
      "quote": "ZB1, 3.2 (Table 2, Z5) and 4.1: at least 20 answers rated blind by two people",
-     "sha256": "d9ee0dfe339c8c9ef842d61f5be95544c559920d28681d69be30b2de5200f8f6"
+     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
     },
     {
      "path": "docs/method/changes-since-interim-reports.md",
-     "line": 41,
+     "line": 43,
      "quote": "14 of 20 verdicts are the same, Cohen's kappa 0.45; over the 40 answers rated by both it is 32 of 40 and 0.64",
-     "sha256": "d9ee0dfe339c8c9ef842d61f5be95544c559920d28681d69be30b2de5200f8f6"
+     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
     },
     {
      "path": "docs/evidence/2026-12-26-second-rating/README.md",
@@ -1227,9 +1227,9 @@
    "sources": [
     {
      "path": "docs/method/changes-since-interim-reports.md",
-     "line": 39,
+     "line": 41,
      "quote": "**Changed: variant C ran the regex arm, not a trained extractor.**",
-     "sha256": "d9ee0dfe339c8c9ef842d61f5be95544c559920d28681d69be30b2de5200f8f6"
+     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
     }
    ],
    "reread_after": "phase 2"
@@ -1241,9 +1241,9 @@
    "sources": [
     {
      "path": "docs/method/changes-since-interim-reports.md",
-     "line": 26,
+     "line": 28,
      "quote": "An own loop with one search tool, bounded in code to two searches and three model calls per attempt (ADR-026).",
-     "sha256": "d9ee0dfe339c8c9ef842d61f5be95544c559920d28681d69be30b2de5200f8f6"
+     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
     }
    ],
    "reread_after": "phase 2"
@@ -1255,9 +1255,9 @@
    "sources": [
     {
      "path": "docs/method/changes-since-interim-reports.md",
-     "line": 35,
+     "line": 37,
      "quote": "300 to 500 change records from a teacher model, a teacher pilot of 30 records checked by hand",
-     "sha256": "d9ee0dfe339c8c9ef842d61f5be95544c559920d28681d69be30b2de5200f8f6"
+     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
     }
    ],
    "reread_after": "phase 2"
@@ -1283,9 +1283,9 @@
    "sources": [
     {
      "path": "docs/method/changes-since-interim-reports.md",
-     "line": 37,
+     "line": 39,
      "quote": "\"H2 is not decidable on the pre-2026 test families alone (enumerations only)\" (ADR-034, Consequences)",
-     "sha256": "d9ee0dfe339c8c9ef842d61f5be95544c559920d28681d69be30b2de5200f8f6"
+     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
     }
    ],
    "reread_after": "phase 2"
@@ -1297,9 +1297,9 @@
    "sources": [
     {
      "path": "docs/method/changes-since-interim-reports.md",
-     "line": 37,
+     "line": 39,
      "quote": "ZB1, 4.1: 30 development and 50 held-out test records for the extractor evaluation",
-     "sha256": "d9ee0dfe339c8c9ef842d61f5be95544c559920d28681d69be30b2de5200f8f6"
+     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
     }
    ],
    "reread_after": "phase 2"
@@ -1313,13 +1313,13 @@
      "path": "ABGRENZUNG.md",
      "line": 9,
      "quote": "- **Übernommene Basis:** der Commit `530f8501a288f8e99cb7480ace326d42bef9a9c8` vom 3. Juli 2026. Was die Kopie",
-     "sha256": "0151f5e913e658b73c9573cb92524aa77cbea0cebad87863741f552c211aa2a8"
+     "sha256": "8084fea33accd3c572086b09f000d421f7b2b5d91f391a646ef334d18c330aec"
     },
     {
      "path": "ABGRENZUNG.md",
      "line": 3,
      "quote": "Diese Datei trennt die **übernommene Basis (Commit 530f850)** von der **Projektarbeit**.",
-     "sha256": "0151f5e913e658b73c9573cb92524aa77cbea0cebad87863741f552c211aa2a8"
+     "sha256": "8084fea33accd3c572086b09f000d421f7b2b5d91f391a646ef334d18c330aec"
     }
    ],
    "reread_after": "phase 2"
@@ -1333,7 +1333,7 @@
      "path": "ABGRENZUNG.md",
      "line": 11,
      "quote": "- **Projektarbeit:** die Commits im Bereich `530f850..main`, also alles, was danach hinzukam oder geändert wurde.",
-     "sha256": "0151f5e913e658b73c9573cb92524aa77cbea0cebad87863741f552c211aa2a8"
+     "sha256": "8084fea33accd3c572086b09f000d421f7b2b5d91f391a646ef334d18c330aec"
     }
    ],
    "reread_after": "phase 2"
@@ -1347,7 +1347,7 @@
      "path": "ABGRENZUNG.md",
      "line": 11,
      "quote": "- **Projektarbeit:** die Commits im Bereich `530f850..main`, also alles, was danach hinzukam oder geändert wurde.",
-     "sha256": "0151f5e913e658b73c9573cb92524aa77cbea0cebad87863741f552c211aa2a8"
+     "sha256": "8084fea33accd3c572086b09f000d421f7b2b5d91f391a646ef334d18c330aec"
     }
    ],
    "reread_after": "phase 2"
@@ -1359,9 +1359,9 @@
    "sources": [
     {
      "path": "ABGRENZUNG.md",
-     "line": 136,
+     "line": 132,
      "quote": "git diff --shortstat --no-renames --diff-filter=AM 530f850..main -- services/mcp",
-     "sha256": "0151f5e913e658b73c9573cb92524aa77cbea0cebad87863741f552c211aa2a8"
+     "sha256": "8084fea33accd3c572086b09f000d421f7b2b5d91f391a646ef334d18c330aec"
     }
    ],
    "reread_after": "phase 2"
@@ -1434,9 +1434,9 @@
     },
     {
      "path": "docs/method/changes-since-interim-reports.md",
-     "line": 20,
+     "line": 22,
      "quote": "30 held-out questions over at least 8 change families | 20 questions in 5 families, four per family, frozen on 8 Dec 2026",
-     "sha256": "d9ee0dfe339c8c9ef842d61f5be95544c559920d28681d69be30b2de5200f8f6"
+     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
     }
    ],
    "reread_after": "freeze"
@@ -1448,9 +1448,9 @@
    "sources": [
     {
      "path": "README.md",
-     "line": 368,
+     "line": 364,
      "quote": "The console is a small demonstration without a login and without patient data. It is no billing system, and an answer is no legal advice.",
-     "sha256": "3b599776d5974dee36faa2fc47c4d965e08f1a8b01ed28085c715ad1891e0b2c"
+     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
     }
    ],
    "reread_after": "freeze"
@@ -1464,7 +1464,7 @@
      "path": "README.md",
      "line": 226,
      "quote": "| Claude API route: agent, model order and comparison arm | `claude-opus-5-5` | the same three roles |",
-     "sha256": "3b599776d5974dee36faa2fc47c4d965e08f1a8b01ed28085c715ad1891e0b2c"
+     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
     }
    ],
    "reread_after": "phase 2"
@@ -1478,7 +1478,7 @@
      "path": "README.md",
      "line": 225,
      "quote": "| Local route (the default): agent, model order and comparison arm | `qwen3.5:9b-q4_K_M` (Qwen3.5-9B through Ollama), since 24 December 2026",
-     "sha256": "3b599776d5974dee36faa2fc47c4d965e08f1a8b01ed28085c715ad1891e0b2c"
+     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
     }
    ],
    "reread_after": "phase 2"
@@ -1498,7 +1498,7 @@
      "path": "README.md",
      "line": 225,
      "quote": "| Local route (the default): agent, model order and comparison arm | `qwen3.5:9b-q4_K_M` (Qwen3.5-9B through Ollama), since 24 December 2026",
-     "sha256": "3b599776d5974dee36faa2fc47c4d965e08f1a8b01ed28085c715ad1891e0b2c"
+     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
     }
    ],
    "reread_after": "freeze"
@@ -1512,7 +1512,7 @@
      "path": "README.md",
      "line": 228,
      "quote": "| Embedding of the commentary passages | `intfloat/multilingual-e5-large`, revision",
-     "sha256": "3b599776d5974dee36faa2fc47c4d965e08f1a8b01ed28085c715ad1891e0b2c"
+     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
     }
    ],
    "reread_after": "phase 2"
@@ -1526,13 +1526,13 @@
      "path": "README.md",
      "line": 229,
      "quote": "| First check of the comparison arm, the source check, with `OPENAI_API_KEY` | `openai/gpt-6-luna` and `openai/gpt-6.3-astra` by default, `typesafe/jev-1.14.0` on request |",
-     "sha256": "3b599776d5974dee36faa2fc47c4d965e08f1a8b01ed28085c715ad1891e0b2c"
+     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
     },
     {
      "path": "docs/method/changes-since-interim-reports.md",
-     "line": 103,
+     "line": 105,
      "quote": "The thresholds and the pair were chosen on 2026-12-14 by a fixed rule on the first half of 23 local runs (12 runs).",
-     "sha256": "d9ee0dfe339c8c9ef842d61f5be95544c559920d28681d69be30b2de5200f8f6"
+     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
     }
    ],
    "reread_after": "phase 2"
@@ -1546,7 +1546,7 @@
      "path": "README.md",
      "line": 229,
      "quote": "| First check of the comparison arm, the source check, with `OPENAI_API_KEY` | `openai/gpt-6-luna` and `openai/gpt-6.3-astra` by default, `typesafe/jev-1.14.0` on request |",
-     "sha256": "3b599776d5974dee36faa2fc47c4d965e08f1a8b01ed28085c715ad1891e0b2c"
+     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
     }
    ],
    "reread_after": "phase 2"
@@ -1598,7 +1598,7 @@
      "path": "README.md",
      "line": 38,
      "quote": "manifests/              NEW        address and SHA-256 of every BAG document in use",
-     "sha256": "3b599776d5974dee36faa2fc47c4d965e08f1a8b01ed28085c715ad1891e0b2c"
+     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
     }
    ],
    "reread_after": "phase 2"
@@ -1625,13 +1625,13 @@
      "path": "README.md",
      "line": 70,
      "quote": "A Swiss laboratory may bill an analysis only as the **Analysenliste** allows.",
-     "sha256": "3b599776d5974dee36faa2fc47c4d965e08f1a8b01ed28085c715ad1891e0b2c"
+     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
     },
     {
      "path": "README.md",
-     "line": 368,
+     "line": 364,
      "quote": "The console is a small demonstration without a login and without patient data. It is no billing system, and an answer is no legal advice.",
-     "sha256": "3b599776d5974dee36faa2fc47c4d965e08f1a8b01ed28085c715ad1891e0b2c"
+     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
     }
    ],
    "reread_after": "phase 2",
@@ -1740,13 +1740,13 @@
      "path": "ABGRENZUNG.md",
      "line": 9,
      "quote": "- **Übernommene Basis:** der Commit `530f8501a288f8e99cb7480ace326d42bef9a9c8` vom 3. Juli 2026. Was die Kopie",
-     "sha256": "0151f5e913e658b73c9573cb92524aa77cbea0cebad87863741f552c211aa2a8"
+     "sha256": "8084fea33accd3c572086b09f000d421f7b2b5d91f391a646ef334d18c330aec"
     },
     {
      "path": "ABGRENZUNG.md",
      "line": 11,
      "quote": "- **Projektarbeit:** die Commits im Bereich `530f850..main`, also alles, was danach hinzukam oder geändert wurde.",
-     "sha256": "0151f5e913e658b73c9573cb92524aa77cbea0cebad87863741f552c211aa2a8"
+     "sha256": "8084fea33accd3c572086b09f000d421f7b2b5d91f391a646ef334d18c330aec"
     }
    ],
    "derived": {
@@ -1783,13 +1783,13 @@
      "path": "README.md",
      "line": 74,
      "quote": "**No language model computes or changes a tariff value.** Values come from the official workbook through plain code.",
-     "sha256": "3b599776d5974dee36faa2fc47c4d965e08f1a8b01ed28085c715ad1891e0b2c"
+     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
     },
     {
      "path": "README.md",
      "line": 252,
      "quote": "A frozen record carries a SHA-256 hash over its content, and each change adds a version. A test in CI fails as soon as code on the path of a value can import a client for a language model.",
-     "sha256": "3b599776d5974dee36faa2fc47c4d965e08f1a8b01ed28085c715ad1891e0b2c"
+     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
     },
     {
      "path": "services/serving/tests/test_serving_boundary.py",
@@ -2351,15 +2351,15 @@
    "sources": [
     {
      "path": "docs/method/changes-since-interim-reports.md",
-     "line": 20,
+     "line": 22,
      "quote": "30 held-out questions over at least 8 change families | 20 questions in 5 families, four per family, frozen on 8 Dec 2026",
-     "sha256": "d9ee0dfe339c8c9ef842d61f5be95544c559920d28681d69be30b2de5200f8f6"
+     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
     },
     {
      "path": "docs/method/changes-since-interim-reports.md",
-     "line": 59,
+     "line": 61,
      "quote": "Text of two of them stands verbatim in tracked code since 23 November 2026",
-     "sha256": "d9ee0dfe339c8c9ef842d61f5be95544c559920d28681d69be30b2de5200f8f6"
+     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
     }
    ],
    "reread_after": "phase 2",
@@ -2494,7 +2494,7 @@
      "path": "README.md",
      "line": 230,
      "quote": "| Second check of the comparison arm, both routes, with `OPENAI_API_KEY` | `gpt-6.3-astra`, effort `high` (variant V1b) |",
-     "sha256": "3b599776d5974dee36faa2fc47c4d965e08f1a8b01ed28085c715ad1891e0b2c"
+     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
     },
     {
      "path": "docs/evidence/human-ratings.md",
@@ -2554,9 +2554,9 @@
     },
     {
      "path": "docs/method/changes-since-interim-reports.md",
-     "line": 103,
+     "line": 105,
      "quote": "Over both halves, 166 shown statements (146 true, 13 false in a detail, 7 false), luna and astra together made 2 errors, luna alone 9, jev alone 7, astra alone 3",
-     "sha256": "d9ee0dfe339c8c9ef842d61f5be95544c559920d28681d69be30b2de5200f8f6"
+     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
     },
     {
      "path": "docs/evidence/human-ratings.md",
@@ -2685,7 +2685,7 @@
      "path": "README.md",
      "line": 237,
      "quote": "The providers called are Anthropic (the Claude API route and the Z4 answers), OpenAI (both checks of the comparison arm and two Z4 judges), TypeSafe (a Z4 judge, and the first check when a setting names it) and Google (a Z4 judge only).",
-     "sha256": "3b599776d5974dee36faa2fc47c4d965e08f1a8b01ed28085c715ad1891e0b2c"
+     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
     },
     {
      "path": "docs/evidence/human-ratings.md",
@@ -2722,19 +2722,19 @@
      "path": "README.md",
      "line": 225,
      "quote": "| Local route (the default): agent, model order and comparison arm | `qwen3.5:9b-q4_K_M` (Qwen3.5-9B through Ollama), since 24 December 2026",
-     "sha256": "3b599776d5974dee36faa2fc47c4d965e08f1a8b01ed28085c715ad1891e0b2c"
+     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
     },
     {
      "path": "README.md",
      "line": 203,
      "quote": "both checks of the comparison arm, on either route; without it that page shows only what code confirms",
-     "sha256": "3b599776d5974dee36faa2fc47c4d965e08f1a8b01ed28085c715ad1891e0b2c"
+     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
     },
     {
      "path": "README.md",
      "line": 237,
      "quote": "On the local route without a key for the checks nothing leaves the machine, because Ollama runs locally.",
-     "sha256": "3b599776d5974dee36faa2fc47c4d965e08f1a8b01ed28085c715ad1891e0b2c"
+     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
     }
    ],
    "reread_after": "phase 2"
@@ -2814,7 +2814,7 @@
      "path": "README.md",
      "line": 225,
      "quote": "| Local route (the default): agent, model order and comparison arm | `qwen3.5:9b-q4_K_M` (Qwen3.5-9B through Ollama), since 24 December 2026",
-     "sha256": "3b599776d5974dee36faa2fc47c4d965e08f1a8b01ed28085c715ad1891e0b2c"
+     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
     },
     {
      "path": "docs/evidence/2026-12-24-local-model-switch.md",
@@ -2850,7 +2850,7 @@
      "path": "README.md",
      "line": 225,
      "quote": "| Local route (the default): agent, model order and comparison arm | `qwen3.5:9b-q4_K_M` (Qwen3.5-9B through Ollama), since 24 December 2026",
-     "sha256": "3b599776d5974dee36faa2fc47c4d965e08f1a8b01ed28085c715ad1891e0b2c"
+     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
     }
    ],
    "reread_after": "phase 2"
@@ -2926,9 +2926,9 @@
    "sources": [
     {
      "path": "apps/tarifguard/lib/analyst.ts",
-     "line": 745,
+     "line": 746,
      "quote": "/** The model's hints at missing evidence: counted, never shown (no check reads them as facts). */",
-     "sha256": "601e76ca70a0f7c3f41fc59b18396dc6549778deaf1181023f3cb07477c601c2"
+     "sha256": "8c1100bc8cc722973e0c7b8cdcabe77270a3850250dd2b4ccc19fe5e322b4a45"
     },
     {
      "path": "tools/commentary_rag/product_evidence.py",
@@ -2947,31 +2947,31 @@
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 3,
      "quote": "**The result is «nicht entscheidbar» (not decidable):** two of the three V2 adapters find far more changes than their V1",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     },
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 39,
      "quote": "| seed 0 | 2 of 17 | 0 of 17 | -0.118 | 0.079 | 0.000 | -0.079 |",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     },
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 40,
      "quote": "| seed 1 | 0 of 17 | 7 of 17 | +0.412 | 0.000 | 0.269 | +0.269 |",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     },
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 41,
      "quote": "| seed 2 | 1 of 17 | 10 of 17 | +0.529 | 0.000 | 0.310 | +0.310 |",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     },
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 277,
      "quote": "scored the recorded answers with a script of its own and got the same numbers and the same verdict. Its findings led to",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     }
    ],
    "reread_after": "freeze"
@@ -2984,7 +2984,7 @@
      "path": "docs/adr/034-change-extractor.md",
      "line": 50,
      "quote": "The adapters do not place the evidence better than the whole sentence would.",
-     "sha256": "4ddda0b5bbc6690854991b32ba42066962ae5157e46155bdfe9a07f6b41a99e3"
+     "sha256": "15cb313fe448faadb616612bf00c92229965b60c3997ea8844b53e7e48bf13ab"
     }
    ],
    "reread_after": "freeze"
@@ -2997,37 +2997,37 @@
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 164,
      "quote": "| Rows checked | 28 | 104 | 132 |",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     },
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 165,
      "quote": "| Rows confirmed | 15 | 96 | 111 |",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     },
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 166,
      "quote": "| Rows corrected | 13 | 5 | 18 |",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     },
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 167,
      "quote": "| Rows discarded | 0 | 3 | 3 |",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     },
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 168,
      "quote": "| Evidence span: rows that differ from V1 | 13 | 72 | 85 |",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     },
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 170,
      "quote": "| Label (changed or not): rows that differ from V1 | 0 | 5 | 5 |",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     }
    ],
    "reread_after": "freeze"
@@ -3040,19 +3040,19 @@
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 41,
      "quote": "| seed 2 | 1 of 17 | 10 of 17 | +0.529 | 0.000 | 0.310 | +0.310 |",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     },
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 122,
      "quote": "**V2 seed 2 hardly ever abstains.** Of its own 65 training sentences it answered 57 with an entry and 7 with an answer that breaks",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     },
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 123,
      "quote": "the contract. That leaves 1 valid empty answer. But 8 of the 65 sentences have no change, so at most 1 of these 8 got the right",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     }
    ],
    "reread_after": "freeze"
@@ -3110,13 +3110,13 @@
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 33,
      "quote": "| regex | 17 of 17 | not applied | 18 | 11 of 11 |",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     },
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 53,
      "quote": "- **The regular expression** finds every entry by construction, because it returns every written position. It never names the",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     }
    ],
    "reread_after": "freeze"
@@ -3164,9 +3164,9 @@
     },
     {
      "path": "README.md",
-     "line": 368,
+     "line": 364,
      "quote": "The console is a small demonstration without a login and without patient data. It is no billing system, and an answer is no legal advice.",
-     "sha256": "3b599776d5974dee36faa2fc47c4d965e08f1a8b01ed28085c715ad1891e0b2c"
+     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
     }
    ],
    "reread_after": "phase 2"
@@ -4182,9 +4182,9 @@
    "sources": [
     {
      "path": "docs/method/changes-since-interim-reports.md",
-     "line": 77,
+     "line": 79,
      "quote": "**Three of four Z4 judges below the threshold.**",
-     "sha256": "d9ee0dfe339c8c9ef842d61f5be95544c559920d28681d69be30b2de5200f8f6"
+     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
     },
     {
      "path": "docs/evidence/2026-12-11-z4-primary-run.md",
@@ -4777,7 +4777,7 @@
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 39,
      "quote": "| seed 0 | 2 of 17 | 0 of 17 | -0.118 | 0.079 | 0.000 | -0.079 |",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     }
    ],
    "derived": {
@@ -4798,7 +4798,7 @@
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 39,
      "quote": "| seed 0 | 2 of 17 | 0 of 17 | -0.118 | 0.079 | 0.000 | -0.079 |",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     }
    ],
    "derived": {
@@ -4819,7 +4819,7 @@
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 40,
      "quote": "| seed 1 | 0 of 17 | 7 of 17 | +0.412 | 0.000 | 0.269 | +0.269 |",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     }
    ],
    "derived": {
@@ -4840,7 +4840,7 @@
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 40,
      "quote": "| seed 1 | 0 of 17 | 7 of 17 | +0.412 | 0.000 | 0.269 | +0.269 |",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     }
    ],
    "derived": {
@@ -4861,7 +4861,7 @@
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 41,
      "quote": "| seed 2 | 1 of 17 | 10 of 17 | +0.529 | 0.000 | 0.310 | +0.310 |",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     }
    ],
    "derived": {
@@ -4882,7 +4882,7 @@
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 41,
      "quote": "| seed 2 | 1 of 17 | 10 of 17 | +0.529 | 0.000 | 0.310 | +0.310 |",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     }
    ],
    "derived": {
@@ -4899,13 +4899,13 @@
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 10,
      "quote": "| Unit | The gold entry (sentence and position): 17, all of one kind of change (`text`) |",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     },
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 9,
      "quote": "| Data | Development sentences only, no test sentence: 11 sentences with at most three position codes, from 4 families |",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     }
    ],
    "reread_after": "freeze"
@@ -4919,13 +4919,13 @@
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 242,
      "quote": "> **besser:** in both measures every seed's difference is above 0 and the mean difference is at least 0.05, no V2 seed has fewer",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     },
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 4,
      "quote": "counterparts, but the third finds none, and the rule fixed before the training asks for a gain in every seed.",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     }
    ],
    "reread_after": "freeze"
@@ -4939,7 +4939,7 @@
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 3,
      "quote": "**The result is «nicht entscheidbar» (not decidable):** two of the three V2 adapters find far more changes than their V1",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     }
    ],
    "reread_after": "freeze"
@@ -4953,7 +4953,7 @@
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 3,
      "quote": "**The result is «nicht entscheidbar» (not decidable):** two of the three V2 adapters find far more changes than their V1",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     }
    ],
    "reread_after": "freeze"
@@ -4971,9 +4971,9 @@
     },
     {
      "path": "docs/method/changes-since-interim-reports.md",
-     "line": 20,
+     "line": 22,
      "quote": "30 held-out questions over at least 8 change families | 20 questions in 5 families, four per family, frozen on 8 Dec 2026",
-     "sha256": "d9ee0dfe339c8c9ef842d61f5be95544c559920d28681d69be30b2de5200f8f6"
+     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
     },
     {
      "path": "docs/evidence/2026-12-26-second-rating/README.md",
@@ -5036,7 +5036,7 @@
      "path": "README.md",
      "line": 26,
      "quote": "The documentation and literature behind a decision are cited in its ADR",
-     "sha256": "3b599776d5974dee36faa2fc47c4d965e08f1a8b01ed28085c715ad1891e0b2c"
+     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
     }
    ],
    "derived": {
@@ -5480,7 +5480,7 @@
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 3,
      "quote": "**The result is «nicht entscheidbar» (not decidable):** two ",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     }
    ],
    "reread_after": "freeze"
@@ -5775,9 +5775,9 @@
    "sources": [
     {
      "path": "docs/method/changes-since-interim-reports.md",
-     "line": 20,
+     "line": 22,
      "quote": "30 held-out questions over at least 8 change families | 20 questions i",
-     "sha256": "d9ee0dfe339c8c9ef842d61f5be95544c559920d28681d69be30b2de5200f8f6"
+     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
     }
    ],
    "reread_after": "freeze"
@@ -5876,9 +5876,9 @@
    "sources": [
     {
      "path": "docs/agents/change-analyst.md",
-     "line": 691,
+     "line": 693,
      "quote": "on the route the API is set to. **On the Claude route each click costs money** (about USD 0.60 to 0.80 for the pair 4700.00 and 1368.00).",
-     "sha256": "022c55638acc316c96d87ff5abdd7e78edcb9d33ef9316004570cca686434791"
+     "sha256": "f7a33a45e120284226da823bda34c84bb48eec2fc82b56270f84eab570f74b52"
     }
    ],
    "reread_after": "freeze"
@@ -5994,7 +5994,7 @@
      "path": "docs/evidence/2026-12-29-known-faults-repaired.md",
      "line": 38,
      "quote": "The same line stands on the main page beside the source",
-     "sha256": "0b1e082efc7800dd9970307fd64eca2880c81aebf98c29b2f23acd9623777ec3"
+     "sha256": "fb981c0764129be47124754d389270219b0c23b4ab7619777ce8092853912e55"
     }
    ],
    "reread_after": "freeze"
@@ -6098,7 +6098,7 @@
      "path": "docs/evidence/2026-12-29-known-faults-repaired.md",
      "line": 25,
      "quote": "| One question could take up to 1200 seconds, while the console waits 900.",
-     "sha256": "0b1e082efc7800dd9970307fd64eca2880c81aebf98c29b2f23acd9623777ec3"
+     "sha256": "fb981c0764129be47124754d389270219b0c23b4ab7619777ce8092853912e55"
     }
    ],
    "reread_after": "freeze"
@@ -6304,7 +6304,7 @@
      "path": "docs/evidence/2026-12-29-known-faults-repaired.md",
      "line": 38,
      "quote": "The same line stands on the main page beside the source: what the section names, not whether the statement is right.",
-     "sha256": "0b1e082efc7800dd9970307fd64eca2880c81aebf98c29b2f23acd9623777ec3"
+     "sha256": "fb981c0764129be47124754d389270219b0c23b4ab7619777ce8092853912e55"
     }
    ],
    "reread_after": "freeze"
@@ -6315,9 +6315,9 @@
    "sources": [
     {
      "path": "docs/agents/change-analyst.md",
-     "line": 691,
+     "line": 693,
      "quote": "on the route the API is set to. **On the Claude route each click costs money** (about USD 0.60 to 0.80 for the pair 4700.00 and 1368.00).",
-     "sha256": "022c55638acc316c96d87ff5abdd7e78edcb9d33ef9316004570cca686434791"
+     "sha256": "f7a33a45e120284226da823bda34c84bb48eec2fc82b56270f84eab570f74b52"
     }
    ],
    "reread_after": "freeze"
@@ -6361,19 +6361,19 @@
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 246,
      "quote": "> **nicht besser:** the mean difference is 0 or below in at least one of the two measures.",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     },
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 45,
      "quote": "- **For V2:** The mean gain is 0.275 in found entries",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     },
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 242,
      "quote": "> **besser:** in both measures every seed's difference is above 0 and the mean difference is at least 0.05, no V2 seed has fewer",
-     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+     "sha256": "d1d2be5507545cb295f82a4fe619bebba45e0b19ade22a160eabacf6c7d4d141"
     }
    ],
    "reread_after": "freeze"
@@ -6517,7 +6517,7 @@
      "path": "docs/adr/026-commentary-evidence-search.md",
      "line": 15,
      "quote": "at most 10 distinct passages per question including the fixed five",
-     "sha256": "d481ca3dea75231ed6e5e1004291839d478541c43ceca7f0d4bf6380e54169be"
+     "sha256": "6f4ba3e0613fdfd0797e42eb5e6574905bcdfe0ca7d914fa0317dc0efb78d8e1"
     },
     {
      "path": "tools/commentary_rag/generation.py",
@@ -6698,25 +6698,25 @@
      "path": "docs/journey.md",
      "line": 29,
      "quote": "| Pull requests landed | 142, 119 of them from 30 November on |",
-     "sha256": "cc764c5b58f31cd45297ec344e47a4758896dfe619b0d167d9a7b0e64d8fa09a"
+     "sha256": "1aa71268ddc0e43931e01bb31d59bea8e5d4ec5e1706273d7a8fca9218b0d6bb"
     },
     {
      "path": "docs/journey.md",
      "line": 30,
      "quote": "| Lines of code | 121,585 (base: 14,821) |",
-     "sha256": "cc764c5b58f31cd45297ec344e47a4758896dfe619b0d167d9a7b0e64d8fa09a"
+     "sha256": "1aa71268ddc0e43931e01bb31d59bea8e5d4ec5e1706273d7a8fca9218b0d6bb"
     },
     {
      "path": "docs/journey.md",
      "line": 31,
      "quote": "| Lines of tests | 103,984 (base: 10,057) |",
-     "sha256": "cc764c5b58f31cd45297ec344e47a4758896dfe619b0d167d9a7b0e64d8fa09a"
+     "sha256": "1aa71268ddc0e43931e01bb31d59bea8e5d4ec5e1706273d7a8fca9218b0d6bb"
     },
     {
      "path": "docs/journey.md",
      "line": 25,
      "quote": "Counted from the inherited base (commit 530f850) to commit e493352e of 27 December 2026",
-     "sha256": "cc764c5b58f31cd45297ec344e47a4758896dfe619b0d167d9a7b0e64d8fa09a"
+     "sha256": "1aa71268ddc0e43931e01bb31d59bea8e5d4ec5e1706273d7a8fca9218b0d6bb"
     }
    ],
    "reread_after": "freeze"
@@ -6997,9 +6997,9 @@
     },
     {
      "path": "docs/architecture/10-quality-and-evaluation.md",
-     "line": 902,
+     "line": 918,
      "quote": "The answers held more approved sentences than on 21 December",
-     "sha256": "062cb1df4ddb5a8d7851ccb7913e2492a0ffa654d937d5d7f2b5130a02abf237"
+     "sha256": "192f116216866c019198f764b3f2f74d39d0f355ddf803f51dbb0d0c991f0829"
     },
     {
      "path": "docs/evidence/2026-12-21-search-ways/README.md",
@@ -7057,9 +7057,9 @@
     },
     {
      "path": "docs/architecture/10-quality-and-evaluation.md",
-     "line": 123,
+     "line": 129,
      "quote": "by astra's verdicts B 19, A 18, C 16 `ja` of 20; no difference shown | 9 and 10 December 2026",
-     "sha256": "062cb1df4ddb5a8d7851ccb7913e2492a0ffa654d937d5d7f2b5130a02abf237"
+     "sha256": "192f116216866c019198f764b3f2f74d39d0f355ddf803f51dbb0d0c991f0829"
     }
    ],
    "reread_after": "freeze"
