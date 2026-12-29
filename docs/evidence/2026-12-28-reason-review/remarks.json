@@ -1,0 +1,20 @@
+{
+ "about": "Labels of the author's remarks on untouched changes, from the words of each remark alone, set before any arm ran on the untouched group. partial: the remark says that the ticked sentences explain only part of the change. earlier: the remark calls a sentence he did not tick earlier history. other: neither. not assigned: unclear.",
+ "labels": {
+  "c003": {"label": "other"},
+  "c005": {"label": "earlier", "sentences": ["S2"]},
+  "c014": {"label": "other"},
+  "c015": {"label": "partial"},
+  "c018": {"label": "partial"},
+  "c020": {"label": "other"},
+  "c028": {"label": "partial"},
+  "c029": {"label": "other"},
+  "c030": {"label": "other"},
+  "c031": {"label": "earlier", "sentences": ["S1"]},
+  "c033": {"label": "partial"},
+  "c035": {"label": "other"},
+  "c036": {"label": "other"},
+  "c037": {"label": "not assigned"},
+  "c040": {"label": "other"}
+ }
+}

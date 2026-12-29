@@ -1,0 +1,130 @@
+{
+ "changes": {
+  "without_a_reason": [
+   "c020",
+   "c025",
+   "c026",
+   "c035"
+  ],
+  "reason_elsewhere": [],
+  "partial": [
+   "c015",
+   "c018",
+   "c028",
+   "c033"
+  ],
+  "earlier": [
+   "c005",
+   "c031"
+  ]
+ },
+ "arms": {
+  "S": {
+   "without_a_reason": {
+    "error_free_changes": [],
+    "wrongly_shown": 12,
+    "wrongly_shown_by_change": {
+     "c020": [
+      "S3"
+     ],
+     "c025": [
+      "S1"
+     ],
+     "c026": [
+      "S2"
+     ],
+     "c035": [
+      "S19"
+     ]
+    }
+   },
+   "reason_elsewhere": {
+    "error_free_changes": [],
+    "wrongly_shown": 0,
+    "wrongly_shown_by_change": {}
+   },
+   "partial": {
+    "error_free_changes": [],
+    "wrongly_shown": 21,
+    "wrongly_shown_by_change": {
+     "c015": [
+      "S5",
+      "S6",
+      "S7"
+     ],
+     "c018": [
+      "S2",
+      "S3",
+      "S4"
+     ],
+     "c033": [
+      "S9"
+     ]
+    }
+   },
+   "earlier": {
+    "c005": 3,
+    "c031": 3
+   }
+  },
+  "L": {
+   "without_a_reason": {
+    "error_free_changes": [
+     "c020",
+     "c025",
+     "c026",
+     "c035"
+    ],
+    "wrongly_shown": 0,
+    "wrongly_shown_by_change": {}
+   },
+   "reason_elsewhere": {
+    "error_free_changes": [],
+    "wrongly_shown": 0,
+    "wrongly_shown_by_change": {}
+   },
+   "partial": {
+    "error_free_changes": [
+     "c015",
+     "c018",
+     "c028"
+    ],
+    "wrongly_shown": 0,
+    "wrongly_shown_by_change": {}
+   },
+   "earlier": {
+    "c005": 0,
+    "c031": 0
+   }
+  },
+  "SC": {
+   "without_a_reason": {
+    "error_free_changes": [
+     "c020",
+     "c025",
+     "c026",
+     "c035"
+    ],
+    "wrongly_shown": 0,
+    "wrongly_shown_by_change": {}
+   },
+   "reason_elsewhere": {
+    "error_free_changes": [],
+    "wrongly_shown": 0,
+    "wrongly_shown_by_change": {}
+   },
+   "partial": {
+    "error_free_changes": [
+     "c015",
+     "c018"
+    ],
+    "wrongly_shown": 0,
+    "wrongly_shown_by_change": {}
+   },
+   "earlier": {
+    "c005": 0,
+    "c031": 0
+   }
+  }
+ }
+}
