@@ -68,7 +68,7 @@ NEW, EXTENDED and INHERITED compare with the inherited base (commit 530f850). A 
 
 The Analysenliste, the official Swiss list of laboratory analyses, says what a laboratory may charge, and new editions change it several times a year. The reasons stand in a separate PDF, the commentary. For example: *what changed on 1 July 2026 for 4700.00 (order fee) and 1368.00 (newborn screening), and why?*
 
-A search model, which turns text into numbers and writes nothing, makes the PDF searchable. A language model, an AI that reads and writes text, reads the passages found, decides whether to search again and writes a draft, and other models check the draft against its sources. The answer that counts is then built by code, and the draft stands apart, labelled as AI text. Why code: of 71 statements that had passed every check, the author found 35 not fully supported (step 7).
+A search model, which turns text into numbers and writes nothing, makes the PDF searchable. A language model, an AI that reads and writes text, reads the passages found, decides whether to search again and writes a draft, and other models check the draft against its sources. This is retrieval-augmented generation (RAG) with an agent. The answer that counts does not use the draft: code builds it, and the draft stands beside it, labelled as AI text. Why code: of 71 statements that had passed every check, the author found 35 not fully supported (step 7).
 
 [![One stored run of 20 December 2026 on tariff positions 4700.00 and 1368.00. Code picks 5 of the 31 passages of the commentary. The model finds them not enough, searches by word and meaning in its own words and gets 5 more. It writes 15 statements, each tied to passages. Code and two judge models let 12 pass and hold 3 back. The answer does not use this draft: code takes the official values and quotes sentences that a person approved.](docs/diagrams/ai-pipeline.svg)](docs/diagrams/ai-pipeline.svg)
 
@@ -91,9 +91,9 @@ Numbers as in the [pipeline notebook](notebooks/ai-pipeline/TarifHub_AI_Pipeline
 
 **Fine-tuning** and an OCR diagnostic were tried beside the pipeline and are not part of it. A small model with a LoRA adapter, an add-on learned from examples, should list the changes in a sentence: on the corrected data set its three runs found 0, 7 and 10 of 17, which by the rule fixed before is not decidable ([evidence](docs/evidence/2026-12-23-z3-dataset-v2.md), ADR-034).
 
-**A reader and a critic** ([`experiments/reason-review/`](experiments/reason-review/README.md)) were tried too: a small local model marks the sentences that give a change's reason, a larger one, the critic, tries to refute them, a person decides. Of 30 changes kept apart, the larger model alone read 23 without error, the small one 7, the small one with the critic 13 ([evidence](docs/evidence/2026-12-28-reason-review.md)).
+**A reader and a critic** ([`experiments/reason-review/`](experiments/reason-review/README.md)) were tried too: in a LangGraph graph, a small local model marks the sentences that give a change's reason, a larger one, the critic, tries to refute them, a person decides. Of 30 changes kept apart, the larger model alone read 23 without error, the small one 7, the small one with the critic 13 ([evidence](docs/evidence/2026-12-28-reason-review.md)).
 
-**A line of context** that a model writes before each passage ([`experiments/context-search/`](experiments/context-search/README.md)) was tried for the search: on 59 questions across nine commentaries, fewer passages (counted up to 30) had to be read than with today's search in 25, more in 7; not measured within one edition, as the product asks ([evidence](docs/evidence/2026-12-29-context-search.md)).
+**A line of context** that a model writes before each passage (Contextual Retrieval, [`experiments/context-search/`](experiments/context-search/README.md)) was tried for the search: on 59 questions across nine commentaries, fewer passages (counted up to 30) had to be read than with today's search in 25, more in 7; not measured within one edition, as the product asks ([evidence](docs/evidence/2026-12-29-context-search.md)).
 
 ### Read the code in five files
 
@@ -109,7 +109,7 @@ All in [`tools/commentary_rag/`](tools/commentary_rag/), in this order:
 
 ## Start
 
-**Start with the notebook** to see the AI work. In the console, the main page shows it live, the product page the whole answer, the comparison page a model's answer.
+**Start with the notebook** to see the AI work step by step. The console is the web application: its main page shows the same steps for a question, its product page the whole answer by code, its comparison page a model's answer.
 
 | | Notebook | Mock mode | Local route | Claude API route |
 |---|---|---|---|---|
