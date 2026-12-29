@@ -16,10 +16,13 @@ import hashlib
 import json
 import re
 import sys
+import threading
 import time
+from collections.abc import Iterator
 from pathlib import Path
 from types import SimpleNamespace
 
+import anthropic
 import anyio
 import httpx
 import pytest
@@ -1129,6 +1132,76 @@ def test_the_console_waits_longer_than_a_question_can_take():
     # the checks' own time holds one full call of the second check beside the source check
     slowest = max(j.timeout_s for j in claim_verifier.configured({"OPENAI_API_KEY": "k", "TYPESAFE_API_KEY": "k"})[0])
     assert slowest + claim_verifier.GRACE + second_check.variant().timeout_s <= analyst_api.CHECK_S
+
+
+BODY = {"model": "m", "max_tokens": 9, "messages": [{"role": "user", "content": "x"}]}
+FORM = {"type": "object", "properties": {"status": {"type": "string"}}, "required": ["status"], "additionalProperties": False}
+
+
+@pytest.mark.parametrize("route", ["claude", "local"])
+def test_the_limit_of_a_call_holds_for_the_whole_call_and_not_for_each_phase_of_it(api, monkeypatch, route):
+    """httpx bounds the connection and every single read by it, so a call that hangs in one phase and then in the next
+    could take the time of a question several times over: here a transport that keeps to no limit at all."""
+    held, asked = threading.Event(), []
+
+    class Hanging(httpx.BaseTransport):
+        """A connection on which nothing comes for five seconds."""
+
+        def handle_request(self, request: httpx.Request) -> httpx.Response:
+            """Late."""
+            asked.append(request.url.path)
+            held.wait(5)
+            return httpx.Response(200, json={"input_tokens": 1, "prompt_eval_count": 1})
+
+    monkeypatch.setenv("TARIFHUB_ANALYST_PROVIDER", route)
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key-not-a-secret")
+    monkeypatch.setenv("TARIFHUB_ANALYST_LIMIT_USD", "25")
+    if route == "claude":
+        monkeypatch.setattr(analyst_api.httpx, "HTTPTransport", Hanging)
+    else:
+        original = local_provider.client
+        monkeypatch.setattr(local_provider, "client", lambda url, **o: original(url, upstream=Hanging(), **o))
+    client = analyst_api._provider()[1]
+    began = time.monotonic()
+    with pytest.raises(anthropic.APITimeoutError):
+        client.messages.count_tokens(model="m", messages=BODY["messages"], timeout=0.2)
+    assert time.monotonic() - began < 3
+    assert len(asked) == 1
+    held.set()
+
+
+def test_the_local_model_keeps_to_the_limit_of_its_call_over_both_passes_and_between_two_words():
+    """The transport to Ollama had 900 seconds of its own for each pass, whatever the caller allowed."""
+    given, slow = [], [False]
+
+    def words() -> Iterator[bytes]:
+        """Each chunk comes in time, the answer as a whole does not."""
+        for _ in range(100):
+            time.sleep(0.05)
+            yield json.dumps({"message": {"content": " "}, "done": False}).encode() + b"\n"
+
+    def ollama(request: httpx.Request) -> httpx.Response:
+        given.append(request.extensions["timeout"]["read"])
+        if slow[0]:
+            return httpx.Response(200, content=words())
+        time.sleep(0.2)
+        said = {"message": {"content": "kein JSON" if len(given) == 1 else '{"status": "answered"}'}, "done": True, "done_reason": "stop"}
+        return httpx.Response(200, content=json.dumps({**said, "prompt_eval_count": 1, "eval_count": 1}).encode() + b"\n")
+
+    client = local_provider.client("http://ollama.test", upstream=httpx.MockTransport(ollama))
+    asked = {
+        **BODY,
+        "tools": [{"name": "search_commentary", "description": "d", "input_schema": {"type": "object"}}],
+        "tool_choice": {"type": "auto"},
+        "extra_body": {"output_config": {"format": {"type": "json_schema", "schema": FORM}}},
+    }
+    assert client.messages.create(**asked, timeout=30).stop_reason == "end_turn"
+    first, second = given  # the answer was off its form, so it was asked again within what was left
+    assert first <= 30 and second <= first - 0.2
+    slow[0], began = True, time.monotonic()
+    with pytest.raises(anthropic.APITimeoutError):
+        client.messages.create(**asked, timeout=0.5)
+    assert time.monotonic() - began < 3
 
 
 def test_a_second_attempt_without_time_for_it_is_not_sent_and_the_page_is_told(api, monkeypatch):

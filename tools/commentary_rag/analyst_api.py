@@ -51,6 +51,7 @@ from __future__ import annotations
 
 import collections
 import contextlib
+import contextvars
 import hashlib
 import io
 import json
@@ -72,6 +73,7 @@ from functools import partial
 from pathlib import Path
 from typing import Annotated, Literal
 from collections.abc import Callable, Iterator, Sequence
+from concurrent.futures import Future
 from urllib.parse import quote
 
 import httpx
@@ -1725,6 +1727,42 @@ def _local_model() -> str:
     )
 
 
+class _WholeCall(httpx.BaseTransport):
+    """The limit a call is given holds for the call as a whole. httpx bounds each phase by it (the
+    connection, the sending, every single read), so a connection that hangs, or an answer that comes in
+    drops, could take it several times over, and with it the time of a question (QUESTION_S). A call
+    over its limit ends as a time-out; what was under way is left to end by itself, unread."""
+
+    def __init__(self, inner: httpx.BaseTransport) -> None:
+        self._inner = inner
+
+    def handle_request(self, request: httpx.Request) -> httpx.Response:
+        """The whole response, or the time-out."""
+        limit = (request.extensions.get("timeout") or {}).get("read")
+        reply: Future[httpx.Response] = Future()
+
+        def call() -> None:
+            try:
+                response = self._inner.handle_request(request)
+                body = b"".join(response.stream)
+                response.close()
+            except BaseException as error:  # noqa: BLE001 - raised again where the call was made
+                reply.set_exception(error)
+            else:
+                reply.set_result(httpx.Response(response.status_code, headers=response.headers, content=body))
+
+        worker = threading.Thread(target=contextvars.copy_context().run, args=(call,), daemon=True)
+        worker.start()
+        worker.join(limit)
+        if not reply.done():
+            raise httpx.ReadTimeout("the time of this call is over", request=request)
+        return reply.result()
+
+    def close(self) -> None:
+        """Close the wrapped transport."""
+        self._inner.close()
+
+
 def _provider(
     heard: run_progress.Silent = run_progress.SILENT,
 ) -> tuple[dict, object, generation.Config, evidence_agent.ProductBooks]:
@@ -1753,7 +1791,7 @@ def _provider(
             limit_usd=limit,
             pricing=evidence_agent._prices(config),
         )
-        transport: httpx.BaseTransport = httpx.HTTPTransport()
+        transport: httpx.BaseTransport = _WholeCall(httpx.HTTPTransport())
         if wrap is not None:
             transport = wrap(transport)
         client = generation.client(
@@ -1792,7 +1830,11 @@ def _provider(
         ledger=folder / "analyst-local-ledger.jsonl", limit_usd=0.0, pricing=free
     )
     client = local_provider.client(
-        url, num_ctx=num_ctx, schema_hint=hint, wrap=wrap, **sampling
+        url,
+        num_ctx=num_ctx,
+        schema_hint=hint,
+        wrap=_WholeCall if wrap is None else lambda inner: wrap(_WholeCall(inner)),
+        **sampling,
     )
     provider = {
         "route": "local",
