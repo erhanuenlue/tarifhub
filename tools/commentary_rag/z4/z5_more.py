@@ -3,36 +3,52 @@
     scripts/analyst python tools/commentary_rag/z4/z5_more.py answers --rank | --requests
     scripts/analyst python tools/commentary_rag/z4/z5_more.py probe --generator claude|local
     scripts/analyst python tools/commentary_rag/z4/z5_more.py answers --generator claude|local
+    scripts/analyst python tools/commentary_rag/z4/z5_more.py sheet [--read PART-1 [PART-2]]
+    scripts/analyst --with litellm==1.112.2 python tools/commentary_rag/z4/z5_more.py \\
+        judge --judge astra-6.3|luna|jev --instruction v0|v1 --pass n
+    scripts/analyst python tools/commentary_rag/z4/z5_more.py count --out FOLDER
 
-The rule is ``docs/evidence/*-judge-more-answers/rule.md``. ``answers`` writes 161 answers: one to each
-of 100 questions (``main``) and 61 further ones to the same questions by the other generator
-(``reserve``), over the route of December's variant A (``z4_runner._fixed``: the ten best passages of the
-asked edition, one call, the instruction and the schema of ``generation``).
+The rule is ``docs/evidence/*-judge-more-answers/rule.md``. Every step prints counts, digests, classes,
+tokens, seconds and cost, and never an answer or a verdict on one; only ``probe`` prints answers, and
+its questions are not among the 100.
 
-* ``--rank`` ranks every question once with e5 and keeps ranking and passages; ``--requests`` calls
-  nobody: it runs the route against a stand-in and writes the SHA-256 of each request at the HTTP
-  boundary, as it would be sent. A request that is not on that list is refused before it leaves.
-* Every reply is appended to a ledger outside Git the moment it arrives, raw, at the HTTP boundary:
-  before the generator's adapter drops a cut text and before the runner refuses an answer. The run
-  goes on where it ended and asks no question twice that has a reply.
-* A question falls out for one of four classes (``CLASSES``), decided by code; only a call without a
-  reply is made once more, at the end. Five calls in a row without a reply are an outage and no try.
-* It prints counts, digests, classes, tokens, seconds and cost, and never an answer. ``probe`` prints
-  answers: its six questions are not among the 100.
+* ``answers`` writes 161 answers: one to each of 100 questions (``main``) and 61 further ones to the
+  same questions by the other generator (``reserve``), over the route of December's variant A
+  (``z4_runner._fixed``: the ten best passages of the asked edition, one call, the instruction and the
+  schema of ``generation``). ``--rank`` ranks every question once with e5 and keeps ranking and
+  passages; ``--requests`` calls nobody: it runs the route against a stand-in and writes the SHA-256
+  of each request at the HTTP boundary, as it would be sent. A request that is not on that list is
+  refused before it leaves. Every reply is appended to a ledger outside Git the moment it arrives,
+  raw: before the generator's adapter drops a cut text and before the runner refuses an answer. The
+  run goes on where it ended and asks no question twice that has a reply. A question falls out for one
+  of four classes (``CLASSES``), decided by code; only a call without a reply is made once more, at
+  the end. Five calls in a row without a reply are an outage and no try.
+* ``sheet`` joins what stands on the author's sheet and has it built; ``--read`` holds his export
+  against the sheet.
+* ``judge`` makes one pass. It refuses before his last export is on GitHub, when rule.md or a file it
+  lists has changed, and when the pass is complete. V1 is December's instruction with one bullet
+  added. The calls go through ``z5_rejudge``: booked, the reply kept at once, a technical failure
+  repeated once at the end of the pass, more than 5 % without a judgement a stop.
+* ``count`` writes ``results.json`` as rule.md says, and the bare verdicts beside it.
 """
 
 from __future__ import annotations
 
 import argparse
 import contextlib
+import datetime as dt
 import fcntl
 import hashlib
+import importlib.metadata
 import json
+import math
 import os
+import random
 import subprocess
 import sys
 import tempfile
 import time
+import types
 from collections import Counter
 from collections.abc import Callable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
@@ -792,6 +808,953 @@ def _probe(args: argparse.Namespace) -> None:
             writer.ledger.keep({"kind": "passed", "answer": one.question_id, "at": zr._now()})
 
 
+# --- the author's verdicts ---------------------------------------------------------------------
+
+EVIDENCE = "docs/evidence/*-judge-more-answers"
+PART2_ENDS = dt.datetime.fromisoformat("2027-01-02T22:00:00+01:00")  # as the sheet and the rule say
+NEIN_WANTED = 20
+KEPT_MAIN = 90  # fewer main answers than this: the author is asked before the freeze
+MAIN, RESERVE = "main", "reserve"
+STRUCK = "steht drin"
+KINDS = {"set-a": "questions of 24 December", "set-b": "questions of 25 December",
+         "not-answered": "questions the commentary does not answer"}  # fmt: skip
+VERDICTS = rj.zp.VERDICT_CODES
+SUPPORT = ("belegt", "teilweise", "nicht belegt")
+FITS = ("ja", "unklar", "nein")
+
+
+@dataclass(frozen=True)
+class Rated:
+    """One answer with the author's verdict: what the judges get and what the count needs."""
+
+    number: str  # on the sheet: n017
+    set: str  # main or reserve
+    step: int  # 0 for part 1
+    case: Mapping
+    generator: str
+    answer: Mapping  # status, claims, missing_evidence, as the model wrote them
+    statements: tuple[str, ...]  # in the author's words where he rewrote them
+    rewritten: bool
+    verdict: str
+    unsupported: bool  # at least one claim he marked «nicht belegt»
+
+    @property
+    def section(self) -> str:
+        """The commentary section its question is about: the unit of the resampling."""
+        return f"{self.case['edition']} {self.case['section']}"
+
+    @property
+    def strict(self) -> str:
+        """His verdict in December's words: on a question without required statements every
+        information was a `nein`."""
+        return "nein" if self.verdict == "teilweise" and not self.statements else self.verdict
+
+
+def problems_of(export: Mapping, part: int, key: Mapping, held: Mapping, answers: Mapping) -> list[str]:
+    """What does not fit between an export and its sheet, by number only: never a verdict."""
+
+    rows, control = export.get("antworten") or [], export.get("kontrolle") or {}
+    found = []
+    if export.get("schema") != "more-answers-ratings/1" or export.get("bogen") != key["sheet"]:
+        return ["this is not an export of this sheet"]
+    if export.get("teil") != part:
+        return [f"this is part {export.get('teil')}, not part {part}"]
+    steps = _steps(key, held, answers)
+    shown = [i for i, step in steps.items() if (step == 0) == (part == 1)]
+    ids = [row["id"] for row in rows]
+    if len(set(ids)) != len(ids) or not set(ids) <= set(shown) or (part == 1 and ids != shown):
+        found.append("the numbers are not those of this part")
+        return found
+    done = [row for row in rows if not open_points(row, key, held, answers)]
+    said = Counter(row["urteil"] for row in rows)
+    counted = {
+        "nummern": len(rows), "fertig": len(done), **{v: said[v] for v in VERDICTS},
+        "gestrichen": sum(row["frage"] == STRUCK for row in rows),
+        "aussagen": sum(len(row["aussagen"]) for row in rows),
+        "zeichen": sum(len(row["bemerkung"].encode("utf-16-le")) // 2 for row in rows),
+    }  # fmt: skip
+    found += [f"its own count of «{k}» is another" for k, v in counted.items() if control.get(k) != v]
+    if part == 1:
+        found += [f"number {row['nummer']} is not complete" for row in rows if row not in done]
+    return found
+
+
+def _steps(key: Mapping, held: Mapping, answers: Mapping) -> dict[str, int]:
+    """The step each number of the sheet belongs to: 0 for part 1, 1 to 5 for the reserve."""
+
+    step = {c["id"]: c["reserve"]["step"] for c in held["cases"] if c["reserve"]}
+    by_id = {a["id"]: a for a in answers["answers"]}
+    return {i["id"]: step[by_id[i["answer"]]["case"]] if by_id[i["answer"]]["set"] == RESERVE else 0
+            for i in key["items"]}  # fmt: skip
+
+
+def open_points(row: Mapping, key: Mapping, held: Mapping, answers: Mapping) -> list[str]:
+    """What is still missing in one number of an export, as the page itself decides it."""
+
+    ident = {i["id"]: i["answer"] for i in key["items"]}[row["id"]]
+    answer = next(a for a in answers["answers"] if a["id"] == ident)
+    of_question = answer["set"] in (MAIN, RESERVE)
+    if of_question and not row["frage"]:
+        return ["question"]
+    if row["frage"] == STRUCK:
+        return []
+    missing = ["statements"] if row["frage"] == "geaendert" and not row["pflichtaussagen"] else []
+    if len(row["aussagen"]) != len(answer["claims"]):
+        return ["claims"]
+    for claim in row["aussagen"]:
+        if claim["beleg"] not in SUPPORT or (answer["positions"] and claim["bezug"] not in FITS):
+            missing.append("claim")
+    if of_question and row["urteil"] not in VERDICTS:
+        missing.append("verdict")
+    if of_question and row["urteil"] in ("teilweise", "nein") and not row["bemerkung"]:
+        missing.append("remark")
+    return missing
+
+
+def finished_steps(second: Mapping | None, first: Mapping, key, held, answers) -> tuple[int, list[int]]:
+    """How many steps of the reserve he opened, and which of them count: every number finished and
+    last changed before the end of part 2. A question struck in part 1 does not come back."""
+
+    if second is None:
+        return 0, []
+    case_of = {a["id"]: a["case"] for a in answers["answers"]}
+    ident = {i["id"]: i["answer"] for i in key["items"]}
+    struck = {case_of[ident[r["id"]]] for r in first["antworten"] if r["frage"] == STRUCK}
+    given = {row["id"]: row for row in second["antworten"]}
+    steps = _steps(key, held, answers)
+    counted = []
+    for step in range(1, second["stufe"] + 1):
+        numbers = [n for n, s in steps.items() if s == step and case_of[ident[n]] not in struck]
+        if all(
+            n in given and not open_points(given[n], key, held, answers)
+            and _instant(given[n]["zuletzt"]) < PART2_ENDS
+            for n in numbers
+        ):  # fmt: skip
+            counted.append(step)
+    return second["stufe"], counted
+
+
+def _instant(text: str | None) -> dt.datetime:
+    """A time of the page (UTC); a number that was never touched has none and is never in time."""
+    return dt.datetime.fromisoformat(text) if text else dt.datetime.max.replace(tzinfo=dt.UTC)
+
+
+def rated(first: Mapping, second: Mapping | None, key, held, answers) -> list[Rated]:
+    """Every answer the judges read and the count counts, in the order of the sheet: part 1 and the
+    finished steps, without a question he struck."""
+
+    by_id = {a["id"]: a for a in answers["answers"]}
+    case = {c["id"]: c for c in held["cases"]}
+    ident = {i["id"]: i["answer"] for i in key["items"]}
+    steps = _steps(key, held, answers)
+    _, counted = finished_steps(second, first, key, held, answers)
+    out = []
+    for row in [*first["antworten"], *(second["antworten"] if second else [])]:
+        answer = by_id[ident[row["id"]]]
+        if answer["set"] not in (MAIN, RESERVE) or row["frage"] == STRUCK:
+            continue
+        if steps[row["id"]] and steps[row["id"]] not in counted:
+            continue
+        c = case[answer["case"]]
+        new = row["frage"] == "geaendert"
+        out.append(Rated(
+            number=row["id"], set=answer["set"], step=steps[row["id"]], case=c,
+            generator=c["route"] if answer["set"] == MAIN else c["reserve"]["route"],
+            answer={k: answer[k] for k in ("status", "claims", "missing_evidence")},
+            statements=tuple(row["pflichtaussagen"] if new else c["statements"]), rewritten=new,
+            verdict=row["urteil"], unsupported=any(a["beleg"] == SUPPORT[2] for a in row["aussagen"]),
+        ))  # fmt: skip
+    return out
+
+
+# --- the sheet ---------------------------------------------------------------------------------
+
+
+def written(ledgers: Mapping[str, Sequence[Mapping]], wanted: Sequence[Asked], supplied) -> dict[str, dict]:
+    """The accepted answers of the 161, by id. The others fell out and stand on no sheet."""
+
+    out = {}
+    for one in wanted:
+        row = replies(ledgers[one.generator]).get(one.question_id)
+        if row is not None:
+            outcome, answer = read(one.generator, row["raw"], supplied[one.question_id])
+            if outcome == ANSWER:
+                out[one.question_id] = answer
+    return out
+
+
+def joined(held: Mapping, answers: Mapping[str, Mapping], further: Sequence[Mapping]) -> dict:
+    """answers.json as the sheet's builder reads it: the accepted answers and the numbers of the
+    other check (``further``), which carry no verdict."""
+
+    case = {c["id"]: c for c in held["cases"]}
+    rows = []
+    for ident, answer in answers.items():
+        kind, _, name = ident.partition("-")
+        c = case[name]
+        rows.append({"id": ident, "set": kind, "case": name, "question": c["question"],
+                     "editions": [c["edition"]], "positions": [c["position"]] if c["position"] else [],
+                     "section": c["section"], **answer})  # fmt: skip
+    return {"schema": "more-answers/1", "answers": [*rows, *further]}
+
+
+def _sheet(args: argparse.Namespace) -> None:
+    held = cases()
+    if args.read:
+        key, answers = (json.loads(p.read_text(encoding="utf-8")) for p in (args.key, args.answers))
+        exports = [json.loads(p.read_text(encoding="utf-8")) for p in args.read]
+        found = [p for n, e in enumerate(exports, 1) for p in problems_of(e, n, key, held, answers)]
+        if len(exports) > 1 and exports[1].get("teil1") != exports[0].get("erstellt"):
+            found.append("part 2 belongs to another part 1")
+        for problem in found:
+            print(problem)
+        if found:
+            raise Refused(f"{len(found)} points do not fit")
+        print(f"part {len(exports)} fits its sheet; another part follows: {exports[0]['teil2'] and len(exports) == 1}")
+        return
+    wanted = asked(held)
+    ledgers = {g: Ledger(f"answers-{g}.jsonl").rows for g in (CLAUDE, LOCAL)}
+    unfinished = len(wanted) - len(outcomes(ledgers[CLAUDE] + ledgers[LOCAL], wanted, _supplied(wanted)))
+    if unfinished:
+        raise Refused(f"{unfinished} answers are not finished")
+    answers = written(ledgers, wanted, _supplied(wanted))
+    main_ones = sum(a.startswith(MAIN) for a in answers)
+    if main_ones < KEPT_MAIN:
+        raise Refused(f"{main_ones} main answers are left: ask the author before the freeze")
+    further = json.loads((FILES / "weitere-nummern.json").read_text(encoding="utf-8"))
+    path = FILES / "answers.json"
+    if path.exists():
+        raise Refused("answers.json exists: the sheet is built once")
+    path.write_text(json.dumps(joined(held, answers, further), ensure_ascii=False, indent=1) + "\n",
+                    encoding="utf-8")  # fmt: skip
+    subprocess.run(
+        [sys.executable, str(FILES / "bogen_bauen.py"), "--cases", str(FILES / "cases.json"),
+         "--answers", str(path), "--texts", str(TEXTS), "--pdf", str(FILES / "originale"),
+         "--out", str(FILES / "bogen.html")], check=True)  # fmt: skip
+    for name in ("answers.json", "bogen.html", "bogen.key.json", "cases.json"):
+        (COPY / name).write_bytes((FILES / name).read_bytes())
+
+
+# --- the judges --------------------------------------------------------------------------------
+
+JUDGES = Path(__file__).with_name("judges-more.json")
+V1_FILE = Path(__file__).with_name("instruction-v1.json")
+V0, V1 = "v0", "v1"
+PASSES = {("astra-6.3", V0): 3, ("astra-6.3", V1): 3, ("luna", V0): 1, ("jev", V0): 1}
+JUDGE_POT_USD = Decimal("25")  # per judge and instruction, a guard against a loop
+ALL_BOOKS_USD = Decimal("150")
+MOST_MISSING = 0.05  # of one pass: then it stops, and the cause is looked for
+ANEW = 20  # a pass made again is booked as repetition n + 20
+
+
+def instruction(name: str) -> str:
+    """December's instruction, or the same with one bullet added."""
+
+    if name == V0:
+        return rj.zj.JUDGE_SYSTEM
+    added = json.loads(V1_FILE.read_text(encoding="utf-8"))
+    before, found, rest = rj.zj.JUDGE_SYSTEM.partition(added["after"] + "\n")
+    if not found or added["after"] in rest:
+        raise Refused("the place of the added bullet is not there once")
+    return f"{before}{found}{added['bullet']}\n{rest}"
+
+
+@contextlib.contextmanager
+def told(name: str) -> Iterator[None]:
+    """``z5_judge`` with this instruction. The module reads its own constant for every request and
+    for the digest it books, so nothing else has to change."""
+
+    before = rj.zj.JUDGE_SYSTEM
+    rj.zj.JUDGE_SYSTEM = instruction(name)
+    try:
+        yield
+    finally:
+        rj.zj.JUDGE_SYSTEM = before
+
+
+def packet(rows: Sequence[Rated], held_sha256: str, created_at: str) -> dict:
+    """The answers for the judges in December's packet format. An answer is named by its number on
+    the sheet, which says neither its generator nor its kind of question."""
+
+    texts = json.loads(TEXTS.read_text(encoding="utf-8"))["editions"]
+    passages = {p["id"]: {"passage_key": p["id"], "edition": e, "page": p["page"],
+                          "section": p["section"], "text": p["text"]}
+                for e, t in texts.items() for p in t["product_passages"]}  # fmt: skip
+    items = [
+        {
+            "answer_id": r.number,
+            "question": r.case["question"],
+            "editions": [r.case["edition"]],
+            "required_statements": [{"id": f"S{n}", "text": t} for n, t in enumerate(r.statements, 1)],
+            "allowed_open_points": list(r.case["open_points"]),
+            "answer": dict(r.answer),
+            "cited_sources": [passages[k] for k in sorted({k for c in r.answer["claims"] for k in c["citations"]})],
+        }
+        for r in rows
+    ]
+    made = {
+        "format": rj.zp.PACKET_FORMAT,
+        "packet_id": f"more-answers-{len(items)}",
+        "created_at": created_at,
+        "set_id": "more-answers",
+        "tier": "open",
+        "questions_sha256": held_sha256,
+        "rubric": {"statements": list(rj.zp.STATEMENT_CODES), rj.zp.SUPPORT: list(VERDICTS),
+                   rj.zp.OVERALL: list(VERDICTS)},
+        "reference": [],
+        "items": items,
+    }  # fmt: skip
+    if problems := rj.zp.check_packet(made):
+        raise Refused(f"the packet breaks its contract in {len(problems)} points")
+    return made
+
+
+class TypedWire:
+    """``litellm.decisions`` and ``litellm.systemone`` with the reply kept at once, as ``z5_rejudge``
+    keeps that of a reasoning judge."""
+
+    def __init__(self, litellm) -> None:
+        self._litellm = litellm
+        self.expect(lambda kind, what: None)
+
+    def expect(self, keep: Callable[[str, dict], None], again: Mapping | None = None) -> None:
+        """Where the next reply or failure is kept; ``again`` is a kept reply to read once more."""
+        self._keep, self._again = keep, again
+        self.reply: dict | None = None
+        self.failure: dict | None = None
+
+    def decisions(self, **request):
+        """One call of the Decisions API."""
+        return self._call("decisions", request)
+
+    def systemone(self, **request):
+        """One call of TypeSafe's route."""
+        return self._call("systemone", request)
+
+    def _call(self, route: str, request: Mapping):
+        if self._again is not None:
+            return types.SimpleNamespace(**self._again)
+        try:
+            response = getattr(self._litellm, route)(**request)
+        except Exception as error:
+            status = getattr(error, "status_code", None)
+            self.failure = {"class": type(error).__name__,
+                            "status": status if isinstance(status, int) else None,
+                            "technical": status not in (400, 422)}  # fmt: skip
+            self._keep("failure", self.failure)
+            raise
+        said, usage = response.answers, getattr(response, "usage", None)
+        hidden = getattr(response, "_hidden_params", None) or {}
+        self.reply = json.loads(json.dumps({
+            "model": str(getattr(response, "model", "") or ""),
+            "answers": {k: rj.zt._plain(v) for k, v in dict(said).items()} if isinstance(said, Mapping)
+            else [rj.zt._plain(v) for v in said],
+            "usage": rj.zt._plain(usage) if usage is not None else None,
+            "_hidden_params": {"response_cost": hidden.get("response_cost")},
+        }, ensure_ascii=False, default=lambda value: rj.zt._plain(value)))  # fmt: skip
+        self._keep("reply", self.reply)
+        return response
+
+
+def _read_again(said, model: str, named: Mapping) -> dict[str, tuple]:
+    """A kept reply of a typed judge read as ``z5_typed`` reads a fresh one."""
+
+    out = {}
+    for name in named:
+        raw = said.answers.get(name)
+        if not rj.zt.pinned(said.model, model):
+            out[name] = (None, "model_mismatch")
+        elif raw is None or raw.get("type") == "refusal":
+            out[name] = (None, "refusal" if raw else "no_answer")
+        else:
+            out[name] = (raw, None)
+    return out
+
+
+@dataclass
+class Bench:
+    """One judge under one instruction: its folder with rows, replies and books."""
+
+    name: str
+    told: str
+    litellm: object
+    version: str
+    say: Callable[..., None] = print
+    root: Path | None = None
+
+    def __post_init__(self) -> None:
+        config = rj.zrun.load_judges(JUDGES)
+        (self.settings,) = [j for k in ("reasoning", "typed") for j in config[k] if j["name"] == self.name]
+        self.typed = self.name in [j["name"] for j in config["typed"]]
+        kind = "typed" if self.typed else "reasoning"
+        self.wire = TypedWire(self.litellm) if self.typed else rj.Wire(self.litellm.completion)
+        only = {**config, "typed": [], "reasoning": [], kind: [self.settings]}
+        if f"litellm=={self.version}" != rj.zrun.LITELLM:
+            raise Refused(f"LiteLLM {self.version} is installed; December ran {rj.zrun.LITELLM}")
+        self.judge = rj.zrun.live_judges(self.wire, only, version=self.version)[kind][self.name]
+        self.folder = (self.root or RUN) / f"judge-{self.name}-{self.told}"
+        self.folder.mkdir(parents=True, exist_ok=True)
+        self.books = rj.zb.Books(rj.zb.judge_ledger(rj.zrun._provider(self.settings["key"])),
+                                 limit_usd=JUDGE_POT_USD, folder=self.folder / "books")  # fmt: skip
+
+    def units(self, path: Path) -> dict[str, tuple]:
+        """What a pass asks, one call each: an answer for a reasoning judge; for a typed judge every
+        request over one state, named answer/number."""
+
+        items = rj.zp._packet(path)[0]["items"]
+        if not self.typed:
+            with told(self.told):
+                return {i["answer_id"]: (i, rj.request_sha256(i)) for i in items}
+        editions = sorted(json.loads(TEXTS.read_text(encoding="utf-8"))["editions"])
+        return {f"{i['answer_id']}/{n}": batch for i in items
+                for n, batch in enumerate(rj.zt.batches(rj.zt.asks(i, editions)), 1)}  # fmt: skip
+
+    def ask(self, path: Path, unit: str, given: tuple, repeat: int) -> dict:
+        """One call, booked, its reply kept before anything reads it: the row its pass keeps."""
+
+        if not self.typed:
+            with told(self.told):
+                return rj._ask(self.wire, self.judge, path, unit, books=self.books,
+                               folder=self.folder, repeat=repeat, digest=given[1])  # fmt: skip
+        return self._typed(unit, given, repeat)
+
+    def _typed(self, unit: str, given: tuple, repeat: int) -> dict:
+        (state, named), zt = given, rj.zt
+        answer, _, n = unit.partition("/")
+        cell = f"{self.folder.name}/{answer}/{self.judge.model}/r{repeat}/{n}"
+        self.wire.expect(lambda kind, what: rj._keep(self.folder, "replies", {"cell": cell, kind: what}))
+        record = {"run_id": self.folder.name, "requests": 0, "cost_micro_usd": 0, "calls": [], "stopped": None}
+        sent_at = zr._now()
+        answered = zt._request(self.judge, state, named, cell, self.books, record, 60.0, None)
+        if record["stopped"]:
+            raise Refused(f"the books stopped the run: {record['stopped']}")
+        reply, failure, (call,) = self.wire.reply, self.wire.failure, record["calls"] or [None]
+        reasons = {reason for _, reason in answered.values()}
+        if reasons == {"already_booked"}:  # booked by a process that ended before its row was kept
+            kept = [row for row in rj._rows(self.folder, "replies") if row["cell"] == cell]
+            call = rj._booked(self.books, cell)
+            reply = kept[-1].get("reply") if kept else None
+            failure = (kept[-1].get("failure") if kept else None) or (
+                None if reply else {"class": "Interrupted", "status": None, "technical": True})  # fmt: skip
+            if reply is not None:
+                self.wire.expect(lambda kind, what: None, reply)
+                answered = _read_again(self.judge.ask(state, named, timeout_s=60.0), self.judge.model, named)
+        rows = []
+        for name, ask in named.items():
+            raw, why = answered.get(name, (None, "not_run"))
+            rows.append(zt.judgement(ask, raw, self.judge.model, why))
+        if any(row["verdict"] != zt.NONE for row in rows):
+            outcome, reason = rj.JUDGED, None
+        elif failure is not None:
+            outcome, reason = (rj.FAILED if failure["technical"] else rj.UNUSABLE), failure["class"]
+        else:
+            outcome, reason = rj.UNUSABLE, "; ".join(sorted({str(row["reason"]) for row in rows}))
+        return {"answer_id": unit, "outcome": outcome, "reason": reason, "judgements": rows,
+                "reply": reply, "failure": failure, "call": call or {}, "sent_at": sent_at,
+                "answered_at": zr._now()}  # fmt: skip
+
+    def notes(self) -> list[dict]:
+        """What was noted about its passes: a discarded one, or a cause after which it went on."""
+        return rj._rows(self.folder, "notes")
+
+    def run(self, path: Path, number: int, head: str) -> None:
+        """One pass over the packet, continued where a stopped one ended."""
+
+        units, name, silent = self.units(path), f"pass-{number}", 0
+        for n in range(1, number):
+            if not rj._complete(rj._rows(self.folder, f"pass-{n}"), list(units)):
+                raise Refused(f"pass {n} is not complete")
+        if (rows := rj._rows(self.folder, name)) and rj._complete(rows, list(units)):
+            raise Refused(f"pass {number} is complete: no pass is run twice")
+        again = ANEW * sum(n["pass"] == number and n["what"] == "discarded" for n in self.notes())
+        for attempt in (1, 2):
+            for unit in rj._pending(rj._rows(self.folder, name), list(units), attempt):
+                self._may_go_on(name, number, len(units))
+                row = self.ask(path, unit, units[unit], number + again + (rj.AGAIN if attempt == 2 else 0))
+                rj._keep(self.folder, name, {**row, "attempt": attempt, "commit": head})
+                if row["outcome"] != rj.JUDGED:
+                    self.say(f"pass {number}: one call {row['outcome']} ({row['reason']})")
+                silent = silent + 1 if row["outcome"] == rj.FAILED else 0
+                if silent == rj.IN_A_ROW:
+                    raise Refused(f"{silent} technical failures in a row: the run stops")
+        self._may_go_on(name, number, len(units))
+        self.say(f"pass {number} is complete: {len(units)} calls planned")
+
+    def _may_go_on(self, name: str, number: int, planned: int) -> None:
+        last = {row["answer_id"]: row for row in rj._rows(self.folder, name)}
+        missing = sum(row["outcome"] == rj.UNUSABLE or (row["outcome"] == rj.FAILED and row["attempt"] == 2)
+                      for row in last.values())  # fmt: skip
+        if missing > MOST_MISSING * planned and not any(n["pass"] == number for n in self.notes()):
+            raise Refused(f"{missing} of {planned} calls ended without a judgement: find the cause")
+
+    def note(self, number: int, what: str, cause: str) -> None:
+        """After a stop: the cause, and whether the pass is made again, which is allowed once."""
+
+        if any(n["pass"] == number for n in self.notes()):
+            raise Refused("this pass was noted before: it is made again once at most")
+        if what == "discarded":
+            (self.folder / f"pass-{number}.jsonl").rename(self.folder / f"pass-{number}-discarded.jsonl")
+        rj._keep(self.folder, "notes", {"pass": number, "what": what, "cause": cause, "at": zr._now()})
+
+
+def spent() -> Decimal:
+    """What all books of this measurement hold."""
+
+    found = [*RUN.glob("**/z4-ledger.jsonl"), *RUN.glob("**/z5-judge-ledger-*.jsonl")]
+    return sum((rj.zb.usd(rj.zb._committed(rj.zb.read(p))) for p in found), Decimal(0))
+
+
+def _found(name: str) -> Path:
+    """A file of the measurement: beside rule.md once it is committed, before that outside Git."""
+
+    beside = [p / name for p in sorted(REPO.glob(EVIDENCE)) if (p / name).is_file()]
+    return beside[0] if beside else FILES / name
+
+
+def digests_of() -> dict[str, str]:
+    """What rule.md lists: every input, both instructions, the code and LiteLLM's version."""
+
+    here, sha = Path(__file__).resolve().parent, rj.zp.sha256_file
+    return {
+        "cases.json": sha(_found("cases.json")),
+        "texts.json": sha(TEXTS),
+        "the list of the 161 request digests": sha(RUN / "requests.json"),
+        "answers.json (all 161)": sha(_found("answers.json")),
+        "sheet": sha(FILES / "bogen.html"),
+        "key of the sheet": sha(_found("bogen.key.json")),
+        "instruction V0": hashlib.sha256(instruction(V0).encode("utf-8")).hexdigest(),
+        "instruction V1": hashlib.sha256(instruction(V1).encode("utf-8")).hexdigest(),
+        JUDGES.name: sha(JUDGES),
+        Path(__file__).name: sha(Path(__file__)),
+        **{name: sha(here / name) for name in ("z5_judge.py", "z5_reasoning.py", "z5_typed.py", "z5_agreement.py")},
+        "LiteLLM": rj.zrun.LITELLM.partition("==")[2],
+    }
+
+
+def _digests(_args: argparse.Namespace) -> None:
+    for name, value in digests_of().items():
+        print(f"| {name} | `{value}` |")
+
+
+def frozen_rule() -> Path:
+    """rule.md, unchanged since the commit that brought it, listing every file as it is now. Only a
+    dated repair file beside it may list a later version of this command."""
+
+    found = sorted(REPO.glob(f"{EVIDENCE}/rule.md"))
+    if len(found) != 1:
+        raise Refused(f"{len(found)} files {EVIDENCE}/rule.md: exactly one is needed")
+    path = found[0]
+    name = str(path.relative_to(REPO))
+    first = rj._git("log", "--diff-filter=A", "--format=%H", "--", name).split()
+    if not first or rj._git("rev-parse", f"{first[-1]}:{name}") != rj._git("hash-object", name):
+        raise Refused("rule.md is not the one that was frozen")
+    rows = path.read_text(encoding="utf-8").splitlines()
+    for repair in sorted(path.parent.glob("repair-*.md")):
+        rows += [row for row in repair.read_text(encoding="utf-8").splitlines() if Path(__file__).name in row]
+    for what, value in digests_of().items():
+        if f"| {what} | `{value}` |" not in rows:
+            raise Refused(f"rule.md does not list «{what}» as it is now")
+    return path
+
+
+def exports(folder: Path) -> tuple[dict, dict | None]:
+    """His export of part 1 and of part 2; refused while the last one is not there."""
+
+    first, second = folder / "ratings-1.json", folder / "ratings-2.json"
+    if not first.is_file():
+        raise Refused("the author's export is not committed: no judge is called")
+    one = json.loads(first.read_text(encoding="utf-8"))
+    if one["teil2"] and not second.is_file():
+        raise Refused("part 2 is open: no judge is called before the author's last export")
+    two = json.loads(second.read_text(encoding="utf-8")) if second.is_file() else None
+    return one, two
+
+
+def material(folder: Path) -> tuple[list[Rated], dict, dict | None]:
+    """The rated answers and both exports, once each export fits its sheet."""
+
+    held, answers, key = (json.loads(_found(n).read_text(encoding="utf-8"))
+                          for n in ("cases.json", "answers.json", "bogen.key.json"))  # fmt: skip
+    one, two = exports(folder)
+    found = problems_of(one, 1, key, held, answers) + (problems_of(two, 2, key, held, answers) if two else [])
+    if found or (two and two["teil1"] != one["erstellt"]):
+        raise Refused("an export does not fit its sheet")
+    return rated(one, two, key, held, answers), one, two
+
+
+def _judge(args: argparse.Namespace) -> None:
+    if (args.judge, args.instruction) not in PASSES:
+        raise Refused(f"{args.judge} is not asked with {args.instruction}")
+    if args.number > PASSES[args.judge, args.instruction]:
+        raise Refused(f"{args.judge} makes {PASSES[args.judge, args.instruction]} passes")
+    rule_path = frozen_rule()
+    exports(rule_path.parent)
+    head = rj.published(rule_path)  # a clean tree, and this commit on GitHub: rule and exports with it
+    rows, one, two = material(rule_path.parent)
+    if spent() >= ALL_BOOKS_USD:
+        raise Refused(f"the books hold USD {spent()}: no further call")
+    path = RUN / "packet.json"
+    made = rj.zp.render(packet(rows, rj.zp.sha256_file(_found("cases.json")), (two or one)["erstellt"]))
+    if path.is_file() and path.read_bytes() != made:
+        raise Refused("the answers for the judges are not those of the first pass")
+    path.write_bytes(made)
+    bench = _bench(args.judge, args.instruction)
+    if args.discard or args.cause:
+        bench.note(args.number, "discarded" if args.discard else "went on", args.discard or args.cause)
+    with rj.silenced() as say:
+        bench.say = say
+        bench.run(path, args.number, head)
+
+
+def _bench(judge: str, name: str, root: Path | None = None) -> Bench:
+    config = rj.zrun.load_judges(JUDGES)
+    (key,) = [j["key"] for k in ("reasoning", "typed") for j in config[k] if j["name"] == judge]
+    if not os.environ.get(key):
+        raise Refused(f"not set: {key}")
+    with rj.silenced():
+        import litellm  # noqa: PLC0415 - only a live run needs the client
+    return Bench(judge, name, litellm, importlib.metadata.version("litellm"), root=root)
+
+
+def _judge_probe(args: argparse.Namespace) -> None:
+    """Invented answers before the freeze: that a judge answers in the asked form, also on an item as
+    long as the longest of the 161."""
+
+    path = args.packet
+    items = {i["answer_id"]: i for i in rj.zp._packet(path)[0]["items"]}
+    bench = _bench(args.judge, args.instruction, RUN / "judge-probe")
+    units = bench.units(path)
+    done = len(rj._rows(bench.folder, "probe"))
+    for unit, given in units.items():
+        with rj.silenced() as say:
+            row = bench.ask(path, unit, given, repeat=done + 1)
+        rj._keep(bench.folder, "probe", row)
+        size = len(rj.zj.judge_content(items[unit.partition("/")[0]]))
+        reply = row["reply"] or {}
+        say(f"{unit}: {row['outcome']} {row['reason'] or ''}, {size} characters, finish "
+            f"{reply.get('finish_reason')}, model {reply.get('model')}, "
+            f"{(row.get('judgement') or {}).get('overall', '')}")  # fmt: skip
+
+
+# --- the count ---------------------------------------------------------------------------------
+
+THRESHOLDS = {"kappa": rj.za.KAPPA_MIN, "false_acceptance": rj.za.FALSE_ACCEPTANCE_MAX}
+RESAMPLES, SEED = 10_000, "more-answers-2026-12-28"
+NONE = "no judgement"
+COLUMNS = (*VERDICTS, "pruefen", NONE)
+MET, MISSED, OPEN = "clearly met", "clearly missed", "not decided"
+ON_MAIN, ON_ALL = "main answers", "all rated answers"
+
+
+def shares(k: int, n: int) -> list[float] | None:
+    """Clopper-Pearson, 95 %, two-sided; None over no answer."""
+
+    def below(m: int, p: float) -> float:
+        return sum(math.comb(n, i) * p**i * (1 - p) ** (n - i) for i in range(m + 1))
+
+    def edge(test: Callable[[float], bool]) -> float:
+        low, high = 0.0, 1.0
+        for _ in range(80):
+            mid = (low + high) / 2
+            low, high = (mid, high) if test(mid) else (low, mid)
+        return low
+
+    if not n:
+        return None
+    return [0.0 if k == 0 else edge(lambda p: 1 - below(k - 1, p) < 0.025),
+            1.0 if k == n else edge(lambda p: below(k, p) > 0.025)]  # fmt: skip
+
+
+def _kappa(cells: Sequence[int]) -> float | None:
+    """Unweighted kappa of a table written row by row: three verdicts of the author, five columns."""
+
+    n, wide = sum(cells), len(COLUMNS)
+    rows = [sum(cells[r * wide : (r + 1) * wide]) for r in range(3)]
+    chance = sum(rows[i] * sum(cells[r * wide + i] for r in range(3)) for i in range(3))
+    if not n or chance == n * n:
+        return None
+    same = sum(cells[i * wide + i] for i in range(3))
+    return (same * n - chance) / (n * n - chance)
+
+
+def kappa_interval(pairs: Sequence[tuple[str, str, str]]) -> tuple[list[float] | None, int]:
+    """The middle 95 % of kappa over 10,000 samples of whole commentary sections, and how many
+    samples gave no kappa because one word was all of it."""
+
+    wide, groups = len(COLUMNS), {}
+    for section, author, judge in pairs:
+        cells = groups.setdefault(section, [0] * (3 * wide))
+        cells[VERDICTS.index(author) * wide + COLUMNS.index(judge)] += 1
+    kept = [[(i, c) for i, c in enumerate(cells) if c] for _, cells in sorted(groups.items())]
+    rnd, values = random.Random(SEED), []
+    for _ in range(RESAMPLES):
+        total = [0] * (3 * wide)
+        for cells in rnd.choices(kept, k=len(kept)):
+            for i, c in cells:
+                total[i] += c
+        if (value := _kappa(total)) is not None:
+            values.append(value)
+    if not values:
+        return None, RESAMPLES
+    values.sort()
+    return [values[int(0.025 * len(values))], values[int(0.975 * len(values)) - 1]], RESAMPLES - len(values)
+
+
+def _share(k: int, n: int, answers: str) -> dict:
+    return {"count": k, "of": n, "answers": answers, "share": _round(k / n) if n else None,
+            "interval": _round(shares(k, n))}  # fmt: skip
+
+
+def _round(value):
+    if isinstance(value, (list, tuple)):
+        return [_round(v) for v in value]
+    return round(value, 6) if isinstance(value, float) else value
+
+
+def _table(rows: Sequence[Rated], given: Mapping[str, str | None], author) -> list[list[int]]:
+    pairs = Counter((author(r), given[r.number] or NONE) for r in rows)
+    return [[pairs[a, j] for j in COLUMNS] for a in VERDICTS]
+
+
+def agreement(rows: Sequence[Rated], given: Mapping, author, answers: str) -> dict:
+    """Kappa over these answers. A missing judgement is a disagreement."""
+
+    table = _table(rows, given, author)
+    interval, without = kappa_interval([(r.section, author(r), given[r.number] or NONE) for r in rows])
+    return {"kappa": _round(_kappa([c for row in table for c in row])), "interval": _round(interval),
+            "same": sum(table[i][i] for i in range(3)), "of": len(rows), "answers": answers,
+            "no_judgement": sum(row[-1] for row in table), "table": table,
+            "samples_without_a_kappa": without}  # fmt: skip
+
+
+def accepted(rows: Sequence[Rated], given: Mapping, author, answers: str) -> dict:
+    """The answers he rejected and what the judge made of them. A missing judgement did not stop the
+    answer: it counts as accepted, and never as `ja`."""
+
+    nein = [given[r.number] for r in rows if author(r) == "nein"]
+    let = sum(v in (None, "ja", "teilweise") for v in nein)
+    return {"accepted": _share(let, len(nein), answers), "as_ja": _share(nein.count("ja"), len(nein), answers),
+            "no_judgement": nein.count(None), "pruefen": nein.count("pruefen")}  # fmt: skip
+
+
+def figures(rows: Sequence[Rated], given: Mapping, support: Mapping | None, author=lambda r: r.verdict) -> dict:
+    """Section 5 of the rule for one judge and one pass."""
+
+    main_ones = [r for r in rows if r.set == MAIN]
+    unsupported = [r.number for r in rows if r.unsupported]
+    out = {
+        "kappa_main": agreement(main_ones, given, author, ON_MAIN),
+        "kappa_all": agreement(rows, given, author, ON_ALL),
+        "false_acceptance": accepted(rows, given, author, ON_ALL),
+        "false_acceptance_part_1": accepted(main_ones, given, author, ON_MAIN),
+        "unsupported_claim": {
+            "overall_ja": _share(sum(given[n] == "ja" for n in unsupported), len(unsupported), ON_ALL),
+            "no_judgement": sum(given[n] is None for n in unsupported),
+        },
+    }  # fmt: skip
+    if support is not None:
+        out["unsupported_claim"]["citation_support_ja"] = _share(
+            sum(support[n] == "ja" for n in unsupported), len(unsupported), ON_ALL)  # fmt: skip
+    return out
+
+
+def word(intervals: Sequence[Sequence[float] | None], threshold: float, *, at_least: bool) -> str:
+    """The outcome for a threshold from the intervals of all passes: the whole interval on the good
+    side in every one, on the bad side in every one, or neither."""
+
+    if not intervals or any(i is None for i in intervals):
+        return OPEN
+    good = [i[0] >= threshold if at_least else i[1] <= threshold for i in intervals]
+    bad = [i[1] < threshold if at_least else i[0] > threshold for i in intervals]
+    return MET if all(good) else MISSED if all(bad) else OPEN
+
+
+def sign_test(one: int, other: int) -> float:
+    """The exact two-sided sign test over the answers on which the two differ."""
+
+    n = one + other
+    return min(1.0, 2 * sum(math.comb(n, i) for i in range(min(one, other) + 1)) / 2**n) if n else 1.0
+
+
+def v0_against_v1(rows: Sequence[Rated], old: Sequence[Mapping], new: Sequence[Mapping]) -> dict:
+    """Section 6: does the added rule help? A missing judgement counts as accepted."""
+
+    nein = [r.number for r in rows if r.verdict == "nein"]
+    ja = [r.number for r in rows if r.verdict == "ja"]
+    passes = []
+    for n, (a, b) in enumerate(zip(old, new, strict=True), 1):
+        only_v0 = sum(a[x] != "nein" and b[x] == "nein" for x in nein)
+        only_v1 = sum(a[x] == "nein" and b[x] != "nein" for x in nein)
+        passes.append({"pass": n, "only_v0_accepts": only_v0, "only_v1_accepts": only_v1, "of": len(nein),
+                       "p": _round(sign_test(only_v0, only_v1)),
+                       "author_ja_rejected_by_v1": sum(b[x] == "nein" for x in ja), "author_ja": len(ja)})  # fmt: skip
+    first = passes[0]
+    better = (
+        sign_test(first["only_v0_accepts"], first["only_v1_accepts"]) < 0.05
+        and all(p["only_v0_accepts"] > p["only_v1_accepts"] for p in passes)
+        and all(10 * p["author_ja_rejected_by_v1"] <= p["author_ja"] for p in passes)
+    )
+    return {"passes": passes, "answers": ON_ALL, "v1_is_better_on_this_set": better}
+
+
+def results(rows: Sequence[Rated], judged: Mapping[tuple[str, str], Sequence[Mapping]]) -> dict:
+    """Every figure of sections 5 to 7. ``judged``: per judge and instruction one mapping per pass,
+    number to {overall, citation_support}; citation_support is missing for a typed judge."""
+
+    def split(part: Sequence[Rated], given: Mapping) -> dict:
+        return {"answers": len(part), "table": _table(part, given, lambda r: r.verdict)}
+
+    judges, overall = {}, {}
+    for (name, instruction_), passes in judged.items():
+        given = overall[name, instruction_] = [{n: v["overall"] for n, v in p.items()} for p in passes]
+        typed = any("citation_support" not in v for p in passes for v in p.values())
+        entry = {"passes": []}
+        for n, (p, verdicts) in enumerate(zip(passes, given, strict=True), 1):
+            support = None if typed else {k: v["citation_support"] for k, v in p.items()}
+            entry["passes"].append({
+                "pass": n, **figures(rows, verdicts, support),
+                **({} if instruction_ == V1 else
+                   {"december_reading": figures(rows, verdicts, support, lambda r: r.strict)}),
+                "by_generator": {MODELS[g]: split([r for r in rows if r.generator == g], verdicts)
+                                 for g in (CLAUDE, LOCAL)},
+                "by_question": {words: split([r for r in rows if r.case["group"] == kind], verdicts)
+                                for kind, words in KINDS.items()},
+            })  # fmt: skip
+        entry["same_verdict_in_every_pass"] = {
+            "count": sum(len({g[r.number] for g in given}) == 1 and given[0][r.number] is not None for r in rows),
+            "of": len(rows), "passes": len(given), "answers": ON_ALL}  # fmt: skip
+        if len(given) == 3:
+            entry["outcome"] = {
+                "kappa": word([p["kappa_main"]["interval"] for p in entry["passes"]],
+                              THRESHOLDS["kappa"], at_least=True),
+                "false_acceptance": word([p["false_acceptance"]["accepted"]["interval"] for p in entry["passes"]],
+                                         THRESHOLDS["false_acceptance"], at_least=False)}  # fmt: skip
+        judges[f"{name} {instruction_}"] = entry
+    nein = sum(r.verdict == "nein" for r in rows)
+
+    def verdicts_of(part: Sequence[Rated], author=lambda r: r.verdict) -> dict:
+        said = Counter(author(r) for r in part)
+        return {**{v: said[v] for v in VERDICTS}, "of": len(part)}
+
+    main_ones = [r for r in rows if r.set == MAIN]
+    out = {
+        "tables": "rows: the author, ja, teilweise, nein; columns: the judge, " + ", ".join(COLUMNS),
+        "thresholds": {"kappa_min": THRESHOLDS["kappa"], "false_acceptance_max": THRESHOLDS["false_acceptance"]},
+        "author": {
+            ON_MAIN: verdicts_of(main_ones), ON_ALL: verdicts_of(rows),
+            "december_reading": {ON_MAIN: verdicts_of(main_ones, lambda r: r.strict),
+                                 ON_ALL: verdicts_of(rows, lambda r: r.strict)},
+            "by_generator": {MODELS[g]: {ON_MAIN: verdicts_of([r for r in main_ones if r.generator == g]),
+                                         ON_ALL: verdicts_of([r for r in rows if r.generator == g])}
+                             for g in (CLAUDE, LOCAL)},
+            "by_question": {words: verdicts_of([r for r in rows if r.case["group"] == kind])
+                            for kind, words in KINDS.items()},
+            "sections": len({r.section for r in rows}),
+            "with_an_unsupported_claim": sum(r.unsupported for r in rows),
+            "with_rewritten_statements": sum(r.rewritten for r in rows if r.set == MAIN),
+        },
+        "nein": {"count": nein, "wanted": NEIN_WANTED,
+                 "clearly_met_can_be_reached": bool(nein) and shares(0, nein)[1] <= THRESHOLDS["false_acceptance"]},
+        "judges": judges,
+    }  # fmt: skip
+    if ("astra-6.3", V0) in overall and ("astra-6.3", V1) in overall:
+        out["v0_against_v1"] = v0_against_v1(rows, overall["astra-6.3", V0], overall["astra-6.3", V1])
+    return out
+
+
+def judged_passes(rows: Sequence[Rated], path: Path, root: Path | None = None) -> tuple[dict, dict]:
+    """The verdicts of every complete pass and what its calls were; refused while one is missing."""
+
+    items = rj.zp._packet(path)[0]["items"]
+    judged, calls = {}, {}
+    for (name, told_), many in PASSES.items():
+        folder = (root or RUN) / f"judge-{name}-{told_}"
+        judged[name, told_], calls[f"{name} {told_}"] = [], []
+        for n in range(1, many + 1):
+            kept = rj._rows(folder, f"pass-{n}")
+            last = {row["answer_id"]: row for row in kept}
+            first = [row for row in kept if row["attempt"] == 1]
+            again = {row["answer_id"] for row in first if row["outcome"] == rj.FAILED}
+            if not kept or {u.partition("/")[0] for u in last} != {r.number for r in rows} or again - {
+                row["answer_id"] for row in kept if row["attempt"] == 2
+            }:
+                raise Refused(f"pass {n} of {name} {told_} is not complete")
+            if name in ("luna", "jev"):
+                said = [j for row in last.values() for j in row["judgements"]]
+                overall = rj.zrun._typed_verdicts(rj.zrun._score(items, said))
+                judged[name, told_].append({r.number: {"overall": overall[r.number]} for r in rows})
+            else:
+                judged[name, told_].append({
+                    r.number: {k: (last[r.number]["judgement"] or {}).get(k) for k in ("overall", "citation_support")}
+                    for r in rows})  # fmt: skip
+            noted = [x for x in rj._rows(folder, "notes") if x["pass"] == n]
+            entry = {"pass": n, **rj._calls(kept)}
+            for x in noted:
+                entry[x["what"]] = {"cause": x["cause"]}
+                if x["what"] == "discarded":
+                    entry["discarded"] |= _discarded(folder, n)
+            calls[f"{name} {told_}"].append(entry)
+    return judged, calls
+
+
+def _discarded(folder: Path, number: int) -> dict:
+    """The calls of a pass that was made again: counted, never used."""
+
+    kept = rj._rows(folder, f"pass-{number}-discarded")
+    return {"calls": len(kept), "outcomes": dict(sorted(Counter(r["outcome"] for r in kept).items())),
+            "reasons": dict(sorted(Counter(r["reason"] for r in kept if r["reason"]).items())),
+            "cost_micro_usd": sum((r["call"] or {}).get("cost_micro_usd", 0) for r in kept)}  # fmt: skip
+
+
+def written_counts(held: Mapping) -> dict:
+    """How the 161 answers were written: per generator the classes that fell out, and the calls."""
+
+    out = {}
+    for name in (CLAUDE, LOCAL):
+        mine = [w for w in asked(held) if w.generator == name]
+        rows = Ledger(f"answers-{name}.jsonl").rows
+        done = outcomes(rows, mine, _supplied(mine))
+        books = rj.zb.read(RUN / f"answers-{name}" / "books" / "z4-ledger.jsonl")
+        parts = {kind: [w.question_id for w in mine if w.question_id.startswith(kind)] for kind in (MAIN, RESERVE)}
+        out[MODELS[name]] = {
+            **{kind: {"asked": len(ids), "fell_out": {c: sum(done[i] == c for i in ids) for c in CLASSES}}
+               for kind, ids in parts.items()},
+            **summary(rows, name),
+            "causes_noted": [r["text"] for r in rows if r["kind"] == "cause"],
+            "outages": sum(r["kind"] == "outage" for r in rows),
+            "cost_micro_usd": rj.zb._committed(books),
+            "first_call": rows[0]["at"],
+            "last_reply": max(r["answered_at"] for r in rows if r["kind"] == "reply"),
+        }  # fmt: skip
+    return out
+
+
+def _count(args: argparse.Namespace) -> None:
+    rule_path = frozen_rule()
+    rows, one, two = material(rule_path.parent)
+    held, answers, key = (json.loads(_found(n).read_text(encoding="utf-8"))
+                          for n in ("cases.json", "answers.json", "bogen.key.json"))  # fmt: skip
+    judged, calls = judged_passes(rows, RUN / "packet.json")
+    opened, counted = finished_steps(two, one, key, held, answers)
+    out = {
+        "format": "tarifhub-more-answers/1",
+        "rule_sha256": rj.zp.sha256_file(rule_path),
+        "sheet": {"numbers": len(key["items"]), "part_1": len(one["antworten"]),
+                  "part_1_closed": one["erstellt"], "part_2_exported": two["erstellt"] if two else None,
+                  "steps_opened": opened, "steps_counted": counted,
+                  "struck_questions": sum(r["frage"] == STRUCK for e in (one, two or {"antworten": []})
+                                          for r in e["antworten"])},
+        "written": written_counts(held),
+        **results(rows, judged),
+        "calls": calls,
+    }  # fmt: skip
+    args.out.mkdir(parents=True, exist_ok=True)
+    verdicts = {f"{n} {i}": passes for (n, i), passes in judged.items()}
+    for name, data in (("results.json", out), ("judgements.json", verdicts)):
+        (args.out / name).write_bytes(rj.zp.render(data))
+        print(f"{name}: SHA-256 {rj.zp.sha256_file(args.out / name)}")
+
+
 def main(argv: list[str] | None = None) -> int:
     """The subcommands; exit 2 when refused."""
 
@@ -805,10 +1768,30 @@ def main(argv: list[str] | None = None) -> int:
     answers.add_argument("--cause", help="what was found after a stop: noted, and the run goes on")
     answers.add_argument("--state", action="store_true", help="counts only, nothing is sent")
     probe = sub.add_parser("probe")
-    probe.add_argument("--generator", choices=(CLAUDE, LOCAL), required=True)
+    who = probe.add_mutually_exclusive_group(required=True)
+    who.add_argument("--generator", choices=(CLAUDE, LOCAL))
+    who.add_argument("--judge", choices=sorted({name for name, _ in PASSES}))
+    probe.add_argument("--instruction", choices=(V0, V1), default=V0)
+    probe.add_argument("--packet", type=Path, help="invented answers for a judge")
+    sheet = sub.add_parser("sheet")
+    sheet.add_argument("--read", type=Path, nargs="+", help="check his export of part 1, and of part 2")
+    sheet.add_argument("--key", type=Path, default=FILES / "bogen.key.json")
+    sheet.add_argument("--answers", type=Path, default=FILES / "answers.json")
+    judge = sub.add_parser("judge")
+    judge.add_argument("--judge", choices=sorted({name for name, _ in PASSES}), required=True)
+    judge.add_argument("--instruction", choices=(V0, V1), required=True)
+    judge.add_argument("--pass", dest="number", type=int, required=True)
+    after = judge.add_mutually_exclusive_group()
+    after.add_argument("--cause", help="after a stop: what was found; the pass goes on")
+    after.add_argument("--discard", help="after a repair of the call: what was found; made again once")
+    count = sub.add_parser("count")
+    count.add_argument("--out", type=Path, required=True)
+    sub.add_parser("digests", help="the rows of rule.md")
     args = parser.parse_args(argv)
     try:
-        {"answers": _answers, "probe": _probe}[args.command](args)
+        commands = {"answers": _answers, "probe": _judge_probe if getattr(args, "judge", None) else _probe,
+                    "sheet": _sheet, "judge": _judge, "count": _count, "digests": _digests}  # fmt: skip
+        commands[args.command](args)
     except Refused as refused:
         print(f"refused: {refused}")
         return 2

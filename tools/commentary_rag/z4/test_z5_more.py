@@ -3,10 +3,13 @@ model, no data of the measurement."""
 
 from __future__ import annotations
 
+import datetime as dt
 import json
+import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
+from types import SimpleNamespace
 
 import httpx
 import pytest
@@ -15,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import generation
+import z5_judge as zj
 import z5_more as zm
 
 EDITION = "2031-07-01"
@@ -43,6 +47,7 @@ class Provider(httpx.BaseTransport):
         self.timeouts: list[dict] = []
 
     def handle_request(self, request):
+        """One reply, by the number of the question in the request."""
         body = json.loads(request.content)
         local = request.url.path == "/api/chat"
         self.bodies.append(body)
@@ -321,3 +326,612 @@ def test_the_questions_and_the_reserve_are_161_answers() -> None:
     assert [(w.question_id, w.generator) for w in zm.asked({"cases": rows})] == [
         ("main-a", "claude"), ("main-b", "local"), ("main-c", "local"),
         ("reserve-b", "claude"), ("reserve-a", "local")]  # fmt: skip
+
+
+# --- the sheet and his verdicts, on an invented one --------------------------------------------
+
+PASSAGE = "2026-07-01/p3/s2.1/3"
+IN_TIME, LATE = "2027-01-02T20:59:59.000Z", "2027-01-02T21:00:00.000Z"
+
+
+def _case(name: str, group: str, section: str, reserve: int | None = None, route: str = "claude") -> dict:
+    return {
+        "id": name, "group": group, "edition": "2026-07-01", "section": section, "position": "1234.00",
+        "designation": "Erfunden", "question": f"Frage {name}?", "open_points": [], "marked": [],
+        "statements": [] if group == "not-answered" else ["Erste Pflichtaussage."],
+        "not_stated": "eine Zahl" if group == "not-answered" else None, "route": route,
+        "reserve": {"route": "local", "step": reserve} if reserve else None,
+    }  # fmt: skip
+
+
+def _answer(name: str, kind: str, case: str | None, claims: int = 1) -> dict:
+    return {
+        "id": name, "set": kind, "case": case, "question": "?", "editions": ["2026-07-01"],
+        "positions": ["1234.00"], "section": None, "status": "answered", "missing_evidence": [],
+        "claims": [{"text": f"Aussage {n}.", "citations": [PASSAGE]} for n in range(claims)],
+    }  # fmt: skip
+
+
+class Sheet:
+    """An invented sheet: main answers, two numbers of the other check, a reserve in steps."""
+
+    def __init__(self, cases: list[dict]) -> None:
+        self.held = {"cases": cases}
+        later = sorted((c for c in cases if c["reserve"]), key=lambda c: c["reserve"]["step"])
+        rows = [_answer(f"main-{c['id']}", "main", c["id"]) for c in cases]
+        rows += [_answer("p01", "product", None, 2), _answer("k01", "control", None)]
+        rows += [_answer(f"reserve-{c['id']}", "reserve", c["id"]) for c in later]
+        self.answers = {"answers": rows}
+        self.key = {"sheet": "abc", "items": [
+            {"id": f"n{n:03d}", "answer": r["id"]} for n, r in enumerate(rows, 1)]}  # fmt: skip
+
+    def export(self, part: int, said: dict, *, first: dict | None = None, steps: int = 0, **changed) -> dict:
+        """His export: ``said`` gives a verdict, or a whole row, by the answer's id; `ja` otherwise."""
+        ident = {i["id"]: i["answer"] for i in self.key["items"]}
+        steps_of = zm._steps(self.key, self.held, self.answers)
+        rows = []
+        for n, (number, name) in enumerate(ident.items(), 1):
+            if (steps_of[number] == 0) != (part == 1) or steps_of[number] > steps:
+                continue
+            answer = next(a for a in self.answers["answers"] if a["id"] == name)
+            judged = answer["set"] in ("main", "reserve")
+            more = said.get(name, {})
+            more = {"urteil": more} if isinstance(more, str) else more
+            row = {
+                "nummer": n, "id": number, "frage": "passt" if judged else None, "pflichtaussagen": None,
+                "aussagen": [{"beleg": "belegt", "bezug": "ja", "kommentar": False} for _ in answer["claims"]],
+                "urteil": "ja" if judged else None, "bemerkung": "", "erst": IN_TIME, "zuletzt": IN_TIME, **more,
+            }  # fmt: skip
+            if row["urteil"] in ("teilweise", "nein") and "bemerkung" not in more:
+                row["bemerkung"] = "Grund"
+            rows.append(row)
+        count = Counter(r["urteil"] for r in rows)
+        out = {
+            "schema": "more-answers-ratings/1", "bogen": "abc", "teil": part, "erstellt": f"2027-01-0{part}",
+            "teil1": first["erstellt"] if first else None, "teil2": part == 2 or steps > 0, "stufe": steps,
+            "antworten": rows,
+        }  # fmt: skip
+        done = [r for r in rows if not zm.open_points(r, self.key, self.held, self.answers)]
+        out["kontrolle"] = {
+            "nummern": len(rows), "fertig": len(done), **{v: count[v] for v in zm.VERDICTS},
+            "gestrichen": sum(r["frage"] == zm.STRUCK for r in rows),
+            "aussagen": sum(len(r["aussagen"]) for r in rows),
+            "zeichen": sum(len(r["bemerkung"]) for r in rows),
+        }  # fmt: skip
+        return {**out, **changed}
+
+    def rated(self, first: dict, second: dict | None = None) -> list[zm.Rated]:
+        """What the judges read."""
+        return zm.rated(first, second, self.key, self.held, self.answers)
+
+    def problems(self, export: dict, part: int) -> list[str]:
+        """What does not fit."""
+        return zm.problems_of(export, part, self.key, self.held, self.answers)
+
+
+def _sheet() -> Sheet:
+    return Sheet([
+        _case("a", "set-a", "2.1", 2), _case("b", "set-a", "2.2", 2, "claude"), _case("c", "set-b", "2.3"),
+        _case("u", "not-answered", "2.4", 1),
+    ])  # fmt: skip
+
+
+STRUCK = {"frage": zm.STRUCK, "aussagen": [], "urteil": None}
+
+
+def test_a_complete_export_fits_and_an_open_number_is_named() -> None:
+    sheet = _sheet()
+    assert sheet.problems(sheet.export(1, {"main-a": "nein"}), 1) == []
+    open_one = sheet.export(1, {"main-b": {"aussagen": [{"beleg": "belegt", "bezug": None}]}})
+    assert sheet.problems(open_one, 1) == ["number 2 is not complete"]
+    no_reason = sheet.export(1, {"main-c": {"urteil": "teilweise", "bemerkung": ""}})
+    assert sheet.problems(no_reason, 1) == ["number 3 is not complete"]
+    assert sheet.problems(sheet.export(1, {"main-a": STRUCK}), 1) == []
+
+
+@pytest.mark.parametrize(
+    ("changed", "says"),
+    [
+        ({"bogen": "xyz"}, "not an export of this sheet"),
+        ({"teil": 2}, "this is part 2"),
+        ({"antworten": []}, "the numbers are not those"),
+        ({"kontrolle": {}}, "its own count"),
+    ],
+)
+def test_an_export_that_was_cut_or_mixed_up_does_not_fit(changed: dict, says: str) -> None:
+    sheet = _sheet()
+    assert says in sheet.problems(sheet.export(1, {}, **changed), 1)[0]
+
+
+def test_only_finished_steps_count_and_a_struck_question_counts_nowhere() -> None:
+    sheet = _sheet()
+    first = sheet.export(1, {"main-c": STRUCK}, steps=2)
+    whole = sheet.export(2, {}, first=first, steps=2)
+    assert [r.number for r in sheet.rated(first, whole)] == ["n001", "n002", "n004", "n007", "n008", "n009"]
+    late = sheet.export(2, {"reserve-b": {"zuletzt": LATE}}, first=first, steps=2)
+    assert [r.step for r in sheet.rated(first, late)] == [0, 0, 0, 1]  # one late number: no step 2
+    unfinished = sheet.export(2, {"reserve-b": {"urteil": None}}, first=first, steps=2)
+    assert [r.step for r in sheet.rated(first, unfinished)] == [0, 0, 0, 1]
+    struck = sheet.export(1, {"main-u": STRUCK}, steps=2)
+    second = sheet.export(2, {}, first=struck, steps=2)
+    second["antworten"] = [r for r in second["antworten"] if r["id"] != "n007"]  # it does not come back
+    assert [r.number for r in sheet.rated(struck, second)] == ["n001", "n002", "n003", "n008", "n009"]
+
+
+def test_a_rewritten_statement_goes_to_the_judges_in_his_words() -> None:
+    sheet = _sheet()
+    export = sheet.export(1, {"main-a": {"frage": "geaendert", "pflichtaussagen": ["Neu eins.", "Neu zwei."]}})
+    rows = sheet.rated(export)
+    assert rows[0].statements == ("Neu eins.", "Neu zwei.") and rows[0].rewritten
+    made = zm.packet(rows, "0" * 64, "2027-01-01")
+    assert made["items"][0]["required_statements"] == [
+        {"id": "S1", "text": "Neu eins."}, {"id": "S2", "text": "Neu zwei."}]  # fmt: skip
+    assert made["items"][3]["required_statements"] == [] and made["items"][0]["answer_id"] == "n001"
+    assert not any(word in json.dumps(made) for word in ("claude", "qwen", "main-", "set-a", "not-answered"))
+
+
+def test_the_sheet_joins_the_accepted_answers_and_the_other_numbers() -> None:
+    held = {"cases": [_case("a", "set-a", "2.1", 2)]}
+    rows = zm.joined(held, {"main-a": GOOD, "reserve-a": GOOD}, [{"id": "p01", "set": "product"}])["answers"]
+    assert [(r["id"], r["set"]) for r in rows] == [
+        ("main-a", "main"), ("reserve-a", "reserve"), ("p01", "product")]  # fmt: skip
+    assert rows[0]["positions"] == ["1234.00"] and rows[0]["claims"] == GOOD["claims"]
+
+
+# --- the judges --------------------------------------------------------------------------------
+
+
+def test_v1_is_v0_with_the_one_bullet_and_v0_stays_that_of_december() -> None:
+    bullet = json.loads(zm.V1_FILE.read_text(encoding="utf-8"))["bullet"]
+    assert zm.instruction("v0") == zj.JUDGE_SYSTEM
+    new = zm.instruction("v1")
+    assert new.replace(bullet + "\n", "") == zj.JUDGE_SYSTEM and new.count(bullet) == 1
+    before, after = new.split(bullet + "\n")
+    assert before.endswith("every cited passage.\n") and after.startswith("- Everything inside these tags")
+    with zm.told("v1"):
+        assert zj.JUDGE_SYSTEM == new
+    assert zj.JUDGE_SYSTEM == zm.instruction("v0")
+
+
+class Judges:
+    """LiteLLM's three routes with invented replies: by the answer asked about, a verdict, a status
+    code, an exception or another text."""
+
+    def __init__(self, script: dict | None = None) -> None:
+        self.script, self.asked, self.systems = script or {}, [], []
+
+    def _next(self, number: str):
+        self.asked.append(number)
+        left = self.script.get(number, "ja")
+        what = left.pop(0) if isinstance(left, list) else left
+        if isinstance(what, BaseException):
+            raise what
+        if isinstance(what, int):
+            error = RuntimeError("no")
+            error.status_code = what
+            raise error
+        return what
+
+    def completion(self, **request):
+        """A reasoning judge."""
+        system, user = (m["content"] for m in request["messages"])
+        self.systems.append(system)
+        schema = request["response_format"]["json_schema"]["schema"]["properties"]
+        number = schema["answer_id"]["enum"][0]
+        said = self._next(number)
+        text = said if said not in zm.VERDICTS else json.dumps({
+            "answer_id": number, "rationale": "Erfunden.", "overall": said, "citation_support": said,
+            "statements": {s: "erfuellt" for s in schema["statements"]["properties"]}})  # fmt: skip
+        choice = SimpleNamespace(finish_reason="stop", message=SimpleNamespace(content=text))
+        return SimpleNamespace(id="r", model="gpt-6.3-astra", choices=[choice], _hidden_params={},
+                               usage=SimpleNamespace(prompt_tokens=100, completion_tokens=10))  # fmt: skip
+
+    def decisions(self, **request):
+        """A typed judge: every question yes, or the first choice."""
+        state = json.loads(request["input"])
+        said = self._next(state.get("required_statement") or state.get("claim") or "abstention")
+        answers = []
+        for q in request["questions"]:
+            yes = 0.1 if q["name"].startswith("abstention") else 0.9
+            if q["type"] == "predicate":
+                answers.append({"name": q["name"], "type": "predicate", "probability": yes if said == "ja" else 0.1})
+            else:
+                values = [c["value"] for c in q["choices"]]
+                top = "2026-07-01" if "2026-07-01" in values else values[0]
+                answers.append({"name": q["name"], "type": "choice", "probabilities": [
+                    {"value": v, "probability": 1.0 if v == top else 0.0} for v in values]})  # fmt: skip
+        return SimpleNamespace(model="gpt-6-luna", answers=answers, usage={"input_tokens": 50},
+                               _hidden_params={"response_cost": 0.00001})  # fmt: skip
+
+
+def _bench(folder: Path, judges: Judges, name: str = "astra-6.3", told: str = "v0") -> zm.Bench:
+    return zm.Bench(name, told, judges, zm.rj.zrun.LITELLM.partition("==")[2],
+                    say=lambda *a, **k: None, root=folder)  # fmt: skip
+
+
+def _packet_file(folder: Path, sheet: Sheet | None = None) -> Path:
+    sheet = sheet or _sheet()
+    path = folder / "packet.json"
+    path.write_bytes(zm.rj.zp.render(zm.packet(sheet.rated(sheet.export(1, {})), "0" * 64, "2027-01-01")))
+    return path
+
+
+@pytest.mark.parametrize("told", ["v0", "v1"])
+def test_the_request_has_the_digest_z5_judge_books(tmp_path: Path, told: str) -> None:
+    path, judges = _packet_file(tmp_path), Judges()
+    bench = _bench(tmp_path, judges, told=told)
+    bench.run(path, 1, "head")
+    assert set(judges.systems) == {zm.instruction(told)}
+    booked = [e["request_sha256"] for e in zm.zb.read(bench.books.path) if e["event"] == "reserve"]
+    items = json.loads(path.read_text(encoding="utf-8"))["items"]
+    wanted = [zm.rj._digest(zm.instruction(told), zj.judge_content(i), zj.judge_schema(i)) for i in items]
+    assert booked == wanted and len(booked) == 4
+
+
+def test_a_pass_is_made_once_and_after_the_earlier_ones(tmp_path: Path) -> None:
+    path, judges = _packet_file(tmp_path), Judges()
+    bench = _bench(tmp_path, judges)
+    with pytest.raises(zm.Refused, match="pass 1 is not complete"):
+        bench.run(path, 2, "head")
+    bench.run(path, 1, "head")
+    with pytest.raises(zm.Refused, match="no pass is run twice"):
+        bench.run(path, 1, "head")
+    assert judges.asked == ["n001", "n002", "n003", "n004"]
+    bench.run(path, 2, "head")
+    assert len(judges.asked) == 8
+
+
+def _many(n: int = 41) -> Sheet:
+    return Sheet([_case(f"q{i:02d}", "set-a", f"2.{i % 7}") for i in range(n)])
+
+
+def test_a_technical_failure_is_repeated_once_and_an_unusable_reply_never(tmp_path: Path) -> None:
+    judges = Judges({"n002": [529, "nein"], "n003": "kein JSON"})
+    path = _packet_file(tmp_path, _many())
+    bench = _bench(tmp_path, judges)
+    bench.run(path, 1, "head")
+    assert judges.asked.count("n002") == 2 and judges.asked[-1] == "n002"
+    assert judges.asked.count("n003") == 1
+    rows = {r["answer_id"]: r for r in zm.rj._rows(bench.folder, "pass-1")}
+    assert rows["n002"]["judgement"]["overall"] == "nein" and rows["n003"]["judgement"] is None
+
+
+def test_more_than_five_percent_stop_a_pass_and_it_is_made_again_once(tmp_path: Path) -> None:
+    judges = Judges({n: ["kein JSON", "ja"] for n in ("n001", "n002", "n003")})
+    path = _packet_file(tmp_path, _many())
+    bench = _bench(tmp_path, judges)
+    with pytest.raises(zm.Refused, match="3 of 41 calls ended without a judgement"):
+        bench.run(path, 1, "head")
+    assert judges.asked == ["n001", "n002", "n003"]
+    bench.note(1, "discarded", "the parser lost a valid reply")
+    bench.run(path, 1, "head")
+    assert len(judges.asked) == 3 + 41
+    assert zm._discarded(bench.folder, 1)["reasons"] == {"invalid": 3}
+    with pytest.raises(zm.Refused, match="once at most"):
+        bench.note(1, "discarded", "again")
+
+
+def test_three_technical_failures_in_a_row_stop_the_run(tmp_path: Path) -> None:
+    judges = Judges({n: [429, "ja"] for n in ("n001", "n002", "n003")})
+    bench, path = _bench(tmp_path, judges), _packet_file(tmp_path, _many())
+    with pytest.raises(zm.Refused, match="3 technical failures in a row"):
+        bench.run(path, 1, "head")
+    bench.run(path, 1, "head")
+    assert judges.asked[-3:] == ["n001", "n002", "n003"]
+
+
+@pytest.mark.parametrize("name", ["astra-6.3", "luna"])
+def test_a_pass_killed_after_a_reply_does_not_ask_again(tmp_path: Path, monkeypatch, name: str) -> None:
+    path, judges = _packet_file(tmp_path), Judges()
+    keep = zm.rj._keep
+
+    def killed(folder, file, row):
+        if file == "pass-1":
+            raise KeyboardInterrupt
+        keep(folder, file, row)
+
+    monkeypatch.setattr(zm.rj, "_keep", killed)
+    with pytest.raises(KeyboardInterrupt):
+        _bench(tmp_path, judges, name).run(path, 1, "head")
+    monkeypatch.setattr(zm.rj, "_keep", keep)
+    assert len(judges.asked) == 1
+    bench = _bench(tmp_path, judges, name)
+    bench.run(path, 1, "head")
+    rows = zm.rj._rows(bench.folder, "pass-1")
+    assert len(judges.asked) == len(rows) == len(bench.units(path))
+    assert {r["outcome"] for r in rows} == {"judged"}
+
+
+def test_a_typed_judge_gets_its_verdict_from_code(tmp_path: Path) -> None:
+    sheet = _sheet()
+    path = _packet_file(tmp_path, sheet)
+    judges = Judges({"Aussage 0.": [529, *["ja"] * 9]})
+    bench = _bench(tmp_path, judges, "luna")
+    bench.run(path, 1, "head")
+    rows = zm.rj._rows(bench.folder, "pass-1")
+    assert sum(r["outcome"] == "failed" for r in rows) == 1  # one request of many, repeated alone
+    last = {r["answer_id"]: r for r in rows}
+    items = json.loads(path.read_text(encoding="utf-8"))["items"]
+    said = zm.rj.zrun._typed_verdicts(zm.rj.zrun._score(items, [j for r in last.values() for j in r["judgements"]]))
+    assert said == {"n001": "ja", "n002": "ja", "n003": "ja", "n004": "nein"}  # n004 should abstain
+
+
+# --- what a pass refuses -----------------------------------------------------------------------
+
+
+@pytest.fixture
+def frozen(tmp_path: Path, monkeypatch):
+    """A repository of its own with a frozen rule, its remote, and an invented sheet beside it."""
+
+    repo, remote, sheet = tmp_path / "repo", tmp_path / "remote.git", _sheet()
+    folder = repo / "docs/evidence/2031-01-01-judge-more-answers"
+    folder.mkdir(parents=True)
+    files = repo / ".scratch/64"
+    (files / "run").mkdir(parents=True)
+
+    def git(*args: str) -> str:
+        return subprocess.run(["git", "-C", str(repo), "-c", "user.name=x", "-c", "user.email=x@example.org",
+                               *args], check=True, capture_output=True, text=True).stdout  # fmt: skip
+
+    subprocess.run(["git", "init", "-q", "--bare", str(remote)], check=True)
+    git("init", "-q")
+    (repo / ".gitignore").write_text(".scratch/\n")
+    for name, body in (("cases.json", sheet.held), ("answers.json", sheet.answers), ("bogen.key.json", sheet.key),
+                       ("run/requests.json", {}), ("bogen.html", "")):  # fmt: skip
+        (files / name).write_text(json.dumps(body))
+    for module in (zm, zm.rj):
+        monkeypatch.setattr(module, "REPO", repo)
+    monkeypatch.setattr(zm, "FILES", files)
+    monkeypatch.setattr(zm, "RUN", files / "run")
+    monkeypatch.setattr(zm.rj, "GITHUB", str(remote))
+    rule = folder / "rule.md"
+    rule.write_text("".join(f"| {k} | `{v}` |\n" for k, v in zm.digests_of().items()))
+    judges = Judges()
+    monkeypatch.setattr(zm, "_bench", lambda name, told, root=None: _bench(files / "run", judges, name, told))
+
+    def land(*paths: Path, push: bool = True) -> None:
+        git("add", "-A")
+        git("commit", "-qm", "x", "--allow-empty")
+        if push:
+            git("push", "-q", str(remote), "HEAD:refs/heads/x")
+
+    def judge(*args: str) -> int:
+        return zm.main(["judge", *(args or ("--judge", "astra-6.3", "--instruction", "v0", "--pass", "1"))])
+
+    land()
+    return SimpleNamespace(sheet=sheet, folder=folder, files=files, rule=rule, judges=judges, land=land, judge=judge)
+
+
+def _deliver(world, part: int, export: dict) -> None:
+    (world.folder / f"ratings-{part}.json").write_text(json.dumps(export))
+
+
+def _says(world, capsys, text: str, *args: str) -> None:
+    asked = len(world.judges.asked)
+    assert world.judge(*args) == 2
+    assert text in capsys.readouterr().out
+    assert len(world.judges.asked) == asked
+
+
+def test_no_judge_is_called_before_the_last_export_is_on_github(frozen, capsys) -> None:
+    _says(frozen, capsys, "export is not committed")
+    first = frozen.sheet.export(1, {}, steps=1)
+    _deliver(frozen, 1, first)
+    frozen.land()
+    _says(frozen, capsys, "part 2 is open")
+    _deliver(frozen, 2, frozen.sheet.export(2, {}, first=first, steps=1))
+    _says(frozen, capsys, "the tree is dirty")
+    frozen.land(push=False)
+    _says(frozen, capsys, "not on GitHub")
+    frozen.land()
+    assert frozen.judge() == 0 and len(frozen.judges.asked) == 5
+    _says(frozen, capsys, "no pass is run twice")
+
+
+def test_a_changed_rule_or_file_stops_every_pass(frozen, capsys) -> None:
+    _deliver(frozen, 1, frozen.sheet.export(1, {}))
+    frozen.land()
+    text = frozen.rule.read_text()
+    frozen.rule.write_text(text + "One word more.\n")
+    frozen.land()
+    _says(frozen, capsys, "not the one that was frozen")
+    frozen.rule.write_text(text)
+    (frozen.files / "cases.json").write_text("{}")
+    frozen.land()
+    _says(frozen, capsys, "does not list «cases.json»")
+
+
+def test_a_later_version_of_the_command_needs_a_dated_repair_file(frozen, capsys, monkeypatch) -> None:
+    _deliver(frozen, 1, frozen.sheet.export(1, {}))
+    frozen.land()
+    now = zm.digests_of
+    monkeypatch.setattr(zm, "digests_of", lambda: {**now(), "z5_more.py": "f" * 64})
+    _says(frozen, capsys, "does not list «z5_more.py»")
+    (frozen.folder / "repair-2031-01-02.md").write_text(f"| z5_more.py | `{'f' * 64}` |\n| cases.json | `x` |\n")
+    frozen.land()
+    assert frozen.judge() == 0
+
+
+@pytest.mark.parametrize(
+    ("args", "says"),
+    [
+        (("--judge", "luna", "--instruction", "v1", "--pass", "1"), "not asked with v1"),
+        (("--judge", "jev", "--instruction", "v0", "--pass", "2"), "makes 1 passes"),
+        (("--judge", "astra-6.3", "--instruction", "v0", "--pass", "4"), "makes 3 passes"),
+        (("--judge", "astra-6.3", "--instruction", "v1", "--pass", "2"), "pass 1 is not complete"),
+    ],
+)
+def test_only_the_passes_of_the_rule_are_made(frozen, capsys, args, says) -> None:
+    _deliver(frozen, 1, frozen.sheet.export(1, {}))
+    frozen.land()
+    _says(frozen, capsys, says, *args)
+
+
+def test_an_export_of_another_sheet_stops_every_pass(frozen, capsys) -> None:
+    _deliver(frozen, 1, frozen.sheet.export(1, {}, bogen="xyz"))
+    frozen.land()
+    _says(frozen, capsys, "does not fit its sheet")
+
+
+def test_a_full_book_stops_every_pass(frozen, capsys, monkeypatch) -> None:
+    _deliver(frozen, 1, frozen.sheet.export(1, {}))
+    frozen.land()
+    monkeypatch.setattr(zm, "spent", lambda: zm.ALL_BOOKS_USD)
+    _says(frozen, capsys, "no further call")
+
+
+# --- the count ---------------------------------------------------------------------------------
+
+
+def _rows(verdicts: str, *, group: str = "set-a", kind: str = "main") -> list[zm.Rated]:
+    """Invented rated answers, one letter each: j, t, n; every second one in the same section."""
+    words = {"j": "ja", "t": "teilweise", "n": "nein"}
+    return [zm.Rated(
+        number=f"{kind[0]}{i:03d}", set=kind, step=int(kind == "reserve"), rewritten=False,
+        case=_case(f"{kind}{i}", group, f"2.{i // 2}"), generator="claude" if i % 2 else "local",
+        answer={}, statements=() if group == "not-answered" else ("x",), verdict=words[v], unsupported=v == "n",
+    ) for i, v in enumerate(verdicts)]  # fmt: skip
+
+
+def _given(rows, letters: str) -> dict:
+    words = {"j": "ja", "t": "teilweise", "n": "nein", "p": "pruefen", "-": None}
+    return {r.number: words[v] for r, v in zip(rows, letters, strict=True)}
+
+
+def test_known_verdicts_give_the_known_kappa_and_table() -> None:
+    rows = _rows("jjjjttnn")
+    given = _given(rows, "jjjtttjn")
+    out = zm.figures(rows, given, given)
+    # same 6 of 8; by chance (4*4 + 2*3 + 2*1) / 64 = 0.375; kappa (0.75 - 0.375) / 0.625 = 0.6
+    assert out["kappa_main"]["kappa"] == 0.6 and out["kappa_main"]["same"] == 6
+    assert out["kappa_main"]["table"] == [[3, 1, 0, 0, 0], [0, 2, 0, 0, 0], [1, 0, 1, 0, 0]]
+    human, judge = [r.verdict for r in rows], [given[r.number] for r in rows]
+    assert out["kappa_main"]["kappa"] == pytest.approx(zm.rj.za.cohen_kappa(judge, human))
+    assert out["false_acceptance"]["accepted"] == {
+        "count": 1, "of": 2, "share": 0.5, "answers": zm.ON_ALL, "interval": [0.012579, 0.987421]}  # fmt: skip
+    assert out["unsupported_claim"]["overall_ja"]["count"] == 1
+
+
+def test_a_missing_judgement_disagrees_accepts_and_is_no_ja() -> None:
+    rows = _rows("jnnn")
+    out = zm.figures(rows, _given(rows, "--np"), None)
+    assert out["kappa_main"]["same"] == 1 and out["kappa_main"]["no_judgement"] == 2
+    reject = out["false_acceptance"]
+    assert reject["accepted"]["count"] == 1 and reject["as_ja"]["count"] == 0
+    assert reject["no_judgement"] == 1 and reject["pruefen"] == 1
+    assert "citation_support_ja" not in out["unsupported_claim"]
+
+
+def test_the_reserve_counts_for_false_acceptance_and_not_for_the_main_kappa() -> None:
+    rows = [*_rows("jjnn"), *_rows("nn", kind="reserve")]
+    out = zm.figures(rows, _given(rows, "jjnnjj"), None)
+    assert out["kappa_main"]["kappa"] == 1 and out["kappa_main"]["of"] == 4
+    assert out["kappa_all"]["of"] == 6 and out["kappa_all"]["same"] == 4
+    assert out["false_acceptance"]["accepted"]["count"] == 2 and out["false_acceptance"]["accepted"]["of"] == 4
+    assert out["false_acceptance_part_1"]["accepted"]["count"] == 0
+
+
+def test_december_read_every_information_on_such_a_question_as_nein() -> None:
+    rows = [*_rows("jtn", group="not-answered"), *_rows("tj", kind="reserve")]
+    assert [r.strict for r in rows] == ["ja", "nein", "nein", "teilweise", "ja"]
+
+
+@pytest.mark.parametrize(
+    ("k", "n", "low", "high"),
+    [(5, 5, 0.478, 1.0), (0, 20, 0.0, 0.168), (1, 30, 0.001, 0.172), (0, 16, 0.0, 0.206), (0, 17, 0.0, 0.195)],
+)
+def test_the_interval_of_a_share_is_that_of_clopper_and_pearson(k, n, low, high) -> None:
+    assert zm.shares(k, n) == pytest.approx([low, high], abs=5e-4)
+    assert zm.shares(0, 0) is None
+
+
+def test_the_interval_of_kappa_takes_whole_sections_and_is_the_same_every_time() -> None:
+    pairs = [(f"s{i % 9}", v, v if i % 5 else "ja") for i, v in enumerate(["ja", "teilweise", "nein"] * 15)]
+    first, without = zm.kappa_interval(pairs)
+    assert zm.kappa_interval(pairs) == (first, without) and without < 10
+    assert first[0] < zm._kappa(_cells(pairs)) < first[1]
+    whole = [("one", a, j) for _, a, j in pairs]  # one section: every sample is the same
+    assert zm.kappa_interval(whole)[0] == [zm._kappa(_cells(pairs))] * 2
+    assert zm.kappa_interval([("s", "ja", "ja")] * 3) == (None, 10_000)
+
+
+def _cells(pairs) -> list[int]:
+    count = Counter((a, j) for _, a, j in pairs)
+    return [count[a, j] for a in zm.VERDICTS for j in zm.COLUMNS]
+
+
+@pytest.mark.parametrize(
+    ("intervals", "at_least", "says"),
+    [
+        ([[0.6, 0.9]] * 3, True, zm.MET),
+        ([[0.6, 0.9], [0.59, 0.9], [0.7, 0.9]], True, zm.OPEN),
+        ([[0.1, 0.59]] * 3, True, zm.MISSED),
+        ([[0.1, 0.6]] * 3, True, zm.OPEN),
+        ([[0.0, 0.2]] * 3, False, zm.MET),
+        ([[0.21, 0.6]] * 3, False, zm.MISSED),
+        ([[0.2, 0.6]] * 3, False, zm.OPEN),
+        ([[0.0, 0.1], None, [0.0, 0.1]], False, zm.OPEN),
+    ],
+)
+def test_the_three_outcome_words(intervals, at_least, says) -> None:
+    assert zm.word(intervals, 0.6 if at_least else 0.2, at_least=at_least) == says
+
+
+def test_the_sign_test_is_exact_and_two_sided() -> None:
+    assert zm.sign_test(6, 0) == 0.03125 and zm.sign_test(5, 0) == 0.0625
+    assert zm.sign_test(0, 0) == 1.0 and zm.sign_test(3, 3) == 1.0
+
+
+def _against(new: list[str], old: str = "jjjjjjtj") -> bool:
+    rows = _rows("nnnnnn" + "jj")
+    more = _rows("j" * 18, kind="reserve")
+    rows = [*rows, *more]
+    olds = [_given(rows, old + "j" * 18)] * 3
+    return zm.v0_against_v1(rows, olds, [_given(rows, n.ljust(26, "j")) for n in new])["v1_is_better_on_this_set"]
+
+
+def test_the_added_rule_helps_only_when_every_condition_holds() -> None:
+    assert _against(["nnnnnn"] * 3)
+    assert not _against(["nnnnnj"] * 3)  # 5 against 0: p is 0.0625
+    assert not _against(["nnnnnn", "nnnnnn", "jjjjjj"])  # no direction in pass 3
+    assert not _against(["nnnnnn--"] * 3, old="nnnnnnjj")  # V0 rejected them too
+    assert _against(["nnnnnnnn"] * 3) and not _against(["nnnnnnnnn"] * 3)  # 2 and 3 of 20 `ja` rejected
+    assert not _against(["------"] * 3)  # a missing judgement accepted the answer
+
+
+def test_count_writes_the_same_bytes_twice(frozen, monkeypatch, tmp_path: Path) -> None:
+    first = frozen.sheet.export(1, {"main-a": "nein", "main-u": "teilweise"}, steps=1)
+    _deliver(frozen, 1, first)
+    _deliver(frozen, 2, frozen.sheet.export(2, {"reserve-u": "nein"}, first=first, steps=1))
+    frozen.land()
+    monkeypatch.setattr(zm, "PASSES", {("astra-6.3", "v0"): 3, ("astra-6.3", "v1"): 3, ("luna", "v0"): 1})
+    monkeypatch.setattr(zm, "written_counts", lambda held: {})
+    for (name, told), many in zm.PASSES.items():
+        for n in range(1, many + 1):
+            assert frozen.judge("--judge", name, "--instruction", told, "--pass", str(n)) == 0
+    assert zm.main(["count", "--out", str(tmp_path / "one")]) == 0
+    assert zm.main(["count", "--out", str(tmp_path / "two")]) == 0
+    body = (tmp_path / "one/results.json").read_bytes()
+    assert body == (tmp_path / "two/results.json").read_bytes()
+    out = json.loads(body)
+    assert out["author"][zm.ON_MAIN] == {"ja": 2, "teilweise": 1, "nein": 1, "of": 4}
+    assert out["author"]["december_reading"][zm.ON_ALL] == {"ja": 2, "teilweise": 0, "nein": 3, "of": 5}
+    assert out["judges"]["astra-6.3 v0"]["outcome"] == {
+        "kappa": zm.MISSED, "false_acceptance": zm.OPEN}  # fmt: skip  (always `ja`: kappa is 0)
+    assert "december_reading" not in out["judges"]["astra-6.3 v1"]["passes"][0]
+    assert out["judges"]["luna v0"]["passes"][0]["december_reading"]["false_acceptance"]["accepted"]["of"] == 3
+    assert out["nein"] == {"count": 2, "wanted": 20, "clearly_met_can_be_reached": False}
+    assert out["sheet"]["steps_counted"] == [1] and out["v0_against_v1"]["passes"][0]["of"] == 2
+    assert [len(p) for p in out["calls"].values()] == [3, 3, 1]
+
+
+def test_count_is_refused_while_a_pass_is_missing(frozen, capsys, tmp_path: Path) -> None:
+    _deliver(frozen, 1, frozen.sheet.export(1, {}))
+    frozen.land()
+    assert frozen.judge() == 0
+    assert zm.main(["count", "--out", str(tmp_path / "out")]) == 2
+    assert "pass 2 of astra-6.3 v0 is not complete" in capsys.readouterr().out
+
+
+def test_the_end_of_part_2_is_that_of_the_rule() -> None:
+    assert zm.PART2_ENDS.astimezone(dt.UTC).isoformat() == "2027-01-02T21:00:00+00:00"

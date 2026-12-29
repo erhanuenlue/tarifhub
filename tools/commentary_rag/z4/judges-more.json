@@ -1,0 +1,44 @@
+{
+ "format": "tarifhub-z5-judges/1",
+ "read_on": "2026-12-29",
+ "currency": "USD",
+ "unit": "per million tokens",
+ "litellm": {
+  "minimum": "1.104.2",
+  "used": "1.112.2"
+ },
+ "reasoning": [
+  {
+   "name": "astra-6.3",
+   "model": "openai/gpt-6.3-astra",
+   "family": "openai",
+   "key": "OPENAI_API_KEY",
+   "effort": "xhigh",
+   "max_output_tokens": 32000,
+   "input": "8",
+   "output": "40",
+   "source": "https://developers.openai.com/api/docs/models/gpt-6.3-astra (Pricing, text tokens, standard, short context; requests over 272,000 input tokens cost more and are not reached at the 80,000-token input cap)"
+  }
+ ],
+ "typed": [
+  {
+   "name": "luna",
+   "route": "decisions",
+   "model": "openai/gpt-6-luna",
+   "family": "openai",
+   "key": "OPENAI_API_KEY",
+   "input": "0.10",
+   "source": "https://developers.openai.com/api/docs/guides/decisions (Pricing and availability: uncached input, output not charged)"
+  },
+  {
+   "name": "jev",
+   "route": "systemone",
+   "model": "typesafe/jev-1.14.0",
+   "family": "typesafe",
+   "key": "TYPESAFE_API_KEY",
+   "input": "0.042",
+   "source": "https://docs.typesafe.ai/models (Jev 1.14: USD 0.042 per Mtok input, output free)"
+  }
+ ],
+ "notes": "The judges of the 100 further answers (z5_more.py): gpt-6.3-astra as in judges-remeasure.json, the two typed judges as in judges-protected.json. The fourth judge of December, gemini-4-carbon, is not asked again, by the author's decision. Prices read again on the date above and unchanged: standard rates, no batch, flex or priority tier, no cache discount. A cost computed from these rates is a calculated cost, not an invoice. Each call is booked at the dearer of this table and the cost LiteLLM reports. The provider's page lists the model ID gpt-6.3-astra and no dated version of it."
+}
