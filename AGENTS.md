@@ -90,8 +90,7 @@ run side by side, only the last one does.
 - A change that adds a measured result or a rating updates in the same pull request its section in
   `docs/architecture/10-quality-and-evaluation.md` and the limit it touches in `11-risks-and-limits.md`, keeps the
   earlier result with its date, and runs `python3 tools/docs_navigation.py` and
-  `python3 tools/measurement_charts.py`; a chart is drawn from its evidence file, never by hand. The six pictures of the AI
-  steps are checked with `uv run --python 3.12 --no-project --with-requirements tools/drawings/requirements.txt python tools/drawings/draw.py --check`
-  (`docs/agents/dev-tooling.md`, "Drawings of the AI steps").
+  `uv run --python 3.12 --no-project --with-requirements tools/drawings/requirements.txt python tools/drawings/draw.py --check`;
+  a picture is drawn from its evidence file, never by hand (`docs/agents/dev-tooling.md`, "Drawings of the AI steps").
 - `docs/agents/*.md`: environment variables, development tools, the project frame, and the domain and tracker rules skills follow.
 - Issue tracker: GitHub Issues in `erhanuenlue/tarifhub` through `gh`, as `docs/agents/issue-tracker.md` describes.

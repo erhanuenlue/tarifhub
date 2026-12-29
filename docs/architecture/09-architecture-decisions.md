@@ -38,11 +38,13 @@ The argument: [Comparison and change brief](04-solution-strategy.md#comparison-a
 
 [ADR-031](../adr/031-passage-index.md) replaces the passages in memory by an index with revisions, so that a citation still opens the text it cited after a document was corrected. The database selects the candidates by edition, role and date, and the application ranks them exactly. The same code runs on PostgreSQL and on one SQLite file; a native start keeps its store in SQLite ([ADR-035](../adr/035-edition-import-section-reading.md), note of 13 December 2026).
 
-Three later notes in ADR-031 matter for the state on this branch:
+Later notes in ADR-031 matter for the state on this branch:
 
 - Since 15 December 2026 the product cuts its own passages, with each footnote apart. The passages of the evaluation stay unchanged.
 - Since 20 December 2026 the development index can hold the handbook. The product index still takes the commentaries only.
 - On 26 December 2026 the reranker was decided: it stays out, because the gain that a rule of 2 December asked for was not reached. This does not call the rankings equal. The search in use had left only three of 76 search questions open on the first five passages, so no ranking could have become clearly better. The figures: [chapter 10, "Retrieval and cited answers"](10-quality-and-evaluation.md#retrieval-and-cited-answers).
+- On 29 December 2026 a note in ADR-031 recorded the experiment with a context line: both advantages were shown by its rule, and the index stays unchanged.
+- Since 29 December 2026 every effective date once stated for a document is kept, and the seal for sources from 2027 on judges by all of them.
 
 [ADR-032](../adr/032-intake-parser-routing.md) describes how pages could be routed to different parsers, with character recognition for scanned pages. It was measured on four pages and not implemented. It is kept as a record, and its rule for choosing the route is untested.
 
@@ -50,12 +52,12 @@ The argument: [Retrieval](04-solution-strategy.md#retrieval).
 
 ### Agent: one tool, bounds in code
 
-[ADR-026](../adr/026-commentary-evidence-search.md) lets a model search the commentary again when evidence is missing. The model writes the search words; code fixes everything else. The agent has one read-only tool and, per attempt, at most two search rounds, at most three generation calls and at most ten different passages, the first five included. On the comparison arm the Claude route may ask a question a second time, so one question can take up to four searches and six calls (note of 23 December 2026). A framework (LangGraph, LlamaIndex) or several agents were rejected as "new dependencies and orchestration for one tool and two rounds".
+[ADR-026](../adr/026-commentary-evidence-search.md) lets a model search the commentary again when evidence is missing. The model writes the search words; code fixes everything else. The agent has one read-only tool and, per attempt, at most two search rounds, at most three generation calls and at most ten different passages, the first five included. On the comparison arm the Claude route may ask a question a second time, so one question can take up to four searches and six calls (note of 23 December 2026). A framework (LangGraph, LlamaIndex) or several agents were rejected as "new dependencies and orchestration for one tool and two rounds". Two agents in a LangGraph graph were tried later, beside the product and for another task ([experiment](../evidence/2026-12-28-reason-review.md)).
 
 Two later notes change how this record is to be read:
 
-- It describes the loop of the comparison arm, where a model writes the answer. The product page has a loop of its own ([`tools/commentary_rag/agent_search.py`](../../tools/commentary_rag/agent_search.py)), in which a model only decides whether to search again, at most twice, and with which words.
-- Since 23 December 2026 the record says that the deadline and the two searches hold per attempt. On the Claude route the comparison arm asks once more when the first answer was lost to thinking, and that attempt starts with a new deadline and its own searches. The local route asks once.
+- It describes the loop of the comparison arm, where a model writes; since 28 December 2026 the main page runs this loop too. The product page has a loop of its own ([`tools/commentary_rag/agent_search.py`](../../tools/commentary_rag/agent_search.py)), in which a model only decides whether to search again, at most twice, and with which words.
+- The two searches hold per attempt, and since 29 December 2026 one time of 870 seconds holds for the whole question. On the Claude route the comparison arm asks once more when the first answer was lost to thinking; that attempt has its own searches and gets the time that is left. The local route asks once. The author decided this on 28 December; until then each attempt had a deadline of its own.
 
 On 21 December 2026 the simple search and the agent were compared on the product page. By a rule registered before the first counted run the simple search stays the default, because both showed the same answer and the agent took longer. The figures: [chapter 10, "Simple search and agent on the product page"](10-quality-and-evaluation.md#simple-search-and-agent-on-the-product-page).
 
@@ -70,10 +72,11 @@ The argument: [Agent](04-solution-strategy.md#agent). The limits side by side: [
 [ADR-030](../adr/030-change-analyst-api.md) serves the brief to the console through an API. An original is served only after its SHA-256 matched the manifest. The provider of a model is set on the server and never chosen by the browser. Its later notes hold most of the product's history:
 
 - **Comparison arm.** Since 15 December 2026 an answer written by a model leaves the API only through the release gate, which fails closed. Since 17 December a second check stands on top of it. It is enforced on both routes, on the local route by the author's decision and not because a measurement passed ([What each check stops](08-crosscutting-concepts.md#what-each-check-stops)).
+- **Main page.** The notes of 28 December 2026 say how a page follows a run while it goes on: from a closed list of steps, without a statement, a citation or a verdict before the release gate is through.
 - **Product page.** The notes of 24 and 25 December widen the evidence answer to every changed position, bind an approval to the content of its change and add the approved statement forms at the top. Three things stand beside the answer and never in it: notices where the two files of the list differ, the look-up of any position number, and reading notes.
 - **Gap that stays.** Whether a cited passage gives the reason a model asserts was measured on 25 December and not built into the code. It is a documented limit of the comparison arm ([chapter 11, "Residual risks for a user"](11-risks-and-limits.md#residual-risks-for-a-user)).
 
-[ADR-035](../adr/035-edition-import-section-reading.md) lets a reader start the import of an approved edition from the browser. Tariff values still change only through the manifest import of ADR-021. Then a local model, the section reader, links sentences of the commentary to the changes. It answers with sentence numbers only, so every quote comes from the original. Measured against the author's judgement of ten changes on 24 December 2026 the result was poor: of the 8 sentences the reader shows as a reason he confirmed 3, and of the 10 reasons he found it shows 3 (one pair of editions, judged by the author alone, not blinded). Since then the comparison page calls the role «Grund laut Modell»; the reader itself is unchanged, because there is no second pair of editions to check a change on. The answers of the product page do not use it. The figures: [chapter 10, "Section reader of the import"](10-quality-and-evaluation.md#section-reader-of-the-import).
+[ADR-035](../adr/035-edition-import-section-reading.md) lets a reader start the import of an approved edition from the browser. Tariff values still change only through the manifest import of ADR-021. Then a local model, the section reader, links sentences of the commentary to the changes. It answers with sentence numbers only, so every quote comes from the original. Measured against the author's judgement of ten changes on 24 December 2026 the result was poor: of the 8 sentences the reader shows as a reason he confirmed 3, and of the 10 reasons he found it shows 3 (one pair of editions, judged by the author alone, not blinded). Since then the comparison page calls the role «Grund laut Modell»; the reader itself is unchanged, because there is no second pair of editions to check a change on. The answers of the product page do not use it. The figures: [chapter 10, "Section reader of the import"](10-quality-and-evaluation.md#section-reader-of-the-import). On 29 December 2026 an experiment beside the product compared two models for a narrower task of this kind: of 30 other changes a larger model read 23 error-free and the small one 7. It changed nothing in the product ([experiment](../evidence/2026-12-28-reason-review.md)).
 
 The arguments: [Comparison and change brief](04-solution-strategy.md#comparison-and-change-brief) and [Comparison arm](04-solution-strategy.md#comparison-arm).
 
@@ -96,7 +99,7 @@ The arguments: [Model routes](04-solution-strategy.md#model-routes) and [LoRA be
 
 The set has 20 questions over five test families. Claude drafted them; the author checked them himself, by hand, and released them. It was frozen on 8 December 2026, before any run on it. The documents of the edition of 1 January 2027 are reserved as test material, and the product stays locked from them.
 
-The record names its own limit. The judges are measured against the author's ratings. A specialist with tariff experience rated the same 20 answers blind: 14 of 20 verdicts are the same, Cohen's kappa 0.45. The results: [chapter 10, "Frozen questions and model judges"](10-quality-and-evaluation.md#frozen-questions-and-model-judges) and [chapter 10, "Human ratings"](10-quality-and-evaluation.md#human-ratings).
+The record names its own limit. The judges are measured against the author's ratings. A specialist with tariff experience rated the same 20 answers blind: 14 of 20 verdicts are the same, Cohen's kappa 0.45. A note of 29 December 2026 records a third check that is told the position asked about: built, frozen, switched off on both routes and not measured on new statements ([the check on the asked position](../evidence/2026-12-29-position-check/README.md)). The results: [chapter 10, "Frozen questions and model judges"](10-quality-and-evaluation.md#frozen-questions-and-model-judges) and [chapter 10, "Human ratings"](10-quality-and-evaluation.md#human-ratings).
 
 The argument: [Evaluation design](04-solution-strategy.md#evaluation-design).
 
@@ -106,7 +109,7 @@ The argument: [Evaluation design](04-solution-strategy.md#evaluation-design).
 
 The reason is a count of 19 December: of 71 statements that had passed every check, 35 were not fully supported in the author's reading. The limits of that reading belong beside it: development material, one reader who builds the system, and no pass rate, because withheld statements were not judged. The price of the decision is one prepared comparison and a human approval for each sentence.
 
-The answer a model writes was not deleted. It stays as the comparison arm on a page of its own, labelled «Modell schreibt (Vergleichsweg)». The results of the product page: [chapter 10, "Answers of the product page"](10-quality-and-evaluation.md#answers-of-the-product-page).
+The answer a model writes was not deleted. It stays as the comparison arm on a page of its own, labelled «Modell schreibt (Vergleichsweg)». A note of 28 December 2026 records that the main page shows released statements of the same arm as a labelled draft, beside an excerpt of the answer that code builds. The results of the product page: [chapter 10, "Answers of the product page"](10-quality-and-evaluation.md#answers-of-the-product-page).
 
 The argument: [Answer of the product page](04-solution-strategy.md#answer-of-the-product-page).
 
