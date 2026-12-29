@@ -44,12 +44,14 @@ def fold(value: object) -> str:
     return " ".join(unicodedata.normalize("NFC", str(value)).split())
 
 
-def read_workbook(path: Path) -> dict[str, dict]:
+def read_workbook(
+    path: Path, sheets: Sequence[str] = SHEETS
+) -> dict[str, dict]:
     """Per language sheet its header and its rows by position code."""
 
     book = load_workbook(path, read_only=True, data_only=True)
     out = {}
-    for sheet in SHEETS:
+    for sheet in sheets:
         header, rows = None, {}
         for cells in book[sheet].iter_rows(values_only=True):
             if header is None:

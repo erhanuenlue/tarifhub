@@ -9,11 +9,13 @@ documents and corrects the four causes, and it filters by role first:
   footnote marks and links at the foot of a page are taken out, so a sentence that runs over a page break
   is whole. A numbered heading ends the sentence before it, also when only its number stands on the line.
 * **Languages** (:func:`changes`). Two full lists are compared in the sheets Deutsch, Français and
-  Italiano. A record says in which of them the text changed (``sprachen``).
+  Italiano. A record says in which of them the text changed (``sprachen``), the report which language a
+  list does not print. An amendment document is German and prints no change of another language alone.
 * **Amendment sheets** (:func:`sheet_rows`). Column heads may stand between "Pos. Nr." and the code.
 * **Reasons** (:func:`reason`). A reason beside a date before the edition explains an earlier decision
-  and is no reason of this change.
-* **Roles** (:class:`Withheld`). A section of a test family is dropped before a sentence is cut from it.
+  and is no reason of this change. "Nicht korrekt" or "konnte nicht ... werden und" is a reason too.
+* **Roles** (:class:`Withheld`). A section of a test family is dropped before a sentence is cut from it,
+  with the sections behind it whose headings the build of the split missed.
 
 New sentences need a split version and marks of their own before anything is trained on them. So this
 output is no data version yet: the records go to a folder outside every git work tree, and only numbers
@@ -48,6 +50,7 @@ import change_extractor as ce
 import extractor_dataset as ds
 import extractor_rules_v2 as rules
 import extractor_sheet_check as lists
+from openpyxl import load_workbook
 
 HERE = Path(__file__).resolve().parent
 ROWS_FILE = HERE / "extractor_v2_rows.json"
@@ -82,9 +85,12 @@ _LEADERS = re.compile(r"\.{5,}")
 _HEADING = re.compile(
     r"^(\d(?:\.\d{1,2})?)\.?(?:[ \n]+(?!(?:"
     + "|".join(_MONTHS)
-    + r")\b)(?=[A-ZÄÖÜ«„\"]|\d{4}\.\d\d))",
+    + r")\b)(?=[A-ZÄÖÜ«„\"]|\d{4}[.:]\d\d))",
     re.M,
 )
+_CONTENTS = re.compile(r"^\s*(\d\.(?:\d{1,2})?)\.?(?=\s|$)", re.M)  # "3" alone may be a page
+_NUMBER_ALONE = re.compile(r"\d\.\d{1,2}\.?")
+_POSITION_TITLE = re.compile(r"Position(?:en)? \d{4}[.:]\d\d\b")
 _ENDS = re.compile(r"[.!?:][»“\")]?\s*$")
 _HEADS = "Bezeichnung|Fachbereich|FB|AG|TP|Limitationen"
 _SHEET = re.compile(rf"Pos\. ?Nr\.((?: (?:{_HEADS}))*) (\d{{4}}\.\d{{2}})( TP)?(?= )")
@@ -95,7 +101,14 @@ _DATE = re.compile(
     + r") )?(20\d\d)(?!\.?\d)"
 )
 _NOW = re.compile(r"\b(?:wird|werden|tritt|treten)\b")
+# Reasons without a causal word: the old text is wrong, or something could not be done and a decision follows.
+_WRONG = re.compile(r"\bnicht (?:mehr )?(?:gebräuchlich|korrekt)\b")
+_FAILED = re.compile(r"\bkonnten?\b[^;:]*\bnicht\b[^;:]*\bwerden\b(?= und\b)")
+_AFTER_TITLE = re.compile(
+    r"(?<=[^\s.:;,])\s+(?=(?:Die|Der|Das|Den|Dem|Diese[mnrs]?|Eine?[mnrs]?|In de[mnr])\s)"
+)
 FRONT = "0"  # the text before the first heading
+_BREAK = "\f"  # stands for a page that is left out: no sentence runs over it
 
 
 def norm(text: str) -> str:
@@ -116,20 +129,26 @@ class Sentence:
 @dataclass(frozen=True)
 class Withheld:
     """What the frozen split gives to a test family in one commentary: the numbers of its sections, and
-    its positions, the second line of defence. No other family names one of them in the same edition."""
+    its positions, the second line of defence. No other family names one of them in the same edition.
+    ``others`` are the sections the split gives to the other families."""
 
     sections: frozenset[str] = frozenset()
     codes: frozenset[str] = frozenset()
     source: str = ""
+    others: frozenset[str] = frozenset()
 
     @classmethod
     def of(cls, source: str, split: Mapping) -> Withheld:
         """The test families' share of the commentary ``source``."""
 
         families = [f for f in split["families"] if f["role"] == "test"]
-        sections = [s.split("|", 1) for f in families for s in f["sections"]]
+
+        def named(some: Iterable[Mapping]) -> frozenset[str]:
+            sections = [s.split("|", 1) for f in some for s in f["sections"]]
+            return frozenset(title.split()[0] for edition, title in sections if edition == source)
+
         return cls(
-            frozenset(title.split()[0] for edition, title in sections if edition == source),
+            named(families),
             frozenset(
                 c
                 for f in families
@@ -138,7 +157,24 @@ class Withheld:
                 for c in f["codes"]
             ),
             source,
+            named(f for f in split["families"] if f["role"] != "test"),
         )
+
+    def reach(self, numbers: Sequence[str]) -> list[bool]:
+        """Which of a commentary's sections, in reading order, hold text of a test section. The build
+        behind the split missed a heading longer than a line and kept its text under the section
+        before it. So a test section reaches to the next one the split names for another family, or to
+        the next chapter."""
+
+        out, chapter = [], None
+        for number in numbers:
+            whole = number.split(".")[0]
+            if number in self.sections:
+                chapter = whole
+            elif whole != chapter or number in self.others:
+                chapter = None
+            out.append(chapter is not None)
+        return out
 
 
 def _body(number: int, page: str) -> str:
@@ -154,6 +190,16 @@ def _body(number: int, page: str) -> str:
         blocks[-1:] = ["\n".join(lines[:-1])] if lines[1:] else []
     while blocks and _FOOTNOTE.fullmatch(blocks[-1].replace("\n", " ")):
         blocks.pop()
+    for k in range(1, len(blocks)):
+        # A title of a position whose number is read after it: the number goes first.
+        title = blocks[k - 1]
+        if (
+            _NUMBER_ALONE.fullmatch(blocks[k])
+            and _POSITION_TITLE.match(title)
+            and not _ENDS.search(title)
+            and not (k > 1 and _NUMBER_ALONE.fullmatch(blocks[k - 2]))
+        ):
+            blocks[k - 1 : k + 1] = [blocks[k], title]
     return "\n\n".join(blocks)
 
 
@@ -186,32 +232,55 @@ def _sections(text: str) -> list[tuple[str, int, int]]:
     return [(number, start, end) for (number, start, _), end in zip(out, ends, strict=True)]
 
 
-def sentences(pages: Sequence[str], test: Withheld = Withheld()) -> tuple[list[Sentence], int]:
-    """The sentences of a commentary in reading order, without a section of a test family, and how many
-    more were left out because they name a position of a test family of this edition."""
+def _read(pages: Sequence[str]) -> tuple[str, list[int], list[tuple[str, int, int]]]:
+    """A commentary as one text, where each page begins in it, and its sections."""
 
     text, starts = "", []
     for number, page in enumerate(pages, 1):
         starts.append(len(text))
         # One line break after a page: its last sentence may go on, with a number at the top of the next.
-        text += _body(number, page) + "\n"
-    parts = _sections(text)
+        body = _body(number, page)
+        text += body + "\n" if body else f"{_BREAK}\n\n"
+    return text, starts, _sections(text)
+
+
+def not_found(pages: Sequence[str], numbers: Sequence[str]) -> list[str]:
+    """The headings of a commentary that were not seen: the numbers its contents page names, and those
+    the count of ``numbers`` leaves out."""
+
+    contents = "\n".join(page for page in pages if not _body(0, page))
+    out = {number.rstrip(".") for number in _CONTENTS.findall(contents)}
+    chapter, part = 0, 0
+    for number in numbers[1:]:
+        whole, _, own = number.partition(".")
+        part = part if int(whole) == chapter else 0
+        out |= {str(n) for n in range(chapter + 1, int(whole))}
+        out |= {f"{whole}.{n}" for n in range(part + 1, int(own or 0))}
+        chapter, part = int(whole), int(own or 0)
+    return sorted(out.difference(numbers))
+
+
+def sentences(pages: Sequence[str], test: Withheld = Withheld()) -> tuple[list[Sentence], int]:
+    """The sentences of a commentary in reading order, without a section of a test family, and how many
+    more were left out because they name a position of a test family of this edition."""
+
+    text, starts, parts = _read(pages)
     found = [number for number, _, _ in parts]
     if missing := test.sections.difference(found):
         raise ds.RoleRefused(
             f"{test.source}: no heading for the test sections {sorted(missing)} among {found}"
         )
     out, left = [], 0
-    for section, start, end in parts:
-        if section in test.sections:
-            continue
-        for a, b in ce.split_sentences(text[start:end].replace("\n", " ")):
-            page = bisect_right(starts, start + a)
-            sentence = Sentence(page, section, norm(text[start + a : start + b]))
-            if any(code in test.codes for code, _, _ in ce.mentions(sentence.text)):
-                left += 1
-                continue
-            out.append(sentence)
+    for (section, start, end), held in zip(parts, test.reach(found), strict=True):
+        for piece in () if held else re.finditer(rf"[^{_BREAK}]+", text[start:end]):
+            at = start + piece.start()
+            for a, b in ce.split_sentences(piece[0].replace("\n", " ")):
+                page = bisect_right(starts, at + a)
+                sentence = Sentence(page, section, norm(text[at + a : at + b]))
+                if any(code in test.codes for code, _, _ in ce.mentions(sentence.text)):
+                    left += 1
+                    continue
+                out.append(sentence)
     return out, left
 
 
@@ -244,10 +313,21 @@ _KINDS = {
 )
 
 
+def read_list(path: Path) -> dict[str, dict]:
+    """A full list by language sheet. A language it does not print is an empty sheet, in which no change
+    can be seen: the list of 1 January 2021 is German alone."""
+
+    book = load_workbook(path, read_only=True)
+    printed = [GERMAN, *(s for s in lists.SHEETS if s != GERMAN and s in book.sheetnames)]
+    book.close()
+    empty = {s: {"header": [], "rows": {}} for s in lists.SHEETS}
+    return empty | lists.read_workbook(path, printed)
+
+
 def changes(old: Mapping, new: Mapping, code: str) -> tuple[list[list], dict[str, list[str]]]:
-    """What changed for ``code`` between two full lists (:func:`extractor_sheet_check.read_workbook`):
-    the labels, and per text label the language sheets that changed. A code a list prints twice has no
-    label. The three sheets have the same columns in the same order, so the German head names them all."""
+    """What changed for ``code`` between two full lists (:func:`read_list`): the labels, and per text
+    label the language sheets that changed. A code a list prints twice has no label. The three sheets
+    have the same columns in the same order, so the German head names them all."""
 
     rows = [book[GERMAN]["rows"].get(code, []) for book in (old, new)]
     if max(map(len, rows)) > 1 or not any(rows):
@@ -278,22 +358,41 @@ def _points(header: Sequence[str], rows: Sequence[Sequence[str]]) -> str | None:
 
 
 def reason(sentence: str, edition: str) -> tuple[tuple[int, int] | None, bool]:
-    """Rule R with the check of the edition: the reason's span, and whether one was set aside. The date
-    the statement names last before the reason decides, without one the first behind it. A date before the
+    """The reason's span with the check of the edition, and whether one was set aside. The date the
+    statement names last before the reason decides, without one the first behind it. A date before the
     edition means an earlier decision, unless the statement goes on in the present ("wird angepasst")."""
 
-    span = rules.reason_span(sentence)
-    if span is None:
+    found = _reason(sentence)
+    if found is None:
         return None, False
-    cue = ds._REASON_CUE.search(sentence).start()
+    span, cue = found
     dates = [(m, _iso(m)) for m in _DATE.finditer(sentence)]
     before = [d for d in dates if d[0].end() <= cue]
     named = before[-1:] or [d for d in dates if d[0].start() >= span[1]][:1]
-    if not named or named[0][1] >= edition[: len(named[0][1])]:
+    if not named or not _earlier(named[0][1], edition):
         return span, False
     if before and _NOW.search(sentence, before[-1][0].end(), cue):
         return span, False
     return None, True
+
+
+def _earlier(date: str, edition: str) -> bool:
+    return date < edition[: len(date)]
+
+
+def _reason(sentence: str) -> tuple[tuple[int, int], int] | None:
+    """Rule R, or a reason without a causal word: its span and where its cue stands."""
+
+    if span := rules.reason_span(sentence):
+        return span, ds._REASON_CUE.search(sentence).start()
+    if cue := _FAILED.search(sentence):
+        return (rules._unit_of(sentence, cue.start())[0], cue.end()), cue.start()
+    if cue := _WRONG.search(sentence):
+        start, end = rules._unit_of(sentence, cue.start())
+        behind = [m.end() for m in _AFTER_TITLE.finditer(sentence, start, cue.start())]
+        titled = _HEADING.match(sentence) and behind
+        return (behind[0] if titled else start, end), cue.start()
+    return None
 
 
 def _iso(found: re.Match[str]) -> str:
@@ -314,12 +413,15 @@ def records(
     sheets: Mapping,
 ) -> tuple[list[dict], Counter]:
     """One record per sentence and position it names, in the shape of ``records.json``, and the labels
-    left out, counted. ``grund`` is the span of the reason; ``grund_frueher`` says that :func:`reason`
-    set one aside, which the author's mark confirms or takes back."""
+    left out, counted. An amendment document is German, so a text that changed in another language alone
+    needs none; without one it cannot be told between two editions of one pair whose it is. ``grund`` is the span of
+    the reason; ``grund_frueher`` says that :func:`reason` set one aside, which the author's mark confirms
+    or takes back."""
 
     out, left_out = [], Counter()
     own = [sheets.get(e, {}) for e in AMENDMENTS.get(source, (source,))]
     shared = [sheets.get(e, {}) for e in SHARED.get(source, ())]
+    one_pair = source in SHARED or any(source in others for others in SHARED.values())
     for number, sentence in enumerate(whole, 1):
         codes = sorted({code for code, _, _ in ce.mentions(sentence.text)})
         why, earlier = reason(sentence.text, source[:10])
@@ -329,7 +431,8 @@ def records(
             labels = []
             for label in found:
                 if label[0] != "removed_position":
-                    if not printed:
+                    foreign = GERMAN not in languages.get(label[0], (GERMAN,))
+                    if not (printed or foreign):
                         left_out["ohne_aenderungsblatt"] += 1
                         continue
                     if (
@@ -339,7 +442,7 @@ def records(
                     ):
                         left_out["tarif_vom_1_august_2022"] += 1
                         continue
-                    if any(code in doc for doc in shared):
+                    if any(code in doc for doc in shared) or (one_pair and not printed):
                         label = [*label, "nicht trennbar"]
                 labels.append(label)
             kinds = {label[0] for label in labels}
@@ -371,36 +474,55 @@ def _same(values: Sequence[str], old: str | None) -> bool:
 def against_v2(rows: Sequence[Mapping], built: Sequence[Mapping]) -> dict:
     """The records beside the author's judgements of the training and development rows
     (``extractor_v2_rows.json``): counts and the numbers of the rows that differ, never a sentence. A row
-    belongs to the record with the same sentence and position; if the sentence is cut in another way now,
-    to the only other record of the position on that page."""
+    belongs to the record with the same sentence and position. If the sentence is cut in another way now,
+    it belongs to the only other record of the position on that page; to the one in the same place, where
+    there are as many records as rows; or to the last one of the page before, whose sentence runs on.
+    Rows that are one sentence now are judged together."""
 
     same = {(_sha(r["sentence"]), r["code"]): r for r in built}
     known = {(row["satz_sha256"], row["position"]) for row in rows}
-    other = defaultdict(list)
+    other, changed = defaultdict(list), defaultdict(list)
     for key, r in same.items():
         if key not in known:
             other[r["source"], r["page"], r["code"]].append(r)
+    for row in rows:
+        if (row["satz_sha256"], row["position"]) not in same:
+            source, page, _ = row["satz_id"].split("/")
+            changed[source, int(page[1:]), row["position"]].append(row["zeile"])
     out: dict = {key: [] for key in ("satz_anders_geschnitten", "satz_nicht_gefunden")}
     out |= {key: [] for key in ("verworfener_satz_noch_da", "aenderung_anders", "grund_fehlt")}
     out |= {key: [] for key in ("grund_zu_viel", "grund_zurueckgestellt")}
+    now: dict[int, dict] = {}
+    for (source, page, code), numbers in changed.items():
+        near = other[source, page, code] or other[source, page - 1, code][-1:]
+        near = near * len(numbers) if len(near) == 1 else near
+        if len(near) == len(numbers):
+            now |= zip(numbers, near, strict=True)
+        out["satz_anders_geschnitten" if len(near) == len(numbers) else "satz_nicht_gefunden"] += (
+            numbers
+        )
+    judged = defaultdict(list)
     for row in rows:
-        source, page, _ = row["satz_id"].split("/")
         new = same.get((row["satz_sha256"], row["position"]))
-        his = row["v2"]
-        if new and his is None:
+        if new and row["v2"] is None:
             out["verworfener_satz_noch_da"].append(row["zeile"])
-        if new is None:
-            near = other[source, int(page[1:]), row["position"]]
-            new = near[0] if len(near) == 1 else None
-            out["satz_anders_geschnitten" if new else "satz_nicht_gefunden"].append(row["zeile"])
-        if new is None or his is None:
+        new = new or now.get(row["zeile"])
+        if new and row["v2"]:
+            judged[_sha(new["sentence"]), new["code"]].append(row)
+    for key, group in judged.items():
+        new, his = same[key], [row["v2"] for row in group]
+        numbers = [row["zeile"] for row in group]
+        if {ds.art_of(label[0]) for label in new["labels"]} != {
+            a for h in his for a in h["art"] or ()
+        }:
+            out["aenderung_anders"] += numbers
+        if not any(h["geaendert"] for h in his):
             continue
-        if {ds.art_of(label[0]) for label in new["labels"]} != set(his["art"] or ()):
-            out["aenderung_anders"].append(row["zeile"])
-        if his["geaendert"] and bool(his["begruendung"]) != bool(new["grund"]):
-            out["grund_zu_viel" if new["grund"] else "grund_fehlt"].append(row["zeile"])
-        if his["geaendert"] and new["grund_frueher"]:
-            out["grund_zurueckgestellt"].append(row["zeile"])
+        if any(h["begruendung"] for h in his) != bool(new["grund"]):
+            out["grund_zu_viel" if new["grund"] else "grund_fehlt"] += numbers
+        if new["grund_frueher"]:
+            out["grund_zurueckgestellt"] += numbers
+    out = {key: sorted(numbers) for key, numbers in out.items()}
     return {"zeilen": len(rows)} | out
 
 
@@ -435,8 +557,7 @@ def build(
     }
     order = [e["edition"] for e in plan["full_lists"]]
     books = {
-        e["edition"]: lists.read_workbook(paths[e["edition"], e["name"]])
-        for e in plan["full_lists"]
+        e["edition"]: read_list(paths[e["edition"], e["name"]]) for e in plan["full_lists"]
     }
     sheets: dict[str, dict] = {}
     for e in plan["amendments"]:
@@ -444,12 +565,22 @@ def build(
         sheets[e["edition"]] = printed | sheets.get(e["edition"], {})
     built: list[dict] = []
     left_out: Counter = Counter()
+    unseen: dict[str, list[str]] = {}
+    missed, held_back = [], []
     for e in plan["commentaries"]:
         source, to = e["edition"], e["pair_to"]
         pair = (order[order.index(to) - 1], to)
-        whole, held = sentences(pages_of(paths[source, e["name"]]), Withheld.of(source, split))
+        pages, test = pages_of(paths[source, e["name"]]), Withheld.of(source, split)
+        whole, held = sentences(pages, test)
+        numbers = [number for number, _, _ in _read(pages)[2]]
+        missed += [f"{source} {n}" for n in not_found(pages, numbers)]
+        held_back += [
+            f"{source} {n}" for n, h in zip(numbers, test.reach(numbers), strict=True) if h
+        ]
         made, left = records(source, pair, whole, books, sheets)
         built += made
+        if absent := [s for s in lists.SHEETS if not all(books[b][s]["header"] for b in pair)]:
+            unseen["->".join(pair)] = absent
         left_out += left + Counter(satz_einer_testfamilie=held)
     named = {(r["source"], r["section"]) for r in built}
     known = [
@@ -458,16 +589,26 @@ def build(
     foreign = [
         r for r in built if r["sprachen"] and not any(GERMAN in s for s in r["sprachen"].values())
     ]
+    beside = {
+        r["sentence_id"]
+        for r in built
+        if r["grund"]
+        and any(_earlier(_iso(m), r["source"]) for m in _DATE.finditer(r["sentence"]))
+    }
     report = {
         "format": "tarifhub-z3-records/1",
         "saetze": len({r["sentence_id"] for r in built}),
         "eintraege": len(built),
         "mit_aenderung": sum(bool(r["labels"]) for r in built),
         "text_nur_in_anderer_sprache": len(foreign),
+        "sprachen_nicht_verglichen": unseen,
         "grund_eines_frueheren_entscheids": len(
             {r["sentence_id"] for r in built if r["grund_frueher"]}
         ),
+        "grund_neben_frueherem_datum": len(beside),
         "ausgelassen": dict(sorted(left_out.items())),
+        "zurueckgehaltene_abschnitte": held_back,
+        "ueberschriften_nicht_gefunden": missed,
         "abschnitte_des_splits_ohne_eintrag": sorted(
             {f"{e} {title.split()[0]}" for e, title in known} - {f"{e} {n}" for e, n in named}
         ),

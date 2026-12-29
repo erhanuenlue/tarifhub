@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 import pytest
-from openpyxl import Workbook
+from openpyxl import Workbook, load_workbook
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent / "probe_records"))
@@ -61,7 +61,6 @@ PAGES = [
 AMENDMENTS = [
     "Pos. Nr. 1234.56 TP 20 Limitationen keine\n",
     "Pos. Nr. 2222.01 TP 5 Limitationen neu\n",
-    "Pos. Nr. 2222.02 TP 5 Limitationen keine\n",
     "Pos. Nr. 2222.03 TP 5 Limitationen neu\n",
     "Pos. Nr. TP Bezeichnung FB AG 2222.04 43.7 Epsilon Limitationen keine\n",
     "Pos. Nr. 2222.05 TP 5 Limitationen neu\n",
@@ -183,19 +182,131 @@ def test_page_numbers_footnotes_with_a_link_and_the_contents_page_are_no_text() 
     ]
 
 
+def test_a_heading_whose_position_is_printed_with_a_colon_is_a_heading() -> None:
+    whole, _ = er.sentences(["2.1 Eins\n\nDas gilt.\n\n2.2. 1234:56 «Alpha»: Neu\nSie gilt.\n"])
+
+    assert [(s.section, s.text) for s in whole] == [
+        ("2.1", "2.1 Eins Das gilt."),
+        ("2.2", "2.2. 1234:56 «Alpha»: Neu Sie gilt."),
+    ]
+
+
+def test_the_title_page_does_not_run_into_the_text_behind_the_contents_page() -> None:
+    """A commentary without a numbered heading, as those of February and July 2021."""
+
+    pages = [
+        "Kommentar zu den Änderungen\n",
+        "Inhaltsverzeichnis\n\nNeue Positionen\n\n3\n",
+        "Neue Positionen\n\nDie Position 1234.56 ist neu.\n",
+    ]
+
+    whole, _ = er.sentences(pages)
+    assert [(s.page, s.section, s.text) for s in whole] == [
+        (1, "0", "Kommentar zu den Änderungen"),
+        (3, "0", "Neue Positionen Die Position 1234.56 ist neu."),
+    ]
+
+
+def test_a_heading_whose_number_is_read_after_its_title_begins_with_the_title() -> None:
+    title = "Position 1234.56 Alpha: Änderung der Fälle, in denen\nverrechnet werden darf"
+    page = f"2.1\n\nPosition 1111.11 Eins\n\nDas gilt.\n\n{title}\n\n2.2\n\nDa sie veraltet ist, wird sie ersetzt.\n"
+
+    whole, _ = er.sentences([page])
+    assert [(s.section, s.text) for s in whole] == [
+        ("2.1", "2.1 Position 1111.11 Eins Das gilt."),
+        ("2.2", f"2.2 {er.norm(title)} Da sie veraltet ist, wird sie ersetzt."),
+    ]
+    # a title behind its own number keeps it, also where no sentence follows
+    whole, _ = er.sentences(["2.1\n\nPosition 1111.11 Eins\n\n2.2\n\nPosition 1234.56 Zwei\n\nDas gilt.\n"])
+    assert [(s.section, s.text) for s in whole] == [
+        ("2.1", "2.1 Position 1111.11 Eins"),
+        ("2.2", "2.2 Position 1234.56 Zwei Das gilt."),
+    ]
+
+
+def test_a_heading_that_was_not_seen_is_named_in_the_report(
+    tmp_path: Path,
+    stub_pdftotext: None,  # noqa: F811
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """One the count of the numbers leaves out, and one only the contents page knows of."""
+
+    contents = "Inhaltsverzeichnis\n\n1.\n\nEinleitung\n\n3\n\n2 Änderungen\n\n2.4 Verborgenes\n\n3.\n\n3.1\n\nEnde\n"
+    pages = [contents, PAGES[0], PAGES[1].replace("2.2\n", ""), PAGES[2]]
+    monkeypatch.setitem(globals(), "PAGES", pages)
+    raw = tmp_path / "in"
+
+    report = er.build(invented_plan(raw), [raw], SPLIT, [], tmp_path / "next")
+    assert report["ueberschriften_nicht_gefunden"] == [f"{EDITION} 2.2", f"{EDITION} 3.1"]
+
+
 def test_a_text_that_changed_in_the_italian_sheet_alone_is_a_change_and_says_so(
     both: tuple,
 ) -> None:
     today, new, report = both
 
     assert [r["labels"] for r in of(today, "2222.02")] == [[]]
-    assert [(r["labels"], r["sprachen"]) for r in of(new, "2222.02")] == [
-        ([["text_other", None, None]], {"text_other": ["Italiano"]})
+    assert [(r["labels"], r["sprachen"], r["own_sheet"]) for r in of(new, "2222.02")] == [
+        ([["text_other", None, None]], {"text_other": ["Italiano"]}, False)
     ]
+    assert "ohne_aenderungsblatt" not in report["ausgelassen"]
     assert [r["sprachen"] for r in of(new, "2222.03")] == [
         {"text_limitationen": ["Deutsch", "Français", "Italiano"]}
     ]
     assert report["text_nur_in_anderer_sprache"] == 1
+    assert report["sprachen_nicht_verglichen"] == {}
+    assert report["ueberschriften_nicht_gefunden"] == []
+
+
+def test_a_change_the_german_document_cannot_print_is_not_given_to_one_of_two_editions() -> None:
+    """Two commentaries share one pair of lists. No document prints the Italian change; the document that
+    prints its position, for a German text or the tariff, still says whose the position is."""
+
+    header = ["Kapitel", "Pos.-Nr.", "TP", "Kumulierbarkeit"]
+    books = {
+        e: {s: {"header": header, "rows": {"1234.56": [["A", "1234.56", "5", t]]}} for s, t in texts}
+        for e, texts in {
+            "alt": [("Deutsch", "ja"), ("Français", "oui"), ("Italiano", "un cultura")],
+            "neu": [("Deutsch", "ja"), ("Français", "oui"), ("Italiano", "una cultura")],
+        }.items()
+    }
+    whole = [er.Sentence(3, "2.1", "Die Position 1234.56 wird sprachlich korrigiert.")]
+
+    def label(source: str, sheets: dict) -> list:
+        return er.records(source, ("alt", "neu"), whole, books, sheets)[0][0]["labels"][0]
+
+    own, other = {"2023-01-01": {"1234.56": ["5"]}}, {"2023-01-01-urgent": {"1234.56": ["5"]}}
+    assert label("2024-07-01", {}) == ["text_other", None, None]
+    assert label("2023-01-01", {})[3:] == ["nicht trennbar"]
+    assert label("2022-08-01", {})[3:] == ["nicht trennbar"]  # shares its pair with 2022-07-01
+    assert label("2023-01-01", own)[3:] == []
+    assert label("2023-01-01", own | other)[3:] == ["nicht trennbar"]
+
+
+def test_a_list_printed_in_german_alone_is_compared_in_german_and_the_report_says_so(
+    tmp_path: Path,
+    stub_pdftotext: None,  # noqa: F811
+) -> None:
+    """The full list of 1 January 2021 has no French and no Italian sheet."""
+
+    raw = tmp_path / "in"
+    plan = invented_plan(raw)
+    old = raw / "2024-01-01" / "alt.xlsx"
+    book = load_workbook(old)
+    del book["Français"], book["Italiano"]
+    book.save(old)
+    plan["full_lists"][0]["sha256"] = tpr.sha(old)
+
+    report = er.build(plan, [raw], SPLIT, [], tmp_path / "next")
+
+    built = json.loads((tmp_path / "next" / "records.json").read_text(encoding="utf-8"))
+    assert [(r["labels"], r["sprachen"]) for r in of(built, "2222.03")] == [
+        ([["text_limitationen", None, None]], {"text_limitationen": ["Deutsch"]})
+    ]
+    assert [r["labels"] for r in of(built, "2222.02")] == [[]]  # Italian alone: not to be seen
+    assert report["sprachen_nicht_verglichen"] == {
+        f"2024-01-01->{EDITION}": ["Français", "Italiano"]
+    }
 
 
 def test_an_amendment_sheet_with_its_column_heads_before_the_code_is_read(both: tuple) -> None:
@@ -218,6 +329,7 @@ def test_a_reason_of_an_earlier_decision_is_no_reason_of_this_change(both: tuple
     assert current["sentence"][start:end] == "da sie veraltet ist."
     assert current["grund_frueher"] is False
     assert report["grund_eines_frueheren_entscheids"] == 1
+    assert report["grund_neben_frueherem_datum"] == 1  # kept: "wird geändert" speaks of this change
 
 
 @pytest.mark.parametrize(
@@ -244,6 +356,36 @@ def test_the_date_beside_a_reason_says_whose_reason_it_is(sentence: str, kept: b
     assert (span is not None, earlier) == (kept, not kept)
 
 
+@pytest.mark.parametrize(
+    ("sentence", "reason"),
+    [
+        (
+            "4.1 Position 1234.56 «Alpha»: Korrektur der Technik in der deutschen Version "
+            "Der Begriff «Dosierung» der Position 1234.56 ist nicht gebräuchlich.",
+            "Der Begriff «Dosierung» der Position 1234.56 ist nicht gebräuchlich.",
+        ),
+        (
+            "4.2 Position 1234.56 «Alpha»: Korrektur in der italienischen Version "
+            "In der italienischen Fassung ist der Teil «un cultura» nicht korrekt.",
+            "In der italienischen Fassung ist der Teil «un cultura» nicht korrekt.",
+        ),
+        (
+            "Somit konnte der Nutzen der Position 1234.56 nicht bis zum 30. Juni 2024 geprüft werden "
+            "und das EDI hat beschlossen, die Frist bis zum 30. Juni 2025 zu verlängern.",
+            "Somit konnte der Nutzen der Position 1234.56 nicht bis zum 30. Juni 2024 geprüft werden",
+        ),
+        ("Die Position 1234.56 konnte nicht verrechnet werden.", None),  # nothing follows from it
+    ],
+)
+def test_a_statement_that_something_is_wrong_or_failed_is_a_reason_without_a_causal_word(
+    sentence: str, reason: str | None
+) -> None:
+    span, earlier = er.reason(sentence, EDITION)
+
+    assert ds.reason_span(sentence) is None  # the rule of V1 and V2 finds none
+    assert (span and sentence[slice(*span)], earlier) == (reason, False)
+
+
 def test_no_sentence_of_a_test_family_is_cut_and_its_neighbours_on_the_page_stay(
     tmp_path: Path,
     stub_pdftotext: None,  # noqa: F811
@@ -265,6 +407,31 @@ def test_no_sentence_of_a_test_family_is_cut_and_its_neighbours_on_the_page_stay
     assert [r["sentence"] for r in built if r["page"] == 3] == [
         "3 Schluss Die Position 1234.56 bleibt."
     ]
+
+
+def test_a_test_section_reaches_to_the_next_heading_the_split_knows_or_the_next_chapter() -> None:
+    """The build behind the split missed a heading longer than a line, so its text stands under the
+    section before it: here 2.2 under 2.1, and 4.1 under 4."""
+
+    split = {
+        "families": [
+            {
+                "role": role,
+                "sections": [f"{EDITION}|{title}" for title in titles],
+                "pages": [f"{EDITION} p.1"],
+                "codes": [],
+            }
+            for role, titles in {"test": ["2.1 Eins", "4 Vier"], "train": ["2.3 Drei"]}.items()
+        ]
+    }
+    page = "".join(
+        f"{number} Abschnitt\n\nSatz aus {number}.\n\n"
+        for number in ("1", "2", "2.1", "2.2", "2.3", "2.4", "3", "4", "4.1", "5")
+    )
+
+    test = er.Withheld.of(EDITION, split)
+    kept, _ = er.sentences([page], test)
+    assert [s.section for s in kept] == ["1", "2", "2.3", "2.4", "3", "5"]
 
 
 def test_a_test_section_without_its_heading_stops_the_build(tmp_path: Path) -> None:
@@ -332,6 +499,10 @@ def test_the_records_are_held_against_the_authors_judgements_by_row_number_alone
         judged(6, "Fünf und 3", "1111.16", None),
         judged(7, "Sechs. 3", "1111.17", text),
         judged(8, "Sieben. 3", "1111.18", text),
+        judged(9, "Acht 1111.19 und", "1111.19", text | {"begruendung": [0, 4]}, page=1),
+        judged(10, "der Rest 1111.19.", "1111.19", text, page=2),
+        judged(11, "Neun. 2.2 Zehn", "1111.20", text),
+        judged(12, "Elf und 3", "1111.20", text),
     ]
     built = [
         made("Eins 1111.11.", "1111.11", grund_frueher=True, **label),
@@ -343,11 +514,15 @@ def test_the_records_are_held_against_the_authors_judgements_by_row_number_alone
         made("Sechs.", "1111.17", page=2, **label),
         made("Sieben.", "1111.18", **label),
         made("Noch einmal 1111.18.", "1111.18", **label),
+        made("Acht 1111.19 und der Rest 1111.19.", "1111.19", grund=(0, 4), **label),
+        made("2.2 Zehn", "1111.20", **label),
+        made("Elf und Technik.", "1111.20", **label),
     ]
 
     assert er.against_v2(rows, built) == {
-        "zeilen": 8,
-        "satz_anders_geschnitten": [4, 6],
+        "zeilen": 12,
+        # 9 and 10 are one sentence over a page now, judged together; 11 and 12 follow one another
+        "satz_anders_geschnitten": [4, 6, 9, 10, 11, 12],
         "satz_nicht_gefunden": [7, 8],  # on another page, and two that may be meant
         "verworfener_satz_noch_da": [5],
         "aenderung_anders": [2],
