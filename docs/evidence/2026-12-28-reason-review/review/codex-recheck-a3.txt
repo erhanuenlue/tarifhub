@@ -1,0 +1,3 @@
+Ja, der Befund ist behoben: Alle regelkonform erreichbaren A3-Sätze stimmen; unverändert bleiben 6 Fälle ohne Satz und 2 Vergleiche mit regelwidrig vorhandenem SG (ohne Suche oder bei `winner: 0`).
+Nein, in allen 24 Kombinationen blieben sämtliche Zählwerte gleich, nur 3 A3-Sätze änderten sich.
+Nein, kein neuer Defekt: Alle 24 Prüfungen mit einer fehlenden Antwort lösten `Missing` aus, auch ohne zählende Urteile.

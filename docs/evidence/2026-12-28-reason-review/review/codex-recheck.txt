@@ -1,0 +1,43 @@
+01 Schreibermodell: korrigiert
+02 Freeze nach Wartezeit: nicht korrigiert, models.py:106, Baumänderung beim Digestabruf erreicht den Transport
+03 Regel vor Urteilscommit: korrigiert gemäss Entscheid, PR-Hash ausserhalb des Diffs nicht verifiziert
+04 Fehlender Vorgängervergleich: korrigiert
+05 Erfundene Satznummern: korrigiert
+06 Entscheidung zum falschen Live-Fall: korrigiert
+07 Prozessübergreifende Ablage: nicht korrigiert, freeze.py:40, zwei Laufverzeichnisse ergeben 180 statt 90 Aufrufe
+08 Fehlender SG-Lauf gegenüber Gleichstand: korrigiert, mit Folgefehler unten
+09 Vollständigkeit ausgeschlossener Fälle: nicht korrigiert, score.py:218, bei null zählbaren Urteilen werden 89 Antworten akzeptiert
+10 Urteilsexport beim Nachzählen: korrigiert
+11 Zusätzliche JSON-Felder: korrigiert gemäss geänderter Regel
+12 Transportfehler: nicht korrigiert, runner.py:109, drei weitere Kritikeranfragen nach Abbruchsignal
+13 Gemeinsamer Kostenstopp: nicht korrigiert, models.py:36–39, während des Wartens erreichte USD 40 stoppen den Versand nicht
+14 Eingefrorener GEPA-Gewinner: korrigiert
+15 Fehlende gespeicherte Läufe: nicht korrigiert, app.js:227–235, einzige unterbrochene Aufnahme ausserhalb von START bleibt unzugänglich
+16 Neustart nach unlesbarer Antwort: korrigiert
+17 Frühere Kritikerurteile: korrigiert
+18 Automatische menschliche Freigabe: korrigiert
+19 Modellspans nach Prozessabbruch: korrigiert
+Folgefehler: Die Korrektur 08 verletzt Kriterium 4, weil score.py:223 bei winner 0 ohne S die vorgeschriebene A3-Aussage unterdrückt; kein weiterer neuer Verstoss gegen ein Akzeptanzkriterium oder eine Invariante festgestellt. Die Prioritätskennzeichen stammen aus der Erstprüfung, die Einstufung bleibt bei Erhan. Geprüft wurden der vorgegebene Diff und isolierte In-Memory-Nachweise, ohne Dateiänderung, Modellaufruf oder vollständigen Testlauf.
+
+Full review comments:
+
+- [P1] Prüfe den Freeze erst nach dem Abruf des Modelldigests — experiments/reason-review/reason_review/models.py:106-107
+  Befund 2, Kriterium 3: Die erneute Prüfung nach dem Sperrerwerb greift, aber beim ersten Aufruf folgt danach noch die Netzwerkanfrage `_digest(model)`. Im isolierten Nachweis mit gepinnter untouched-ID wurde der simulierte Baum während `/api/tags` schmutzig. Trotz zweier erfolgreicher Freeze-Prüfungen erreichte danach eine Anfrage `/api/chat`. Prüfe unmittelbar nach dem Digestabruf nochmals den Freeze. Siehe [rule.md:109–112](docs/evidence/2026-12-28-reason-review/rule.md#L109-L112).
+
+- [P1] Binde die Armsperre an die gemeinsame Antwortablage — experiments/reason-review/reason_review/freeze.py:39-42
+  Befund 7, Kriterium 5: Die Sperre liegt unter dem konfigurierbaren `RUNS`, die Antworten dagegen unter dem davon unabhängigen `ANSWERS`. Zwei Runner mit unterschiedlichem `REASON_REVIEW_RUNS` können somit dieselbe Ablage gleichzeitig bearbeiten. Im In-Memory-Nachweis mit den 30 gepinnten Änderungen und zwei simulierten Sperrverzeichnissen entstanden 180 Aufrufe und Schreibvorgänge für 90 Schlüssel. Die Sperre muss für dieselbe Antwortablage unabhängig vom Laufverzeichnis identisch sein. Siehe [rule.md:116](docs/evidence/2026-12-28-reason-review/rule.md#L116).
+
+- [P2] Melde den GEPA-Gleichstand auch ohne abgeschlossenen S-Arm — docs/evidence/2026-12-28-reason-review/score.py:223-227
+  Folgefehler der Korrektur von Befund 8, Kriterium 4: Die neue Bedingung verlangt einen vorhandenen S-Arm auch für die Aussage, dass GEPA die Anweisung von Hand behalten hat. Mit 30 gepinnten Änderungen, künstlichen vollständigen Urteilen, `winner: 0` und noch keinen Armantworten liefert `count()` keine A3-Aussage mehr. Dasselbe passiert mit vollständig vorhandenem L allein. Die Regel verlangt diese Aussage bereits aufgrund des Suchergebnisses, unabhängig von S. Siehe [rule.md:82–84](docs/evidence/2026-12-28-reason-review/rule.md#L82-L84).
+
+- [P2] Prüfe gestartete Arme auch ohne zählbare Urteile — docs/evidence/2026-12-28-reason-review/score.py:218-218
+  Befund 9, Kriterium 4: `if judged` überspringt die neue Vollständigkeitsprüfung vollständig, sobald keine untouched-Änderung zählt. Ein künstlicher, von `sheet()` akzeptierter Export mit allen 66 gepinnten IDs, davon 30 unfinished, und nur 89 S-Antworten ergab ein reguläres Ergebnis mit leerem `arms` statt `Missing`. Bereits gestartete Arme müssen unabhängig von der Zahl der zählbaren Urteile geprüft werden. Siehe [rule.md:51](docs/evidence/2026-12-28-reason-review/rule.md#L51).
+
+- [P2] Prüfe das Abbruchsignal vor jedem Modellauftrag — experiments/reason-review/reason_review/runner.py:105-110
+  Befund 12: Das Signal wird nur beim Eintritt in einen Job geprüft. Bereits laufende Jobs können nach einem Transportfehler weitere Kritikeranfragen oder Wiederholungen starten. Im isolierten SC-Nachweis mit gepinnten Satznummern liefen vier erste Kritikeranfragen gleichzeitig. Eine scheiterte, die anderen drei antworteten erst nach gesetztem Abbruchsignal. Anschliessend starteten noch drei weitere Kritikeranfragen. Prüfe das Signal auch unmittelbar vor jedem neuen `send()` in `asker()`. Siehe [rule.md:48–49](docs/evidence/2026-12-28-reason-review/rule.md#L48-L49).
+
+- [P2] Prüfe die Kostengrenze nach dem Warten erneut — experiments/reason-review/reason_review/models.py:36-39
+  Befund 13: Der gemeinsame Kostenstopp greift jetzt bei beiden Modellen, kann aber während der Wartezeit veralten. Im isolierten Nachweis begann eine lokale Anfrage bei USD 39. Während des Sperrerwerbs stieg der simulierte Gesamtverbrauch auf USD 40. Trotzdem erreichte die Anfrage `/api/chat`, weil `guard()` nur den Freeze erneut prüft. Beziehe die aktuelle Kostengrenze in die Prüfung unmittelbar vor dem Versand ein. Siehe [rule.md:116–117](docs/evidence/2026-12-28-reason-review/rule.md#L116-L117).
+
+- [P2] Initialisiere die Ansicht mit einer verfügbaren Aufnahme — experiments/reason-review/page/app.js:227-235
+  Befund 15, Kriterium 6: Die Filterung der Auswahl ist korrigiert, aber `act.choose(START)` verwendet weiterhin bedingungslos A09. Mit normalen Aufnahmen für A07 und A09 und einer unterbrochenen Aufnahme nur für A07 zeigte der isolierte Seitennachweis in der Unterbrechungsansicht A07 als einzige Option, den Inhalt von A09, «keine Aufnahme gespeichert» und einen gesperrten Startknopf. Die vorhandene Aufnahme lässt sich bei nur einer Option nicht auswählen. Initialisiere den Zustand mit der ersten verfügbaren Aufnahme, wenn die Startänderung fehlt.
