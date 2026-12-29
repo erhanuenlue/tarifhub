@@ -294,6 +294,65 @@ def test_a_quote_whose_first_word_is_broken_at_a_line_end_is_marked_where_it_sta
     assert [w for w in PAGE_3 if w[2] == 701.0 and w[1:] in boxes] == [broken]
 
 
+# page 5 of the commentary of July 2026 as printed, and two entries of the list's PDF
+PAGE_5 = [
+    *_line("Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranaly-", 100.0),
+    *_line("sen um 22,0 % respektive 28,5 % zu. Dies zeigt", 113.0),
+    *_line("• eine Senkung um 10 % mit Ausnahme", 126.0),
+]
+PRINTED_SIGNS = [
+    *_line("bei Patienten und Patientinnen ≥ 65 Jahre", 100.0),
+    *_line("Referenz ≤ 0.03 nmol/l", 200.0),
+    *_line("bei ≥ 400 gesunden Probanden", 300.0),
+]
+
+
+def _marked(words, text, occurrence=None):
+    found, boxes = analyst_api.mark_text(words, text, occurrence=occurrence)
+    assert len(boxes) == len(set(boxes))
+    return found, [(w[0], w[2]) for w in words if w[1:] in boxes]
+
+
+@pytest.mark.parametrize(
+    ("words", "text"),
+    [
+        (PAGE_5, "Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranaly- sen um 22,0 % respektive 28,5 % zu."),
+        (PAGE_5, "um 22,0 % respektive 28,5 %"),  # the quote ends with the sign
+        (PAGE_5, "% respektive 28,5 % zu."),  # and begins with it
+        (PAGE_5, "• eine Senkung um 10 % mit Ausnahme"),
+        (PRINTED_SIGNS, "Patientinnen ≥ 65 Jahre"),
+        (PRINTED_SIGNS, "≤ 0.03 nmol/l"),
+        (PRINTED_SIGNS, "bei ≥ 400 gesunden"),
+    ],
+)
+def test_a_sign_that_stands_alone_is_marked_with_the_words_beside_it(words, text):
+    found, marked = _marked(words, text)
+    assert found and [w for w, _ in marked] == text.split()
+
+
+def test_a_sign_is_marked_only_where_the_quote_prints_it():
+    """Not the page's other signs, not one the quote leaves out, and none the page does not print there."""
+    assert _marked(PAGE_5, "respektive 28,5 % zu.")[1] == [("respektive", 113.0), ("28,5", 113.0), ("%", 113.0), ("zu.", 113.0)]
+    assert [w for w, _ in _marked(PAGE_5, "um 22,0 respektive 28,5 zu.")[1]] == ["um", "22,0", "respektive", "28,5", "zu."]
+    assert [w for w, _ in _marked(PAGE_5, "um 22,0 % ≥ respektive 28,5 % zu.")[1]] == "um 22,0 % respektive 28,5 % zu.".split()
+
+
+def test_a_sign_decides_neither_whether_a_quote_is_found_nor_where():
+    twice = [*_line("um 10 zu", 50), *_line("um 10 % zu", 80)]
+    assert _marked(twice, "um 10 % zu") == (True, [("um", 50), ("10", 50), ("zu", 50)])
+    assert _marked(twice, "um 10 % zu", 1) == (True, [("um", 80), ("10", 80), ("%", 80), ("zu", 80)])
+
+
+@pytest.mark.parametrize(("occurrence", "y"), [(None, 100.0), (0, 100.0), (1, 300.0), (2, None)])
+def test_a_text_of_signs_alone_is_marked_at_its_occurrence(occurrence, y):
+    assert _marked(PRINTED_SIGNS, "≥", occurrence) == ((True, [("≥", y)]) if y else (False, []))
+
+
+@pytest.mark.parametrize("text", ["", " ", "§", "≥ ≤"])
+def test_signs_the_page_does_not_print_so_are_not_found(text):
+    assert _marked(PRINTED_SIGNS, text) == (False, [])
+
+
 def test_a_quote_continued_in_a_footnote_is_marked_in_both_regions():
     sentence = "Die Argumente treffen im Falle des Screenings nicht zu".split()
     footnote = "Medienmitteilung Runder Tisch einigt sich".split()

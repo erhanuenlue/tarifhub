@@ -1100,10 +1100,20 @@ def mark_text(
     ``occurrence`` (F05 of the review of 352d7ce): of the equally long first runs, in the order of
     the page, the one the brief counted; when the page holds fewer, nothing is found or marked.
     None takes the first, as before.
+
+    A sign that stands alone («%», «≥») is marked with the words beside it (``_signs``). It decides
+    neither where the quote stands nor whether it is found; a text of signs alone is found where the
+    page prints them one after the other.
     """
     wanted = _tokens(text)
     if not wanted:
-        return False, []
+        return _marked_signs(words, text.split(), occurrence or 0)
+    signs, before = [], 0  # each sign of the quote that stands alone, with the count of words before it
+    for part in text.split():
+        spelled = len(_tokens(part))
+        if not spelled:
+            signs.append((before, part))
+        before += spelled
     flat: list[
         tuple[str, Word, bool]
     ] = []  # token, its word, the word ends with a hyphen
@@ -1111,10 +1121,11 @@ def mark_text(
         for token in _tokens(word[0]):
             flat.append((token, word, word[0].endswith("-")))
     marked: list[Word] = []
+    beside: list[Word] = []
     numbers_marked: set[int] = set()
     matched, j, first = 0, 0, True
     while j < len(wanted):
-        best: tuple[int, int, list[Word], list[int]] = (0, j, [], [])
+        best: tuple[int, int, list[Word], dict[int, tuple[Word, Word]]] = (0, j, [], {})
         # a run starts where the page spells the word, whole or broken at a line's end ("Emp-"
         # + "fehlungen"): the pair B ticket's sentence of section 2.2 starts so on page 3
         runs = [
@@ -1137,32 +1148,70 @@ def mark_text(
         first = False
         matched, j = matched + best[0], best[1]
         marked += best[2]
+        beside += _signs(words, signs, best[3])
         if best[0] >= 2 or len(wanted) <= 2:
             numbers_marked |= set(best[3])
     numbers = {n for n, token in enumerate(wanted) if token[:1].isdigit()}
-    unique = list(dict.fromkeys(marked))
+    unique = list(dict.fromkeys(marked + beside))
     found = matched >= 0.8 * len(wanted) and numbers <= numbers_marked
     return found, [(w[1], w[2], w[3], w[4]) for w in unique]
 
 
+def _signs(words: list[Word], signs: list[tuple[int, str]], hit: dict[int, tuple[Word, Word]]) -> list[Word]:
+    """The page's signs that stand alone in the quote: each between the two words the quote prints it
+    between, or where the page has only one of them beside it, directly at that one."""
+    place = {w: i for i, w in enumerate(words)}
+    out: list[Word] = []
+    for before, sign in signs:
+        left, right = hit.get(before - 1), hit.get(before)
+        if left is None and right is None:
+            continue
+        start = place[left[1]] + 1 if left else place[right[0]]
+        end = place[right[0]] if right else place[left[1]] + 1
+        while not left and start and not _tokens(words[start - 1][0]):
+            start -= 1
+        while not right and end < len(words) and not _tokens(words[end][0]):
+            end += 1
+        near = [w for w in words[start:end] if w[0] == sign and w not in out]
+        if near:
+            out.append(min(near, key=lambda w: _gap(w, left and left[1], right and right[0])))
+    return out
+
+
+def _gap(sign: Word, left: Word | None, right: Word | None) -> float:
+    """How far a sign stands from the word before or after it on its line."""
+    gaps = [sign[1] - left[3]] if left and left[2] < sign[4] and sign[2] < left[4] else []
+    gaps += [right[1] - sign[3]] if right and right[2] < sign[4] and sign[2] < right[4] else []
+    return min((abs(g) for g in gaps), default=float("inf"))
+
+
+def _marked_signs(words: list[Word], signs: list[str], occurrence: int) -> tuple[bool, list[Rect]]:
+    """The occurrence of the signs, one after the other as the page prints them."""
+    size = len(signs)
+    runs = [words[i : i + size] for i in range(len(words) - size + 1) if [w[0] for w in words[i : i + size]] == signs]
+    if not signs or occurrence >= len(runs):
+        return False, []
+    return True, [(w[1], w[2], w[3], w[4]) for w in runs[occurrence]]
+
+
 def _run(
     flat: list[tuple[str, Word, bool]], wanted: list[str], i: int, j: int
-) -> tuple[int, int, list[Word], list[int]]:
+) -> tuple[int, int, list[Word], dict[int, tuple[Word, Word]]]:
     """The quote's words from wanted[j] matched in order from flat[i], allowing three slips:
-    the number of words matched, the index of wanted after the last match, the words marked and
-    the indices of wanted that were matched."""
+    the number of words matched, the index of wanted after the last match, the words marked and,
+    per index of wanted that was matched, the first and the last word of the page that spell it."""
     marked: list[Word] = []
-    hit: list[int] = []
+    hit: dict[int, tuple[Word, Word]] = {}
     matched, skips, after = 0, 0, j
     while i < len(flat) and j < len(wanted) and skips <= 3:
         token, word, hyphen = flat[i]
         if token == wanted[j]:
             marked.append(word)
-            hit.append(j)
+            hit[j] = (word, word)
             matched, i, j, after = matched + 1, i + 1, j + 1, j + 1
         elif hyphen and i + 1 < len(flat) and token + flat[i + 1][0] == wanted[j]:
             marked += [word, flat[i + 1][1]]
-            hit.append(j)
+            hit[j] = (word, flat[i + 1][1])
             matched, i, j, after = matched + 1, i + 2, j + 1, j + 1
         elif i + 1 < len(flat) and flat[i + 1][0] == wanted[j]:
             i, skips = i + 1, skips + 1
