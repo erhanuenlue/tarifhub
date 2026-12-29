@@ -557,7 +557,8 @@ SHA-256 `analyst_api._EVIDENCE_APPROVALS_CHANGED_SHA256` pins: after a new decis
   everything but the role (`REPLACEABLE`). Anything else voids the whole file (`second_problem`), and a test fails while the committed one is void.
 - A row binds the change before and after (`bound`: values, or the SHA-256 of both texts, null for an empty cell). `needs` names the rows and
   notices it may not stand without: Q16 (F09's sentence with footnote 3), F10 and F11 together and in their order (`in_order`, so «Modell ordnet» answers
-  «Nichts zu ordnen»), and a note about the files with both its sentences. `superseded_by` names the later question; its row alone is then shown and counted.
+  «Nichts zu ordnen»), and a note about the files with both its sentences. A sentence that points back («Auch ...», «Diese Eigenheiten ...») needs no such
+  mark: `evidence_order.groups` offers it to a model only together with the sentence before it, and one that opens its role keeps its place. `superseded_by` names the later question; its row alone is then shown and counted.
 - A refusal of sheet 48b has no link and says `counted: false`: it decides the sentence for the position in `evidence_coverage.py` and stands in no count of the
   page. `remark` is Erhan's own record and never reaches an answer.
 - The reach of a sentence is proven per sentence: through footnote 1, the section's title, a number or an approved neighbour. The same section or a similar

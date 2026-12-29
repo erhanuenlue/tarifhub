@@ -99,8 +99,72 @@ def sequence(answer: evidence_answer.EvidenceAnswer) -> list[list[str]]:
     return [[getattr(e, "approval", e.kind) for e in b.elements] for b in blocks]
 
 
+def recorded(name: str) -> evidence_answer.EvidenceAnswer:
+    """Revision 2 of an answer the real API recorded for the console."""
+    return evidence_answer.EvidenceAnswer.model_validate(json.loads((FIXTURES / f"{name}.json").read_text(encoding="utf-8"))[1])
+
+
+def openings(answer: evidence_answer.EvidenceAnswer, role: str) -> list[str]:
+    return [" ".join(e.text.split()[:2]) for b in answer.positions for e in b.elements if e.kind == "commentary" and e.role == role]
+
+
+@pytest.mark.parametrize(("name", "role", "fixed", "turned"), [
+    ("changed-6203.56", "beschreibung",
+     ["Die aktualisierten", "Neu sind", "Patienten und", "Auch der", "In der"],
+     ["Patienten und", "Auch der", "In der", "Neu sind", "Die aktualisierten"]),
+    ("real-1368.00", "vorgeschichte",
+     ["Das Neugeborenen-Screening", "Das Neugeborenen-Screening", "Diese Eigenheiten", "Das Neugeborenen-Screening", "Der Runde",
+      "Bezugnehmend auf", "Nicht alle", "Ein erhöhter", "Ebenso weisen", "Die Geburtenzahlen", "Mit sinkenden"],
+     ["Mit sinkenden", "Die Geburtenzahlen", "Ein erhöhter", "Ebenso weisen", "Nicht alle", "Der Runde", "Bezugnehmend auf",
+      "Das Neugeborenen-Screening", "Das Neugeborenen-Screening", "Diese Eigenheiten", "Das Neugeborenen-Screening"]),
+    # the first two lean on what stands above them («In diesem Zusammenhang», «Mit dieser Massnahme»): they keep their place
+    ("real-4700.00", "vorgeschichte",
+     ["In diesem", "Mit dieser", "Das Neugeborenen-Screening", "Der Runde"],
+     ["In diesem", "Mit dieser", "Der Runde", "Das Neugeborenen-Screening"]),
+])
+def test_a_sentence_that_points_back_stays_behind_the_one_it_speaks_of(name, role, fixed, turned, tmp_path):
+    """The approved sentences of the recorded answers, put into the reverse order by the model."""
+    answer = recorded(name)
+    assert openings(answer, role) == fixed
+    model = Model(reverse)
+    ordered, facts = order(answer, model, tmp_path)
+    assert facts.status == "ordered" and openings(ordered, role) == turned
+    assert evidence_order.content_sha256(ordered) == evidence_order.content_sha256(answer)
+    # the model reads the bound sentences as one text, each in its approved words
+    said = json.loads(model.bodies[0]["messages"][0]["content"].split("<gruppen>")[1].split("</gruppen>")[0])
+    (group,) = [g for g in said if g["role"] == role]
+    whole = [e.text for b in answer.positions for e in b.elements if e.kind == "commentary" and e.role == role]
+    assert " ".join(whole).endswith(" ".join(i["text"] for i in group["items"]))
+
+
+def test_two_sentences_of_which_the_second_points_back_are_offered_to_no_model(tmp_path):
+    """1779.00: «Da dieses Screening ...» speaks of the test in the sentence before it."""
+    answer = recorded("changed-1779.00")
+    assert openings(answer, "grund") == ["Das EDI", "Da dieses"]
+    model = Model(reverse)
+    ordered, _ = order(answer, model, tmp_path)
+    assert openings(ordered, "grund") == ["Das EDI", "Da dieses"] and "Da dieses Screening" not in str(model.bodies)
+
+
+@pytest.mark.parametrize(("text", "back"), [
+    ("Auch der Umgang mit Varianten wurde präzisiert.", True),
+    ("Ebenso weisen die Antragstellenden einen hohen Anteil aus.", True),
+    ("Nebst den Skaleneffekten profitieren diese Analysen am stärksten.", True),
+    ("Die Begründung dafür ist, dass die Argumente nicht zutreffen: • Als einziger Anbieter.", True),
+    ("Die neue Position 3489.00 tritt per 1. Januar 2026 in Kraft. Diese Analyse ersetzt die Kultur.", False),
+    ("Die Position 1779.00 ist beschränkt. Sie muss verordnet werden.", False),
+    ("Neu sind unter anderem klarere Vorgaben.", False),
+    ("Der Tarif per 1. Juli 2026 gilt für diese Analysen.", True),
+    ("Daten aus der Erhebung zeigen eine Zunahme.", False),
+    ("Erhöht wird der Tarif der Position 1368.00.", False),
+])
+def test_what_points_back_is_read_from_the_cards_first_sentence(text, back):
+    assert evidence_order._points_back(text) is back
+
+
 @pytest.mark.parametrize("selection", SELECTIONS)
-def test_a_complete_permutation_reorders_within_position_and_role_and_the_content_stays_the_same(selection, tmp_path):
+def test_a_complete_permutation_reorders_within_position_and_role_and_the_content_stays_the_same(selection, tmp_path, monkeypatch):
+    monkeypatch.setattr(evidence_order, "_points_back", lambda text: False)  # every second card may move
     answer = doubled(selection)
     ordered, facts = order(answer, Model(reverse), tmp_path)
     assert (facts.status, facts.origin) == ("ordered", "model")
