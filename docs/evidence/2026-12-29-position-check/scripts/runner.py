@@ -28,6 +28,8 @@ sys.path.insert(0, str(ROOT / "tools/commentary_rag"))
 
 import position_check as pc  # noqa: E402 - after the path
 
+CASES = FOLDER / "dev-cases.json"
+REQUESTS = FOLDER / "requests.json"
 IN_A_ROW = 5
 WORKERS = 8
 UNANSWERED = ("connection", "rate_limited", "busy", "no_credit", "call_failed")  # an HTTP or connection error
@@ -49,6 +51,29 @@ def commentary() -> dict[str, dict]:
                 "section_title": titles.get(p["section"]), "text": p["text"],
             }  # fmt: skip
     return out
+
+
+def development(asked: pc.Question) -> list[pc.Prepared]:
+    """The 103 known statements as requests, by the one function of the product."""
+    known = json.loads(CASES.read_text(encoding="utf-8"))
+    names, records = known["designations"], commentary()
+    return [
+        pc.prepare(
+            pc.Case(r["id"], r["text"], tuple(r["citations"]), tuple((p, names[p]) for p in r["positions"])), records, asked
+        )
+        for r in known["cases"]
+    ]
+
+
+def request_changed(asked: pc.Question) -> str | None:
+    """The first known statement whose class or request is not the recorded one. It notices a change in any module the
+    request is built with, also in one no freeze lists."""
+    held = json.loads(REQUESTS.read_text(encoding="utf-8"))
+    for p in development(asked):
+        kind = p.kind if p.case.citations else "no passage"
+        if (held[p.case.id]["class"], held[p.case.id]["request"][asked.id]) != (kind, p.sha256):
+            return p.case.id
+    return None
 
 
 class Ledger:

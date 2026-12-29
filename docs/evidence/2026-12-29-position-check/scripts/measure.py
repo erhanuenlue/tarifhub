@@ -35,10 +35,9 @@ import httpx
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import runner
-from runner import FOLDER, ROOT, pc
+from runner import CASES, FOLDER, ROOT, pc
 
 FREEZE = FOLDER / "freeze.json"
-CASES = FOLDER / "dev-cases.json"
 PASSES = (1, 2, 3)
 FIELDS = ("id", "group", "route", "positions", "designation", "edition", "text", "citations", "first_check", "second_check",
           "code_confirmed", "shown_today")  # fmt: skip
@@ -58,13 +57,16 @@ def fingerprint(path: Path) -> str:
 
 
 def frozen(freeze: Path = FREEZE) -> dict:
-    """The freeze, when every file in it is still the one that was frozen."""
+    """The freeze, when every file in it is still the one that was frozen, and the known statements still give the frozen
+    requests."""
     if not freeze.exists():
         raise SystemExit("refused: there is no freeze")
     held = json.loads(freeze.read_text(encoding="utf-8"))
     changed = [name for name, digest in held["files"].items() if fingerprint(ROOT / name) != digest]
     if changed:
         raise SystemExit(f"refused: frozen and changed: {', '.join(changed)}")
+    if name := runner.request_changed(pc.question()):
+        raise SystemExit(f"refused: the class or the request of the known statement {name} changed")
     return held
 
 

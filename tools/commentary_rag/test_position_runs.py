@@ -149,3 +149,22 @@ def test_side_by_side_every_statement_is_asked_once(tmp_path, monkeypatch):
     found, _ = run(tmp_path / "p.jsonl", provider, statements(40))
     assert (found.complete, len(provider.sent), len(set(provider.sent))) == (True, 40, 40)
     assert MOON_1 in statements(1)[0].envelopes
+
+
+# --- what the repository holds of the development ---------------------------------------------------
+
+
+def test_the_recorded_replies_still_read_as_the_recorded_results():
+    """The tables come from the ledgers alone, so a change in how a reply is read shows here."""
+    import develop  # noqa: PLC0415 - a script beside its evidence page
+
+    held = json.loads((develop.FOLDER / "results.json").read_text(encoding="utf-8"))
+    assert json.loads(json.dumps(develop.tables(), ensure_ascii=False)) == held
+    assert develop.page(check=True) == 0
+
+
+def test_the_class_and_the_request_of_every_known_statement_are_the_recorded_ones():
+    import develop  # noqa: PLC0415
+
+    assert develop.requests() == json.loads(develop.REQUESTS.read_text(encoding="utf-8"))
+    assert [c["code_class"] for c in develop.cases()] == [r["class"] for r in develop.requests().values()]
