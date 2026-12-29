@@ -3,7 +3,7 @@
 **The third check asks whether a shown statement applies to the position the user asked about. It is switched off on both routes: no user sees a difference.** It is frozen together with its [rule](rule.md), and only a
 measurement on new statements, judged blind by the author, can switch it on. Every figure on this page is a development figure on known cases. None of them measures how good the check is.
 
-**State:** frozen on 29 December 2026 ([rule](rule.md), `freeze.json`), in the product with the mode `baseline` on both routes, not measured, not in use.
+**State:** frozen on 29 December 2026 ([rule](rule.md), `freeze.json`; made anew the same day after the [review](#the-review)), in the product with the mode `baseline` on both routes, not measured, not in use.
 
 ## The fault
 
@@ -49,7 +49,7 @@ The counts stand in `tie-counts.json`; `scripts/tie_counts.py --check` makes the
 - **The model gets** the asked positions with number and designation, the statement word for word, the cited passages, and the completing passages under a name of their own. It never gets the verdict of another judge,
   the class above, or where the statement comes from.
 - **Shown only** with «ja», at least one quoted tie, and every quoted tie found in the supplied passage it names. «Offen», «nein», a quote that is not there, no key, a time-out, a cut or unreadable
-  answer: withheld. The check can only withhold.
+  answer: withheld. The check can only withhold, and it comes in behind everything the gate withholds without it, so nothing comes back because of it.
 - **Model:** `gpt-6.3-astra`, effort high, 32,000 output tokens, as the second check. It is of another family than Claude and than the local model.
 - **In place of a withheld statement** a reader sees: «Die Prüfung konnte nicht bestätigen, dass die Aussage für die gefragte Position gilt.»
 
@@ -169,6 +169,37 @@ attempt: no error, no time-out, no retry, no discarded pass, and every reply nam
 | K2 | 08:28:40 to 08:35:44 | 800,826 | 254,772 | 3,338.1 |
 
 The product keeps 120 s of a question for its checks. No call of the passes took longer; the slowest took 50.0 s, the next one of K1 16.6 s.
+
+## The measurement on new statements
+
+It has not run. `measure.py` asks the frozen check about a file of new statements, in three passes, and `score.py` counts them by [rule.md](rule.md).
+
+- Before a call, both compare every frozen file with `freeze.json` and build the requests of the 103 known statements anew. Whatever changed, also in a module no list names, stops them.
+- Each raw reply is written before anything reads it. What is booked follows from the order of the lines alone. A complete pass is refused, an interrupted one goes on and asks nothing twice that has a reply.
+- The first start fixes the cases by their SHA-256. No statement may change or go afterwards. The reserve of the rule may come once, under its name.
+- `measure.py` shows statements asked, calls, technical failures, seconds and cost, nothing else. `score.py` first shows the counts of the author's answers alone.
+- The rule's fourth point counts every call a route's decision rests on: its own and those of the controls.
+- The measurement counts each statement alone. In the product a statement can also go because it leans on one that was withheld («Die Begründung dafür ...»). That happens today as well.
+
+## The review
+
+One independent read-only review by `gpt-6.3-astra` (effort `ultra`, Codex 0.180.0) read the commit of the first freeze, `8317e9e6`. It found no path that shows an unconfirmed statement, nothing the model is told that gives the answer away, and no choice of cases or wording
+that this page leaves out. It reported three points of the highest class and seven smaller ones. Nine are corrected, each with a test that failed before or that holds the corrected rule:
+
+| Found | Now |
+|---|---|
+| Highest class: when the third check withheld a statement, the attribution after it could read the next one differently and release what it withholds today. No recorded answer shows it. | The check comes in behind the attribution, which then reads once more what is left. |
+| Highest class: which calls failed in a row was read from an unordered set. | The order of the lines in the ledger decides. |
+| Highest class: a statement could change or go after a pass, and its failed call with it. | The first start fixes the cases, in all passes and for the count. |
+| A time-out could be asked again when the process ended right behind it, and a call interrupted between two requests got all of them again. | The state is read from the lines; only the rest of the requests is sent. |
+| In the overview of the whole gate a technical failure looked better than a wrong «ja». | It counts against the check there too, and stands apart. |
+| Tables of the development could be made from an incomplete pass. | Such a pass gives no figures. |
+| A ledger line that ended inside a letter could not be read again. | It is cut off before it is decoded. |
+| «Ja» without a quote that holds stood apart only for two of the four classes. | It stands apart for all. |
+| The results could be opened while statements withheld today were not judged yet. | Every statement needs a verdict. If the author was not given the withheld ones, a flag says so and the results repeat it. |
+
+The tenth point stays as it is: the input file and the program's own files beside it do not count as changes in the repository. The task asks for that, because pass 2 has to run after pass 1; the brief of the review had left the half-sentence out. A changed input
+is refused by the new rule on the cases. The corrections touch neither the question nor the evidence nor how a reply is read, so no development pass was run again. The freeze was made anew.
 
 ## What the page does not show
 

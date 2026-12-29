@@ -101,7 +101,7 @@ def test_five_errors_in_a_row_stop_the_pass_and_none_of_them_is_booked(tmp_path)
     assert (found.stopped, found.complete) == (True, False)
     assert list(found.readings) == ["s00"]
     assert ledger.stops[0]["not_booked"] == ["s01", "s02", "s03", "s04", "s05"]
-    assert not ledger.booked
+    assert list(ledger.settled) == ["s00"]
     up = Provider()
     found, ledger = run(path, up, statements(9))
     assert found.complete
@@ -124,6 +124,62 @@ def test_errors_that_others_do_not_share_are_booked_as_technical_and_not_asked_a
     assert len(provider.sent) == before
 
 
+def failed(name, error="call_failed", status=400, number=1):
+    return {"id": name, "request_sha256": "x", "number": number, "at": f"t-{name}", "seconds": 1.0, "status": status, "error": error, "raw": "no"}
+
+
+def whole(name):
+    return failed(name) | {"status": 200, "error": None, "raw": chat(says()).text}
+
+
+@pytest.mark.parametrize(("lines", "stopped", "settled"), [
+    ("eeeee", True, 0), ("eeeeer", True, 1), ("eeeree", False, 4), ("eeeere", False, 5), ("eeee", False, 0),
+    ("eeeete", False, 5),   # a time-out ends the row and is booked itself
+    ("eeeeete", True, 1),   # what comes in behind the fifth books no error any more
+])  # fmt: skip
+def test_the_order_of_the_lines_alone_decides_whether_five_failed_in_a_row(tmp_path, lines, stopped, settled):
+    """The review of 8317e9e6: finished calls were read from a set, so the same lines could stop a pass or not."""
+    kinds = {"e": failed, "r": whole, "t": lambda name: failed(name, "timeout", None)}
+    ledger = runner.Ledger(tmp_path / "p.jsonl", ABOUT)
+    for n, kind in enumerate(lines):
+        ledger.add(kinds[kind](f"s{n}"))
+    for found in (ledger, runner.Ledger(tmp_path / "p.jsonl", ABOUT)):  # as written, and as read again
+        assert (found.reached is not None, len(found.settled)) == (stopped, settled)
+
+
+def test_a_final_error_stays_final_when_the_process_ended_right_behind_it(tmp_path):
+    path, prepared = tmp_path / "p.jsonl", statements(3)
+    ledger = runner.Ledger(path, ABOUT)
+    ledger.add(failed("s00", "timeout", None) | {"request_sha256": prepared[0].sha256})
+    provider = Provider()
+    found, _ = run(path, provider, prepared)
+    assert (found.readings["s00"].outcome, found.complete) == ("technical", True)
+    assert provider.sent == ["Aussage 1.", "Aussage 2."]
+
+
+@pytest.mark.parametrize(("used", "asked"), [(1, 2), (2, 1)])
+def test_a_call_interrupted_between_two_requests_has_only_the_rest_of_its_requests(tmp_path, used, asked):
+    path, prepared = tmp_path / "p.jsonl", statements(1)
+    ledger = runner.Ledger(path, ABOUT)
+    for number in range(1, used + 1):
+        ledger.add(failed("s00", "busy", 503, number) | {"request_sha256": prepared[0].sha256})
+    provider = Provider(otherwise=lambda: refusal(503))
+    found, ledger = run(path, provider, prepared)
+    assert (len(provider.sent), found.readings["s00"].outcome, found.complete) == (asked, "technical", True)
+    assert [r["number"] for r in ledger.replies["s00"]] == [1, 2, 3]
+
+
+def test_a_pass_that_ended_before_it_could_say_it_stopped_says_so_at_the_next_start(tmp_path):
+    path, prepared = tmp_path / "p.jsonl", statements(7)
+    ledger = runner.Ledger(path, ABOUT)
+    for p in prepared[:5]:
+        ledger.add(failed(p.case.id) | {"request_sha256": p.sha256})
+    provider = Provider()
+    found, ledger = run(path, provider, prepared)
+    assert (found.complete, len(provider.sent)) == (True, 7)
+    assert (ledger.stops[0]["stopped"], len(ledger.stops[0]["not_booked"])) == ("t-s04", 5)
+
+
 def test_a_ledger_belongs_to_one_pass_and_one_request(tmp_path):
     path = tmp_path / "p.jsonl"
     run(path, Provider(), statements(1))
@@ -141,6 +197,15 @@ def test_a_line_the_process_could_not_finish_is_dropped_and_asked_again(tmp_path
     path.write_text(whole[:-40], encoding="utf-8")
     found, _ = run(path, provider, statements(2))
     assert (found.complete, provider.sent) == (True, ["Aussage 0.", "Aussage 1.", "Aussage 1."])
+
+
+def test_a_line_that_ended_inside_a_letter_is_dropped_as_well(tmp_path):
+    path, provider = tmp_path / "p.jsonl", Provider()
+    run(path, provider, statements(1))
+    path.write_bytes(path.read_bytes() + '{"id": "s01", "raw": "Prüfung'.encode()[:-5])
+    assert path.read_bytes().endswith(b"\xc3")
+    found, _ = run(path, provider, statements(2))
+    assert (found.complete, len(provider.sent)) == (True, 2)
 
 
 def test_side_by_side_every_statement_is_asked_once(tmp_path, monkeypatch):
@@ -161,6 +226,16 @@ def test_the_recorded_replies_still_read_as_the_recorded_results():
     held = json.loads((develop.FOLDER / "results.json").read_text(encoding="utf-8"))
     assert json.loads(json.dumps(develop.tables(), ensure_ascii=False)) == held
     assert develop.page(check=True) == 0
+
+
+def test_a_pass_that_is_not_complete_gives_no_figures(tmp_path):
+    import develop  # noqa: PLC0415
+
+    lines = (develop.RUNS / "k1-v1-pass1.jsonl").read_text(encoding="utf-8").splitlines(keepends=True)
+    (tmp_path / "part.jsonl").write_text("".join(lines[:-1]), encoding="utf-8")
+    made = develop.one_pass("k1-v1", "pass1", tmp_path / "part.jsonl")
+    assert (made["complete"], made["good_enough"]) == (False, False)
+    assert not {"caught", "lost", "outcomes"} & made.keys()
 
 
 def test_the_class_and_the_request_of_every_known_statement_are_the_recorded_ones():

@@ -114,6 +114,8 @@ def one_pass(name: str, kind: str, path: Path | None = None) -> dict:
     chosen = runner.development(asked)
     ledger = runner.Ledger(path or RUNS / f"{name}-{kind}.jsonl", _about(name, kind))
     found = runner.result(chosen, asked, ledger)
+    if not found.complete:  # figures of a part would read as figures of the whole
+        return {"question": name, "pass": kind, "complete": False, "good_enough": False, "with_a_reply": len(found.readings)}
     by_label: dict[str, Counter] = {}
     for name_, reading in found.readings.items():
         by_label.setdefault(rows[name_]["label"], Counter())[reading.outcome] += 1
@@ -129,7 +131,7 @@ def one_pass(name: str, kind: str, path: Path | None = None) -> dict:
         "not_tied": not_tied, "caught": caught, "right": right, "lost": lost,
         "good_enough": found.complete and caught >= MIN_CAUGHT * not_tied and lost <= MAX_LOST * right,
         "outcomes": {label: dict(sorted(c.items())) for label, c in sorted(by_label.items())},
-        "statements_asked": len(called), "requests": sum(map(len, ledger.replies.values())), "technical": technical,
+        "statements_asked": len(called), "requests": len(ledger.every), "technical": technical,
         "technical_share": round(technical / len(called), 4), "counts": technical <= MAX_TECHNICAL * len(called),
         "tokens_in": sum(r.tokens.get("input") or 0 for r in readings),
         "tokens_out": sum(r.tokens.get("output") or 0 for r in readings),
@@ -153,10 +155,11 @@ def _said(row: Mapping, r: pc.Reading) -> dict:
 
 
 def tables() -> dict:
-    out: dict = {"note": "Development figures on known cases, no measurement of quality.", "passes": [], "discarded": []}
+    out: dict = {"note": "Development figures on known cases, no measurement of quality.", "passes": [], "incomplete": [], "discarded": []}
     for path in sorted(RUNS.glob("*-pass*.jsonl")):
         name, _, kind = path.stem.rpartition("-")
-        out["passes"].append(one_pass(name, kind))
+        made = one_pass(name, kind)
+        out["passes" if made["complete"] else "incomplete"].append(made)
     for path in sorted((RUNS / "discarded").glob("*.jsonl")):
         name, kind = path.stem.split(".")[0].rsplit("-", 1)
         out["discarded"].append({**one_pass(name, kind, path), "why": path.with_suffix(".txt").read_text(encoding="utf-8").strip()})
@@ -279,7 +282,7 @@ def freeze() -> dict:
     if name := runner.request_changed(asked):
         raise SystemExit(f"no freeze: the class or the request of {name} is not that of the final passes")
     passes = [one_pass(asked.id, f"pass{n}") for n in PASSES]
-    if not all(p["good_enough"] and p["counts"] for p in passes):
+    if not all(p["complete"] and p["good_enough"] and p["counts"] for p in passes):
         raise SystemExit("no freeze: the chosen candidate is not good enough in every pass")
     tool, scripts = runner.ROOT / "tools/commentary_rag", FOLDER / "scripts"
     files = [

@@ -126,6 +126,41 @@ def test_it_brings_nothing_back_that_another_check_withheld():
     assert RIGHT not in models.asked  # what the judges did not release is not asked
 
 
+def test_what_the_attribution_withholds_today_stays_withheld_when_the_check_takes_the_statement_before_it():
+    """The attribution reads a statement by the ones shown before it. Without the first statement here the second one would
+    count as said of the asked position, and the veto of today would be gone (the review of 8317e9e6)."""
+    foreign = f"{JUL}/p6/s2.7/1"
+    records = RECORDS | {foreign: RECORDS[MANUAL] | {
+        "passage_id": foreign, "page": 6, "section": "2.7", "section_title": "Position 9001.00 Mondstaub",
+        "text": "2.7 Position 9001.00 Mondstaub Die Prüfung im Nachtlabor entfällt.",
+    }}  # fmt: skip
+    claims = [{"text": "Der Zuschlag 9003.00 wird auf Vollmondnächte beschränkt.", "citations": [OTHER]},
+              {"text": "Die Prüfung im Nachtlabor entfällt.", "citations": [foreign]}]  # fmt: skip
+
+    class Second(Models):
+        """The third check confirms the second statement alone."""
+
+        def handle(self, request):
+            told = json.loads(json.loads(request.content)["messages"][1]["content"])
+            said = "ja" if told["aussage"] == claims[1]["text"] else "nein"
+            tie = [{"id": foreign, "zitat": "Position 9001.00"}]
+            self.third = chat({"meint": "x", "urteil": said, "begruendung": "x", "bindung": tie if said == "ja" else []})
+            return super().handle(request)
+
+    def over(mode):
+        models = Second()
+        return answer_gate.gate(
+            {"status": "answered", "claims": claims, "missing_evidence": []}, positions=[POSITION, {**POSITION, "bag_code": "9003.00"}],
+            records=records, supplied=[OTHER, foreign], excerpts={}, anchors=[], editions=[JUL], earlier=JAN, judges=judges(),
+            second=sc.configured({**KEY, sc.SWITCH: "enforced"}, "claude", client=models.client),
+            third=pc.configured({**KEY, pc.SWITCH: mode}, "claude", client=models.client),
+        )  # fmt: skip
+
+    today, enforced = over("baseline"), over("enforced")
+    assert refused(today) == {"Aussage 2": ("withheld", "foreign_section")}
+    assert refused(enforced) == {"Aussage 1": ("unconfirmed", "position_unconfirmed"), "Aussage 2": ("withheld", "foreign_section")}
+
+
 def without_time(gated):
     shown = json.loads(json.dumps([gated.answer, gated.verification], ensure_ascii=False))
     for name in ("source_check", "second_check"):

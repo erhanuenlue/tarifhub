@@ -8,7 +8,10 @@ The verdicts are a JSON list (or an object with the list under «verdicts») of 
 
 Without --open-results no result of the check is read. With too few cases on a route it stops there; when the reserve
 selections are judged too and it is still too few, --reserve-judged opens the results and that route is «not decidable».
-The results need all three passes, complete. They are printed and written beside the answers.
+The results need all three passes, complete and over the cases the first one was begun with (and the reserve, once), and a
+verdict on every statement that counts. If the author was not given the statements the product withholds today,
+--withheld-not-judged opens the results without them: they decide nothing, and the results say so. The results are printed
+and written beside the answers.
 
 Counted is one statement for one question. What an outcome counts for says ``position_check.OUTCOMES``, the table of the
 development. Point 4 of the rule counts every call a route's decision rests on: its own and those of the controls.
@@ -134,16 +137,19 @@ def arms(rows: Sequence[Mapping], known: Mapping[str, str], outcome: Mapping[str
 
 
 def gate(rows: Sequence[Mapping], known: Mapping[str, str], outcome: Mapping[str, str]) -> dict:
-    """Figure 5: every statement the model wrote, by the author's reference, and how many each arm shows. A statement
-    the check could not decide is withheld by the product, and it is counted here as the product treats it."""
+    """Figure 5: every statement the model wrote, by the author's reference, and how many each arm shows. A call without a
+    usable reply counts against the check here too: a right statement as not shown, every other one as shown. How many the
+    product would withhold for that reason stands apart. So does every «ja» without a quote that holds."""
     out = {}
     for name in (*CLASSES, "without_a_verdict"):
         own = [r for r in rows if known.get(r["id"], "without_a_verdict") == name]
         shown = [r for r in own if r["shown_today"]]
+        kinds = Counter(outcome.get(r["id"], "confirmed_by_code") for r in shown)
+        passed = kinds["confirmed"] + kinds["confirmed_by_code"]
         out[name] = {
-            "written": len(own), "shown_by_A": len(shown),
-            "shown_by_B": sum(outcome.get(r["id"]) != "by_code" for r in shown),
-            "shown_by_C": sum(r["id"] not in outcome or pc.OUTCOMES[outcome[r["id"]]].shown for r in shown),
+            "written": len(own), "shown_by_A": len(shown), "shown_by_B": len(shown) - kinds["by_code"],
+            "shown_by_C": passed + (0 if name == "right" else kinds["technical"]),
+            "without_a_usable_reply": kinds["technical"], "yes_without_a_quote_that_holds": kinds["unquoted"],
         }  # fmt: skip
     return out
 
@@ -194,6 +200,8 @@ def outcomes(answers: Path, number: int, rows: Sequence[Mapping], records: Mappi
     if not measure.ledger_path(answers, number).exists():
         raise SystemExit(f"refused: pass {number} has not run")
     chosen, book = measure.prepared(rows, records), measure.ledger(answers, number)
+    if not book.starts or book.starts[-1]["cases"] != measure.as_cases(measure.statements(answers, records)):
+        raise SystemExit(f"refused: pass {number} was not run over these cases")
     for p in chosen:
         if any(r["request_sha256"] != p.sha256 for r in book.replies.get(p.case.id, ())):
             raise SystemExit(f"refused: pass {number} holds a reply to another request: {p.case.id}")
@@ -219,6 +227,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--verdicts", type=Path, required=True)
     parser.add_argument("--open-results", action="store_true")
     parser.add_argument("--reserve-judged", action="store_true", help="the reserve selections are judged too")
+    parser.add_argument("--withheld-not-judged", action="store_true", help="the author was not given what the product withholds today")
     args = parser.parse_args(argv)
     measure.frozen()
     records = runner.commentary()
@@ -234,11 +243,15 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 2
     if not args.open_results:
         return 0
-    if unjudged := [r["id"] for r in rows if (r["shown_today"] or measure.is_control(r)) and r["id"] not in known]:
-        raise SystemExit(f"refused: {len(unjudged)} statements without a verdict, the first is {unjudged[0]}")
+    reserve = measure.same_cases(args.answers, every, reserve=args.reserve_judged)
+    unjudged = [r["id"] for r in rows if r["id"] not in known]
+    needed = [r["id"] for r in rows if r["id"] in unjudged and (r["shown_today"] or measure.is_control(r) or not args.withheld_not_judged)]
+    if needed:
+        raise SystemExit(f"refused: {len(needed)} statements without a verdict, the first is {needed[0]}")
     passes = [one_pass(rows, known, outcomes(args.answers, n, rows, records)) for n in measure.PASSES]
     text = json.dumps(
-        {"the_authors_answers": counts, "reserve_judged": args.reserve_judged, "passes": dict(zip(("1", "2", "3"), passes, strict=True)),
+        {"the_authors_answers": counts, "reserve_judged": args.reserve_judged, "statements_of_the_reserve": reserve,
+         "withheld_today_and_not_judged": len(unjudged), "passes": dict(zip(("1", "2", "3"), passes, strict=True)),
          "decision": decide(passes, enough), "beside_it": beside()},
         ensure_ascii=False, indent=1,
     ) + "\n"  # fmt: skip

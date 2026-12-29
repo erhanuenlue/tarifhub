@@ -100,7 +100,7 @@ CLAUDE = [
     ("cn", 5, "NEIN", NOT, {}), ("co", 1, "OFFEN", NOT | {"applies": "unklar"}, {}), ("cq", 1, "OHNE", NOT | {"supported": "teilweise"}, {}),
     ("cc", 1, "JA", NOT, {"citations": [NOWHERE]}), ("cj", 4, "JA", NOT, {}),
     ("cr", 27, "JA", APPLIES, {}), ("cl", 2, "NEIN", APPLIES, {}), ("cx", 1, "OHNE", APPLIES, {}),
-    ("cp", 2, "NEIN", {"supported": "teilweise", "applies": "ja"}, {}), ("cb", 1, "JA", {"supported": "nicht belegt", "applies": "nein"}, {}),
+    ("cp", 2, "NEIN", {"supported": "teilweise", "applies": "ja"}, {}), ("cb", 1, "OHNE", {"supported": "nicht belegt", "applies": "nein"}, {}),
     ("cw", 2, "JA", NOT, {"shown_today": False}), ("cs", 2, "JA", APPLIES, {"code_confirmed": True}),
 ]  # fmt: skip
 FAILS = [("ln", 7, "NEIN", NOT, LOCAL), ("lj", 5, "JA", NOT, LOCAL), ("lr", 30, "JA", APPLIES, LOCAL)]
@@ -118,9 +118,11 @@ def test_known_verdicts_give_the_known_counts_and_the_decision_per_route(tmp_pat
     assert (right["statements"], right["withheld"], right["of_these_yes_without_a_quote_that_holds"]) == (32, 3, 1)
     assert right["outcomes"]["confirmed_by_code"] == 2  # code confirmed them, nobody was asked
     assert (claude["code_only"]["not_applying"]["withheld"], claude["code_only"]["right"]["withheld"]) == (1, 0)
-    assert claude["whole_gate"]["not_applying"] == {"written": 14, "shown_by_A": 12, "shown_by_B": 11, "shown_by_C": 4}
-    assert claude["whole_gate"]["applies_but_not_fully_supported"]["shown_by_C"] == 0
-    assert claude["whole_gate"]["not_in_the_passage"]["written"] == 1
+    whole = claude["whole_gate"]
+    assert whole["not_applying"] == {"written": 14, "shown_by_A": 12, "shown_by_B": 11, "shown_by_C": 4,
+                                     "without_a_usable_reply": 0, "yes_without_a_quote_that_holds": 1}  # fmt: skip
+    assert whole["applies_but_not_fully_supported"]["shown_by_C"] == 0
+    assert (whole["not_in_the_passage"]["written"], whole["not_in_the_passage"]["yes_without_a_quote_that_holds"]) == (1, 1)
     assert claude["groups"]["search"] == {k: claude[k] for k in ("check", "code_only")}
     assert (local["check"]["not_applying"]["withheld"], local["points"]["1_two_thirds_of_the_not_applying_withheld"]) == (7, False)
     held = made["passes"]["1"]["controls"]["check"]
@@ -190,6 +192,9 @@ def test_a_technical_failure_makes_no_figure_nicer(tmp_path, capsys):
         assert b["not_applying"]["withheld"] <= a["not_applying"]["withheld"]
         assert b["right"]["withheld"] >= a["right"]["withheld"]
         assert not made["passes"]["1"]["routes"][route]["points"]["4_at_most_two_percent_without_a_usable_reply"]
+        for name in score.CLASSES:  # the whole gate as well: more right ones shown is better, more of the others is worse
+            was, now = (p["routes"][route]["whole_gate"][name]["shown_by_C"] for p in (before, made["passes"]["1"]))
+            assert now <= was if name == "right" else now >= was
     assert made["passes"]["1"]["routes"]["claude"]["check"]["not_applying"]["withheld"] == 1  # by code, without a call
 
 
@@ -235,7 +240,7 @@ def test_an_interrupted_pass_goes_on_and_a_complete_one_is_refused(tmp_path, cap
     assert "not complete" in capsys.readouterr().out
     assert ran(answers, 1) == 0
     book = measure.ledger(answers, 1)
-    replies = [r for rows in book.replies.values() for r in rows if r["status"] == 200]
+    replies = [r for r in book.every if r["status"] == 200]
     assert (len(replies), len({r["id"] for r in replies}), len(book.stops)) == (15, 15, 1)
     with pytest.raises(SystemExit, match="complete"):
         ran(answers, 1)
@@ -249,10 +254,70 @@ def test_a_missing_pass_or_a_missing_verdict_opens_nothing(tmp_path, capsys):
     ran(answers, 1)
     with pytest.raises(SystemExit, match="pass 2 has not run"):
         scored(answers, verdicts, "--open-results")
+    for n in (2, 3):
+        ran(answers, n)
     given = json.loads(verdicts.read_text(encoding="utf-8"))
-    verdicts.write_text(json.dumps([v for v in given if v["id"] != "cj0"]), encoding="utf-8")
-    with pytest.raises(SystemExit, match="1 statements without a verdict, the first is cj0"):
+    for missing, flags in (("cj0", []), ("cj0", ["--withheld-not-judged"]), ("cw0", [])):  # cw0: withheld today
+        verdicts.write_text(json.dumps([v for v in given if v["id"] != missing]), encoding="utf-8")
+        with pytest.raises(SystemExit, match=f"1 statements without a verdict, the first is {missing}"):
+            scored(answers, verdicts, "--open-results", *flags)
+    assert scored(answers, verdicts, "--open-results", "--withheld-not-judged") == 0  # said, and written down
+    made = json.loads((tmp_path / "antworten.check-results.json").read_text(encoding="utf-8"))
+    assert made["withheld_today_and_not_judged"] == 1
+    assert made["decision"] == {"claude": "switched on", "local": "stays as it is"}
+
+
+def changed(answers, change):
+    rows = json.loads(answers.read_text(encoding="utf-8"))
+    answers.write_text(json.dumps(change(rows), ensure_ascii=False), encoding="utf-8")
+
+
+@pytest.mark.parametrize("change", [
+    lambda rows: [r | {"shown_today": False} if r["id"] == "cn0" else r for r in rows],  # its booked failure would go with it
+    lambda rows: [r for r in rows if r["id"] != "cn0"],
+    lambda rows: [r | {"answer": "another"} if r["id"] == "cn0" else r for r in rows],
+])  # fmt: skip
+def test_no_statement_may_change_or_go_once_a_pass_was_begun(tmp_path, capsys, change):
+    answers, verdicts = files(tmp_path, [*CLAUDE, *FAILS, *CONTROLS])
+    ran(answers, 1)
+    before = answers.read_text(encoding="utf-8")
+    changed(answers, change)
+    with pytest.raises(SystemExit, match="cn0 is gone or changed"):
+        ran(answers, 2)
+    answers.write_text(before, encoding="utf-8")
+    assert [ran(answers, n) for n in (2, 3)] == [0, 0]
+    changed(answers, change)
+    verdicts.write_text(json.dumps([v for v in json.loads(verdicts.read_text(encoding="utf-8")) if v["id"] != "cn0"]), encoding="utf-8")
+    with pytest.raises(SystemExit, match="cn0 is gone or changed|verdict without a statement"):
+        scored(answers, verdicts, "--open-results", "--withheld-not-judged")
+
+
+def test_the_reserve_comes_once_and_by_its_name(tmp_path, capsys):
+    few = [("ln", 9, "NEIN", NOT, LOCAL), ("lr", 30, "JA", APPLIES, LOCAL)]
+    more = [*CLAUDE, *few, *CONTROLS, ("res", 3, "NEIN", NOT, LOCAL)]
+    answers, verdicts = files(tmp_path, [*CLAUDE, *few, *CONTROLS])
+    for n in (1, 2, 3):
+        ran(answers, n)
+    assert scored(answers, verdicts, "--open-results") == 2
+    files(tmp_path, more)
+    with pytest.raises(SystemExit, match="name the reserve"):
+        ran(answers, 1)
+    asked = len(measure.ledger(answers, 1).every)
+    assert [ran_with_reserve(answers, n) for n in (1, 2, 3)] == [0, 0, 0]
+    assert len(measure.ledger(answers, 1).every) == asked + 3  # what had a reply is not asked again
+    with pytest.raises(SystemExit, match="name the reserve"):
         scored(answers, verdicts, "--open-results")
+    assert scored(answers, verdicts, "--open-results", "--reserve-judged") == 0
+    made = json.loads((tmp_path / "antworten.check-results.json").read_text(encoding="utf-8"))
+    assert (made["statements_of_the_reserve"], made["decision"]["local"]) == (3, "switched on")
+    files(tmp_path, [*more, ("again", 1, "NEIN", NOT, LOCAL)])
+    with pytest.raises(SystemExit, match="the reserve came already"):
+        ran_with_reserve(answers, 1)
+
+
+def ran_with_reserve(answers, number):
+    return measure.main(["--answers", str(answers), "--pass", str(number), "--reserve"],
+                        client=httpx.Client(transport=httpx.MockTransport(answered)), sleep=lambda s: None)  # fmt: skip
 
 
 @pytest.mark.parametrize(("change", "why"), [

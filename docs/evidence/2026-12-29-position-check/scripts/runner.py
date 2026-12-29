@@ -2,10 +2,12 @@
 
 The ledger is a file of JSON lines. Its first line says what the pass is about. Each request that comes back is written
 the moment it arrives, before anything reads it: the raw reply, or the error. A statement with a reply is never asked
-again, so a pass that stopped goes on where it was. A call that ends in an error after the retry rule is booked in a
-line of its own, but only when it is clear that the provider answers others: five such calls in a row stop the pass, none
-of the five is booked, nor what fails behind them on its way, and the next start asks them again. A time-out is booked at
-once and ends such a row.
+again, so a pass that stopped goes on where it was.
+
+What is booked follows from the lines in their order, the order the calls ended in. A whole reply is booked at once,
+whatever it says, and so is a time-out. A call that ends in an HTTP or connection error after the retry rule waits: the
+next reply or time-out of another call books it, and so does the end of the pass. Five of them in a row stop the pass; none
+of the five is booked, nor what fails behind them on its way, and the next start asks them anew.
 """
 
 from __future__ import annotations
@@ -15,8 +17,9 @@ import os
 import re
 import sys
 import threading
+import time
 from collections.abc import Callable, Mapping, Sequence
-from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -89,20 +92,25 @@ def request_changed(asked: pc.Question) -> str | None:
 
 
 class Ledger:
-    """The lines of one pass."""
+    """The lines of one pass, and what they come to. The state follows from the lines in their order alone, so a pass that
+    is read again stands where it stood, whatever moment its process ended at."""
 
     def __init__(self, path: Path, about: Mapping) -> None:
         self.path, self._lock = path, threading.Lock()
-        self.replies: dict[str, list[dict]] = {}
-        self.booked: dict[str, dict] = {}
+        self.replies: dict[str, list[dict]] = {}  # every request of a statement since it was last asked anew
+        self.settled: dict[str, dict] = {}  # the line that counts for a statement
+        self.failing: dict[str, dict] = {}  # errors in a row that nothing has ended yet, in their order
+        self.reached: str | None = None  # when the fifth of them came: nothing more is sent
+        self.every: list[dict] = []  # all requests, also of calls that were asked anew
         self.stops: list[dict] = []
         self.starts: list[dict] = []
         if path.exists():
-            whole, _, torn = path.read_text(encoding="utf-8").rpartition("\n")
-            if torn:  # the process ended inside its last line: that reply is lost and is asked for again
-                path.write_text(whole + "\n" if whole else "", encoding="utf-8")
+            whole = path.read_bytes()
+            kept = whole[: whole.rfind(b"\n") + 1]
+            if kept != whole:  # the process ended inside its last line: that reply is lost and is asked for again
+                path.write_bytes(kept)
         if path.exists() and path.stat().st_size:
-            head, *rows = map(json.loads, path.read_text(encoding="utf-8").splitlines())
+            head, *rows = map(json.loads, path.read_bytes().decode("utf-8").splitlines())
             if {k: head.get(k) for k in about} != dict(about):
                 raise SystemExit(f"{path.name} belongs to another pass: nothing was asked")
             for row in rows:
@@ -114,37 +122,58 @@ class Ledger:
     def _read(self, row: dict) -> None:
         if "begun" in row:
             self.starts.append(row)
-        elif "stopped" in row:
+        elif "stopped" in row:  # none of these is booked: they are asked anew
             self.stops.append(row)
-        elif "booked" in row:
-            self.booked[row["id"]] = row
+            for name in row["not_booked"]:
+                self.failing.pop(name, None)
+                self.replies.pop(name, None)
+            self.reached = None
+        elif "closed" in row:  # the pass is through, and too few failed at its end to stop it
+            self._book()
         else:
+            self.every.append(row)
             self.replies.setdefault(row["id"], []).append(row)
+            if again(row):
+                return
+            if row["error"] in UNANSWERED:
+                self.failing[row["id"]] = row
+                if len(self.failing) >= IN_A_ROW and self.reached is None:
+                    self.reached = row["at"]
+                return
+            if self.reached is None:
+                self._book()
+            self.settled.setdefault(row["id"], row)
+
+    def _book(self) -> None:
+        for name, row in self.failing.items():
+            self.settled.setdefault(name, row)
+        self.failing.clear()
 
     def _write(self, row: Mapping) -> None:
-        with self._lock, self.path.open("a", encoding="utf-8") as file:
+        with self.path.open("a", encoding="utf-8") as file:
             file.write(json.dumps(row, ensure_ascii=False) + "\n")
             file.flush()
             os.fsync(file.fileno())
 
     def add(self, row: dict) -> None:
-        """Write a line and know it."""
-        self._write(row)
+        """Write a line and know it, one at a time: the order of the lines is the order the calls ended in."""
         with self._lock:
+            self._write(row)
             self._read(row)
 
-    def final(self, name: str) -> pc.Reply | None:
-        """The reply that counts for a statement: the first whole one, or the error it was booked with."""
-        for row in self.replies.get(name, ()):
-            if row["status"] == 200:
-                return _reply(row)
-        return _reply(self.replies[name][-1]) if name in self.booked else None
+    def stop(self) -> None:
+        """Say that five errors in a row stopped the pass, and which calls are not booked."""
+        first = next(iter(self.failing.values()))
+        self.add({"stopped": self.reached, "not_booked": list(self.failing), "error": first["error"]})
 
-    def spent(self, envelopes: Mapping[str, Mapping[str, str]], asked: pc.Question) -> float:
-        """The calculated cost of every reply in this ledger, in USD."""
-        return sum(
-            pc.read(_reply(r), envelopes.get(name, {}), asked).cost_usd for name, rows in self.replies.items() for r in rows
-        )
+    def final(self, name: str) -> pc.Reply | None:
+        """The reply that counts for a statement: its first whole one, or the error it was booked with."""
+        return _reply(self.settled[name]) if name in self.settled else None
+
+
+def again(row: Mapping) -> bool:
+    """Whether the retry rule sends the request of this line once more."""
+    return row["error"] in ("rate_limited", "busy", "connection") and row["number"] <= pc.load()["retry"]["at_most"]
 
 
 def _reply(row: Mapping) -> pc.Reply:
@@ -168,57 +197,50 @@ def run(  # noqa: PLR0913 - a list, a wording, a ledger and who is asked
     client: httpx.Client,
     *,
     may_go_on: Callable[[], bool] = lambda: True,
-    sleep: Callable[[float], object] | None = None,
+    sleep: Callable[[float], object] = time.sleep,
 ) -> Pass:
     """Ask what has no reply yet, ``WORKERS`` at a time, and read the pass."""
     for p in prepared:
         for row in ledger.replies.get(p.case.id, ()):
             if row["request_sha256"] != p.sha256:
                 raise SystemExit(f"{p.case.id}: the ledger holds a reply to another request")
-    todo = [p for p in prepared if p.kind != "none" and ledger.final(p.case.id) is None]
-    stop, waiting, row_of_errors, stopped = threading.Event(), {}, [], None
+    if ledger.reached:  # the process ended before it could say so
+        ledger.stop()
+    todo = [p for p in prepared if p.kind != "none" and p.case.id not in ledger.settled and p.case.id not in ledger.failing]
 
-    def one(p: pc.Prepared) -> pc.Reply | None:
-        if stop.is_set():
-            return None
-        more = {} if sleep is None else {"sleep": sleep}
+    def one(p: pc.Prepared) -> None:
+        if ledger.reached or not may_go_on():
+            return
         about = {"id": p.case.id, "request_sha256": p.sha256}
-        return pc.ask(p, key, client, keep=lambda r: ledger.add({**about, **asdict(r)}), **more)[-1]
+
+        def keep(reply: pc.Reply) -> None:
+            ledger.add({**about, **asdict(reply)})
+
+        if earlier := ledger.replies.get(p.case.id):  # its process ended between two requests of one call
+            _go_on(p, earlier[-1]["number"], key, client, keep, sleep)
+        else:
+            pc.ask(p, key, client, keep=keep, sleep=sleep)
 
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
-        rest = iter(todo)
-        while True:
-            while len(waiting) < WORKERS and not stop.is_set() and (p := next(rest, None)) is not None:
-                waiting[pool.submit(one, p)] = p
-            if not waiting:
-                break
-            for call in wait(waiting, return_when=FIRST_COMPLETED).done:
-                p, reply = waiting.pop(call), call.result()
-                if reply is None:
-                    continue
-                if reply.error in UNANSWERED:
-                    row_of_errors.append((p.case.id, reply.error))
-                    if len(row_of_errors) >= IN_A_ROW and not stop.is_set():
-                        stop.set()
-                        stopped = now()
-                    continue
-                if not stop.is_set():
-                    _book(ledger, row_of_errors)
-                if reply.error is not None:
-                    _book(ledger, [(p.case.id, reply.error)])
-            if not may_go_on():
-                stop.set()
-    if stopped:
-        ledger.add({"stopped": stopped, "not_booked": [name for name, _ in row_of_errors], "error": row_of_errors[0][1]})
-    elif not stop.is_set():
-        _book(ledger, row_of_errors)
-    return result(prepared, asked, ledger, stopped=stop.is_set())
+        list(pool.map(one, todo))
+    if ledger.reached:
+        ledger.stop()
+        return result(prepared, asked, ledger, stopped=True)
+    if ledger.failing and all(p.case.id in ledger.settled or p.case.id in ledger.failing for p in todo):
+        ledger.add({"closed": now()})
+    return result(prepared, asked, ledger)
 
 
-def _book(ledger: Ledger, errors: list[tuple[str, str]]) -> None:
-    for name, error in errors:
-        ledger.add({"booked": now(), "id": name, "error": error})
-    errors.clear()
+def _go_on(  # noqa: PLR0913 - what is left of one call
+    p: pc.Prepared, sent: int, key: str, client: httpx.Client, keep: Callable[[pc.Reply], None], sleep: Callable[[float], object]
+) -> None:
+    """The requests the retry rule still allows after ``sent`` of them, with its waits."""
+    for number, seconds in enumerate(pc.load()["retry"]["wait_s"][sent - 1 :], start=sent + 1):
+        sleep(seconds)
+        reply, repeat = pc._once(p.body, key, client, number, pc.judge().timeout_s)
+        keep(reply)
+        if not repeat:
+            return
 
 
 def result(prepared: Sequence[pc.Prepared], asked: pc.Question, ledger: Ledger, *, stopped: bool = False) -> Pass:

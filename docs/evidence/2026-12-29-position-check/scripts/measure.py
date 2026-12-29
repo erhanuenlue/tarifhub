@@ -1,6 +1,7 @@
 """One pass of the frozen check over a file of new statements. Paid.
 
     scripts/analyst python <this file> --answers <file> --pass 1        # then 2, then 3; run again, it goes on
+    scripts/analyst python <this file> --answers <file> --pass 1 --reserve   # the reserve selections are in the file too
 
 The file is a JSON list (or an object with the list under «statements»). Each statement has: id, group («search», «p» or a
 name that begins with «control»), route («claude» or «local», null for a control), positions (list of numbers),
@@ -16,8 +17,11 @@ the group, the route or another check's verdict.
 On screen stand only the statements put to the model, the calls, the technical failures, the seconds and the cost: the
 author may still be judging. What the check would show or withhold says ``score.py``.
 
-The pass is refused with a changed or staged tracked file, an untracked file under tools/, a commit that is not on GitHub,
-a frozen file that changed, and when the pass is complete.
+The first start fixes the cases: each start writes down every statement of the file by its SHA-256. From then on none may
+change or go, in no pass. Once, with --reserve, further ones may come: the reserve selections of the rule.
+
+The pass is refused with a changed or staged tracked file, an untracked file under tools/ (the input and this program's own
+files beside it do not count), a commit that is not on GitHub, a frozen file that changed, and when the pass is complete.
 """
 
 from __future__ import annotations
@@ -28,6 +32,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 
@@ -156,6 +161,42 @@ def ledger_path(answers: Path, number: int) -> Path:
     return answers.with_name(f"{answers.stem}.check-pass{number}.jsonl")
 
 
+# --- the cases stay ---------------------------------------------------------------------------------
+
+
+def as_cases(rows: Sequence[Mapping]) -> dict[str, str]:
+    """Every statement of a file by the SHA-256 of all it holds, the ones that do not count included."""
+    return {r["id"]: pc.jv.sha256(json.dumps(r, ensure_ascii=False, sort_keys=True)) for r in rows}
+
+
+def recorded_cases(answers: Path) -> list[dict[str, str]]:
+    """The sets of cases the passes were begun with, each once, in the order they came."""
+    begun = []
+    for number in PASSES:
+        if ledger_path(answers, number).exists():
+            begun += ledger(answers, number).starts
+    sets: list[dict[str, str]] = []
+    for row in sorted(begun, key=lambda r: r["begun"]):
+        if row["cases"] not in sets:
+            sets.append(row["cases"])
+    return sets
+
+
+def same_cases(answers: Path, rows: Sequence[Mapping], *, reserve: bool) -> int:
+    """How many statements came with the reserve. Refused when a statement of any start is gone or changed, when others
+    came without the reserve being named, and when others came a second time."""
+    now, sets = as_cases(rows), recorded_cases(answers)
+    for known in sets:
+        if lost := [i for i, digest in known.items() if now.get(i) != digest]:
+            raise SystemExit(f"refused: {lost[0]} is gone or changed since a pass was begun")
+    if len(sets) + (bool(sets) and now not in sets) > 2:
+        raise SystemExit("refused: the reserve came already, once is all the rule allows")
+    more = len(now) - len(sets[0]) if sets else 0
+    if more and not reserve:
+        raise SystemExit("refused: there are more statements than when the first pass was begun; name the reserve with --reserve")
+    return more
+
+
 # --- the state of the repository --------------------------------------------------------------------
 
 
@@ -184,22 +225,25 @@ def clean(answers: Path) -> str:
     raise SystemExit("refused: this commit is not on GitHub")
 
 
-def main(argv: Sequence[str] | None = None, *, client: httpx.Client | None = None, sleep=None) -> int:
+def main(argv: Sequence[str] | None = None, *, client: httpx.Client | None = None, sleep=time.sleep) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--answers", type=Path, required=True)
     parser.add_argument("--pass", dest="number", type=int, choices=PASSES, required=True)
+    parser.add_argument("--reserve", action="store_true", help="the reserve selections are in the file too")
     args = parser.parse_args(argv)
     frozen()
     head = clean(args.answers)
     records = runner.commentary()
-    counted, _ = sorted_out(statements(args.answers, records))
+    every = statements(args.answers, records)
+    same_cases(args.answers, every, reserve=args.reserve)
+    counted, _ = sorted_out(every)
     chosen = prepared(counted, records)
     book = ledger(args.answers, args.number)
-    if runner.result(chosen, pc.question(), book).complete:
+    if runner.result(chosen, pc.question(), book).complete and book.starts and book.starts[-1]["cases"] == as_cases(every):
         raise SystemExit("refused: this pass is complete")
     if not (key := os.environ.get(pc.judge().key)):
         raise SystemExit(f"refused: {pc.judge().key} is not set")
-    book.add({"begun": runner.now(), "head": head, "answers_sha256": hashlib.sha256(args.answers.read_bytes()).hexdigest()})
+    book.add({"begun": runner.now(), "head": head, "cases": as_cases(every)})
     with client or httpx.Client() as http:
         found = runner.run(chosen, pc.question(), book, key, http, sleep=sleep)
     print(json.dumps(told(chosen, found, book)))
@@ -212,12 +256,11 @@ def told(chosen: Sequence[pc.Prepared], found: runner.Pass, book: runner.Ledger)
     """All that may stand on the screen: nothing here says how many statements the check would show or withhold."""
     asked = [p.case.id for p in chosen if p.kind != "none"]
     readings = [found.readings[i] for i in asked if i in found.readings]
-    replies = [r for i in asked for r in book.replies.get(i, ())]
     return {
         "statements_asked": len(readings),
-        "calls": len(replies),
+        "calls": len(book.every),
         "technical_failures": sum(r.outcome == "technical" for r in readings),
-        "seconds": round(sum(r["seconds"] for r in replies), 1),
+        "seconds": round(sum(r["seconds"] for r in book.every), 1),
         "cost_usd": round(sum(r.cost_usd for r in readings), 2),
     }
 
