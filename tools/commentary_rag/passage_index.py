@@ -1860,6 +1860,13 @@ class PassageIndex:
             dates.update(json.loads(row["effective_dates"]))
         return dates
 
+    def _every_date(self, document: dict[str, Any]) -> tuple[str, ...]:
+        """The dates a lock judges a stored document by, in every revision that holds it: those of its
+        row in their order, then those stated since."""
+
+        own = json.loads(document["effective_dates"])
+        return (*own, *sorted(self._stored_dates(document["document_sha256"]) - set(own)))
+
     def _store_dates(self, sources: Sequence[Source]) -> None:
         """Keep the effective dates this ingest states, beside the document row, which is written once:
         a date can be added, and no later ingest takes one back."""
@@ -2431,7 +2438,7 @@ class PassageIndex:
         return sorted(
             r["document_sha256"]
             for r in rows
-            if permitted(r["document_sha256"], r["edition"], json.loads(r["effective_dates"]))
+            if permitted(r["document_sha256"], r["edition"], self._every_date(r))
         )
 
     def counts(self) -> dict[str, int]:
@@ -2711,7 +2718,7 @@ class PassageIndex:
             ),
         ):
             dates = json.loads(d["effective_dates"])
-            if permitted is not None and not permitted(sha, d["edition"], dates):
+            if permitted is not None and not permitted(sha, d["edition"], self._every_date(d)):
                 continue  # decided from its metadata: none of its rows is read
             later = sorted(s for s in starts_of[d["role"]] if s > max(dates))
             pages = [
@@ -3105,12 +3112,12 @@ class PassageIndex:
         documents, _ = self._snapshot(revision)
         return [
             HeldDocument(
-                document_sha256=sha,
+                document_sha256=d["document_sha256"],
                 role=d["role"],
                 edition=d["edition"],
-                effective_dates=tuple(json.loads(d["effective_dates"])),
+                effective_dates=self._every_date(d),
             )
-            for sha, d in sorted(documents.items())
+            for _, d in sorted(documents.items())
         ]
 
     def coverage(self, revision: int | None = None, permitted=None) -> Coverage:
