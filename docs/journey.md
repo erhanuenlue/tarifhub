@@ -22,7 +22,7 @@ A review by a model is no audit by a person. Nearly all [verdicts](evidence/huma
 
 ## The work in numbers
 
-Counted from the inherited base (commit 530f850) to commit e493352e of 27 December 2026 with [`tools/journey_numbers.py`](../tools/journey_numbers.py), which writes [`tools/journey_numbers.json`](../tools/journey_numbers.json) and draws both charts. What landed later is not in them.
+Counted from the inherited base (commit 530f850) to commit e493352e of 27 December 2026 with [`tools/journey_numbers.py`](../tools/journey_numbers.py), which writes [`tools/journey_numbers.json`](../tools/journey_numbers.json). The figures for each week stand in that file. What landed later is not in them.
 
 | What | Number | How it was counted |
 |---|---|---|
@@ -37,10 +37,6 @@ Counted from the inherited base (commit 530f850) to commit e493352e of 27 Decemb
 | Tokens (pieces of text) the models read in them | at least 206 million new ones and 10,366 million read again, since 27 November | Once per answer. At each step a model reads the conversation so far again, so the second number is that large. |
 
 A closed issue is not always a repaired defect: some end as a documented limit, such as [#214](adr/030-change-analyst-api.md). An open one is not always a defect either: it can be a task for later, and the number does not say how serious it is.
-
-![Work per week: 142 pull requests in all, 119 from 30 November 2026 on; since 27 November at least 203 coding sessions, 297 hours, 206 million new tokens and 10,366 million read again](diagrams/journey-weeks.svg)
-
-![Lines, inherited base and 27 December 2026: code 14,821, 121,585; tests 10,057, 103,984; documentation 5,226, 62,559](diagrams/journey-lines.svg)
 
 The sessions are counted from 27 November, because older transcripts are deleted. Another 23 ran in other copies of the repository or in folders Git no longer lists. They are missing, so by their rules these three numbers are minimum numbers. Sessions that ran side by side each count in full, and a model works while nobody watches, so the hours are no working time of the author.
 

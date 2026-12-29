@@ -63,10 +63,6 @@ The whole way from the PDF to the measurement has ten steps, numbered as in the 
 
 On the product page `/change-analyst/alle-aenderungen` the reader asks about one changed position, or a pair of positions, of one prepared comparison: the editions of 1 January and 1 July 2026. Code builds the answer, the evidence answer; the main page shows an excerpt of it. No model writes, checks or releases anything in it ([ADR-037](../adr/037-evidence-answer.md)). The steps below show the path from the selection to the answer, with the two things a model may do beside it.
 
-![The answer is built by code, not written by a model](../diagrams/answer-path.svg)
-
-*On the product page /change-analyst, code builds the answer from the stored comparison, sentences the author approved and the official originals. The search record, the agent and the model order stand beside it and change no sentence. State of 27 December 2026.*
-
 ### From the selection to the answer
 
 1. **Selection.** Six prepared questions stand first: the positions 4700.00, 1368.00, 1012.00 and 1745.00 and the pairs 4700.00 with 1368.00 and 1012.00 with 1745.00. Directly under them stand the search way («Suchweg») and the button «Fragen». Below the button the reader can pick any changed position of the comparison; the list comes from the API, grouped by what changed (`GET /api/v1/comparisons/{key}/questions`). No field takes a question in free text.
@@ -121,16 +117,12 @@ A position number that is not among the changed ones gets no evidence answer. Th
 
 On the comparison page `/change-analyst/vergleichsarm` the reader asks about one position of an imported comparison, or two together. Here a model writes the answer, and the release gate shows only the statements its checks confirm ([ADR-026](../adr/026-commentary-evidence-search.md), [ADR-030](../adr/030-change-analyst-api.md)). This is the earlier answer path, labelled «Modell schreibt (Vergleichsweg)». The [main page](#a-question-on-the-main-page) runs the same loop for its six prepared questions, so steps 1 to 7 and step 9 hold there too.
 
-![A model writes, the gate shows only what is confirmed](../diagrams/comparison-arm.svg)
-
-*On the comparison page /change-analyst/vergleichsarm a model writes the answer from checked facts and the first passages. The release gate then checks each statement in up to five steps, shows what is confirmed and names the rest without its wording. State of 27 December 2026.*
-
 1. **Request.** The console starts a run (`POST /api/v1/agent-runs`). The provider is set on the server; the browser cannot choose it.
 2. **Lock and currency.** The holdout lock is checked as for a brief. A comparison of an earlier index is refused with «Vergleich veraltet», and passages that name a document the manifest no longer serves with «Passagen veraltet», both before any model call.
 3. **Evidence for the model.** The service, not the model, chooses the first passages: those the change brief anchors to each position, at most five. For a position that no passage names, the service runs a follow-up search of its own. The checked official changes stand beside the question as facts. A passage goes to the model with its edition, page and section and the title of the section. A passage of the chapter «Abgelehnte Anträge» (refused applications) whose own text does not hold that heading gets it before the title of its section, on this path, in the agent's search of the product page and for the section reader of an import; in the commentary of July 2026 these are three passages.
 4. **Admission.** On the Claude route the worst case of one attempt must fit the limit of the books before anything is sent ([chapter 8](08-crosscutting-concepts.md#books-and-spending-protection)). The local route has no cost.
 5. **The loop.** The model may search with `search_commentary` and then answers with statements and their citations. An answer is accepted only when it matches the schema and cites only passages the model was given. The limits of this loop stand in the next section.
-6. **The release gate.** Every statement passes the checks in this order ([`tools/commentary_rag/answer_gate.py`](../../tools/commentary_rag/answer_gate.py)). The drawing above joins these seven steps in five boxes: steps 1 and 2 stand in "Code checks", steps 4 and 5 in "Numbers and places".
+6. **The release gate.** Every statement passes the checks in this order ([`tools/commentary_rag/answer_gate.py`](../../tools/commentary_rag/answer_gate.py)).
     1. *Confirmation by code.* A statement whose every sentence has one of a few fixed forms and states only facts of the change brief is confirmed by code against the brief. It then needs no judge's support.
     2. *Code checks.* A statement in concrete conflict with what the brief has verified, for example a denied change, is withheld. So is, without any conflict, a statement whose tax-point step or date the code cannot assign to one position and edition (kind `uncheckable`).
     3. *Source check.* Every statement the code checks left goes to the judges with its cited passages, also one that code confirmed; a statement that cites nothing is read with all passages the model was given. A statement that code did not confirm is confirmed only when every judge finds it supported. A judge that reads a statement as contradicted withholds it, also one that code confirmed. Without a key for the judges, only what code confirmed is shown.
@@ -150,9 +142,9 @@ The gate fails closed: when a check is switched off, fails or does not answer, t
 
 Two agents may search, and their limits differ. The agent of the comparison arm, which also runs on the main page, starts with five passages chosen by code, searches and writes. The agent of the product page («Agent») starts with the ten passages of the simple search and only searches. On the comparison arm the searches, the passages and the calls of the model hold per attempt, and one time holds for the whole question.
 
-![The agent may search again, but at most twice](../diagrams/search-loop.svg)
+![Two stored runs with the same model. On 4700.00 and 1368.00 the model gets five passages, asks for a search in its own words, receives five more and writes 15 statements, of which 12 pass the checks. On 1012.00 and 1745.00 it writes at once from the five passages, 3 statements, of which none passes. Code holds the limits: at most two searches, ten passages and three model calls per attempt.](../diagrams/agent-decision.svg)
 
-*The agent reads the first passages, decides whether evidence is missing and may ask code for another search, at most twice. The table says how the loop ends and which limits hold on the comparison page and on the product page. State of 27 December 2026.*
+*The agent of the comparison arm decides whether its five first passages are enough. Two single runs with Claude Opus 5.5; they show that both happen, not which is better. Source: [stored runs V02 and V04](../evidence/2026-12-20-agent-live/README.md), 20 December 2026.*
 
 | | Product page, «Einfache Suche» | Product page, «Agent» | Comparison arm, on the comparison page and the main page |
 |---|---|---|---|

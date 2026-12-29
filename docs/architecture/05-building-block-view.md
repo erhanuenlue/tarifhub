@@ -18,7 +18,7 @@ The valid answer is therefore built by other parts, which hold no language model
 
 *A model searches and writes, code builds the answer: one run with Claude Opus 5.5 on the comparison arm, the loop that the main page runs too. Source: [stored run V02](../evidence/2026-12-20-agent-live/README.md), 20 December 2026.*
 
-The example is the Swiss list of laboratory analyses, the Analysenliste, which the Federal Office of Public Health (BAG) publishes in dated editions. The Change Analyst answers what changed between two of them, and what the BAG's own commentary says about it. Its parts stand in five places of the repository, beside or inside parts of the inherited base (commit 530f850). The LoRA experiment stands outside every path to an answer ([below](#experiment-outside-the-answer-path)).
+The example is the Swiss list of laboratory analyses, the Analysenliste, which the Federal Office of Public Health (BAG) publishes in dated editions. The Change Analyst answers what changed between two of them, and what the BAG's own commentary says about it. Its parts stand in five places of the repository, beside or inside parts of the inherited base (commit 530f850). The picture leaves out the inherited base; the last column of the table says which part of it each part uses. The LoRA experiment stands outside every path to an answer ([below](#experiment-outside-the-answer-path)).
 
 | Part of the project work | Where | What it does | Which part of the inherited base it uses |
 |---|---|---|---|

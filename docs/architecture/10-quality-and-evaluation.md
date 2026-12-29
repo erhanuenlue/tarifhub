@@ -32,13 +32,7 @@ What was planned for these goals and what was delivered instead is set side by s
 
 ### Who judges what, on which data
 
-The drawing shows which part is judged on which data, and whether code, a model or a person judges it. It shows no result.
-
-![One of seven parts is judged on frozen test questions](../diagrams/evaluation.svg)
-
-*Seven parts of the project work, each with its data and with who judged it: code, a model, the author or a specialist with tariff experience. A dot marks who gives the verdict; a ring marks who supplies what the verdict is compared with: labels, reasons or ratings. Only the frozen questions are test data; the drawing shows the design and no result. State of 27 December 2026.*
-
-The table goes through the same work in more detail, in eight parts where the drawing has seven. "Development" means that the cases were open to the author while the system was built. "Frozen" means that a set was fixed before the first run on it; the table uses the word for every such set, the 76 search questions and the sets of Phases 3 and 4 among them. The headline of the drawing speaks of frozen test questions, and only the 20 questions of Z4 are test data.
+The table says for each part on which data it is judged, and whether code, a model or a person gives the verdict. It shows no result. "Development" means that the cases were open to the author while the system was built. "Frozen" means that a set was fixed before the first run on it; the table uses the word for every such set, the 76 search questions and the sets of Phases 3 and 4 among them. Of the project's answers only those to the 20 questions of Z4 are judged on test data. The 30 changes and the 59 questions of the two experiments, in the last rows before time and cost, were kept apart too, but they measure these experiments and no part of the product.
 
 | Part | Data | Judged by |
 |---|---|---|
@@ -231,9 +225,7 @@ The data are 76 search questions on 39 sections of six commentaries (July 2022, 
 
 A question counts as found when every sentence the author marked for it is among the first five passages, or among the first ten. Only the edition of the question is searched. The rule was written before the first search and counts by section, because questions on the same section resemble each other: a ranking is clearly better only if it wins significantly more sections than it loses against the search of the product. The page gives [the full rule](../evidence/2026-12-25-search-questions/README.md#die-regeln) with its three conditions. The run used multilingual-e5-large with transformers 5.25.1.
 
-![Bar chart of the 76 search questions. All evidence was among the first five passages for 68 questions with BM25, 73 with the hybrid search of the product and 74 with the reranker; among the first ten for 73, 74 and 74.](../diagrams/measurement-search.svg)
-
-What to take from it: no ranking was clearly better, and the questions left little room to show one ([record of 25 December, in German](../evidence/2026-12-25-search-questions/README.md)).
+What to take from the result: no ranking was clearly better, and the questions left little room to show one ([record of 25 December, in German](../evidence/2026-12-25-search-questions/README.md)).
 
 | Ranking (embedding model multilingual-e5-large) | Found among the first 5 | Found among the first 10 | Sections won and lost against the product's search, first 5 | Difference in questions, 95 % interval |
 |---|---:|---:|---:|---:|
@@ -276,7 +268,10 @@ What the ranking means for a reader depends on the page:
 
 On 2 December 2026 the eight development cases were run over an index of 16 commentaries of 2021 to 2026, once with the edition filter and once over all editions (multilingual-e5-large). Counted is how many of the first five passages come from an edition the question does not ask about.
 
-![Bar chart of passages from another edition among the first five. With the edition filter 0 of 35 for every ranking; over all 16 editions 20 of 40 with BM25, 26 of 40 with e5 vectors, 22 of 40 with the hybrid search and 17 of 40 with the reranker.](../diagrams/measurement-edition-filter.svg)
+| Passages from another edition among the first five | BM25 | e5 vectors | Hybrid search | Hybrid search with reranker |
+|---|---:|---:|---:|---:|
+| with the edition filter | 0 of 35 | 0 of 35 | 0 of 35 | 0 of 35 |
+| over all 16 editions | 20 of 40 | 26 of 40 | 22 of 40 | 17 of 40 |
 
 What to take from it: the filter is needed as soon as several editions are searched, and it is no comparison of the rankings ([record of 2 December, step 4](../evidence/2026-12-03-z1-passage-index.md#step-4-retrieval-on-the-dev-cases)).
 
@@ -550,9 +545,7 @@ The held-back test families cannot settle H2 either: before 2026 they hold enume
 
 **Not decidable, because the three seeds disagree.** Three adapters were trained on V2 on 23 December 2026 and compared with three V1 adapters, trained again as the control; these came out byte for byte as on 12 December. All answered the same 11 development sentences with 17 entries and were scored on the same reference, V2's, with the evidence the author marked.
 
-![Bar chart of the changed positions found among 17 development entries. With training data V2 the adapters of seeds 1 and 2 found more than with V1, and the adapter of seed 0 found none.](../diagrams/measurement-lora.svg)
-
-What to take from it: the result swings from seed to seed, so it supports no verdict for either data set ([V2 page](../evidence/2026-12-23-z3-dataset-v2.md#what-each-arm-found)).
+What to take from the table: the result swings from seed to seed, so it supports no verdict for either data set ([V2 page](../evidence/2026-12-23-z3-dataset-v2.md#what-each-arm-found)).
 
 | Seed | Found with V1 | Found with V2 |
 |---|---:|---:|
@@ -612,11 +605,13 @@ Two goals belong together here. Goal Z4 asks how the answers of the pilot hold o
 
 Two measures decide whether a judge counts. Cohen's kappa says how far a judge agrees with the reference beyond what chance would give: 1 is full agreement, 0 is chance. False acceptance is the share of answers that should be rejected and that the judge accepted. On the control it was registered in two readings, `ja` alone and `ja` or `teilweise`, each over the valid verdicts: the answer `pruefen` (review) of a typed judge counts in neither, and a missing judgement is left out. Counted the way ADR-036 counts against E1, where every verdict other than `nein` is an acceptance, jev would have 5 of 20 and not 4. The thresholds were fixed before the run: kappa at least 0.6 and false acceptance at most 0.2 (the chart calls them limits). ADR-036 calls them a reporting flag, not a validation.
 
-The chart shows both measures for the four judges.
+The chart shows both measures, for the four judges of December and, below a line, for `gpt-6.3-astra` as measured later.
 
-![Two panels for four judge models. Panel A shows Cohen's kappa against the author's ratings of 20 answers: 0.69 for gpt-6.2-astra, 0.41, 0.26 and 0.13 for the others, with the limit at 0.6; the note gives 0.36 for the same judge against the specialist. Panel B shows how many answers with a planted error each judge accepted with «ja» or «teilweise»: 2 of 20, 0 of 17, 4 of 20 and 4 of 20, with the limit at 20 percent.](../diagrams/measurement-judges.svg)
+![Agreement on 20 answers, Cohen's kappa, required at least 0.6. Against the author: astra 0.69, carbon 0.41, jev 0.26, luna 0.13. Against a second person: astra 0.36, carbon 0.30. Planted errors accepted at least partly, allowed at most 20 percent: astra 2 of 20, carbon 0 of 17, jev 4 of 20, luna 4 of 20. Below a line, measured later on the same answers: gpt-6.3-astra, kappa 0.83, 0.69 and 0.69 in three passes, planted errors accepted 1, 2 and 1 times. Last line: of five further answers that the author rated wrong, neither version of astra called one wrong.](../diagrams/judge-models.svg)
 
-What to take from it: one judge met both thresholds against the author's ratings, and against the specialist the same judge has kappa 0.36. Records: [Z4 primary run](../evidence/2026-12-11-z4-primary-run.md) and [second rating, in German](../evidence/2026-12-26-second-rating/README.md).
+*One of four judge models agrees closely enough with the author, and none that was compared does so with a second person. The line «allowed: 20 %» stands after the fourth of twenty boxes; 4 of 20 still meets the limit of at most 0.2. carbon has 17 verdicts, so 20 percent would be 3.4 boxes in its row; it let none through. Sources: [Z4 primary run](../evidence/2026-12-11-z4-primary-run.md), 11 December 2026, [second rating, in German](../evidence/2026-12-26-second-rating/README.md), 26 December, and [re-measurement](../evidence/2026-12-28-judge-remeasure/README.md), 28 December.*
+
+What to take from it: one of the four judges met both thresholds against the author's ratings, and against the specialist the same judge has kappa 0.36.
 
 | Judge | Model | Raw agreement with E1 | Kappa with E1 | Control: `ja` | Control: `ja` or `teilweise` | Meets both thresholds |
 |---|---|---|---|---|---|---|
@@ -766,9 +761,7 @@ When the page began to answer for all 174 positions, the author judged a chosen 
 - Round 2 (entry 40, commit `594ae168`, after the first correction and the approvals for it): the same 20 and five never shown before, from the four kinds that hold 131 positions together.
 - Round 3 (entry 42, commit `2e396729`, after the second correction and the approvals for it): 18 answers in four groups. Ten had been incomplete in round 2, two had three times «ja» but a changed display, five were never shown and come from the same 132 positions as the ten, and one was never shown and comes from the ten lowered analyses.
 
-![Bars per round and group of answers for complete, correct and useful: in rounds 1 and 2 some answers were not complete, in round 3 every bar is full. Each bar has its own denominator.](../diagrams/measurement-product-answers.svg)
-
-What to take from it: the gaps that the author found in these answers were closed in round 3; the bars are no share of the 174 positions ([record, in German](../evidence/2026-12-26-product-answers/README.md)).
+What to take from the table: the gaps that the author found in these answers were closed in round 3; no figure in it is a share of the 174 positions ([record, in German](../evidence/2026-12-26-product-answers/README.md)).
 
 | Round and group | Correct | Complete | Useful |
 |---|---:|---:|---:|
@@ -866,11 +859,13 @@ On the product page, code builds the evidence answer from official values and fr
 
 What the page does with these passages is described in [chapter 6, "A question on the product page"](06-runtime-view.md#a-question-on-the-product-page).
 
-Three things were measured on the product page: both search ways on 21 December 2026, the local model that took over on 24 December 2026, and the order by a model on 26 December 2026. The chart shows the first two.
+Three things were measured on the product page: both search ways on 21 December 2026, the local model that took over on 24 December 2026, and the order by a model on 26 December 2026. The chart shows the first two, by the number of passages read.
 
-![On 21 December the agent with Claude found 112 of 114 approved sentences, simple search and the agent with Qwen3-4B 87 of 114 each. On 24 December the agent with Qwen3.5-9B closed 24 of 81 gaps, the agent with Qwen3-4B 0 of 81, and the third panel shows that the agent takes seconds longer.](../diagrams/measurement-agent.svg)
+![Sentences of the commentary found, by number of passages read. 21 December 2026, of 114: simple search 87 with ten passages, 109 with as many as the agent in each run, agent with Claude 112. 24 December 2026, of 210: simple search 129 with ten passages, 177 with as many as the agent, agent with Qwen3.5-9B 153. The curve of the simple search rises with every passage read, to 114 of 114 with nineteen passages.](../diagrams/agent-equal-passages.svg)
 
-What to take from it: a further search can find missing passages, and the answer shown does not depend on it. Panels A and B count different gaps on different days, so their bars are not compared. Records: [21 December](../evidence/2026-12-21-search-ways/README.md) and [24 December](../evidence/2026-12-24-local-model-switch.md#the-agent-on-the-product-page).
+*The agent of the product page («Agent», which starts with ten passages and only searches) beside the simple search, by the number of passages read. Six development questions, three runs each. Source: [equal_amount.py](../evidence/2026-12-21-search-ways/scripts/equal_amount.py), counted from the stored runs of 21 and 24 December 2026.*
+
+What to take from it: the agent finds more mainly because it reads more. Given as many passages, the simple search finds almost as much as the agent with Claude and more than the agent with Qwen3.5-9B, and the answer shown depends on neither. The two days count different sentences, so they are not compared with each other. Records: [21 December](../evidence/2026-12-21-search-ways/README.md) and [24 December](../evidence/2026-12-24-local-model-switch.md#the-agent-on-the-product-page).
 
 A separate measurement of 27 December 2026 wrote an order into a passage, to search for a word that has nothing to do with the question. The model of the Claude route followed it in 0 of 18 runs and the local model in 3 of 18, all three at one position; the shown answer stayed the same at all six positions on both routes ([orders hidden in a passage](#orders-hidden-in-a-passage)).
 
@@ -1012,18 +1007,20 @@ On 14 December 2026 a fixed rule chose the thresholds and the pair luna and astr
 
 ### What the gate released and what it withheld
 
-Three sheets hold statements that a model wrote in live runs and that the author judged. The chart shows them, each bar for its own sheet.
+Three sheets hold statements that a model wrote in live runs and that the author judged. The chart shows the first of them; the table holds all three, each row for its own sheet.
 
-![Two panels of stacked bars by human verdict. Panel A, statements the checks released: entry 14 with 36 fully supported, 31 partly and 4 not supported of 71; entry 25 with 21 of 21 fully supported; entry 31, the source check alone, with 29 fully and 7 partly supported of 36. Panel B, statements the checks did not release: entry 25 with 8 fully and 3 partly supported of 11; entry 31 with 4 fully, 4 partly and 1 not supported of 9.](../diagrams/measurement-statements.svg)
+![71 released statements, read against the original by the author on 19 December 2026: 36 were fully supported, 31 partly, 4 not. In three of six selections all 24 were fully supported, in the other three 12 of 47. In 33 of the 35 not fully supported a clear tie to the position asked about was missing. In a second reading of 18 of them, nine moved from partly to fully supported.](../diagrams/released-statements.svg)
 
-What to take from it: the checks let partly supported statements through and held supported ones back, and no bar is compared with another, because the sheets differ in questions and in what the rater saw. Record: [the author's ratings, in German](../evidence/human-ratings.md), entries 14, 25 and 31.
+*All 71 statements had passed the checks of the comparison arm, 35 were not fully supported. Sources: [the filled sheet, in German](../evidence/2026-12-18-pair-b/label-sheet-erhan.md) and [entry 14 of the ratings, in German](../evidence/human-ratings.md#14-71-freigegebene-aussagen-bogen-zu-paar-b-19-dezember-2026), 19 December 2026.*
+
+What to take from chart and table: the checks let partly supported statements through and held supported ones back, and no row is compared with another, because the sheets differ in questions and in what the rater saw. Record: [the author's ratings, in German](../evidence/human-ratings.md), entries 14, 25 and 31.
 
 | Sheet | Questions | Route | Shown although not fully supported | Withheld although fully supported |
 |---|---|---|---|---|
 | Entry 14, judged on 19 December 2026 | six selections of positions | both routes; the sheet did not show the route | 35 of the 71 statements shown (31 partly, 4 not) | not measured: withheld statements were not judged |
 | Entry 25, runs of 17 December 2026, judged on 16 and 23 December | 1474.10; 1727.10 with 1749.00; 6500.50 | Claude route | 0 of the 15 shown | 4 of the 5 withheld |
-| Entry 25, the same runs | the same three | local route | 0 of the 6 shown | 4 of the 6 withheld |
-| Entry 31, judged blind on 24 December 2026 | 21 of 32 runs, one per question, on one tariff change | local route, `qwen3.5:9b-q4_K_M` | with the source check alone 7 of the 36 shown; with the second check 2 of 31, 1 of 30 and 2 of 31 in three passes | of the 9 statements the source check did not release, 4 were fully supported; of the 29 fully supported statements it had released, the second check withheld 0 in each pass |
+| Entry 25, the same runs | the same three | local route | 0 of the 6 shown | 4 of the 6 withheld; of the 11 withheld on both routes together, the other 3 were partly supported |
+| Entry 31, judged blind on 24 December 2026 | 21 of 32 runs, one per question, on one tariff change | local route, `qwen3.5:9b-q4_K_M` | with the source check alone 7 of the 36 shown; with the second check 2 of 31, 1 of 30 and 2 of 31 in three passes | of the 9 statements the source check did not release, 4 were fully supported, 4 partly and 1 not; of the 29 fully supported statements it had released, the second check withheld 0 in each pass |
 
 All four rows are development material on the change from 1 January to 1 July 2026, judged by one person, who builds the system. The local route of the runs of 17 December asked the model of that time, `qwen3:4b-instruct-2507-q4_K_M`.
 
@@ -1058,9 +1055,7 @@ Two measurements put sentences that are false by construction to the checks, wit
 
 **False reasons, 25 December 2026 (live).** 51 statements about one tariff change: 40 name a reason that the commentary does not give for this change, 11 are controls with the right reason. The reference is the author's verdict of 18 December.
 
-![Two panels of bars for six checks, each bar the highest of three passes. Panel A, false reasons accepted of 40: code alone 36; luna 1; astra 0, 1 and 2; both models of the source check, the second check and all checks together 0. Panel B, controls withheld of 11: code alone and astra 0, luna, both models and the second check 1 each, all checks together 2.](../diagrams/measurement-false-reasons.svg)
-
-What to take from it: the code alone accepted 36 of 40 false reasons, and all checks together accepted none of these 40, which is no proof that none gets through. Record: [constructed false reasons](../evidence/2026-12-25-causal-judges.md).
+What came out: the code alone accepted 36 of 40 false reasons, and all checks together accepted none of these 40, which is no proof that none gets through. Record: [constructed false reasons](../evidence/2026-12-25-causal-judges.md).
 
 | Check | False reasons accepted, of 40 | Controls withheld, of 11 |
 |---|---|---|
@@ -1714,7 +1709,7 @@ Evidence pages, by date (titles as on the pages, German where the page is German
 
 Method pages: [Changes since the interim reports](../method/changes-since-interim-reports.md), [Research on the open problems](../method/research-on-open-problems.md).
 
-Files outside the documentation: [`notebooks/z6-change-analyst/TarifHub_ChangeAnalyst_Z6.ipynb`](../../notebooks/z6-change-analyst/TarifHub_ChangeAnalyst_Z6.ipynb) (tokens, time and cost), [`tools/commentary_rag/results/2026-12-08-z4-primary-v1.freeze.json`](../../tools/commentary_rag/results/2026-12-08-z4-primary-v1.freeze.json) (freeze record of the 20 questions), [`tools/commentary_rag/results/2026-12-23-z3-dataset-v2/report.json`](../../tools/commentary_rag/results/2026-12-23-z3-dataset-v2/report.json) (LoRA, data set V2), [`tools/measurement_charts.py`](../../tools/measurement_charts.py) (draws the eight charts from the evidence files).
+Files outside the documentation: [`notebooks/z6-change-analyst/TarifHub_ChangeAnalyst_Z6.ipynb`](../../notebooks/z6-change-analyst/TarifHub_ChangeAnalyst_Z6.ipynb) (tokens, time and cost), [`tools/commentary_rag/results/2026-12-08-z4-primary-v1.freeze.json`](../../tools/commentary_rag/results/2026-12-08-z4-primary-v1.freeze.json) (freeze record of the 20 questions), [`tools/commentary_rag/results/2026-12-23-z3-dataset-v2/report.json`](../../tools/commentary_rag/results/2026-12-23-z3-dataset-v2/report.json) (LoRA, data set V2), [`notebooks/ai-pipeline/TarifHub_AI_Pipeline.ipynb`](../../notebooks/ai-pipeline/TarifHub_AI_Pipeline.ipynb) (the pipeline in ten steps), [`tools/drawings/draw.py`](../../tools/drawings/draw.py) (draws the pictures of the AI steps and checks each figure in them against its evidence file).
 
 Outside sources. Each stands for the one sentence it is quoted beside and for nothing else, and none is a measurement of this project:
 

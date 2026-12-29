@@ -12,10 +12,6 @@ This chapter says where the Change Analyst runs, which programs have to be start
 
 Everything runs on one computer, for one person, as ordinary programs started from a clone of the repository. There is no server elsewhere and no database service: the data lies in files.
 
-![After setup, only cloud models need a network](../diagrams/native-deployment.svg)
-
-*The native processes of the Change Analyst on one Mac with their ports on 127.0.0.1, their files and the two model services that are reached over the network by default; a third judge at TypeSafe is asked only when a setting names it. The console with mock data is a separate start without a model. State of 27 December 2026.*
-
 | Process | What it does | Started with | Port |
 |---|---|---|---|
 | API of the Change Analyst | builds briefs and answers, serves the originals, runs the import, holds the search model | `scripts/analyst start` | 8090 |

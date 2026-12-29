@@ -260,11 +260,10 @@ class Excluded(Case):
 
     @unittest.skipUnless(HISTORY, "the history of the repository is not here")
     def test_what_a_page_shows_and_todays_new_files_stay(self):
-        new = [f"docs/diagrams/{name}.{ending}" for ending in ("svg", "html") for name in (
-            "project-overview", "answer-path", "comparison-arm", "search-loop", "context", "native-deployment", "evaluation",
-            "measurement-search", "architecture-overview", "z4-evaluation")]
-        new += ["docs/architecture/09-architecture-decisions.md", "docs/journey.md", "docs/diagrams/fonts/a.woff2", "tools/docs_navigation.py",
-                "tools/docs_hook.py", "tools/measurement_charts.py", "tools/embed_diagram_fonts.py", "docs/diagrams/change-analyst-request-path.png",
+        new = [f"docs/diagrams/{name}.svg" for name in (
+            "ai-pipeline", "pdf-to-vector", "agent-decision", "judge-models", "released-statements", "agent-equal-passages")]
+        new += ["docs/architecture/09-architecture-decisions.md", "docs/journey.md", "tools/drawings/fonts/a.woff2", "tools/docs_navigation.py",
+                "tools/docs_hook.py", "tools/drawings/draw.py", "tools/drawings/evidence.py",
                 "docs/img/change-analyst/02-brief.png", "docs/brand/tokens.css", "docs/brand/assets/logo-header.svg", "docs/brand/assets/logo-primary.svg"]
         self.assertEqual([path for path in new if any(fc.under(path, entry) for entry in fc.EXCLUDE)], [])
 
