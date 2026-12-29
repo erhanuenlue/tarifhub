@@ -11,6 +11,8 @@ from __future__ import annotations
 import json
 import math
 import sys
+import threading
+import time
 from dataclasses import fields
 from pathlib import Path
 
@@ -227,6 +229,133 @@ def test_one_call_that_fails_is_named_beside_the_ones_that_ran():
         "überschritten); sie sind "
         "nicht übernommen."
     )
+
+
+def test_the_question_s_time_ends_the_check_whatever_the_provider_still_does(caplog):
+    """One reply is there in time, one call hangs, one is still waiting for a free line: the page gets
+    its answer when the question's time is over, and only the first statement is confirmed."""
+    release, begun = threading.Event(), threading.Event()
+    other = "Der Wert der Position 4700.00 hat Kosten."
+
+    class Hanging(Provider):
+        """Keeps the call about ``COSTS`` until the test lets it go."""
+
+        def handle(self, request):
+            if json.loads(json.loads(request.content)["messages"][1]["content"])["aussage"] == COSTS:
+                begun.set()
+                release.wait(20)
+            return super().handle(request)
+
+    provider = Hanging()
+    second = sc.configured({**KEY, sc.SWITCH: "enforced"}, "claude", client=provider.client,
+                           sleep=lambda s: None, left=lambda: 1.0)
+    calls = [jv.Call("a", SAVES, (S24_3,)), jv.Call("b", COSTS, (S24_3,)), jv.Call("c", other, (S24_3,))]
+    envelopes = {S24_3: generation._passage(RECORDS[S24_3])}
+    try:
+        with pytest.MonkeyPatch.context() as one_line:
+            one_line.setitem(sc.load(), "workers", 1)
+            started = time.monotonic()
+            replies = second.ask(calls, envelopes)
+            took = time.monotonic() - started
+            # the call on its way stands in the record as sent, the one never begun as not
+            assert [(a.error, a.final) for a in replies["b"].attempts] == [("timeout", True)] and replies["c"].attempts == ()
+            with caplog.at_level("WARNING", logger="uvicorn.error"):
+                release.set()
+                for _ in range(200):  # what it cost is told once it is through
+                    if caplog.records:
+                        break
+                    time.sleep(0.01)
+    finally:
+        release.set()
+    assert "USD 0.0" in caplog.text and COSTS not in caplog.text
+    assert begun.is_set() and took < 5
+    assert {k: r.verdict.error for k, r in replies.items()} == {"a": None, "b": "timeout", "c": "timeout"}
+    assert replies["a"].verdict.answer is not None and replies["b"].verdict.answer is None
+    assert other not in {s["told"]["aussage"] for s in provider.sent}  # not begun, so never sent
+
+
+def test_no_time_left_asks_nobody_for_long_and_shows_nothing_on_the_judges_word():
+    second = sc.configured({**KEY, sc.SWITCH: "enforced"}, "claude",
+                           client=httpx.Client(transport=httpx.MockTransport(lambda r: time.sleep(2))),
+                           sleep=lambda s: None, left=lambda: -5.0)
+    gated = gate(second)
+    assert released(gated) == {"Aussage 2": "brief"}
+    assert all("Zeitlimit überschritten" in row["reason"] for row in gated.verification["not_released"])
+
+
+@pytest.mark.parametrize(("left", "asked"), [(-5.0, 0), (4.0, 1), (10.0, 2), (30.0, 3)])
+def test_a_busy_judge_is_asked_again_only_within_the_questions_time(left, asked):
+    """It is asked again after 5 and after 20 seconds. A call sent after the question's end would be paid and read by nobody."""
+    sent, slept = [], []
+
+    def busy(request: httpx.Request) -> httpx.Response:
+        sent.append(request.url.path)
+        return httpx.Response(503, json={"error": {"message": "overloaded"}})
+
+    second = sc.configured({**KEY, sc.SWITCH: "enforced"}, "claude", client=httpx.Client(transport=httpx.MockTransport(busy)),
+                           sleep=slept.append, left=lambda: left)
+    replies = second.ask([jv.Call("a", SAVES, (S24_3,))], {S24_3: generation._passage(RECORDS[S24_3])})
+    if left > 0:
+        for _ in range(100):  # nobody waits for a call past the question's time, here the stand-in's own
+            if len(sent) >= asked and len(slept) >= asked - 1:
+                break
+            time.sleep(0.01)
+    assert (len(sent), slept) == (asked, [5, 20][: max(0, asked - 1)])
+    assert replies["a"].verdict.answer is None
+    assert replies["a"].verdict.error == ("timeout" if asked < 3 else "busy")
+
+
+def test_a_wait_that_takes_longer_than_it_should_sends_nothing_after_the_questions_end():
+    now, sent = [0.0], []
+
+    def busy(request: httpx.Request) -> httpx.Response:
+        sent.append(now[0])
+        return httpx.Response(503, json={"error": {"message": "overloaded"}})
+
+    def sleep(seconds: float) -> None:
+        now[0] += seconds + 0.02  # the machine wakes the thread late
+
+    second = sc.configured({**KEY, sc.SWITCH: "enforced"}, "claude", client=httpx.Client(transport=httpx.MockTransport(busy)),
+                           sleep=sleep, left=lambda: 5.01 - now[0])
+    replies = second.ask([jv.Call("a", SAVES, (S24_3,))], {S24_3: generation._passage(RECORDS[S24_3])})
+    assert sent == [0.0] and replies["a"].verdict.error == "timeout"
+
+
+def test_a_call_that_was_about_to_be_sent_when_the_question_ended_is_not_named_as_sent(caplog):
+    """Its thread runs already, and finds that the time is over."""
+    sent, main, asked, ended = [], threading.current_thread(), threading.Event(), threading.Event()
+
+    def left() -> float:
+        if threading.current_thread() is main:
+            asked.wait(5)
+            return 0.05
+        asked.set()
+        ended.wait(5)
+        return -1.0
+
+    second = sc.configured({**KEY, sc.SWITCH: "enforced"}, "claude", client=httpx.Client(transport=httpx.MockTransport(sent.append)),
+                           sleep=lambda s: None, left=left)
+    threading.Timer(0.5, ended.set).start()
+    with caplog.at_level("WARNING", logger="uvicorn.error"):
+        reply = second.ask([jv.Call("a", SAVES, (S24_3,))], {S24_3: generation._passage(RECORDS[S24_3])})["a"]
+        time.sleep(0.6)
+    assert (reply.verdict.error, reply.attempts, sent, caplog.records) == ("timeout", (), [], [])
+
+
+def test_a_verdict_that_comes_after_the_questions_end_releases_nothing_and_its_cost_is_kept():
+    now = [0.0]
+
+    class Late(Provider):
+        """The question's time is over while the call is on its way."""
+
+        def handle(self, request):
+            now[0] = 10.01
+            return super().handle(request)
+
+    second = sc.configured({**KEY, sc.SWITCH: "enforced"}, "claude", client=Late().client, sleep=lambda s: None, left=lambda: 10.0 - now[0])
+    reply = second.ask([jv.Call("a", SAVES, (S24_3,))], {S24_3: generation._passage(RECORDS[S24_3])})["a"]
+    assert (reply.verdict.answer, reply.verdict.error) == (None, "timeout")
+    assert len(reply.attempts) == 1 and reply.attempts[0].cost_usd > 0
 
 
 def test_an_error_nobody_foresaw_is_no_verdict_either(monkeypatch):

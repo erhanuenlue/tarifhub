@@ -10,6 +10,7 @@ import ast
 import copy
 import inspect
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -293,6 +294,20 @@ def test_the_lines_of_a_fresh_run_are_read_over_the_whole_commentary(api, monkey
 def test_a_stored_run_is_not_given_the_field():
     assert "position_links" not in analyst_api.AgentRunResponse.model_fields
     assert "position_links" in analyst_api.FreshAgentRun.model_fields
+
+
+def test_the_main_page_s_test_run_carries_the_service_s_own_lines():
+    """The console's scripted run is made from the stored run V02, which has no lines: these are the ones the service gives
+    for the passages V02 cites (written by WRITE_SOURCE_LINES=1)."""
+    fixtures = gate_replay.CONSOLE.parent
+    claims = json.loads((fixtures / "stored-runs/V02.json").read_text(encoding="utf-8"))["served"]["run"]["answer"]["claims"]
+    found = {" ".join(c["citations"]): lines(c["citations"], "4700.00", "1368.00") for c in claims if c["citations"]}
+    file = fixtures / "analyst-source-lines.json"
+    if os.environ.get("WRITE_SOURCE_LINES") == "1":
+        said = "Written by tools/commentary_rag/test_position_link.py with WRITE_SOURCE_LINES=1: position_link.links for the passages each statement of the stored run V02 cites, no model."
+        file.write_text(json.dumps({"_provenance": said, "lines": found}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    assert json.loads(file.read_text(encoding="utf-8"))["lines"] == found
+    assert len(found) >= 6 and {line["kind"] for own in found.values() for line in own} >= {"number", "name", "none", "other_heading"}
 
 
 def test_only_the_replay_over_the_whole_commentary_shows_lines():

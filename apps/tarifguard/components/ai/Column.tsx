@@ -93,10 +93,12 @@ export function WordsDetail({ view }: { view: RunView }) {
 
 export const AI_LABEL = "KI-Text, kein Abrechnungswert";
 export const BY_CODE = "Code hat diese Aussage am amtlichen Änderungsdokument bestätigt.";
+/** How the service begins each line about a source (position_link.PREFIX); two lines of one statement say it once. */
+export const ABOUT_SOURCE = "Zur Quelle, nicht zur Aussage: ";
 export const WITHHELD = "Das System gibt nur die Nummer und den Grund heraus, nicht den Wortlaut und nicht den Beleg.";
 
-/** One statement after the gate: a released one whole, labelled as a model's text, with its sources; of a withheld one the number
- * and the reason alone. */
+/** One statement after the gate: a released one whole, labelled as a model's text, with its sources and the service's lines about
+ * them; of a withheld one the number and the reason alone. */
 export function StatementDetail({ statement, onPassage, onOpen }: { statement: Statement; onPassage: (id: string) => void; onOpen: (a: Anchor) => void }) {
   if (!statement.released)
     return (
@@ -108,7 +110,7 @@ export function StatementDetail({ statement, onPassage, onOpen }: { statement: S
         </div>
       </Scroll>
     );
-  const { amendment, sources, text } = statement;
+  const { amendment, links, sources, text } = statement;
   return (
     <Scroll label={`Aussage ${statement.number}`}>
       <div data-testid="statement-detail" data-state="released">
@@ -141,6 +143,11 @@ export function StatementDetail({ statement, onPassage, onOpen }: { statement: S
             </>
           )}
         </p>
+        {links.length ? (
+          <p className="mt-1.5 text-sm leading-5" data-testid="statement-link">
+            {links.map((line, i) => (i ? line.replace(ABOUT_SOURCE, "") : line)).join(" ")}
+          </p>
+        ) : null}
       </div>
     </Scroll>
   );

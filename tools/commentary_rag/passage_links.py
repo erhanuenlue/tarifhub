@@ -12,6 +12,10 @@ anchors a position to the evaluation corpus's passages (ADR-029). Three rules jo
 * ``validity``: the passage that says from when the change of the position's own section applies,
   from the brief's ``in_force`` anchors; ``in_force`` quotes the sentence of each one supplied.
 
+A chapter of refused applications says so in its own heading alone, which the parser leaves with the
+first passage below it. ``under_refused`` puts that heading before the section title of the chapter's
+other passages where they are handed to a model; the index and its ranking stay as they are.
+
 ``owners`` answers for any passage which positions its section's heading names (issue #192).
 """
 
@@ -19,7 +23,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Collection, Iterable, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import change_brief
 import change_evidence as ev
@@ -27,7 +31,9 @@ import corpus
 import evidence_search
 import product_evidence
 import retrieval
+import section_reader
 
+_REFUSED = "abgelehnte"  # how the heading of such a chapter begins («Abgelehnte Anträge»)
 _FOOTNOTE = re.compile(r"/fn\d+$")
 _ADDRESS = re.compile(r"https?://|\bwww\.")
 _MORE_CODES = re.compile(r"(?:(?:[\s,]|und\b)*\d{4}\.\d{2}\b)*")
@@ -37,6 +43,52 @@ _LIST_BELOW = re.compile(r"\s*(?:Position(?:en)?\s+)?(?=\d{4}\.\d{2}\b)")
 _SENTENCE_GOES_ON = re.compile(r"[\s,]*[a-zäöü]")
 _OPEN_LIST = re.compile(r"\d{4}\.\d{2}\s*(?:,|und)?\s*$")  # the first line ends among the numbers
 _CLOSED = (".", "?", "!", "»", ")", '"', "“", "”", "’", "'")
+
+
+def refused_chapters(printed: Iterable[section_reader.Heading]) -> dict[str, str]:
+    """The chapters of refused applications among a document's ``printed`` headings: the chapter's
+    number with its heading, the number left out."""
+    out = {}
+    for heading in printed:
+        name = heading.text.removeprefix(heading.number).lstrip(". ")
+        if "." not in heading.number and name.casefold().startswith(_REFUSED):
+            out[heading.number] = name
+    return out
+
+
+def _under(refused: Mapping[str, str], section: str | None, title: str | None, text: str) -> str | None:
+    """The section title with its chapter's heading before it, or None where nothing is missing: the
+    chapter is no refused one, or the text holds the heading itself."""
+    chapter = (section or "").split(".")[0]
+    name = refused.get(chapter)
+    if name is None or f"{chapter}. {name} " in f"{text} ":
+        return None
+    return f"{name}: {title}" if title else name
+
+
+def under_refused(
+    records: Mapping[str, Mapping], printed: Mapping[str, Iterable[section_reader.Heading]]
+) -> dict[str, Mapping]:
+    """The records as a model gets them: a passage of a chapter of refused applications names the
+    chapter in its section title, unless its own text does. Every other record is the one given.
+    ``printed`` are the headings per document SHA-256 (``section_reader.headings``)."""
+    chapters = {sha: refused_chapters(headings) for sha, headings in printed.items()}
+    out = {}
+    for pid, r in records.items():
+        refused = chapters.get(r.get("document_sha256") or "", {})
+        title = _under(refused, r["section"], r["section_title"], r["text"])
+        out[pid] = r if title is None else {**r, "section_title": title}
+    return out
+
+
+def sections_under_refused(
+    sections: Iterable[section_reader.Section], printed: Iterable[section_reader.Heading]
+) -> list[section_reader.Section]:
+    """The same for the sections the import's reading gives a model; their text never holds the
+    chapter's heading (``section_reader.sections`` leaves it out)."""
+    refused = refused_chapters(printed)
+    titles = [(s, _under(refused, s.number, s.title, "")) for s in sections]
+    return [s if title is None else replace(s, title=title) for s, title in titles]
 
 
 def continuations(records: Mapping[str, Mapping]) -> dict[str, str]:

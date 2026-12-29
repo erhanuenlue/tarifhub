@@ -63,7 +63,9 @@ async function evidenceAnswer(page: Page): Promise<Locator> {
   await page.getByLabel("Frage").selectOption("pair-a");
   await page.getByTestId("ask").click();
   await expect(page.getByTestId("answer-phase")).toHaveAttribute("data-phase", "done", { timeout: 15_000 });
-  return page.locator('[data-kind="value"]');
+  const values = page.locator('[data-kind="value"]');
+  for (const value of await values.all()) await value.getByTestId("overview-sources").locator("summary").click();
+  return values;
 }
 
 async function positionCard(page: Page): Promise<Locator> {

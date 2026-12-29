@@ -350,9 +350,13 @@ test("the closed parts open by mouse and by keyboard, and the line of the histor
   await expect(line).toContainText("Vorgeschichte laut Kommentar, kein aktueller Entscheid (1 Satz)");
   await expect(history.getByTestId("history-note")).toHaveText("Eingeklappt. Auch Vorbehalte des BAG können hier stehen.");
   await expect(history.getByTestId("history-note")).toBeVisible();
-  // the chips of the frozen records and the original of each reason need no click
+  // the version codes of the value stand under its «Belege», one click away
   await expect(view.getByTestId("overview").getByTestId("frozen-record")).toHaveCount(2);
-  await expect(view.getByTestId("overview").getByTestId("frozen-record").first()).toBeVisible();
+  await expect(view.getByTestId("overview").getByTestId("frozen-record").first()).toBeHidden();
+  const value = view.locator('[data-kind="value"]');
+  await value.getByTestId("overview-sources").locator("summary").click();
+  await expect(value.getByTestId("frozen-record").first()).toBeVisible();
+  await value.getByTestId("overview-sources").locator("summary").click();
   for (const [part, inside] of [
     [history, history.getByTestId("commentary-text")],
     [view.getByTestId("proof").first(), view.getByTestId("proof").first().getByTestId("commentary-found")],

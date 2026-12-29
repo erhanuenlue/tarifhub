@@ -378,6 +378,84 @@ def test_a_packet_changed_after_the_check_is_not_sent(paths) -> None:
     assert model.asked == ["probe"]
 
 
+@pytest.mark.parametrize(
+    ("run", "answer", "sent"), [("primary", "X01", 0), ("zusatz", "X61", 40)]
+)
+def test_a_packet_changed_between_the_check_and_the_first_call_is_not_sent(
+    paths, monkeypatch, run, answer, sent
+) -> None:
+    packet, published = paths.parent / f"z4-runs/{run}/paket.json", rj.published
+
+    def meddling(rule_path) -> str:
+        """The packet gets another word while the commit is looked up on GitHub."""
+        packet.write_text(packet.read_text().replace(f"{MARKS[0]} {answer}", "anders", 1))
+        return published(rule_path)
+
+    monkeypatch.setattr(rj, "published", meddling)
+    model = _new()
+    with pytest.raises(rj.Refused, match="not the one that was checked"):
+        _run(paths, 1, model)
+    assert model.asked == ["probe", *SIXTY[:sent]]
+
+
+def test_a_packet_with_other_bytes_and_the_same_answers_is_not_sent_either(paths, monkeypatch) -> None:
+    """The books name a call by the packet's bytes: under other bytes the same request could be sent twice."""
+
+    packet, published = paths.parent / "z4-runs/primary/paket.json", rj.published
+
+    def meddling(rule_path) -> str:
+        packet.write_bytes(packet.read_bytes() + b"\n")
+        return published(rule_path)
+
+    monkeypatch.setattr(rj, "published", meddling)
+    model = _new()
+    with pytest.raises(rj.Refused, match="not the one that was checked"):
+        _run(paths, 1, model)
+    assert model.asked == ["probe"]
+
+
+def test_the_books_name_every_call_by_the_checked_packet_whatever_happens_to_the_file(paths, monkeypatch) -> None:
+    """The packet changes after the last look at it, before the judge's own code reads it again."""
+
+    packet, judged = paths.parent / "z4-runs/primary/paket.json", rj.zj.run_judge
+    checked = zp.sha256_file(packet)[:16]
+
+    def meddling(path, *args, **more) -> dict:
+        kept = packet.read_bytes()
+        packet.write_bytes(kept + b"\n")
+        try:
+            return judged(path, *args, **more)
+        finally:
+            packet.write_bytes(kept)
+
+    monkeypatch.setattr(rj.zj, "run_judge", meddling)
+    _run(paths, 1, _new())
+    booked = {e["cell"].split("/")[0] for e in zb.read(next((_local(paths) / "books").glob("*.jsonl"))) if e["event"] == "reserve" and "/X01/" not in e["cell"]}
+    assert checked in booked and len(booked) == 2  # the packet of the 40 and the one of the control
+
+
+def test_a_second_run_with_a_copy_of_the_path_list_is_refused(paths, monkeypatch) -> None:
+    """Both are started at the same moment: the second one begins before the first has its folder."""
+
+    twin, second, opened = paths.with_name("copy.json"), _new(), rj._opened
+    shutil.copy(paths, twin)
+
+    def meanwhile(*args) -> Path:
+        monkeypatch.setattr(rj, "_opened", opened)
+        with pytest.raises(rj.Refused, match="another run is going on"):
+            _run(twin, 1, second)
+        return opened(*args)
+
+    monkeypatch.setattr(rj, "_opened", meanwhile)
+    first = _new()
+    _run(paths, 1, first)
+
+    assert (first.asked, second.asked) == (["probe", *SIXTY], [])
+    assert _local(paths).is_dir()  # exactly one folder
+    _run(twin, 2, second)  # the lock ends with its run
+    assert second.asked == SIXTY
+
+
 def test_another_litellm_and_a_later_pass_first_are_refused(paths) -> None:
     model = _new()
 
@@ -551,6 +629,71 @@ def test_a_reply_that_arrived_is_never_asked_again(paths, tmp_path, monkeypatch,
     assert one["e1"]["no_judgement"] == (outcome == "unusable")
 
 
+def _ends_at(monkeypatch, file: str, answer: str) -> None:
+    """The process ends at the row about this answer: with it in ``replies``, before it in a pass."""
+
+    keep = rj._keep
+
+    def ends(folder, name, row) -> None:
+        about = row["cell"].split("/")[1] if name == "replies" else row["answer_id"]
+        if name == file == "replies":
+            keep(folder, name, row)
+        if (name, about) == (file, answer):
+            raise KeyboardInterrupt
+        if name != "replies" or file != "replies":
+            keep(folder, name, row)
+
+    monkeypatch.setattr(rj, "_keep", ends)
+
+
+@pytest.mark.parametrize("file", ["replies", "pass-1"])
+@pytest.mark.parametrize("status", [400, 422])
+def test_a_rejected_request_is_never_asked_again(paths, monkeypatch, file, status) -> None:
+    """The process ends right after the rejection, before or after the books settled it."""
+
+    with monkeypatch.context() as patched, pytest.raises(KeyboardInterrupt):
+        _ends_at(patched, file, "X02")
+        _run(paths, 1, _new(odd={("X02", 1): Down(status)}))
+
+    later = _new()
+    _run(paths, 1, later)
+
+    assert later.asked == SIXTY[2:]
+    (row,) = [r for r in zp.read_jsonl(_local(paths) / "pass-1.jsonl") if r["answer_id"] == "X02"]
+    assert (row["outcome"], row["reason"], row["judgement"]) == ("unusable", "Down", None)
+    assert row["failure"] == {"class": "Down", "status": status, "technical": False}
+    assert row["call"]["cost_micro_usd"] > 0
+    kept = (_local(paths) / "replies.jsonl").read_text(encoding="utf-8")
+    assert kept.count('"failure"') == 1  # by its class: the message quotes the request
+    assert MARKS[0] not in kept
+
+
+def test_a_rejected_invented_answer_is_not_sent_again(paths, monkeypatch) -> None:
+    with monkeypatch.context() as patched, pytest.raises(KeyboardInterrupt):
+        _ends_at(patched, "probe", "X01")
+        _run(paths, 1, _new(odd={("probe", 1): Down(400)}))
+
+    later = _new()
+    with pytest.raises(rj.Refused, match="none of the 60 was sent"):
+        _run(paths, 1, later)
+    with pytest.raises(rj.Refused, match="the measurement ended there"):
+        _run(paths, 1, later)
+    assert later.asked == []
+
+
+def test_a_technical_failure_keeps_its_class_when_the_process_ends(paths, monkeypatch) -> None:
+    with monkeypatch.context() as patched, pytest.raises(KeyboardInterrupt):
+        _ends_at(patched, "pass-1", "X02")
+        _run(paths, 1, _new(odd={("X02", 1): Down(429)}))
+
+    later = _new()
+    _run(paths, 1, later)
+
+    assert later.asked == [*SIXTY[2:], "X02"]
+    failed = [r for r in zp.read_jsonl(_local(paths) / "pass-1.jsonl") if r["outcome"] == "failed"]
+    assert [(row["reason"], row["failure"]["status"]) for row in failed] == [("Down", 429)]
+
+
 def test_a_call_cut_off_with_its_process_is_a_technical_failure(paths) -> None:
     with pytest.raises(KeyboardInterrupt):
         _run(paths, 1, _new(odd={("X02", 1): KeyboardInterrupt()}))
@@ -605,6 +748,72 @@ def test_count_needs_three_complete_passes(paths, tmp_path) -> None:
     with pytest.raises(rj.Refused, match="pass 2 is not complete"):
         rj.count(paths, tmp_path / "out")
     assert not (tmp_path / "out").exists()
+
+
+def _three_passes(paths: Path) -> Path:
+    for number in rj.PASSES:
+        _run(paths, number, _new())
+    return _local(paths)
+
+
+def test_a_pass_without_one_measured_time_is_counted(paths, tmp_path) -> None:
+    folder = _three_passes(paths)
+    before, _ = _count(paths, tmp_path / "out")
+    rows = zp.read_jsonl(folder / "pass-2.jsonl")
+    for row in rows:
+        row["call"]["latency_s"] = None  # as for a call whose process ended before its row
+    (folder / "pass-2.jsonl").write_text("".join(json.dumps(row) + "\n" for row in rows))
+
+    after, _ = _count(paths, tmp_path / "out")
+
+    assert after["passes"][1]["calls"].pop("seconds") == dict.fromkeys(("median", "max", "sum"))
+    assert set(before["passes"][1]["calls"].pop("seconds")) == {"median", "max", "sum"}
+    assert after == before
+
+
+def test_a_run_made_with_an_earlier_version_of_the_command_is_still_counted(
+    paths, tmp_path
+) -> None:
+    """The version that ran lies beside rule.md, which lists it; the inputs and the other modules
+    still have to be those of the rule."""
+
+    folder = _three_passes(paths)
+    before = _count(paths, tmp_path / "out")
+    rule, now = next(rj.REPO.rglob("rule.md")), zp.sha256_file(Path(rj.__file__))
+    kept = rule.parent / rj.AS_MEASURED / "z5_rejudge.py"
+    kept.parent.mkdir()
+    kept.write_text("# the version that ran\n")
+    rule.write_text(rule.read_text().replace(now, zp.sha256_file(kept)))
+    begun = json.loads((folder / "run.json").read_text())
+    digest = zp.sha256_file(rule)
+    (folder / "run.json").write_text(json.dumps({**begun, "rule_sha256": digest}))
+
+    after = _count(paths, tmp_path / "out")
+
+    before[0]["run"]["rule_sha256"] = digest
+    assert after == before
+    model = _new()
+    with pytest.raises(rj.Refused, match="does not list «z5_rejudge.py»"):
+        _run(paths, 1, model)  # nothing is sent with a version the rule does not list
+    assert model.asked == []
+    kept.write_text("# another version\n")
+    with pytest.raises(rj.Refused, match="does not list «z5_rejudge.py»"):
+        rj.count(paths, tmp_path / "out")
+    kept.unlink()
+    with pytest.raises(rj.Refused, match="does not list «z5_rejudge.py»"):
+        rj.count(paths, tmp_path / "out")
+    rule.write_text(rule.read_text().replace(zp.sha256_file(Path(zj.__file__)), "0" * 64))
+    with pytest.raises(rj.Refused, match="does not list «z5_judge.py»"):
+        rj.count(paths, tmp_path / "out")
+
+
+def test_the_version_that_measured_is_kept_beside_the_rule_that_lists_it() -> None:
+    (rule,) = rj.REPO.glob(rj.RULE)
+    results = json.loads((rule.parent / "results.json").read_text(encoding="utf-8"))
+    kept = zp.sha256_file(rule.parent / rj.AS_MEASURED / "z5_rejudge.py")
+
+    assert f"| z5_rejudge.py | `{kept}` |" in rule.read_text(encoding="utf-8").splitlines()
+    assert results["run"]["rule_sha256"] == zp.sha256_file(rule)
 
 
 def test_a_second_folder_is_refused(paths) -> None:

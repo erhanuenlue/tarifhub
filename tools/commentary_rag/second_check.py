@@ -5,7 +5,8 @@ today's release gate (``answer_gate``), in the mode the server sets for its rout
 * ``shadow``: it is asked, and what it would have done goes into the run record only.
 * ``enforced``: a statement the judges of the source check released is shown only with a usable
   «belegt» of the second judge. No key, an error, a timeout, an answer cut off or outside the
-  schema, a quote that is not in the cited passage: each withholds it.
+  schema, a quote that is not in the cited passage: each withholds it. So does a verdict that is
+  not there when the question's own time is over (``left``).
 
 It can only withhold (``judge_v2.on_top``). Asked is every statement the gate releases on the judges'
 word, with the passages it cites as the answering model read them; never one the code confirmed, one
@@ -19,11 +20,13 @@ runs. No request can. Only such a deliberate change leaves the release to today'
 from __future__ import annotations
 
 import json
+import logging
+import threading
 import time
 from collections.abc import Callable, Mapping, Sequence
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import Future, ThreadPoolExecutor, wait
 from dataclasses import asdict, dataclass, field, replace
-from functools import cache
+from functools import cache, partial
 from pathlib import Path
 
 import httpx
@@ -200,9 +203,12 @@ def configured(
     *,
     client: httpx.Client | None = None,
     sleep: Callable[[float], object] = time.sleep,
+    left: Callable[[], float] | None = None,
 ) -> SecondCheck:
     """The second check the server's environment sets for its ``route``. An unknown mode is refused;
-    without its key the check stays in force and every statement it would ask about fails."""
+    without its key the check stays in force and every statement it would ask about fails. ``left``
+    says how many seconds of the question's time are left; without it only each call's own timeout
+    holds."""
     mode = (env.get(SWITCH) or "").strip() or load()["modes"][route]
     if mode not in MODES:
         raise ValueError(f"{SWITCH}: unknown mode {mode}")
@@ -219,7 +225,20 @@ def configured(
         "user_message": jv.USER_MESSAGE,
     }
     key = env.get(chosen.key) or None
-    return SecondCheck(mode, _Judge(chosen, key, client or cv.shared_client(), sleep), about)
+    return SecondCheck(mode, _Judge(chosen, key, client or cv.shared_client(), sleep, left), about)
+
+
+_LOG = logging.getLogger("uvicorn.error")  # the server's own, as in analyst_api
+
+
+def _late(statement: str, reply: Future) -> None:
+    """What a call cost that was still on its way when its question ended: no run holds it."""
+    cost = sum(a.cost_usd for a in reply.result().attempts)
+    _LOG.warning("Second check: the call about %s ended after its question, USD %.6f, not in the run's cost", statement, cost)
+
+
+class _Over(Exception):
+    """The question's time is over: a verdict would come too late to be read."""
 
 
 @dataclass(frozen=True)
@@ -231,23 +250,67 @@ class _Judge:
     key: str | None
     client: httpx.Client
     sleep: Callable[[float], object]
+    left: Callable[[], float] | None = None
 
     def __call__(self, calls: Sequence[jv.Call], envelopes: Mapping[str, str]) -> dict[str, Asked]:
-        with ThreadPoolExecutor(max_workers=min(load()["workers"], len(calls))) as pool:
-            replies = pool.map(lambda call: self._one(call, envelopes), calls)
-            return dict(zip((c.id for c in calls), replies, strict=True))
+        """What came back per statement by the time the question's own is over: a call not begun by
+        then is never sent, nor is a busy judge asked again after it; one still on its way has no verdict, and nobody waits for it."""
+        began, sending, turn = time.monotonic(), set(), threading.Lock()
 
-    def _one(self, call: jv.Call, envelopes: Mapping[str, str]) -> Asked:
+        def begin(statement: str) -> None:
+            """Under one lock with the look at who is on the way: past the end nobody sets out."""
+            with turn:
+                self._within(0.0)
+                sending.add(statement)
+
+        pool = ThreadPoolExecutor(max_workers=min(load()["workers"], len(calls)))
+        try:
+            replies = {call.id: pool.submit(self._one, call, envelopes, begin) for call in calls}
+            wait(replies.values(), timeout=None if self.left is None else max(0.0, self.left()))
+            with turn:
+                under_way = set(sending)
+            out = {}
+            for key, reply in replies.items():
+                if reply.done() and not reply.cancelled():
+                    out[key] = reply.result()
+                elif key not in under_way:  # never begun, or its thread finds the time over
+                    reply.cancel()
+                    out[key] = self._failed("timeout")
+                else:  # on its way: sent, so the record holds it; the log says what it cost
+                    sent = jv.Attempt(1, "timeout", None, True, False, round(time.monotonic() - began, 3), None, None)
+                    out[key] = replace(self._failed("timeout"), attempts=(sent,))
+                    reply.add_done_callback(partial(_late, key))
+            return out
+        finally:
+            pool.shutdown(wait=False, cancel_futures=True)
+
+    def _one(self, call: jv.Call, envelopes: Mapping[str, str], begin: Callable[[str], None]) -> Asked:
         if self.key is None:
             return self._failed("no_key")
         try:
+            begin(call.id)
             attempts = jv.ask(
-                self.variant, self.key, self.client, call, envelopes, sleep=self.sleep
+                self.variant, self.key, self.client, call, envelopes, sleep=self._wait
             )
+        except _Over:
+            return self._failed("timeout")
         except Exception:  # noqa: BLE001 - a failed call is no verdict, never raised
             return self._failed("call_failed")
+        if self.left is not None and self.left() <= 0:  # it came, too late to count: its cost stays
+            return Asked(self._failed("timeout").verdict, tuple(attempts))
         last = attempts[-1]  # one that found the provider out of credit or busy has no verdict
         return Asked(last.verdict or self._failed(last.error).verdict, tuple(attempts))
+
+    def _within(self, seconds: float) -> None:
+        """Nothing more is sent when the question's time is over so many seconds from now."""
+        if self.left is not None and self.left() <= seconds:
+            raise _Over
+
+    def _wait(self, seconds: float) -> None:
+        """The wait before a busy judge is asked again."""
+        self._within(seconds)
+        self.sleep(seconds)
+        self._within(0.0)  # the thread may have been woken late
 
     def _failed(self, error: str) -> Asked:
         return Asked(jv.read(None, error, self.variant.form, {}))

@@ -161,7 +161,7 @@ function DraftStage() {
 }
 
 function CheckStage() {
-  const { answers, least, judges, specialist, remeasured, claude, statements, alone } = M.check;
+  const { answers, least, judges, specialist, remeasured, missed, claude, statements, alone } = M.check;
   const [good, gaps, wrong] = claude.author;
   const [good2, gaps2, wrong2] = claude.specialist;
   return (
@@ -187,8 +187,8 @@ function CheckStage() {
         wide
         notes={[
           <>
-            <B>Grenze:</B> 1 heisst gleiches Urteil, 0 Zufall, verlangt waren {least} (blaue Linie). Gegen eine Fachperson kommt {specialist.model} nur auf {specialist.kappa}. <B>Nachgemessen</B> wurde, als die {inWords(judges.length)} Werte
-            bekannt waren. {capital(inWords(remeasured.kappas.length))} Durchgänge: {remeasured.kappas.map((k) => k.toFixed(2)).join(", ")}.
+            <B>Grenze:</B> 1 heisst gleiches Urteil, 0 Zufall. Verlangt: {least} (blaue Linie). Gegen eine Fachperson kommt {specialist.model} nur auf {specialist.kappa}. {capital(inWords(remeasured.kappas.length))}mal nachgemessen, als die{" "}
+            {inWords(judges.length)} Werte bekannt waren: {remeasured.kappas.map((k) => k.toFixed(2)).join(", ")}. <B>Die {missed.answers} falschen Antworten</B> erkannte kein astra-Modell als falsch.
           </>,
           <>
             <B>Im Betrieb</B> prüfen Code, {statements.models[0].split("-").pop()} und {statements.models[1]} zusammen jede Aussage. {statements.falseThrough === 0 ? "Keine" : statements.falseThrough} von {statements.falseOnes} absichtlich
@@ -229,7 +229,7 @@ function TrainingStage() {
       <div className="mt-[18px] grid gap-y-3" data-testid="training">
         {t.runs.map(([rule, hand], i) => (
           <div key={i} className={WIDE_ROW}>
-            <span className="flex-1">{i + 1}. Trainingslauf</span>
+            <span className="flex-1">{i + 1}. Paar</span>
             <span aria-hidden className="relative order-last mx-[9px] h-[26px] w-[calc(100%-18px)] before:absolute before:inset-x-0 before:top-3 before:h-0.5 before:bg-line wide:order-none wide:mx-0 wide:w-full">
               <s className="absolute top-[11px] h-1 bg-sky/30" style={{ left: at(Math.min(rule, hand)), width: at(Math.abs(rule - hand)) }} />
               <i className="absolute top-1 -ml-[9px] h-[18px] w-[18px] rounded-full border-[3px] border-navy bg-card" style={{ left: at(rule) }} />
@@ -242,11 +242,11 @@ function TrainingStage() {
         ))}
       </div>
       <p className="mt-2.5 text-[15px] leading-[22px] text-body">
-        Gefundene Änderungen von {t.of}. Leerer Kreis: Trainingsdaten nach einer Regel. Voller Kreis: von Hand korrigierte Trainingsdaten.
+        Gefundene Änderungen von {t.of}, ein Paar sind zwei getrennt trainierte Modelle. Leerer Kreis: Trainingsdaten nach einer Regel. Voller Kreis: von Hand korrigierte.
       </p>
       <Notes
         notes={[
-          <><B>Grenze:</B> Drei Läufe, die sich nur im Zufall unterscheiden, schwanken stark, und {t.of} Einträge sind wenig. Das Produkt benutzt kein selbst trainiertes Modell.</>,
+          <><B>Grenze:</B> Drei Paare, die sich nur im Zufall unterscheiden, schwanken stark, und {t.of} Einträge sind wenig. Das Produkt benutzt kein selbst trainiertes Modell.</>,
           <><B>Ohne Training</B> fand das Modell {of(t.untrained, t.of)}, bei nachsichtig gelesenem Format {t.untrainedForgiven}. Auch ob Training überhaupt hilft, ist damit offen.</>,
         ]}
         source="docs/evidence/2026-12-23-z3-dataset-v2.md"

@@ -23,6 +23,7 @@ describe("the numbers of the view «Messung»", () => {
     expect(m.check.judges.map((j) => [j.model, j.kappa])).toEqual([["gpt-6.2-astra", 0.69], ["gemini-4-carbon", 0.41], ["jev-1.14.0", 0.26], ["gpt-6-luna", 0.13]]);
     expect(m.check.specialist).toEqual({ model: "gpt-6.2-astra", kappa: 0.36 });
     expect(m.check.remeasured).toEqual({ model: "gpt-6.3-astra", day: "2026-12-28", kappas: [0.83, 0.69, 0.69], meets: 3 });
+    expect(m.check.missed).toEqual({ answers: 5, models: ["gpt-6.2-astra", "gpt-6.3-astra"] });
     expect(m.check.claude).toEqual({ answers: 40, author: [29, 6, 5], specialist: [21, 9, 10] });
     expect(m.check.statements).toEqual({ falseOnes: 40, falseThrough: 0, trueOnes: 11, trueHeld: 2, passes: 3, models: ["gpt-6-luna", "gpt-6.3-astra"] });
     expect([m.check.alone.model, m.check.alone.passes, m.check.alone.of]).toEqual(["gpt-6.3-astra", 2, 3]);
@@ -42,6 +43,7 @@ describe("the numbers of the view «Messung»", () => {
     ["a kappa of the re-measurement", FILES.REMEASURED, (t: string) => t.replace(/"kappa": (-?)0\.\d/g, '"kappa": $10.0')],
     ["a pass that meets the thresholds", FILES.REMEASURED, (t: string) => t.replace(/("meets_both_thresholds": \{\s*"passes": )\d/, "$19")],
     ["a pass of the re-measurement", FILES.REMEASURED, (t: string) => t.replace('"pass": 3', '"pass": 2')],
+    ["a wrong answer that no model called wrong", FILES.REMEASURED, (t: string) => t.replace(/("author_nein": \{\s*"answers": 5,\s*"ja": )4(,\s*"teilweise": 1,\s*"nein": )0/, "$13$21")],
     ["the training runs", FILES.TRAINING, (t: string) => t.replace("| V2 seed 1 | 7 of 17 | 7 of 17 | 7 |", "")],
   ] as [string, string, (text: string) => string][])("stops when %s is no longer there", (_, file, change) => {
     const text = onDisk(file);

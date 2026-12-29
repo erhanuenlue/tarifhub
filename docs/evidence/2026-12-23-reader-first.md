@@ -194,3 +194,7 @@ Die Konsole mit Unit-Tests und auf einem echten Stand, beides in `apps/tarifguar
 npx vitest run tests/unit/evidence-answer.test.tsx tests/unit/stored-runs.test.tsx
 npx playwright test -c playwright.analyst.config.ts e2e-live/evidence-answer.spec.ts
 ```
+
+*Nachtrag vom 29. Dezember 2026:* Auch der zweite der offenen Punkte ist umgesetzt. Version und `record_hash` stehen in einer neuen Antwort unter
+«Belege» des Werts, einen Klick entfernt. Der Wert selbst bleibt sichtbar, gespeicherte Antworten werden gezeichnet wie bisher
+([2026-12-29](2026-12-29-known-faults-repaired.md)). Erhans Urteile auf dieser Seite galten der früheren Anzeige und bleiben unverändert.
