@@ -50,6 +50,7 @@ QUESTION_TIMEOUT_S = 900.0  # the product ends a question itself after 870 s
 LIMIT_USD = "40"  # the Claude route starts with a limit only
 # outcomes that say nothing about the answer; an abstention, an invalid or a cut answer is a result
 NO_RUN = frozenset({"provider_error", "timeout", "refused", "persistence_error", "spending_stop"})
+MEASURED = ("auswahlen-p.json", "cases.json", "kontrollen.json")  # a probe names no position of these
 FIRST = {"confirmed": "supported", "withheld": "contradicted", "unconfirmed": "not_confirmed"}
 
 
@@ -157,9 +158,27 @@ def ask_one(client: httpx.Client, selection: Mapping, key: str, runs: Path) -> d
     return kept | {"seconds": round(time.monotonic() - started, 1)}
 
 
+def recovered(selection: Mapping, folder: Path, runs: Path, since: str) -> dict | None:
+    """The run the product kept of a selection whose try was never written, because this process ended
+    in between: the answer is there, so it is not asked again."""
+
+    known = {(t["record"] or {}).get("run_id") for f in folder.glob("*.try?.json")
+             for t in [json.loads(f.read_text(encoding="utf-8"))]}  # fmt: skip
+    for file in sorted(runs.glob("*.json")):
+        record = json.loads(file.read_text(encoding="utf-8"))
+        if (
+            record.get("kind") == "agent" and record["run_id"] not in known and record["created_at"] >= since
+            and all(p in record["question"] for p in selection["positions"])
+        ):  # fmt: skip
+            return {"id": selection["id"], "route": selection["route"], "positions": selection["positions"],
+                    "asked_at": since, "status": 200, "error": None, "record": record, "recovered": True,
+                    "seconds": round(record["elapsed_ms"] / 1000, 1)}  # fmt: skip
+    return None
+
+
 def ask(  # noqa: PLR0913 - what is asked, whom, where it is kept and whose turn it is
     chosen: Sequence[Mapping], one: Callable[[Mapping], dict], folder: Path, *,
-    turn: zm.Turn | None = None, lock: Callable = contextlib.nullcontext, minutes: float | None = None,
+    runs: Path | None = None, turn: zm.Turn | None = None, lock: Callable = contextlib.nullcontext, minutes: float | None = None,
     say: Callable[..., None] = print,
 ) -> None:  # fmt: skip
     """Every selection that has no result yet, a technical failure once more at the end."""
@@ -173,12 +192,19 @@ def ask(  # noqa: PLR0913 - what is asked, whom, where it is kept and whose turn
             if ends is not None and time.monotonic() >= ends:
                 say("the slice is over")
                 return
-            if turn:
-                turn.ready()
-            with lock():
-                kept = one(selection)
-            if turn:
-                turn.used()
+            begun = folder / f"{selection['id']}.try{attempt + 1}.started"
+            kept = None
+            if begun.is_file() and runs is not None:
+                kept = recovered(selection, folder, runs, begun.read_text(encoding="utf-8").strip())
+            if kept is None:
+                if turn:
+                    turn.ready()
+                folder.mkdir(parents=True, exist_ok=True)
+                begun.write_text(zm.zr._now() + "\n", encoding="utf-8")
+                with lock():
+                    kept = one(selection)
+                if turn:
+                    turn.used()
             for place in (folder, zm.COPY / "product"):
                 place.mkdir(parents=True, exist_ok=True)
                 (place / f"{selection['id']}.try{attempt + 1}.json").write_text(
@@ -234,6 +260,16 @@ def readings(protocol: Mapping) -> list[dict]:
     return out
 
 
+def named_answers(held: Mapping) -> dict[str, dict]:
+    """The accepted main answers to the questions that name a position; refused while one is open."""
+
+    named = {c["id"] for c in held["cases"] if c["position"]}
+    wanted = [w for w in zm.asked(held) if w.question_id.startswith("main-") and zm._ranked_as(w) in named]
+    ledgers = {g: zm.Ledger(f"answers-{g}.jsonl").rows for g in (zm.CLAUDE, zm.LOCAL)}
+    zm.ready_for_the_sheet(ledgers, zm.asked(held), zm._supplied(zm.asked(held)))
+    return zm.written(ledgers, wanted, zm._supplied(wanted))
+
+
 def through_gate(answer: Mapping, one: zm.Asked, kept: Mapping, judges, second) -> dict:
     """One answer through the product's release gate, with the passages it was given and no brief."""
 
@@ -258,17 +294,15 @@ def _check(_args: argparse.Namespace) -> None:
     import second_check  # noqa: PLC0415
 
     held, kept = zm.cases(), zm.ranking()
-    named = {c["id"] for c in held["cases"] if c["position"]}
-    wanted = [w for w in zm.asked(held) if w.question_id.startswith("main-") and zm._ranked_as(w) in named]
-    ledgers = {g: zm.Ledger(f"answers-{g}.jsonl").rows for g in (zm.CLAUDE, zm.LOCAL)}
-    answers = zm.written(ledgers, wanted, zm._supplied(wanted))
+    answers = named_answers(held)
+    wanted = [w for w in zm.asked(held) if w.question_id in answers]
     done = zm.Ledger("main-checks.jsonl")
     ready = {row["answer"] for row in done.rows}
     judges, off = claim_verifier.configured({**os.environ, "TARIFHUB_ANALYST_VERIFIER": "auto"})
     if off or not os.environ.get("OPENAI_API_KEY"):
         raise Refused("the product's judges have no key")
     for one in wanted:
-        if one.question_id in ready or one.question_id not in answers:
+        if one.question_id in ready:
             continue
         second = second_check.configured({"OPENAI_API_KEY": os.environ["OPENAI_API_KEY"]}, one.generator)
         run = functools.partial(through_gate, answers[one.question_id], one, kept, judges, second)
@@ -408,9 +442,9 @@ def _numbers(args: argparse.Namespace) -> None:
     chosen = selections(zm.CLAUDE) + selections(zm.LOCAL)
     names = {p: d for s in chosen for p, d in zip(s["positions"], _designations(s), strict=True)}
     rows_of = {row["answer"]: row["readings"] for row in zm.Ledger("main-checks.jsonl").rows}
-    wanted = [w for w in zm.asked(held) if w.question_id in rows_of]
-    ledgers = {g: zm.Ledger(f"answers-{g}.jsonl").rows for g in (zm.CLAUDE, zm.LOCAL)}
-    answers = zm.written(ledgers, wanted, zm._supplied(wanted))
+    answers = named_answers(held)
+    if missing := set(answers) - set(rows_of):
+        raise Refused(f"{len(missing)} main answers are not checked yet")
     rows, listed, dropped = statements(
         held, answers, rows_of, results(FOLDER, chosen), names, frozenset(kept["passages"]))  # fmt: skip
     given = json.loads((zm.FILES / "kontrollen.json").read_text(encoding="utf-8"))
@@ -437,6 +471,8 @@ def _ask(args: argparse.Namespace) -> None:
     chosen = selections(args.route, reserve=args.reserve)
     folder = FOLDER
     if args.probe:
+        if any(args.probe in (zm.FILES / name).read_text(encoding="utf-8") for name in MEASURED):
+            raise Refused("this position is part of the measurement: the probe takes another one")
         chosen = [{"id": f"probe-{args.route}", "route": args.route, "positions": [args.probe]}]
     elif technical((tries(folder, f"probe-{args.route}") or [{"status": None, "record": None, "error": "no probe"}])[-1]):
         raise Refused("the probe of this route has not passed yet")
@@ -448,7 +484,7 @@ def _ask(args: argparse.Namespace) -> None:
         look = functools.partial(zm.others, [pid])
         turn = zm.Turn(zm.RUN, look=look, wait=functools.partial(zm.wait_until_free, look)) if local else None
         one = functools.partial(_asked, client, comparison(client), runs)
-        ask(chosen, one, folder, turn=turn, lock=zm.heavy if local or args.probe else contextlib.nullcontext,
+        ask(chosen, one, folder, runs=runs, turn=turn, lock=zm.heavy if local or args.probe else contextlib.nullcontext,
             minutes=args.minutes)  # fmt: skip
     finally:
         started.__exit__(None, None, None)

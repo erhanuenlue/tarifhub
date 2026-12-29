@@ -72,6 +72,36 @@ def test_a_technical_failure_is_asked_once_more_at_the_end_and_a_result_never(tm
     assert (tmp_path / "copy/product/p01.try1.json").is_file()
 
 
+def test_an_answer_the_product_kept_is_not_asked_again_after_an_interruption(tmp_path: Path) -> None:
+    runs = tmp_path / "runs"
+    runs.mkdir()
+    asked = []
+
+    def killed(selection):
+        asked.append(selection["id"])
+        record = {**_protocol({}), "kind": "agent", "run_id": f"run-{len(asked)}", "elapsed_ms": 1000,
+                  "created_at": "2099-01-01T00:00:00+00:00", "question": f"Was ändert sich bei {selection['positions'][0]}?"}  # fmt: skip
+        (runs / f"run-{len(asked)}.json").write_text(json.dumps(record))
+        if len(asked) == 1:
+            raise KeyboardInterrupt  # the product answered, this process ended before it wrote the try
+        return _run(record)
+
+    with pytest.raises(KeyboardInterrupt):
+        zp.ask(SELECTIONS[:1], killed, tmp_path, runs=runs, say=lambda *a, **k: None)
+    zp.ask(SELECTIONS[:2], killed, tmp_path, runs=runs, say=lambda *a, **k: None)
+    assert asked == ["p01", "p02"]
+    done = zp.results(tmp_path, SELECTIONS[:2])
+    assert done["p01"]["recovered"] and done["p01"]["record"]["run_id"] == "run-1"
+
+
+def test_a_probe_takes_no_position_of_the_measurement(tmp_path: Path, monkeypatch, capsys) -> None:
+    monkeypatch.setattr(zm, "FILES", tmp_path)
+    for name in zp.MEASURED:
+        (tmp_path / name).write_text('[{"id": "p01", "route": "local", "reserve": false, "positions": ["1234.00"]}]')
+    assert zp.main(["ask", "--route", "local", "--probe", "1234.00"]) == 2
+    assert "part of the measurement" in capsys.readouterr().out
+
+
 def test_a_run_that_is_not_finished_gives_no_results(tmp_path: Path) -> None:
     zp.ask(SELECTIONS, lambda s: _run(None, 503), tmp_path, minutes=0, say=lambda *a, **k: None)
     with pytest.raises(zm.Refused, match="p01 is not finished"):

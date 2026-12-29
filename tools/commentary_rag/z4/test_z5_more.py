@@ -188,7 +188,7 @@ def test_a_declined_reply_is_not_the_asked_form(tmp_path: Path) -> None:
 def test_a_call_without_a_reply_is_made_once_more_at_the_end(tmp_path: Path) -> None:
     provider = Provider({1: [_slow(), GOOD], 2: [_slow(), 529]})
     done = _writer(tmp_path, provider).run
-    with pytest.raises(zm.Refused, match="1 of 3 fell out"):
+    with pytest.raises(zm.Refused, match="1 of all 3 fell out"):
         done()
     assert provider.asked == [1, 2, 3, 1, 2]
     rows = zm.Ledger("answers-x.jsonl", run=tmp_path / "run", copy=tmp_path / "copy").rows
@@ -208,19 +208,46 @@ def test_a_refused_request_stops_the_run_at_once(tmp_path: Path, status: int) ->
 def test_two_of_the_first_twenty_stop_the_generator_until_the_cause_is_noted(tmp_path: Path) -> None:
     provider = Provider({3: "kein JSON", 5: ("cut", "")})
     writer = _writer(tmp_path, provider, 45)
-    with pytest.raises(zm.Refused, match="2 of the first 20"):
+    with pytest.raises(zm.Refused, match="2 of the first 20 fell out"):
         writer.run()
     assert len(provider.asked) == 20
-    with pytest.raises(zm.Refused, match="2 of the first 20"):
+    with pytest.raises(zm.Refused, match="2 of the first 20 fell out"):
         writer.run()
-    writer.ledger.keep({"kind": "cause", "answer": "", "at_stop": 20, "text": "the model"})
+    writer.ledger.keep({"kind": "cause", "answer": "", "stop": "the first 20", "text": "the model"})
     done = writer.run()  # 2 of 45 are no more than 5 %
     assert Counter(done.values()) == {zm.ANSWER: 43, zm.FORM: 1, zm.CUT: 1}
 
 
+def test_the_first_twenty_are_the_first_twenty_questions(tmp_path: Path) -> None:
+    provider = Provider({1: [_slow(), GOOD], 2: "kein JSON", 21: "kein JSON"})
+    done = _writer(tmp_path, provider, 45).run()  # question 21 is none of them, question 1 is still open then
+    assert Counter(done.values()) == {zm.ANSWER: 43, zm.FORM: 2}
+    provider = Provider({1: [_slow(), _slow()], 2: "kein JSON"})
+    with pytest.raises(zm.Refused, match="2 of the first 20 fell out"):
+        _writer(tmp_path / "more", provider, 45).run()
+    assert provider.asked[-1] == 1  # stopped as soon as the repeat failed
+
+
+def test_the_sheet_waits_for_every_answer_and_every_cause(tmp_path: Path) -> None:
+    one = _writer(tmp_path / "a", Provider({i: [_slow(), GOOD] for i in range(2, 7)}), 8)
+    with pytest.raises(zm.Refused, match="5 calls in a row"):
+        one.run()
+    with pytest.raises(zm.Refused, match="7 answers are not finished"):
+        zm.ready_for_the_sheet({zm.CLAUDE: one.ledger.rows}, one.wanted, one.supplied)
+    one.run()
+    two = _writer(tmp_path / "b", Provider({5: "kein JSON"}), 8, zm.LOCAL)
+    _all(two)
+    ledgers = {zm.CLAUDE: one.ledger.rows, zm.LOCAL: two.ledger.rows}  # each names its own rows
+    with pytest.raises(zm.Refused, match="1 of all 8 fell out: find the cause before"):
+        zm.ready_for_the_sheet(ledgers, [*one.wanted, *two.wanted], one.supplied)
+    two.ledger.keep({"kind": "cause", "answer": "", "stop": "all 8", "text": "the model"})
+    ledgers[zm.LOCAL] = two.ledger.rows
+    zm.ready_for_the_sheet(ledgers, [*one.wanted, *two.wanted], one.supplied)
+
+
 def test_more_than_five_percent_at_the_end_ask_for_the_cause(tmp_path: Path) -> None:
     provider = Provider({21: "kein JSON", 22: "kein JSON"})
-    with pytest.raises(zm.Refused, match="2 of 22 fell out"):
+    with pytest.raises(zm.Refused, match="2 of all 22 fell out"):
         _writer(tmp_path, provider, 22).run()
     assert len(provider.asked) == 22
 
@@ -237,6 +264,18 @@ def test_five_calls_in_a_row_without_a_reply_are_no_try(tmp_path: Path) -> None:
     assert zm.tries(writer.ledger.rows) == Counter()
     assert set(writer.run().values()) == {zm.ANSWER}
     assert provider.asked[6:] == [0, 2, 3, 4, 5, 6, 7, 8]  # a short call of its own, then on
+
+
+def test_an_outage_nobody_noted_is_seen_at_the_restart(tmp_path: Path, monkeypatch) -> None:
+    provider = Provider({i: [_slow(), GOOD] for i in range(1, 6)})
+    writer = _writer(tmp_path, provider, 6)
+    monkeypatch.setattr(writer, "_outage", lambda: None if len(provider.asked) < 5 else (_ for _ in ()).throw(KeyboardInterrupt()))
+    with pytest.raises(KeyboardInterrupt):
+        writer.run()
+    with pytest.raises(zm.Refused, match="5 calls in a row"):
+        _writer(tmp_path, provider, 6).run()
+    assert len(provider.asked) == 5
+    assert set(_writer(tmp_path, provider, 6).run().values()) == {zm.ANSWER}
 
 
 def test_the_run_stays_stopped_while_the_short_call_gets_no_reply(tmp_path: Path) -> None:
@@ -259,7 +298,7 @@ def test_the_same_questions_failing_after_an_answered_call_are_no_outage(tmp_pat
         writer.run()
     assert zm.tries(writer.ledger.rows) == Counter({f"main-q0{i}": 2 for i in range(1, 6)})
     assert Counter(writer.state().values()) == {zm.NO_REPLY: 5}
-    with pytest.raises(zm.Refused, match="5 of 8 fell out"):
+    with pytest.raises(zm.Refused, match="5 of all 8 fell out"):
         writer.run()
     assert provider.asked[-3:] == [6, 7, 8]  # none of the five is asked a third time
 
@@ -600,15 +639,46 @@ def test_more_than_five_percent_stop_a_pass_and_it_is_made_again_once(tmp_path: 
     judges = Judges({n: ["kein JSON", "ja"] for n in ("n001", "n002", "n003")})
     path = _packet_file(tmp_path, _many())
     bench = _bench(tmp_path, judges)
-    with pytest.raises(zm.Refused, match="3 of 41 calls ended without a judgement"):
+    with pytest.raises(zm.Refused, match="3 of 41 calls of pass 1 ended without a judgement"):
         bench.run(path, 1, "head")
     assert judges.asked == ["n001", "n002", "n003"]
-    bench.note(1, "discarded", "the parser lost a valid reply")
+    with pytest.raises(zm.Refused, match="pass 1 is not complete"):
+        bench.run(path, 2, "head")
+    bench.note(1, "discarded", "the parser lost a valid reply", 41)
+    with pytest.raises(zm.Refused, match="this pass is not stopped"):
+        bench.note(1, "went on", "nothing wrong", 41)
     bench.run(path, 1, "head")
     assert len(judges.asked) == 3 + 41
-    assert zm._discarded(bench.folder, 1)["reasons"] == {"invalid": 3}
-    with pytest.raises(zm.Refused, match="once at most"):
-        bench.note(1, "discarded", "again")
+    with pytest.raises(zm.Refused, match="this pass is not stopped"):  # a good pass is never thrown away
+        bench.note(1, "discarded", "again", 41)
+
+
+def test_a_pass_stopped_by_its_last_call_holds_up_the_next_one_and_the_count(tmp_path: Path) -> None:
+    judges = Judges({n: ["kein JSON"] * 3 for n in ("n039", "n040", "n041")})
+    sheet = _many()
+    path = _packet_file(tmp_path, sheet)
+    bench = _bench(tmp_path, judges)
+    for number in (1, 2):
+        with pytest.raises(zm.Refused, match="3 of 41 calls of pass 1 ended without"):
+            bench.run(path, number, "head") if number == 2 else bench.run(path, 1, "head")
+    rows = sheet.rated(sheet.export(1, {}))
+    only = {("astra-6.3", "v0"): 1}
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(zm, "PASSES", only)
+        with pytest.raises(zm.Refused, match="is stopped: find the cause"):
+            zm.judged_passes(rows, path, tmp_path)
+        bench.note(1, "discarded", "the time-out was too short", 41)
+        with pytest.raises(zm.Refused, match="3 of 41"):  # as bad again
+            bench.run(path, 1, "head")
+        with pytest.raises(zm.Refused, match="once at most"):
+            bench.note(1, "discarded", "again", 41)
+        bench.note(1, "went on", "the model declines these three", 41)
+        judged, calls = zm.judged_passes(rows, path, tmp_path)
+    (entry,) = calls["astra-6.3 v0"]
+    assert entry["discarded"]["cause"] == "the time-out was too short" and entry["went on"]
+    assert entry["discarded"]["figures"]["kappa_main"]["no_judgement"] == 3  # its figures stand there too
+    assert entry["discarded"]["answers_reached"] == 41 and entry["discarded"]["reasons"] == {"invalid": 3}
+    assert sum(v["overall"] is None for v in judged["astra-6.3", "v0"][0].values()) == 3
 
 
 def test_three_technical_failures_in_a_row_stop_the_run(tmp_path: Path) -> None:
@@ -654,6 +724,50 @@ def test_a_typed_judge_gets_its_verdict_from_code(tmp_path: Path) -> None:
     items = json.loads(path.read_text(encoding="utf-8"))["items"]
     said = zm.rj.zrun._typed_verdicts(zm.rj.zrun._score(items, [j for r in last.values() for j in r["judgements"]]))
     assert said == {"n001": "ja", "n002": "ja", "n003": "ja", "n004": "nein"}  # n004 should abstain
+
+
+def test_a_typed_pass_counts_only_with_every_planned_request(tmp_path: Path, monkeypatch) -> None:
+    sheet = _sheet()
+    path, rows = _packet_file(tmp_path, sheet), sheet.rated(sheet.export(1, {}))
+    bench = _bench(tmp_path, Judges(), "luna")
+    bench.run(path, 1, "head")
+    monkeypatch.setattr(zm, "PASSES", {("luna", "v0"): 1})
+    file = bench.folder / "pass-1.jsonl"
+    whole = file.read_text(encoding="utf-8")
+    zm.judged_passes(rows, path, tmp_path)
+    file.write_text("".join(whole.splitlines(keepends=True)[:-1]), encoding="utf-8")  # one request of the last answer
+    with pytest.raises(zm.Refused, match="each planned call once"):
+        zm.judged_passes(rows, path, tmp_path)
+    file.write_text(whole + whole.splitlines(keepends=True)[0], encoding="utf-8")  # a good reply asked again
+    with pytest.raises(zm.Refused, match="each planned call once"):
+        zm.judged_passes(rows, path, tmp_path)
+
+
+def _typed_rows(item: dict, **verdicts: str) -> list[dict]:
+    """Invented rows of a typed judge for one answer: a verdict per metric, `ja` where none is named."""
+    out = []
+    for ask in zm.rj.zt.asks(item, ["2026-07-01"]):
+        verdict = verdicts.get(ask.metric, "nein" if ask.metric == "abstention" else "ja")
+        out.append({"key": ask.key, "answer_id": ask.answer_id, "verdict": verdict, "probability": None,
+                    "choice": "2026-07-01" if ask.metric == "edition" else None})  # fmt: skip
+    return out
+
+
+def test_a_missing_judgement_that_decides_is_no_judgement_and_an_unsure_one_stays_pruefen() -> None:
+    sheet = _sheet()
+    items = zm.packet(sheet.rated(sheet.export(1, {})), "0" * 64, "2027-01-01")["items"]
+    with_statement, without = items[0], items[3]
+    none = zm.rj.zt.NONE
+
+    def said(item: dict, **verdicts: str) -> str | None:
+        return zm.typed_verdicts([item], _typed_rows(item, **verdicts))[item["answer_id"]]
+
+    assert said(without) == "nein" and said(without, abstention="ja") == "ja"
+    assert said(without, abstention=none) is None  # the reviewer's case: it decides, and it is missing
+    assert said(without, abstention="pruefen") == "pruefen"
+    assert said(without, edition=none) == "nein"  # missing, and it decides nothing here
+    assert said(with_statement) == "ja" and said(with_statement, statement=none) is None
+    assert said(with_statement, statement="pruefen", recall=none) == "pruefen"
 
 
 # --- what a pass refuses -----------------------------------------------------------------------
@@ -719,13 +833,52 @@ def test_no_judge_is_called_before_the_last_export_is_on_github(frozen, capsys) 
     _deliver(frozen, 1, first)
     frozen.land()
     _says(frozen, capsys, "part 2 is open")
-    _deliver(frozen, 2, frozen.sheet.export(2, {}, first=first, steps=1))
+    _deliver(frozen, 2, frozen.sheet.export(2, {}, first=first, steps=2))
     _says(frozen, capsys, "the tree is dirty")
     frozen.land(push=False)
     _says(frozen, capsys, "not on GitHub")
     frozen.land()
-    assert frozen.judge() == 0 and len(frozen.judges.asked) == 5
+    assert frozen.judge() == 0 and len(frozen.judges.asked) == 7
+    assert set(json.loads((frozen.files / "run/begun.json").read_text())["sha256"]) == {
+        "rule.md", "ratings-1.json", "ratings-2.json"}  # fmt: skip
     _says(frozen, capsys, "no pass is run twice")
+
+
+def test_a_copy_he_makes_in_between_is_not_his_last_export(frozen, capsys, monkeypatch) -> None:
+    first = frozen.sheet.export(1, {}, steps=1)
+    _deliver(frozen, 1, first)
+    _deliver(frozen, 2, frozen.sheet.export(2, {"reserve-u": {"urteil": None}}, first=first, steps=1))
+    frozen.land()
+    _says(frozen, capsys, "this is not his last export")
+    _deliver(frozen, 2, frozen.sheet.export(2, {}, first=first, steps=1))  # finished, and step 2 is still to open
+    frozen.land()
+    _says(frozen, capsys, "this is not his last export")
+    monkeypatch.setattr(zm, "PART2_ENDS", dt.datetime(2020, 1, 1, tzinfo=dt.UTC))  # its time is over
+    assert frozen.judge() == 0
+    assert len(frozen.judges.asked) == 4  # the late numbers of the reserve count nowhere
+
+
+def test_his_ratings_cannot_change_once_a_judge_was_called(frozen, capsys) -> None:
+    _deliver(frozen, 1, frozen.sheet.export(1, {}))
+    frozen.land()
+    assert frozen.judge() == 0
+    _deliver(frozen, 1, frozen.sheet.export(1, {"main-a": "nein"}))
+    frozen.land()
+    _says(frozen, capsys, "not those the first judge call was made under", "--judge", "astra-6.3",
+          "--instruction", "v0", "--pass", "2")  # fmt: skip
+    assert zm.main(["count", "--out", str(frozen.files / "out")]) == 2
+    assert "not those the first judge call" in capsys.readouterr().out
+
+
+def test_the_judge_probe_takes_invented_answers_only(frozen, capsys) -> None:
+    _deliver(frozen, 1, frozen.sheet.export(1, {}))
+    frozen.land()
+    assert frozen.judge() == 0
+    for packet, kind in ((frozen.files / "run/packet.json", "more-answers"), (frozen.files / "x.json", "invented")):
+        made = json.loads((frozen.files / "run/packet.json").read_text()) | {"set_id": kind}
+        packet.write_text(json.dumps(made)) if kind == "invented" else None
+        assert zm.main(["probe", "--judge", "astra-6.3", "--packet", str(packet)]) == 2
+        assert "invented answers only" in capsys.readouterr().out
 
 
 def test_a_changed_rule_or_file_stops_every_pass(frozen, capsys) -> None:
@@ -757,6 +910,7 @@ def test_a_later_version_of_the_command_needs_a_dated_repair_file(frozen, capsys
     [
         (("--judge", "luna", "--instruction", "v1", "--pass", "1"), "not asked with v1"),
         (("--judge", "jev", "--instruction", "v0", "--pass", "2"), "makes 1 passes"),
+        (("--judge", "luna", "--instruction", "v0", "--pass", "0"), "makes 1 passes"),
         (("--judge", "astra-6.3", "--instruction", "v0", "--pass", "4"), "makes 3 passes"),
         (("--judge", "astra-6.3", "--instruction", "v1", "--pass", "2"), "pass 1 is not complete"),
     ],
@@ -900,9 +1054,12 @@ def test_the_added_rule_helps_only_when_every_condition_holds() -> None:
 
 
 def test_count_writes_the_same_bytes_twice(frozen, monkeypatch, tmp_path: Path) -> None:
-    first = frozen.sheet.export(1, {"main-a": "nein", "main-u": "teilweise"}, steps=1)
+    first = frozen.sheet.export(1, {"main-a": "nein", "main-u": "teilweise"}, steps=2)
     _deliver(frozen, 1, first)
-    _deliver(frozen, 2, frozen.sheet.export(2, {"reserve-u": "nein"}, first=first, steps=1))
+    _deliver(frozen, 2, frozen.sheet.export(
+        2, {"reserve-u": "nein", "reserve-a": {"urteil": None}}, first=first, steps=2))  # fmt: skip
+    monkeypatch.setattr(zm, "PART2_ENDS", dt.datetime(2027, 1, 2, 21, tzinfo=dt.UTC))
+    monkeypatch.setattr(zm, "is_last", lambda *a, **k: True)
     frozen.land()
     monkeypatch.setattr(zm, "PASSES", {("astra-6.3", "v0"): 3, ("astra-6.3", "v1"): 3, ("luna", "v0"): 1})
     monkeypatch.setattr(zm, "written_counts", lambda held: {})
@@ -930,7 +1087,7 @@ def test_count_is_refused_while_a_pass_is_missing(frozen, capsys, tmp_path: Path
     frozen.land()
     assert frozen.judge() == 0
     assert zm.main(["count", "--out", str(tmp_path / "out")]) == 2
-    assert "pass 2 of astra-6.3 v0 is not complete" in capsys.readouterr().out
+    assert "pass-2 of judge-astra-6.3-v0 is not complete" in capsys.readouterr().out
 
 
 def test_the_end_of_part_2_is_that_of_the_rule() -> None:

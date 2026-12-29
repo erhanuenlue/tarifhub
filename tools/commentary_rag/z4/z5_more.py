@@ -318,6 +318,23 @@ def outcomes(rows: Sequence[Mapping], wanted: Sequence[Asked], supplied: Mapping
     return out
 
 
+def pending_stop(rows: Sequence[Mapping], wanted: Sequence[Asked], supplied: Mapping) -> tuple[str, int] | None:
+    """What stops a generator until its cause is found and noted (``answers --cause``): two of its first
+    20 questions, once each of them was asked, or more than 5 % when all are finished."""
+
+    done = outcomes(rows, wanted, supplied)
+    noted = {row["stop"] for row in rows if row["kind"] == "cause"}
+    first = [w.question_id for w in wanted[:FIRST]]
+    was_asked = {row["answer"] for row in rows if row["kind"] in ("reply", "failure")}
+    out = sum(done.get(i, ANSWER) != ANSWER for i in first)
+    if len(first) == FIRST and set(first) <= was_asked and out >= FIRST_OUT and f"the first {FIRST}" not in noted:
+        return f"the first {FIRST}", out
+    out = sum(v != ANSWER for v in done.values())
+    if len(done) == len(wanted) and out > MOST_OUT * len(wanted) and f"all {len(wanted)}" not in noted:
+        return f"all {len(wanted)}", out
+    return None
+
+
 # --- who else asks the local model -------------------------------------------------------------
 
 
@@ -626,6 +643,7 @@ class Writer:
         """Every question that is not finished, the ones without a reply once more at the end."""
 
         ends = None if self.minutes is None else time.monotonic() + 60 * self.minutes
+        self._outage()  # five in a row whose end an earlier process did not live to note
         if not self.ping():
             raise Refused("the provider is still down: start again later")
         for attempt in (0, 1):
@@ -648,7 +666,7 @@ class Writer:
                 if outcome != ANSWER or len(done) % 10 == 0:
                     self.say(f"{len(done)} of {len(self.wanted)} finished, "
                              f"{sum(v != ANSWER for v in done.values())} fell out", flush=True)  # fmt: skip
-        self._may_go_on(self.ledger.rows, ended=True)
+        self._may_go_on(self.ledger.rows)
         return self.state()
 
     def state(self) -> dict[str, str]:
@@ -660,7 +678,7 @@ class Writer:
 
         rows, row = self.ledger.rows, []
         for n in range(len(rows) - 1, -1, -1):
-            if rows[n]["kind"] in ("reply", "outage", "ping"):
+            if rows[n]["kind"] in ("reply", "outage", "no outage", "ping"):
                 break
             if rows[n]["kind"] == "failure":
                 row.append(n)
@@ -668,23 +686,15 @@ class Writer:
             return
         before = {rows[n]["answer"] for r in rows if r["kind"] == "outage" for n in r["rows"]}
         if {rows[n]["answer"] for n in row} <= before:
+            self.ledger.keep({"kind": "no outage", "answer": "", "at": zr._now()})
             raise Refused("the same questions fail again after a call that was answered: "
                           "it is no outage, look for the cause")  # fmt: skip
         self.ledger.keep({"kind": "outage", "answer": "", "rows": sorted(row), "at": zr._now()})
         raise Refused(f"{len(row)} calls in a row without a reply: stop, wait, start again")
 
-    def _may_go_on(self, rows: Sequence[Mapping], *, ended: bool = False) -> None:
-        """Two of the first 20, or more than 5 % at the end, stop the generator until the cause is
-        found and noted (``answers --cause``)."""
-
-        done = list(outcomes(rows, self.wanted, self.supplied).values())
-        out = sum(v != ANSWER for v in done)
-        noted = {row["at_stop"] for row in rows if row["kind"] == "cause"}
-        if len(done) >= FIRST and sum(v != ANSWER for v in done[:FIRST]) >= FIRST_OUT:
-            if FIRST not in noted:
-                raise Refused(f"{out} of the first {FIRST} fell out: find the cause")
-        if ended and out > MOST_OUT * len(self.wanted) and len(self.wanted) not in noted:
-            raise Refused(f"{out} of {len(self.wanted)} fell out: find the cause")
+    def _may_go_on(self, rows: Sequence[Mapping]) -> None:
+        if stop := pending_stop(rows, self.wanted, self.supplied):
+            raise Refused(f"{stop[1]} of {stop[0]} fell out: find the cause")
 
 
 def summary(rows: Sequence[Mapping], generator: str) -> dict:
@@ -765,9 +775,10 @@ def _answers(args: argparse.Namespace) -> None:
         raise Refused("no list of digests yet: answers --requests")
     ledger = Ledger(f"answers-{args.generator}.jsonl")
     if args.cause:
-        done = len(outcomes(ledger.rows, mine, _supplied(mine)))
-        ledger.keep({"kind": "cause", "answer": "", "at_stop": len(mine) if done == len(mine) else FIRST,
-                     "text": args.cause, "at": zr._now()})  # fmt: skip
+        stop = pending_stop(ledger.rows, mine, _supplied(mine))
+        if stop is None:
+            raise Refused("nothing stops this generator: there is no cause to note")
+        ledger.keep({"kind": "cause", "answer": "", "stop": stop[0], "text": args.cause, "at": zr._now()})
     if not args.state:
         passed = {r["answer"] for r in Ledger(f"probe-{args.generator}.jsonl").rows if r["kind"] == "passed"}
         if len(passed) != len(probes()):
@@ -983,6 +994,17 @@ def written(ledgers: Mapping[str, Sequence[Mapping]], wanted: Sequence[Asked], s
     return out
 
 
+def ready_for_the_sheet(ledgers: Mapping, wanted: Sequence[Asked], supplied: Mapping) -> None:
+    """Refused while an answer is not finished or a generator's stop has no cause noted."""
+
+    for name, rows in ledgers.items():  # each ledger by itself: an outage names its own rows
+        mine = [w for w in wanted if w.generator == name]
+        if unfinished := len(mine) - len(outcomes(rows, mine, supplied)):
+            raise Refused(f"{unfinished} answers are not finished")
+        if stop := pending_stop(rows, mine, supplied):
+            raise Refused(f"{stop[1]} of {stop[0]} fell out: find the cause before the sheet is built")
+
+
 def joined(held: Mapping, answers: Mapping[str, Mapping], further: Sequence[Mapping]) -> dict:
     """answers.json as the sheet's builder reads it: the accepted answers and the numbers of the
     other check (``further``), which carry no verdict."""
@@ -1014,9 +1036,7 @@ def _sheet(args: argparse.Namespace) -> None:
         return
     wanted = asked(held)
     ledgers = {g: Ledger(f"answers-{g}.jsonl").rows for g in (CLAUDE, LOCAL)}
-    unfinished = len(wanted) - len(outcomes(ledgers[CLAUDE] + ledgers[LOCAL], wanted, _supplied(wanted)))
-    if unfinished:
-        raise Refused(f"{unfinished} answers are not finished")
+    ready_for_the_sheet(ledgers, wanted, _supplied(wanted))
     answers = written(ledgers, wanted, _supplied(wanted))
     main_ones = sum(a.startswith(MAIN) for a in answers)
     if main_ones < KEPT_MAIN:
@@ -1164,6 +1184,19 @@ class TypedWire:
         return response
 
 
+def units_of(path: Path, name: str, *, typed: bool) -> dict[str, tuple]:
+    """What a pass over a packet asks, one call each: an answer for a reasoning judge; for a typed
+    judge every request over one state, named answer/number."""
+
+    items = rj.zp._packet(path)[0]["items"]
+    if not typed:
+        with told(name):
+            return {i["answer_id"]: (i, rj.request_sha256(i)) for i in items}
+    editions = sorted(json.loads(TEXTS.read_text(encoding="utf-8"))["editions"])
+    return {f"{i['answer_id']}/{n}": batch for i in items
+            for n, batch in enumerate(rj.zt.batches(rj.zt.asks(i, editions)), 1)}  # fmt: skip
+
+
 def _read_again(said, model: str, named: Mapping) -> dict[str, tuple]:
     """A kept reply of a typed judge read as ``z5_typed`` reads a fresh one."""
 
@@ -1206,16 +1239,9 @@ class Bench:
                                  limit_usd=JUDGE_POT_USD, folder=self.folder / "books")  # fmt: skip
 
     def units(self, path: Path) -> dict[str, tuple]:
-        """What a pass asks, one call each: an answer for a reasoning judge; for a typed judge every
-        request over one state, named answer/number."""
+        """What a pass asks, one call each."""
 
-        items = rj.zp._packet(path)[0]["items"]
-        if not self.typed:
-            with told(self.told):
-                return {i["answer_id"]: (i, rj.request_sha256(i)) for i in items}
-        editions = sorted(json.loads(TEXTS.read_text(encoding="utf-8"))["editions"])
-        return {f"{i['answer_id']}/{n}": batch for i in items
-                for n, batch in enumerate(rj.zt.batches(rj.zt.asks(i, editions)), 1)}  # fmt: skip
+        return units_of(path, self.told, typed=self.typed)
 
     def ask(self, path: Path, unit: str, given: tuple, repeat: int) -> dict:
         """One call, booked, its reply kept before anything reads it: the row its pass keeps."""
@@ -1272,12 +1298,13 @@ class Bench:
         for n in range(1, number):
             if not rj._complete(rj._rows(self.folder, f"pass-{n}"), list(units)):
                 raise Refused(f"pass {n} is not complete")
+            self._may_go_on(n, len(units))
         if (rows := rj._rows(self.folder, name)) and rj._complete(rows, list(units)):
             raise Refused(f"pass {number} is complete: no pass is run twice")
         again = ANEW * sum(n["pass"] == number and n["what"] == "discarded" for n in self.notes())
         for attempt in (1, 2):
             for unit in rj._pending(rj._rows(self.folder, name), list(units), attempt):
-                self._may_go_on(name, number, len(units))
+                self._may_go_on(number, len(units))
                 row = self.ask(path, unit, units[unit], number + again + (rj.AGAIN if attempt == 2 else 0))
                 rj._keep(self.folder, name, {**row, "attempt": attempt, "commit": head})
                 if row["outcome"] != rj.JUDGED:
@@ -1285,24 +1312,34 @@ class Bench:
                 silent = silent + 1 if row["outcome"] == rj.FAILED else 0
                 if silent == rj.IN_A_ROW:
                     raise Refused(f"{silent} technical failures in a row: the run stops")
-        self._may_go_on(name, number, len(units))
+        self._may_go_on(number, len(units))
         self.say(f"pass {number} is complete: {len(units)} calls planned")
 
-    def _may_go_on(self, name: str, number: int, planned: int) -> None:
-        last = {row["answer_id"]: row for row in rj._rows(self.folder, name)}
-        missing = sum(row["outcome"] == rj.UNUSABLE or (row["outcome"] == rj.FAILED and row["attempt"] == 2)
-                      for row in last.values())  # fmt: skip
-        if missing > MOST_MISSING * planned and not any(n["pass"] == number for n in self.notes()):
-            raise Refused(f"{missing} of {planned} calls ended without a judgement: find the cause")
+    def _may_go_on(self, number: int, planned: int) -> None:
+        if missing := stopped(self.folder, number, planned):
+            raise Refused(f"{missing} of {planned} calls of pass {number} ended without a judgement: find the cause")
 
-    def note(self, number: int, what: str, cause: str) -> None:
+    def note(self, number: int, what: str, cause: str, planned: int) -> None:
         """After a stop: the cause, and whether the pass is made again, which is allowed once."""
 
-        if any(n["pass"] == number for n in self.notes()):
-            raise Refused("this pass was noted before: it is made again once at most")
+        if not stopped(self.folder, number, planned):
+            raise Refused("this pass is not stopped: nothing to discard and no cause to note")
+        if what == "discarded" and any(n["pass"] == number and n["what"] == what for n in self.notes()):
+            raise Refused("this pass was discarded before: it is made again once at most")
         if what == "discarded":
             (self.folder / f"pass-{number}.jsonl").rename(self.folder / f"pass-{number}-discarded.jsonl")
         rj._keep(self.folder, "notes", {"pass": number, "what": what, "cause": cause, "at": zr._now()})
+
+
+def stopped(folder: Path, number: int, planned: int) -> int:
+    """How many calls of a pass ended without a judgement, when they are more than 5 % and no cause
+    was noted for the pass as it is now (a note before it was made again does not count); else 0."""
+
+    last = {row["answer_id"]: row for row in rj._rows(folder, f"pass-{number}")}
+    missing = sum(row["outcome"] == rj.UNUSABLE or (row["outcome"] == rj.FAILED and row["attempt"] == 2)
+                  for row in last.values())  # fmt: skip
+    notes = [n["what"] for n in rj._rows(folder, "notes") if n["pass"] == number]
+    return missing if missing > MOST_MISSING * planned and notes[-1:] != ["went on"] else 0
 
 
 def spent() -> Decimal:
@@ -1381,6 +1418,20 @@ def exports(folder: Path) -> tuple[dict, dict | None]:
     return one, two
 
 
+def is_last(  # noqa: PLR0913 - both exports and the sheet they belong to
+    two: Mapping, one: Mapping, key, held, answers, *, now: dt.datetime
+) -> bool:
+    """Whether an export of part 2 is his last one: its time is over, or every number is finished and
+    no further step opens. A copy he makes in between is none."""
+
+    if now >= PART2_ENDS:
+        return True
+    if any(open_points(row, key, held, answers) for row in two["antworten"]):
+        return False
+    nein = sum(row["urteil"] == "nein" for row in [*one["antworten"], *two["antworten"]])
+    return nein >= NEIN_WANTED or two["stufe"] >= max(_steps(key, held, answers).values())
+
+
 def material(folder: Path) -> tuple[list[Rated], dict, dict | None]:
     """The rated answers and both exports, once each export fits its sheet."""
 
@@ -1390,13 +1441,32 @@ def material(folder: Path) -> tuple[list[Rated], dict, dict | None]:
     found = problems_of(one, 1, key, held, answers) + (problems_of(two, 2, key, held, answers) if two else [])
     if found or (two and two["teil1"] != one["erstellt"]):
         raise Refused("an export does not fit its sheet")
+    if two and not is_last(two, one, key, held, answers, now=dt.datetime.now(dt.UTC)):
+        raise Refused("part 2 is not finished and its time is not over: this is not his last export")
     return rated(one, two, key, held, answers), one, two
+
+
+def bound(folder: Path, head: str | None = None) -> dict:
+    """What the judges are measured against, fixed with the first call: the digests of rule.md and of
+    his exports, and the commit that held them. Refused when one of them is another today."""
+
+    now = {name: rj.zp.sha256_file(folder / name) for name in ("rule.md", "ratings-1.json", "ratings-2.json")
+           if (folder / name).is_file()}  # fmt: skip
+    path = RUN / "begun.json"
+    if not path.is_file():
+        if head is None:
+            raise Refused("no judge was called yet")
+        path.write_bytes(rj.zp.render({"commit": head, "at": zr._now(), "sha256": now}))
+    begun = json.loads(path.read_text(encoding="utf-8"))
+    if begun["sha256"] != now:
+        raise Refused("the rule or his ratings are not those the first judge call was made under")
+    return begun
 
 
 def _judge(args: argparse.Namespace) -> None:
     if (args.judge, args.instruction) not in PASSES:
         raise Refused(f"{args.judge} is not asked with {args.instruction}")
-    if args.number > PASSES[args.judge, args.instruction]:
+    if not 1 <= args.number <= PASSES[args.judge, args.instruction]:
         raise Refused(f"{args.judge} makes {PASSES[args.judge, args.instruction]} passes")
     rule_path = frozen_rule()
     exports(rule_path.parent)
@@ -1404,6 +1474,7 @@ def _judge(args: argparse.Namespace) -> None:
     rows, one, two = material(rule_path.parent)
     if spent() >= ALL_BOOKS_USD:
         raise Refused(f"the books hold USD {spent()}: no further call")
+    bound(rule_path.parent, head)
     path = RUN / "packet.json"
     made = rj.zp.render(packet(rows, rj.zp.sha256_file(_found("cases.json")), (two or one)["erstellt"]))
     if path.is_file() and path.read_bytes() != made:
@@ -1411,7 +1482,8 @@ def _judge(args: argparse.Namespace) -> None:
     path.write_bytes(made)
     bench = _bench(args.judge, args.instruction)
     if args.discard or args.cause:
-        bench.note(args.number, "discarded" if args.discard else "went on", args.discard or args.cause)
+        bench.note(args.number, "discarded" if args.discard else "went on", args.discard or args.cause,
+                   len(bench.units(path)))  # fmt: skip
     with rj.silenced() as say:
         bench.say = say
         bench.run(path, args.number, head)
@@ -1433,6 +1505,9 @@ def _judge_probe(args: argparse.Namespace) -> None:
 
     path = args.packet
     items = {i["answer_id"]: i for i in rj.zp._packet(path)[0]["items"]}
+    asked_for_real = {c["question"] for c in json.loads(_found("cases.json").read_text(encoding="utf-8"))["cases"]}
+    if rj.zp._packet(path)[0]["set_id"] != "invented" or asked_for_real & {i["question"] for i in items.values()}:
+        raise Refused("the probe takes invented answers only")
     bench = _bench(args.judge, args.instruction, RUN / "judge-probe")
     units = bench.units(path)
     done = len(rj._rows(bench.folder, "probe"))
@@ -1498,7 +1573,7 @@ def kappa_interval(pairs: Sequence[tuple[str, str, str]]) -> tuple[list[float] |
         cells[VERDICTS.index(author) * wide + COLUMNS.index(judge)] += 1
     kept = [[(i, c) for i, c in enumerate(cells) if c] for _, cells in sorted(groups.items())]
     rnd, values = random.Random(SEED), []
-    for _ in range(RESAMPLES):
+    for _ in range(RESAMPLES if pairs else 0):
         total = [0] * (3 * wide)
         for cells in rnd.choices(kept, k=len(kept)):
             for i, c in cells:
@@ -1506,7 +1581,7 @@ def kappa_interval(pairs: Sequence[tuple[str, str, str]]) -> tuple[list[float] |
         if (value := _kappa(total)) is not None:
             values.append(value)
     if not values:
-        return None, RESAMPLES
+        return None, RESAMPLES if pairs else 0
     values.sort()
     return [values[int(0.025 * len(values))], values[int(0.975 * len(values)) - 1]], RESAMPLES - len(values)
 
@@ -1598,7 +1673,11 @@ def v0_against_v1(rows: Sequence[Rated], old: Sequence[Mapping], new: Sequence[M
         only_v1 = sum(a[x] == "nein" and b[x] != "nein" for x in nein)
         passes.append({"pass": n, "only_v0_accepts": only_v0, "only_v1_accepts": only_v1, "of": len(nein),
                        "p": _round(sign_test(only_v0, only_v1)),
-                       "author_ja_rejected_by_v1": sum(b[x] == "nein" for x in ja), "author_ja": len(ja)})  # fmt: skip
+                       "author_ja_rejected_by_v1": sum(b[x] == "nein" for x in ja), "author_ja": len(ja),
+                       "no_judgement": {"v0, author nein": sum(a[x] is None for x in nein),
+                                        "v1, author nein": sum(b[x] is None for x in nein),
+                                        "v0, author ja": sum(a[x] is None for x in ja),
+                                        "v1, author ja": sum(b[x] is None for x in ja)}})  # fmt: skip
     first = passes[0]
     better = (
         sign_test(first["only_v0_accepts"], first["only_v1_accepts"]) < 0.05
@@ -1662,7 +1741,7 @@ def results(rows: Sequence[Rated], judged: Mapping[tuple[str, str], Sequence[Map
                             for kind, words in KINDS.items()},
             "sections": len({r.section for r in rows}),
             "with_an_unsupported_claim": sum(r.unsupported for r in rows),
-            "with_rewritten_statements": sum(r.rewritten for r in rows if r.set == MAIN),
+            "questions_with_rewritten_statements": len({r.case["id"] for r in rows if r.rewritten}),
         },
         "nein": {"count": nein, "wanted": NEIN_WANTED,
                  "clearly_met_can_be_reached": bool(nein) and shares(0, nein)[1] <= THRESHOLDS["false_acceptance"]},
@@ -1673,48 +1752,92 @@ def results(rows: Sequence[Rated], judged: Mapping[tuple[str, str], Sequence[Map
     return out
 
 
+TYPED = ("luna", "jev")
+
+
+def checked_rows(folder: Path, name: str, planned: Sequence[str]) -> dict[str, dict]:
+    """The row that counts for every planned call of a pass; refused unless each was made once, and a
+    second time only and always after a technical failure."""
+
+    tried: dict[str, list[dict]] = {}
+    for row in rj._rows(folder, name):
+        tried.setdefault(row["answer_id"], []).append(row)
+    good = set(tried) == set(planned) and all(
+        [row["attempt"] for row in made] == ([1, 2] if made[0]["outcome"] == rj.FAILED else [1])
+        for made in tried.values()
+    )
+    if not good:
+        raise Refused(f"{name} of {folder.name} is not complete: each planned call once, a failed one twice")
+    return {unit: made[-1] for unit, made in tried.items()}
+
+
+def typed_verdicts(items: Sequence[Mapping], said: Sequence[Mapping]) -> dict[str, str | None]:
+    """The verdict of a typed judge per answer, from code as in December, with one difference section 8
+    asks for: where a judgement is missing and the verdict is «pruefen» only because of that, there is
+    no judgement. It is so when a clear reply in its place, all yes or all no, would settle the verdict."""
+
+    def verdicts(rows: Sequence[Mapping]) -> dict:
+        return rj.zrun._typed_verdicts(rj.zrun._score(items, rows))
+
+    edition = {i["answer_id"]: i["editions"][0] for i in items}
+    clear = [verdicts([{**r, "verdict": v, "choice": edition[r["answer_id"]]} if r["verdict"] == rj.zt.NONE else r
+                       for r in said]) for v in ("ja", "nein")]  # fmt: skip
+    return {a: None if v == "pruefen" and any(c[a] != "pruefen" for c in clear) else v
+            for a, v in verdicts(said).items()}  # fmt: skip
+
+
+def verdicts_of_pass(name: str, items: Sequence[Mapping], last: Mapping[str, Mapping]) -> dict[str, dict]:
+    """Per answer what one pass said of it: the overall verdict, and for a reasoning judge the one on
+    the citations. None: no judgement."""
+
+    if name in TYPED:
+        said = typed_verdicts(items, [j for row in last.values() for j in row["judgements"]])
+        return {a: {"overall": v} for a, v in said.items()}
+    return {i["answer_id"]: {k: ((last.get(i["answer_id"]) or {}).get("judgement") or {}).get(k)
+                             for k in ("overall", "citation_support")} for i in items}  # fmt: skip
+
+
 def judged_passes(rows: Sequence[Rated], path: Path, root: Path | None = None) -> tuple[dict, dict]:
-    """The verdicts of every complete pass and what its calls were; refused while one is missing."""
+    """The verdicts of every complete pass and what its calls were; refused while one is missing or
+    stands still because more than 5 % of its calls ended without a judgement."""
 
     items = rj.zp._packet(path)[0]["items"]
+    if [i["answer_id"] for i in items] != [r.number for r in rows]:
+        raise Refused("the judges were asked about other answers")
     judged, calls = {}, {}
     for (name, told_), many in PASSES.items():
         folder = (root or RUN) / f"judge-{name}-{told_}"
+        planned = list(units_of(path, told_, typed=name in TYPED))
         judged[name, told_], calls[f"{name} {told_}"] = [], []
         for n in range(1, many + 1):
-            kept = rj._rows(folder, f"pass-{n}")
-            last = {row["answer_id"]: row for row in kept}
-            first = [row for row in kept if row["attempt"] == 1]
-            again = {row["answer_id"] for row in first if row["outcome"] == rj.FAILED}
-            if not kept or {u.partition("/")[0] for u in last} != {r.number for r in rows} or again - {
-                row["answer_id"] for row in kept if row["attempt"] == 2
-            }:
-                raise Refused(f"pass {n} of {name} {told_} is not complete")
-            if name in ("luna", "jev"):
-                said = [j for row in last.values() for j in row["judgements"]]
-                overall = rj.zrun._typed_verdicts(rj.zrun._score(items, said))
-                judged[name, told_].append({r.number: {"overall": overall[r.number]} for r in rows})
-            else:
-                judged[name, told_].append({
-                    r.number: {k: (last[r.number]["judgement"] or {}).get(k) for k in ("overall", "citation_support")}
-                    for r in rows})  # fmt: skip
-            noted = [x for x in rj._rows(folder, "notes") if x["pass"] == n]
-            entry = {"pass": n, **rj._calls(kept)}
-            for x in noted:
-                entry[x["what"]] = {"cause": x["cause"]}
-                if x["what"] == "discarded":
-                    entry["discarded"] |= _discarded(folder, n)
+            last = checked_rows(folder, f"pass-{n}", planned)
+            if stopped(folder, n, len(planned)):
+                raise Refused(f"pass {n} of {folder.name} is stopped: find the cause first")
+            judged[name, told_].append(verdicts_of_pass(name, items, last))
+            entry = {"pass": n, "planned": len(planned), **rj._calls(rj._rows(folder, f"pass-{n}"))}
+            for note in (x for x in rj._rows(folder, "notes") if x["pass"] == n):
+                entry[note["what"]] = {"cause": note["cause"]}
+                if note["what"] == "discarded":
+                    entry["discarded"] |= _discarded(rows, name, items, folder, n)
             calls[f"{name} {told_}"].append(entry)
     return judged, calls
 
 
-def _discarded(folder: Path, number: int) -> dict:
-    """The calls of a pass that was made again: counted, never used."""
+def _discarded(rows: Sequence[Rated], name: str, items: Sequence[Mapping], folder: Path, number: int) -> dict:
+    """A pass that was made again: its calls, its cost and its figures over the answers it reached. It
+    decides nothing."""
 
     kept = rj._rows(folder, f"pass-{number}-discarded")
+    last = {row["answer_id"]: row for row in kept}
+    reached = {unit.partition("/")[0] for unit in last}
+    said = verdicts_of_pass(name, [i for i in items if i["answer_id"] in reached], last)
+    mine = [r for r in rows if r.number in reached]
+    support = None if name in TYPED else {n: v["citation_support"] for n, v in said.items()}
     return {"calls": len(kept), "outcomes": dict(sorted(Counter(r["outcome"] for r in kept).items())),
             "reasons": dict(sorted(Counter(r["reason"] for r in kept if r["reason"]).items())),
-            "cost_micro_usd": sum((r["call"] or {}).get("cost_micro_usd", 0) for r in kept)}  # fmt: skip
+            "cost_micro_usd": sum((r["call"] or {}).get("cost_micro_usd", 0) for r in kept),
+            "answers_reached": len(mine),
+            "figures": figures(mine, {n: v["overall"] for n, v in said.items()}, support)}  # fmt: skip
 
 
 def written_counts(held: Mapping) -> dict:
@@ -1742,6 +1865,7 @@ def written_counts(held: Mapping) -> dict:
 
 def _count(args: argparse.Namespace) -> None:
     rule_path = frozen_rule()
+    begun = bound(rule_path.parent)
     rows, one, two = material(rule_path.parent)
     held, answers, key = (json.loads(_found(n).read_text(encoding="utf-8"))
                           for n in ("cases.json", "answers.json", "bogen.key.json"))  # fmt: skip
@@ -1751,7 +1875,7 @@ def _count(args: argparse.Namespace) -> None:
     opened, counted = finished_steps(two, one, key, held, answers)
     out = {
         "format": "tarifhub-more-answers/1",
-        "rule_sha256": rj.zp.sha256_file(rule_path),
+        "measured_against": begun,
         "sheet": {"numbers": len(key["items"]), "part_1": len(one["antworten"]),
                   "part_1_closed": one["erstellt"], "part_2_exported": two["erstellt"] if two else None,
                   "steps_opened": opened, "steps_counted": counted,
