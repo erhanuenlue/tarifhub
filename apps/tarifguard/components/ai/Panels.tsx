@@ -103,7 +103,7 @@ export function traceRows(run: AgentRunResponse): TraceRow[] {
     };
   });
   const known = checkModelsOf(run.run_id);
-  const { source_check: first, second_check: second } = run.verification;
+  const { source_check: first, second_check: second, position_check: third } = run.verification;
   const checks: TraceRow[] = [];
   const time = (s: number | null) => (s === null ? DASH : s.toFixed(1) + " s");
   const cost = (c: number | null) => (c === null ? DASH : usd(c));
@@ -115,6 +115,8 @@ export function traceRows(run: AgentRunResponse): TraceRow[] {
     });
   if (second?.status === "ran" || second?.status === "failed")
     checks.push({ name: "Zweite Prüfung, je Aussage", model: known ? listed(known.second) : "ein Prüfmodell", tokens: DASH, time: time(second.latency_s), cost: cost(second.cost_usd) });
+  if (third?.status === "ran" || third?.status === "failed")
+    checks.push({ name: "Dritte Prüfung, gefragte Position", model: "ein Prüfmodell", tokens: DASH, time: time(third.latency_s), cost: cost(third.cost_usd) });
   return [...calls, ...checks];
 }
 

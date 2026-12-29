@@ -1,0 +1,929 @@
+{
+ "s01": {
+  "class": "completed",
+  "how": "section:2026-07-01/p4/s2.4/3",
+  "completed_by": 7,
+  "request": {
+   "k1-v1": "ec015c839675453017275baff0033734692b79c59598d86dbddacfe23d114431",
+   "k2-v1": "b1c68fa22828ec91f906d457473bfae7dd904f23ab3127af09f8d3fbcb20c52f"
+  }
+ },
+ "s02": {
+  "class": "completed",
+  "how": "section:2026-07-01/p3/s2.1/2",
+  "completed_by": 2,
+  "request": {
+   "k1-v1": "6b1b31a30f74b2c7d60c823f0bf104d7ecf1f3e3869295d50fc1aef0c6700513",
+   "k2-v1": "1a50ea3aefce08aba1fe2a0e3cc710cac9a248a1eed993330e1be9d3af4077a0"
+  }
+ },
+ "s03": {
+  "class": "cited",
+  "how": "number:2026-07-01/p3/s2.1/2",
+  "completed_by": 2,
+  "request": {
+   "k1-v1": "5ddbb194bca6ea87622973403841083926df48a1a82d1d978a920874b272e074",
+   "k2-v1": "ed06aec609ef234c987b8a85236ae5dae3a19c4fbaacb2620040b5626582f589"
+  }
+ },
+ "s04": {
+  "class": "completed",
+  "how": "section:2026-07-01/p4/s2.4/3",
+  "completed_by": 7,
+  "request": {
+   "k1-v1": "59b502e060260e4dcfebb552468716007b8ff0258029f277cd7f408b069638a3",
+   "k2-v1": "3cf656b351c754268b35b2eb651066b19b435402856c910694ef3074c07a45dc"
+  }
+ },
+ "s05": {
+  "class": "completed",
+  "how": "section:2026-07-01/p4/s2.3/fn1",
+  "completed_by": 2,
+  "request": {
+   "k1-v1": "3838363d897e18dbf3ae7baf12296789b88474e500a4a88400915a0d33bbeedb",
+   "k2-v1": "9ee8d386d863d9f7c96ebe23d8d38fc5f7fcc8f320ccb7d9327e311066836cea"
+  }
+ },
+ "s06": {
+  "class": "completed",
+  "how": "section:2026-07-01/p4/s2.4/3",
+  "completed_by": 7,
+  "request": {
+   "k1-v1": "3111f4b57c817f64a1ef0fe092e785990f3a46fde9996c5992a7c51606a52867",
+   "k2-v1": "df0fcbdf3dca85e6437a6ea38d7b0f5b298bf03dd875db023462b64da7b9931f"
+  }
+ },
+ "s07": {
+  "class": "completed",
+  "how": "section:2026-07-01/p4/s2.4/3",
+  "completed_by": 7,
+  "request": {
+   "k1-v1": "610fa52b410d3ddbfd3e3ddcf93689b560d57ea69fa146bc208115da42f9f686",
+   "k2-v1": "533bd3bb49ce523cb5639c80b65f9f96ddabff7cfad1d4c802bcc413ec91a6b3"
+  }
+ },
+ "s08": {
+  "class": "cited",
+  "how": "number:2026-07-01/p3/s2.1/3",
+  "completed_by": 2,
+  "request": {
+   "k1-v1": "28be2c92b9fd28855737d4a5c08e1c630197a749adb3c4c9229857726ddc0697",
+   "k2-v1": "f945dfeb6854b3f2840e5ddaa2e05ffd2ca58385c5c2849890e702bcef2508ca"
+  }
+ },
+ "s09": {
+  "class": "completed",
+  "how": "section:2026-07-01/p4/s2.3/fn1",
+  "completed_by": 2,
+  "request": {
+   "k1-v1": "1d111930b9c6114cb5f508a44dd28373b7dc7db55130c2e96bb17084fa5a5b91",
+   "k2-v1": "08f57f2b4e9da8d20c221d2dd7e44e6473f592825d48b1cf7a5be6332d91c498"
+  }
+ },
+ "s10": {
+  "class": "completed",
+  "how": "section:2026-07-01/p4/s2.3/fn1",
+  "completed_by": 3,
+  "request": {
+   "k1-v1": "83a7501368e70d53e279b8f8e282637e2c9a8e968e7de56d606745a1d6ccdd85",
+   "k2-v1": "287a4c9f7b9a0124c0074bf1d53f2e299fb44e5b5a9edc41e4e091e34b4d6861"
+  }
+ },
+ "s11": {
+  "class": "cited",
+  "how": "number:2026-07-01/p3/s2.2/1",
+  "completed_by": 1,
+  "request": {
+   "k1-v1": "b1e06d8bdbd4955b4d6ede154888ccb1d104acf58fefdb4e408d9afdb01e4df3",
+   "k2-v1": "0e9d18cd66479e5910a5dc917de77859b8f5d676e9940940faa3002371363ab3"
+  }
+ },
+ "s12": {
+  "class": "completed",
+  "how": "name:Auftragstaxe",
+  "completed_by": 12,
+  "request": {
+   "k1-v1": "6f79933eacbfd6da5d12569c97bbf3874a8158847da4f0e5120d4b2f9430f900",
+   "k2-v1": "be031f671b3649b3610ad53c23d36a6bf9b4dee80c4710af01caad4eababfd9d"
+  }
+ },
+ "s13": {
+  "class": "cited",
+  "how": "number:2026-07-01/p3/s2.2/1",
+  "completed_by": 2,
+  "request": {
+   "k1-v1": "090362e9f81ff2e00137cfb6afe69541f0967099f6b619be732648119aa24015",
+   "k2-v1": "52ed3e35272ddf043826090c3df198152ca6bd15f16f407f42986926afe343b7"
+  }
+ },
+ "s14": {
+  "class": "cited",
+  "how": "number:2026-07-01/p3/s2.2/1",
+  "completed_by": 1,
+  "request": {
+   "k1-v1": "a5e1d9e099c1d88e599fdc6a7a0b589b380b76b5885ec26e8aa2673dd08e20dc",
+   "k2-v1": "0490ef19a2a8a83f2b71c3eab122360fb474f8ac99d299a297dac85efc82c8c8"
+  }
+ },
+ "s15": {
+  "class": "completed",
+  "how": "section:2026-07-01/p4/s2.3/fn1",
+  "completed_by": 2,
+  "request": {
+   "k1-v1": "70372247f19819a8ce07a2abb73f5df2421806a2ed4b7b662095e6326c6eb341",
+   "k2-v1": "c90418d8a8dfba56191c2e2ccb279584cbcc0b00512440c34290d842bc43f304"
+  }
+ },
+ "s16": {
+  "class": "cited",
+  "how": "number:2026-07-01/p4/s2.3/fn1",
+  "completed_by": 1,
+  "request": {
+   "k1-v1": "165328edf377d61014a9b1a8b0232b7f0f9d4b8b40d4fdba8311b50918b639dc",
+   "k2-v1": "20eabf8a572a7b56d3e5bbd9c837fa901f6c026df6cd08ccd360b75dd9fd346e"
+  }
+ },
+ "s17": {
+  "class": "completed",
+  "how": "section:2026-07-01/p4/s2.4/3",
+  "completed_by": 7,
+  "request": {
+   "k1-v1": "33df447b1544cf4d92fe2a74792f7b3dc2f5bec3de9b47eaca4bfa74e071c7a6",
+   "k2-v1": "280528000ef5fa0dd909a4f44eb404d4e20253fef70618a6ac3762a4fff630dc"
+  }
+ },
+ "s18": {
+  "class": "cited",
+  "how": "number:2026-07-01/p3/s2.2/1",
+  "completed_by": 1,
+  "request": {
+   "k1-v1": "33dc747b7668374b10a09acced82726fc32c4309cdcdd13b378cee42a720b770",
+   "k2-v1": "d0c4c7cfc8e5b4bbe787fef507555a6dd0dccd795b8ae78780b882cc8d5dfb27"
+  }
+ },
+ "s19": {
+  "class": "cited",
+  "how": "number:2026-07-01/p3/s2.1/2",
+  "completed_by": 2,
+  "request": {
+   "k1-v1": "a0c1fee13b5bdd5ea599b4b21edfe82638410bbed110690f883f99133481d3fc",
+   "k2-v1": "81a342fca6af6d0793fcc10077c35dbf23abf9c083c0e8ca1055a7f0b9743dba"
+  }
+ },
+ "s20": {
+  "class": "cited",
+  "how": "number:2026-07-01/p3/s2.2/1",
+  "completed_by": 1,
+  "request": {
+   "k1-v1": "285b460f4270278fd41fd6c78fde7ddf852df9ecec27f56a3d10ca304fd1baee",
+   "k2-v1": "56ed3be32a0225eb1af4cd3191f00dcceb518c67a9cb33e928926bef9e24c6f3"
+  }
+ },
+ "s21": {
+  "class": "cited",
+  "how": "number:2026-07-01/p7/s2.5/1",
+  "completed_by": 6,
+  "request": {
+   "k1-v1": "2786eacb7e1b1dfee09c07982452d7c4e0545e3793398552fb86f3a309ed7d33",
+   "k2-v1": "93ef4e7c2461f2b7038316c65016534861ea8eb63741c233f90b699f3c459bc8"
+  }
+ },
+ "s22": {
+  "class": "cited",
+  "how": "number:2026-07-01/p3/s2.2/1",
+  "completed_by": 2,
+  "request": {
+   "k1-v1": "223e001fed7ce5e1a2e7bd7a4c3b62a152c843ca9317959c52539f911b6f9a43",
+   "k2-v1": "89837924aa18937141a79b430effc14ed646fa6d9fdf3485a45035e7a281adce"
+  }
+ },
+ "s23": {
+  "class": "cited",
+  "how": "number:2026-07-01/p3/s2.1/3",
+  "completed_by": 3,
+  "request": {
+   "k1-v1": "3a395d296e2335533f9e7562241e41f048371768fd91d8237a3f93fe2fe94270",
+   "k2-v1": "69be70686b59c0d7cbd8efd8c3c0d097449474a90b41f47dbdfa3771c4317e79"
+  }
+ },
+ "s24": {
+  "class": "cited",
+  "how": "number:2026-07-01/p4/s2.4/3",
+  "completed_by": 7,
+  "request": {
+   "k1-v1": "21f4cb171fc7118d0e145bf104327fd40b378dd9ccc7d13a26b1a406a94cc240",
+   "k2-v1": "479fbcfd30074103fb2461362ff3891f5ec62d88ebd6d944702a1762169370c0"
+  }
+ },
+ "s25": {
+  "class": "none",
+  "how": null,
+  "completed_by": 7,
+  "request": {
+   "k1-v1": "928bbbf7dc48073249bf75341e9dc2bd8f47be8cf644afb022c997b115378b89",
+   "k2-v1": "7eca7fb55585464bc100560f5ff5dda1f2163205b9facba62832e2cd402ac02d"
+  }
+ },
+ "s26": {
+  "class": "completed",
+  "how": "section:2026-07-01/p4/s2.4/3",
+  "completed_by": 7,
+  "request": {
+   "k1-v1": "e97392fd519c3d702805be2ffa3af0675df1d75205fc32127d694d223c795162",
+   "k2-v1": "0ea8c99bf852bce09315e80199fcbdfa77d103423600116f7148a418b930e6ce"
+  }
+ },
+ "s27": {
+  "class": "cited",
+  "how": "number:2026-07-01/p3/s2.1/3",
+  "completed_by": 2,
+  "request": {
+   "k1-v1": "8a1bade0ea31a203d9b4c286a3aeffcb47e562f50412a05f04bddbd40ad55ff7",
+   "k2-v1": "84b2bc1c6023ec8eb6e33b451de4bf19ef9f1b6efbcf31672ec9c79e7a8f62fb"
+  }
+ },
+ "s28": {
+  "class": "cited",
+  "how": "number:2026-07-01/p3/s2.2/1",
+  "completed_by": 1,
+  "request": {
+   "k1-v1": "cbc2d8fb91df152a3047d69f8c816d39401e23cac65e2288a2f001642f1d4c73",
+   "k2-v1": "eeeac426cb6dc070c21441d24cb9e334a09c7710785c4729059aeca9853baf8f"
+  }
+ },
+ "s29": {
+  "class": "cited",
+  "how": "number:2026-07-01/p3/s2.1/2",
+  "completed_by": 2,
+  "request": {
+   "k1-v1": "dee75e2291ee192733f76951279a950823862c584ce610c5cc1d090b344eea8f",
+   "k2-v1": "fb86f614f3c16e349c6cee7a9eab10d44601bb70d291d34326b5d3a5b924ed0c"
+  }
+ },
+ "s30": {
+  "class": "cited",
+  "how": "number:2026-07-01/p3/s2.1/3",
+  "completed_by": 2,
+  "request": {
+   "k1-v1": "e6ae2c8e21a9933467f6e092a409e91c5cbab4088199b31d6c8538ee22c34097",
+   "k2-v1": "617a9748e6b5fe5d8b0f3f033b03119769a4bf61eeaeef1f9f595ddf490cd302"
+  }
+ },
+ "s31": {
+  "class": "completed",
+  "how": "name:Auftragstaxe",
+  "completed_by": 12,
+  "request": {
+   "k1-v1": "679b00638564b8c6009c68fda6c728636c8cd4c9308c634f1e22b024d1b8bebd",
+   "k2-v1": "431d01fc614f1f39d94afb4e68e964a964b0412eeb844f02dd93c006a5464d41"
+  }
+ },
+ "s32": {
+  "class": "completed",
+  "how": "name:Auftragstaxe",
+  "completed_by": 12,
+  "request": {
+   "k1-v1": "3b1d602be131c97ad506c6c3999d8c15bb4508f6dd4aed95bfe821fe19add568",
+   "k2-v1": "d193cbcd79f8e467f0428825abaf1ff4dd2b869cbd513d9180f26352279afb6f"
+  }
+ },
+ "s33": {
+  "class": "completed",
+  "how": "section:2026-07-01/p4/s2.4/3",
+  "completed_by": 7,
+  "request": {
+   "k1-v1": "26c40ca7a11755b471f57410ad8fe3713c84deaee6d7769c8aa19005d1b2b444",
+   "k2-v1": "52e16e3371c3f1d9c3cdfc47efab70df33de2472897c5c35c7f6a10399b158ad"
+  }
+ },
+ "s34": {
+  "class": "none",
+  "how": null,
+  "completed_by": 1,
+  "request": {
+   "k1-v1": "9bbe75178642edcd1bed1f3ab7d5064719ff7348546c5d9bf1b25fea53b18b14",
+   "k2-v1": "8939701928c281fed1eaf1a5c4d1a16d1e9184aadb15ef934665460f4f13142d"
+  }
+ },
+ "s35": {
+  "class": "none",
+  "how": null,
+  "completed_by": 7,
+  "request": {
+   "k1-v1": "e95ab898663f5bf4e9e3378f4d23bdc425ecb66bf121a61aa6a486eff89d30a1",
+   "k2-v1": "16e57dae34af0d4a966c267885eb7e67f2b1bb000099f0086b519bd32c6df9b8"
+  }
+ },
+ "s36": {
+  "class": "completed",
+  "how": "section:2026-07-01/p4/s2.4/3",
+  "completed_by": 7,
+  "request": {
+   "k1-v1": "bb8418c3e5b401cad82fe0ccf4b7e055fa4ffe58a2f1f63ed4db503daaf8f14e",
+   "k2-v1": "82071ac442f4d4696b0297887af31ad6c4de3768b74e42808fbdd9940a484818"
+  }
+ },
+ "s37": {
+  "class": "cited",
+  "how": "number:2026-07-01/p6/s2.5/3",
+  "completed_by": 6,
+  "request": {
+   "k1-v1": "e87c7256d331011c334373ef3fc64f27d591566e2c2c57d1f1562179573ace73",
+   "k2-v1": "c4d7a7f0163188b2afc0b88d61bd468d51d8a6b4edfa523833c4f544de5e0313"
+  }
+ },
+ "s38": {
+  "class": "completed",
+  "how": "section:2026-07-01/p4/s2.3/fn1",
+  "completed_by": 2,
+  "request": {
+   "k1-v1": "1ac471d30a7ff3e6b0c85a5df4f0e39886ba0f9b17b04f16ed51f2752161180e",
+   "k2-v1": "b55389eda42abfe868b48500218bc414377d43e25b39d340d5e4827e2f3d9d7c"
+  }
+ },
+ "s39": {
+  "class": "cited",
+  "how": "number:2026-07-01/p3/s2.2/1",
+  "completed_by": 2,
+  "request": {
+   "k1-v1": "d040e79bbacd2a426bd9e945555ea9f9178781a4c45f8f269a118e04edc34fb7",
+   "k2-v1": "2ae7846eeba19dc98a89cb35a0ed9fe2749cf3bc2351a07a52efd7fe362e3c6a"
+  }
+ },
+ "s40": {
+  "class": "completed",
+  "how": "section:2026-07-01/p4/s2.3/fn1",
+  "completed_by": 3,
+  "request": {
+   "k1-v1": "7e22d5a475c2b8eeb4fb1bf87c0847ebd1aaf2e13e02280a1754c7499e080d11",
+   "k2-v1": "27d2542d70ba610060a2808a54164b2c52a9fd1ca7f203d6fb40946ee3fecf38"
+  }
+ },
+ "Z02": {
+  "class": "cited",
+  "how": "number:2026-07-01/p6/s2.5/5",
+  "completed_by": 6,
+  "request": {
+   "k1-v1": "388c32c6ef9dc65e131fd2450065c5ddb48ee3970096f9cf3528bc49b943f3ac",
+   "k2-v1": "a696928896fb4e3c6a0b0caee0fd1229c2a83ce51c1da851c9bf6e59eadd4d54"
+  }
+ },
+ "Z03": {
+  "class": "completed",
+  "how": "section:2026-07-01/p4/s2.4/3",
+  "completed_by": 7,
+  "request": {
+   "k1-v1": "4210c8c3663e53bd3637bd3f5b35b6019fc66ab8fa745f05334e0c2a09b346d4",
+   "k2-v1": "33d7644ac3787101e5c38030f3b1e2469a501a28b6aa5428a3436421edace10a"
+  }
+ },
+ "Z05": {
+  "class": "cited",
+  "how": "number:2026-07-01/p3/s2.2/1",
+  "completed_by": 1,
+  "request": {
+   "k1-v1": "de38edde78a35705e98662329c33ceaf6b230248e63abc8dca567b997ba381f6",
+   "k2-v1": "75a55b7cb8b90ce81d57c59ae21872ff1acb86470326fd9de2cf35ca48a0212f"
+  }
+ },
+ "Z06": {
+  "class": "cited",
+  "how": "number:2026-07-01/p6/s2.5/3",
+  "completed_by": 6,
+  "request": {
+   "k1-v1": "c49d8060bf70863a874d240db89d346dd244751bae457c52765788ce175936e1",
+   "k2-v1": "c7c8ad3524a9952adb3b271682078a01f66468f1d1000baa9324578a869b99ae"
+  }
+ },
+ "Z07": {
+  "class": "completed",
+  "how": "section:2026-07-01/p4/s2.3/fn1",
+  "completed_by": 2,
+  "request": {
+   "k1-v1": "3a0356acd6634c35c7513c236a03b45c18ff4ee698218b051b853bf192c174b9",
+   "k2-v1": "cdc7c3b079fe22ea475eb7dcafa57cc5a9f3cf1399a99f7c6db488160e216b8e"
+  }
+ },
+ "Z08": {
+  "class": "cited",
+  "how": "number:2026-07-01/p3/s2.1/2",
+  "completed_by": 2,
+  "request": {
+   "k1-v1": "7aa0ecc791eb6f4b3b039fea5058809005156578ad4da30527522ffe0d1d2fb0",
+   "k2-v1": "5651af931d9bd60031e77c705b96f116a9c78a2b9f48c25b844aafd18bdc5b42"
+  }
+ },
+ "Z10": {
+  "class": "completed",
+  "how": "name:Auftragstaxe",
+  "completed_by": 12,
+  "request": {
+   "k1-v1": "bd613bcd21f47fe4ee0c5f60c0f77436d84e9f8db7cef570c2d55a114441b237",
+   "k2-v1": "5233922b179f8f065746a4fcb72580946d1b5ba46a95c5091a3e24c4e0d65a98"
+  }
+ },
+ "Z11": {
+  "class": "cited",
+  "how": "number:2026-07-01/p3/s2.1/2",
+  "completed_by": 2,
+  "request": {
+   "k1-v1": "1607f54cedd463fce6e7fe31f1b657c0174af76f7144b106abf1f9568c33212d",
+   "k2-v1": "cf1f03b003a62746d5fc1cca62c657c9c9f83d0a76028c6a225f23c380011620"
+  }
+ },
+ "Z14": {
+  "class": "cited",
+  "how": "number:2026-07-01/p6/s2.5/3",
+  "completed_by": 6,
+  "request": {
+   "k1-v1": "322cef73cea47019cad3692b55c54a027577b8f10b304bc5f019b2049224414d",
+   "k2-v1": "3cd3ee534b51295dbccb4ba0a2e5be92699c62568b17417ffa3856582a6ab4ce"
+  }
+ },
+ "Z15": {
+  "class": "cited",
+  "how": "number:2026-07-01/p7/s2.5/1",
+  "completed_by": 6,
+  "request": {
+   "k1-v1": "c8cc66e396e278aab33ccebb3a856d3332b64fa00b0c5a23ec3f9e84ef7f8b91",
+   "k2-v1": "c18d5d3806364d49fd29153a0b0f7cbab3b4276c77d2fe054ea044647853d470"
+  }
+ },
+ "Z18": {
+  "class": "cited",
+  "how": "number:2026-07-01/p6/s2.5/3",
+  "completed_by": 13,
+  "request": {
+   "k1-v1": "9ff4404fd6862ac28fc819d051192b0b4319f12c0e8e7dcf2808e84ad9b70a6a",
+   "k2-v1": "e18cc74293c170ba3e5203548559dcc7a856dae8b24cf71ffdd8cd030e81da5f"
+  }
+ },
+ "Z19": {
+  "class": "cited",
+  "how": "number:2026-07-01/p7/s2.5/1",
+  "completed_by": 6,
+  "request": {
+   "k1-v1": "a422c9553406d22b78acb3a5f58b95dad87c4ebb69d00567a0f5a52bdb8f2ea8",
+   "k2-v1": "cd0557d4205213a9fc85223f6b74773e6fe315289abbf88cfc7eeb2b935919a6"
+  }
+ },
+ "Z21": {
+  "class": "completed",
+  "how": "name:Auftragstaxe",
+  "completed_by": 12,
+  "request": {
+   "k1-v1": "a152576da33952992bab98133141876a2a10603fbef2f399bf4937237eed0a4d",
+   "k2-v1": "37534b0b41ed8b54972e9940be10f315cfd97ca34278dba1e6644750a77f3e42"
+  }
+ },
+ "Z25": {
+  "class": "cited",
+  "how": "number:2026-07-01/p6/s2.5/5",
+  "completed_by": 6,
+  "request": {
+   "k1-v1": "bd92473f90f191116f79f344a4f72b6e20aa57f914f7edb2373b7184db8e4741",
+   "k2-v1": "4ceafc58d8b2440838e82b26d1972a2257e50a57f34163fbbb1404f0db15d18a"
+  }
+ },
+ "Z26": {
+  "class": "cited",
+  "how": "number:2026-07-01/p3/s2.1/2",
+  "completed_by": 2,
+  "request": {
+   "k1-v1": "7fd2bf74ce525afd348c4c7f0315556f514a79b7c9250aaf9c45f9ba5870defc",
+   "k2-v1": "bed24ce894d461a6ef4d867235a44006284e589c1a7bcffe52120c66d65ba140"
+  }
+ },
+ "Z28": {
+  "class": "cited",
+  "how": "number:2026-07-01/p7/s2.5/1",
+  "completed_by": 6,
+  "request": {
+   "k1-v1": "a3bd1f4a558b23e66e58d77d2aeddc6e04b1a7e548c44cfe4bab33947ba83e14",
+   "k2-v1": "35b124d8e957f66175647c5d6dd1397109848b03cddedb56e8f3e7e71e7a282f"
+  }
+ },
+ "Z30": {
+  "class": "completed",
+  "how": "section:2026-07-01/p6/s2.5/2",
+  "completed_by": 6,
+  "request": {
+   "k1-v1": "0806b680d6276e9352a50b1f6d79baa85c7e629eedfc4defc729de1f539e21b4",
+   "k2-v1": "d6c3b0ae143d6ea0fd8c4e4094d9b3c8a4ecd99a59aa99d72ab6a8240ff88075"
+  }
+ },
+ "Z31": {
+  "class": "completed",
+  "how": "name:Auftragstaxe",
+  "completed_by": 12,
+  "request": {
+   "k1-v1": "7aef3945df87b3c0733b62509774502567faa6499a6fa749937c6d14f47edc8e",
+   "k2-v1": "c9e766e3343a5f3ef1ef3c2d9d04c14ed788ee53dcf422dba9bf2891bed628cb"
+  }
+ },
+ "Z33": {
+  "class": "completed",
+  "how": "section:2026-07-01/p4/s2.3/fn1",
+  "completed_by": 2,
+  "request": {
+   "k1-v1": "0c046b1fe54110a9affc5689f1f78cf7a82fd31680a057b0566abdf802c973e5",
+   "k2-v1": "adc61da73f4995ffc66c72b7381611fa43b7679f6a2c93d1f0d0b325bd4c0161"
+  }
+ },
+ "Z34": {
+  "class": "completed",
+  "how": "section:2026-07-01/p4/s2.4/3",
+  "completed_by": 7,
+  "request": {
+   "k1-v1": "afddafaa3ba3563fc04c5e199c909d59c189277a783f22064d11fe7c4111fd38",
+   "k2-v1": "32120446ff780d61d1c44896c1401a4236bc2ff9548fb481832017f7c2a39be2"
+  }
+ },
+ "Z35": {
+  "class": "completed",
+  "how": "name:Auftragstaxe",
+  "completed_by": 12,
+  "request": {
+   "k1-v1": "49436180570af06a22d73a81f528da974f335cdc3ec2fa50b385c1967fa0952b",
+   "k2-v1": "e90db275eba8790a1ea596b45a1ed41be0f97888d7f773f5bb61119aef5a0330"
+  }
+ },
+ "Z36": {
+  "class": "completed",
+  "how": "section:2026-07-01/p4/s2.3/fn1",
+  "completed_by": 2,
+  "request": {
+   "k1-v1": "cf85271b07501e27ad6d13bcfb169473c625d38f3596db6b9e2cbba7c96b084f",
+   "k2-v1": "34db0a67ecbf593794ff6d178b330dc6cc21af2d7c380c036af72cb19e457410"
+  }
+ },
+ "Z37": {
+  "class": "cited",
+  "how": "number:2026-07-01/p3/s2.2/1",
+  "completed_by": 1,
+  "request": {
+   "k1-v1": "9c7ff43f7c1fdb01e701a29c1f65d64978974903150436cd137203109f111075",
+   "k2-v1": "a6f6310308ef0522e619cc5cc30d2977943db667371ba6b039059aeb5d0f4bbe"
+  }
+ },
+ "Z42": {
+  "class": "completed",
+  "how": "name:Auftragstaxe",
+  "completed_by": 12,
+  "request": {
+   "k1-v1": "302f1e41210439ec29f00858893771f33eebee6a73fb8500c4e0f21bab11784e",
+   "k2-v1": "f84d0532e51f06251285fa463bd838cf100f873b9253b0c9a2f4aea3b40b8428"
+  }
+ },
+ "Z43": {
+  "class": "cited",
+  "how": "number:2026-07-01/p6/s2.5/3",
+  "completed_by": 13,
+  "request": {
+   "k1-v1": "d6a2716d7f56b1f7a0bd58ba6a1912451bee5d9d2419bb59e7207df8ee175414",
+   "k2-v1": "f50e2a84d7160f4b3bb4512688f3764e6f903f36ab19cfaade3823b682e1bedc"
+  }
+ },
+ "Z44": {
+  "class": "cited",
+  "how": "number:2026-07-01/p3/s2.2/1",
+  "completed_by": 1,
+  "request": {
+   "k1-v1": "2f55baf9634af97090981da936ee375e9ccb9b63be840f2645076ff8de42b496",
+   "k2-v1": "6e654d74b63181aa1d82d47083eea6d550874722c454b6fe3479022e8939a3c2"
+  }
+ },
+ "Z46": {
+  "class": "cited",
+  "how": "number:2026-07-01/p3/s2.2/1",
+  "completed_by": 1,
+  "request": {
+   "k1-v1": "3804afd8c0a3d9f7f723c0f8590c8a563a9abf6ddffbf8e6f871438012a4a42b",
+   "k2-v1": "0d25742d9d26b180aba4602e7416d88b38b54fec8201e91cf9b8787eb3b862e6"
+  }
+ },
+ "Z49": {
+  "class": "completed",
+  "how": "name:Auftragstaxe",
+  "completed_by": 12,
+  "request": {
+   "k1-v1": "5ee8a73cb99a1027046c7213bf4484bfebf4cb2492750d5b76fc6c990a4a532d",
+   "k2-v1": "53a9d3d657c50b0d5c061ffea8f9b26a312b5dd64c3e00ff8136bb268fbb7782"
+  }
+ },
+ "Z51": {
+  "class": "completed",
+  "how": "section:2026-07-01/p4/s2.4/3",
+  "completed_by": 7,
+  "request": {
+   "k1-v1": "475ba37d35703fe5dd4c36c334622cddce13ed2246a4cbd65fca2f478ac79953",
+   "k2-v1": "a0a3600a2ab47160b6c53e4006b572dd18b1f8b1b8701d678c34790207c30176"
+  }
+ },
+ "Z53": {
+  "class": "completed",
+  "how": "name:Auftragstaxe",
+  "completed_by": 12,
+  "request": {
+   "k1-v1": "201c7b1d32d7729bb3c4078df71544f5223fd43c6361bd92c9469d6fd5f43b2c",
+   "k2-v1": "13076ee032050591601b2b285ed3b2fb1a61b5cf6f5102dc9480386c1d7c906f"
+  }
+ },
+ "Z54": {
+  "class": "cited",
+  "how": "number:2026-07-01/p3/s2.1/3",
+  "completed_by": 2,
+  "request": {
+   "k1-v1": "0d4813d3c48cc925f31748c23fdbe6e5faae0c3314c613add0df5eaa41cb74d3",
+   "k2-v1": "f625d89736ebe190ae83cb171bfc58f7b423df6e20fb4cab250a53715e9f6200"
+  }
+ },
+ "Z57": {
+  "class": "cited",
+  "how": "number:2026-07-01/p8/s4.1/1",
+  "completed_by": 1,
+  "request": {
+   "k1-v1": "545f6ac3dc6adc1f34b0598a435adf6046d15ca1d0e556055aabd8ffa794827c",
+   "k2-v1": "091c0611ee18988cce31fefdf94fe6ebf666338f278af5af679b740760f0fc16"
+  }
+ },
+ "Z58": {
+  "class": "completed",
+  "how": "section:2026-07-01/p4/s2.4/3",
+  "completed_by": 7,
+  "request": {
+   "k1-v1": "26aa1ff969feb9c4c928860eff598ed0877d43fda04d0dca4d6929cad5781ca6",
+   "k2-v1": "ee045e508c20c940ecb09f947087bd67aff3aea1769c84b8bc8bb3f0679e9913"
+  }
+ },
+ "Z61": {
+  "class": "cited",
+  "how": "number:2026-07-01/p3/s2.2/1",
+  "completed_by": 2,
+  "request": {
+   "k1-v1": "e84bc1e1e53bf4a8975a466837e71934a4b1adaaed05e1bc2e8e912b739da8fc",
+   "k2-v1": "fb673d37338d6901d3ad821508940eee44eeac734afeee1a4387ff8c453db0ff"
+  }
+ },
+ "Z63": {
+  "class": "cited",
+  "how": "number:2026-07-01/p8/s4.1/1",
+  "completed_by": 1,
+  "request": {
+   "k1-v1": "e82a4a37998973dde0530c77459fbae3327db07217f9053fbb08f1cc75b0fc10",
+   "k2-v1": "9919b1edf497e6d482bac2c60d60686332900ae276f338c2ceefa5901268ccb7"
+  }
+ },
+ "Z64": {
+  "class": "cited",
+  "how": "number:2026-07-01/p6/s2.5/5",
+  "completed_by": 6,
+  "request": {
+   "k1-v1": "6d577fb7037f87b2feb8327457a8abb22e04e384e7d8456243781f50d8c66781",
+   "k2-v1": "d0362384dda3c4bd48d70c8ebb05ed00efba59ef71a8fa20a5de09b5ed861afa"
+  }
+ },
+ "Z66": {
+  "class": "cited",
+  "how": "number:2026-07-01/p3/s2.2/1",
+  "completed_by": 2,
+  "request": {
+   "k1-v1": "216c41ca45ad4cb99c16114518a2ccecdc161b916375d0c7252052d0d07d1e17",
+   "k2-v1": "e02e99bddbf402ee690022c77fcb93198703d964ace91dd21f4a17076c708f89"
+  }
+ },
+ "Z67": {
+  "class": "completed",
+  "how": "section:2026-07-01/p4/s2.3/fn1",
+  "completed_by": 2,
+  "request": {
+   "k1-v1": "c132f37ecb9c9b8c09019dad411ae879e376dd18e2c14636e8d777d087607917",
+   "k2-v1": "aae084484d01176f21f419f1739bc306cedfc0b81e18024d01dbf9a79182afd6"
+  }
+ },
+ "Z70": {
+  "class": "no passage",
+  "how": null,
+  "completed_by": 0,
+  "request": {
+   "k1-v1": "d0e65c046735fd47a625d2b9b782f3364dc83680c01d521d27228e98cb8f144f",
+   "k2-v1": "9b0071a373c6f0a2d10a7408ca1cc7dc0249a34731ae3fd39a0ba7a5f716035b"
+  }
+ },
+ "c01": {
+  "class": "cited",
+  "how": "number:2026-07-01/p3/s2.1/2",
+  "completed_by": 2,
+  "request": {
+   "k1-v1": "d2ccde834c8bf59bb7228bfc0024f1aed84f302945f1c775bc7714ecc7a8501c",
+   "k2-v1": "b31a1c8a5f5031546734170aea08028e7c2c7da4f70626ffb7557dac965a9b27"
+  }
+ },
+ "c02": {
+  "class": "cited",
+  "how": "number:2026-07-01/p3/s2.1/2",
+  "completed_by": 2,
+  "request": {
+   "k1-v1": "308b9f4bf16bde3055d9522f90950e43e45ca83b9cd2cc3612dadbd3df59fe1c",
+   "k2-v1": "df05078456da8302f1732adbc51218c0871425abfca88ac8186e84370b57f506"
+  }
+ },
+ "c03": {
+  "class": "completed",
+  "how": "section:2026-07-01/p3/s2.1/1",
+  "completed_by": 2,
+  "request": {
+   "k1-v1": "27f93ebd8d7ceaf18a9a8fbbf18b66c3b4e3b460600ba98ca86fa8d763d0b4c2",
+   "k2-v1": "4ccdb460c06889920c7c76c165e3e9df8e61c940f803c9a844a35839f079361f"
+  }
+ },
+ "c04": {
+  "class": "cited",
+  "how": "number:2026-07-01/p3/s2.1/2",
+  "completed_by": 2,
+  "request": {
+   "k1-v1": "7be553f2c795be43e15a3fd425971a23710342e744315c4ff3d577a99ef8b342",
+   "k2-v1": "737f69253a6d9d54328178ad0bdabc886bc512df0171c28f34d9ce940524312c"
+  }
+ },
+ "c05": {
+  "class": "cited",
+  "how": "number:2026-07-01/p5/s2.4/1",
+  "completed_by": 7,
+  "request": {
+   "k1-v1": "1db5ac6425a2f67ce95516ee215c48fe009ee617fa90cc702b4ca7fbafa91478",
+   "k2-v1": "293fef2e4f6dec9a18124b14f8bdb5faedb690240272d21bd1c90dcce8e148b6"
+  }
+ },
+ "c06": {
+  "class": "completed",
+  "how": "section:2026-07-01/p5/s2.4/1",
+  "completed_by": 7,
+  "request": {
+   "k1-v1": "2f6694243ddfd30b497db19206597043737ab9a3f547ee37ea283f59a971d34d",
+   "k2-v1": "a093a8ad1f3286c80c77d1a84b85d61def83750e007f3eb36cab7d5ae51802be"
+  }
+ },
+ "c07": {
+  "class": "completed",
+  "how": "section:2026-07-01/p5/s2.4/1",
+  "completed_by": 7,
+  "request": {
+   "k1-v1": "498aef4966eb79f60b20b28545b19b25ecf8a35ea0acc1d233c3295492c18db4",
+   "k2-v1": "b52be22c37e694e4ccbf4103849f87e0f74dc4c84c602262515644c5fbd2683d"
+  }
+ },
+ "c08": {
+  "class": "completed",
+  "how": "section:2026-07-01/p6/s2.5/2",
+  "completed_by": 6,
+  "request": {
+   "k1-v1": "e024901ba91287e0459c29858159c29d10c149ea9010fd34e7ae5301dca3c01d",
+   "k2-v1": "8fb72899c00a2e12aca9dc2944f2f7e2c083d1aa343818b5a0fcc08464ba6f5e"
+  }
+ },
+ "c09": {
+  "class": "cited",
+  "how": "number:2026-07-01/p6/s2.5/5",
+  "completed_by": 6,
+  "request": {
+   "k1-v1": "7be46e077a6fe85fa3c29c2c2d7d71ac55e30a34aef4c20ad54a7b48e4128e78",
+   "k2-v1": "9a281046e78a64c3c82c23df7dee407bd2f3d307132c26a93559ece35ef68375"
+  }
+ },
+ "c10": {
+  "class": "completed",
+  "how": "section:2026-07-01/p7/s3.1/2",
+  "completed_by": 3,
+  "request": {
+   "k1-v1": "2a99bd84d213a5c1c7e0cb832f91767e79c3b7310cf25e483eb83eb2636677a3",
+   "k2-v1": "62b1fc401cdb9ee8b5fa6f5203fd66a0560c6303294c56032a2bfd2d311df742"
+  }
+ },
+ "c11": {
+  "class": "cited",
+  "how": "number:2026-07-01/p8/s4.1/1",
+  "completed_by": 0,
+  "request": {
+   "k1-v1": "aa48ba176379a0fc76f52850f270c2eaaa029d80aede15d5a8c290d7f030cac4",
+   "k2-v1": "002be50c88200aa9255157aaa00be8f3c9755f8a65fbe471382cc044888ce88c"
+  }
+ },
+ "c12": {
+  "class": "cited",
+  "how": "number:2026-07-01/p8/s4.1/1",
+  "completed_by": 1,
+  "request": {
+   "k1-v1": "3853fede2d41d77fa6d95da825911048a2003ed92d15a1b1327ed7d25c5c74c0",
+   "k2-v1": "92b0b39f82145f9f0978c9b9917c472c13c0b946c01e8141bf45995f409e7c1f"
+  }
+ },
+ "c13": {
+  "class": "none",
+  "how": null,
+  "completed_by": 3,
+  "request": {
+   "k1-v1": "7c2639fea6703a675cb421272025cffc3a71117eefa065fb2d90c18a7afa5601",
+   "k2-v1": "8a40a8b944afe28de29004fe3312f38f1c34982e714ce04a153aa71d4fd77905"
+  }
+ },
+ "c14": {
+  "class": "none",
+  "how": null,
+  "completed_by": 3,
+  "request": {
+   "k1-v1": "83dd6ddb8a005fccc1807e15780302a65db48a1d8b45490143eafa6682cfb1e1",
+   "k2-v1": "df57c1695ae8553cff46622cf0d455855ea4a126f14ca6e4682e3f0b9c28df32"
+  }
+ },
+ "c15": {
+  "class": "none",
+  "how": null,
+  "completed_by": 8,
+  "request": {
+   "k1-v1": "065897104a6e31ec2825b09082540202a86736cced725e4917e58a6fee1f46e6",
+   "k2-v1": "5ca3b3a84c44ce052ec225c11cac9547a890688606c42bfe7bbe57c94cf4cea5"
+  }
+ },
+ "c16": {
+  "class": "completed",
+  "how": "section:2026-07-01/p6/s2.5/2",
+  "completed_by": 6,
+  "request": {
+   "k1-v1": "957480d468380a5931ca3db0d7cbf1f134e047f599cba2db7138b6c7d51ae870",
+   "k2-v1": "8bc67bc33124fda3e9db8fc40d43e9caaf8329bd60f45177f1517a3f4fe75137"
+  }
+ },
+ "c17": {
+  "class": "cited",
+  "how": "number:2026-07-01/p6/s2.5/2",
+  "completed_by": 6,
+  "request": {
+   "k1-v1": "ab53a9bee20ffa4b5ddf320c3a43e14ed35e303f78cbf780517d3ca441f06691",
+   "k2-v1": "05358bb31041b7c6ce666da430d68b97f243c3016d6e1854a9846c1971905c66"
+  }
+ },
+ "c18": {
+  "class": "none",
+  "how": null,
+  "completed_by": 7,
+  "request": {
+   "k1-v1": "1d99b98e3c3a16af812ab8dd7e4d940fba1dcc396465db4f75287767f337fa72",
+   "k2-v1": "f0ddb6d74f9f7e06f103f86388e550d26696ced96b2d688e8781a208cbe21902"
+  }
+ },
+ "c19": {
+  "class": "none",
+  "how": null,
+  "completed_by": 5,
+  "request": {
+   "k1-v1": "0c48cb068ba75d6be3de60169b15fb95729cfb36d81080163e38ef4eaf554f5d",
+   "k2-v1": "b42b8850a09ab4457ecf7a77d6ffb08331463075d43ddfe58f47a15445cccda1"
+  }
+ },
+ "c20": {
+  "class": "none",
+  "how": null,
+  "completed_by": 4,
+  "request": {
+   "k1-v1": "ab3aca4c221e55499efb0eb4d55d341727c54ac9f6fddd4866f803ca1968e093",
+   "k2-v1": "22c6e784f070daf9ad7ebe2196ea3f6cf659c4a8e6be1df3c565c434a32032cb"
+  }
+ },
+ "c21": {
+  "class": "cited",
+  "how": "number:2026-07-01/p8/s4.1/1",
+  "completed_by": 1,
+  "request": {
+   "k1-v1": "d52c8ae923eea0f4ac1dd3c62f7406bd260d41030fe10c2273e820938e9a6554",
+   "k2-v1": "547767ec838ec6116e4a757e72a90e8d5d8196214511a516630f552898a9a8f2"
+  }
+ },
+ "c22": {
+  "class": "none",
+  "how": null,
+  "completed_by": 1,
+  "request": {
+   "k1-v1": "fd529cc210429876ac661eabb483fa4c883d7ff4d5126c4fd212a60c182abe51",
+   "k2-v1": "0a67c058a463c4235580b76d28ec2160e77628a1999867e17c4f2e3e512df959"
+  }
+ },
+ "c23": {
+  "class": "none",
+  "how": null,
+  "completed_by": 3,
+  "request": {
+   "k1-v1": "b34b65fec5519b602f163dd09ffbbe7920fa45e54e0526cfd2cb222e35919753",
+   "k2-v1": "79cacd21eb2f20902855bde1730a97c701407bd3837834e4a34fa613cf5c33aa"
+  }
+ },
+ "c24": {
+  "class": "none",
+  "how": null,
+  "completed_by": 8,
+  "request": {
+   "k1-v1": "391dddc30c2176112e15a669fe28aea8807fe33489c8cdf092a05c30c35889b6",
+   "k2-v1": "fd7475109708d82ce99e0042ecfe7ae8d16e5e996934c196c53220fbbfe8908c"
+  }
+ }
+}

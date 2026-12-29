@@ -68,6 +68,7 @@ import judge_v0
 import judge_v2 as jv
 import passage_replay
 import place_replay
+import position_check
 import second_check as sc
 import second_check_replay
 
@@ -203,9 +204,11 @@ def about(gated: answer_gate.Gated, r: Mapping) -> dict:
         if (s["where"], s["index"]) == key
     ]
     kind = kinds.get(key) or (r["cause"] if r["cause"] in answer_gate.GUARD_CAUSES else None)
+    # the third check's one cause belongs to none of the five groups and keeps its own name
+    own = r["cause"] == position_check.UNCONFIRMED or not r["cause"]
     return {
         "kind": r.get("kind") or kind,  # a statement the code confirmed keeps its check's kind
-        "group": jv.group(r["cause"]) if r["cause"] else None,
+        "group": r["cause"] if own else jv.group(r["cause"]),
         "basis": r.get("basis"),
         "judged": judged[0] if judged else None,
         "second": second[0] if second else None,
