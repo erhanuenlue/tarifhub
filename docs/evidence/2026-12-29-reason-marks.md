@@ -27,6 +27,10 @@ as a reason carries a mark, at 161 positions.
 
 ![The reason panel of 1006.00: under each of the two sentences stands that it is not the reason of this change](2026-12-29-reason-marks/reason-panel-1006.00.webp)
 
+*The picture is not taken from a running comparison. The console shows the brief of 1006.00 that was captured from the real API on
+16 December 2026 (`apps/tarifguard/tests/fixtures/analyst-amendment.json`), behind the mock server, with the answer «this is the
+judged reading» set for the picture. For 1006.00 its sentences and sentence numbers equal those of the judged reading.*
+
 ## Where the marks come from
 
 `apps/tarifguard/tests/section-reader-source.ts` reads them from three committed files of 24 December: `result.json`,
@@ -46,6 +50,9 @@ A mark stands only beside the reading that was judged. The API recognises that r
 
 ## Limits
 
+- **Not checked at the stored comparison.** On 29 December 2026 the author's machine held no stored comparison at the documented
+  place (`~/.local/share/tarifhub/`), so no position was opened on it. The marks were checked against `reading.json`, the committed
+  copy of 24 December, and in unit and browser tests.
 - One judge, one pair of editions, and the judgement was not blinded.
 - The marks help with this one comparison. A comparison of other editions, or a new reading of this one with other sentences, carries none.
 
