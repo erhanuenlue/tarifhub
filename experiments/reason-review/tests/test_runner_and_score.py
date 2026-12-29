@@ -21,6 +21,7 @@ spec.loader.exec_module(score)
 def no_freeze(monkeypatch):
     monkeypatch.setattr(freeze, "check", lambda: None)
     monkeypatch.setattr(freeze, "RULE", config.CASES)
+    monkeypatch.setattr(freeze, "CALL", config.CASES)
     monkeypatch.setattr(runner.optimise, "check_winner", lambda: None)
     monkeypatch.setitem(config.INSTRUCTIONS, "gepa", config.INSTRUCTIONS["product"])
 
@@ -65,7 +66,7 @@ def test_every_answer_is_asked_for_once_and_the_critic_reads_the_stored_answers_
     go("L", tmp_path, send)
     assert sorted(text for _, text, _ in send.asked[before:]) == sorted(small)  # the same request, another model
     header = json.loads((tmp_path / "S.jsonl").read_text().splitlines()[0])["start"]
-    assert set(header["sha256"]) == {"cases", "rule", "reader", "critic"} and header["commit"]
+    assert set(header["sha256"]) == {"cases", "rule", "call", "reader", "critic"} and header["commit"]
 
     result = score.count(cases.load(), tasks(same(UNTOUCHED, ["S1"])), records(tmp_path), None)
     assert (result["arms"]["L"]["error_free"], result["arms"]["SC"]["error_free"]) == (30, 30)
@@ -99,6 +100,19 @@ def test_a_stored_answer_to_another_request_is_refused(tmp_path, monkeypatch):
     go("S", tmp_path, Sender())
     monkeypatch.setitem(config.INSTRUCTIONS, "hand", config.INSTRUCTIONS["critic"])
     with pytest.raises(freeze.Refused, match="belongs to another request"):
+        go("S", tmp_path, Sender())
+
+
+def test_a_stored_answer_of_another_call_is_refused(tmp_path, monkeypatch):
+    go("S", tmp_path, Sender())
+    assert {r["call"] for r in records(tmp_path) if "raw" in r} == {freeze.sha256(str(freeze.CALL.relative_to(config.REPO)))}
+    monkeypatch.setattr(freeze, "CALL", config.INSTRUCTIONS["hand"])  # the call changed after the first answer
+    with pytest.raises(freeze.Refused, match="or to another call"):
+        go("S", tmp_path, Sender())
+    monkeypatch.setattr(freeze, "CALL", config.CASES)
+    lines = [json.loads(line) for line in (tmp_path / "S.jsonl").read_text().splitlines()]
+    (tmp_path / "S.jsonl").write_text("".join(json.dumps({k: v for k, v in line.items() if k != "call"}) + "\n" for line in lines))
+    with pytest.raises(freeze.Refused, match="or to another call"):  # an answer of the time before the repair
         go("S", tmp_path, Sender())
 
 

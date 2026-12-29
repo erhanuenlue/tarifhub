@@ -88,7 +88,8 @@ def test_a_decided_run_is_stored_as_open():
 def test_the_trace_holds_times_and_counts_but_no_text_and_no_key(monkeypatch):
     monkeypatch.setenv("TARIFHUB_ANTHROPIC_KEY", KEY)
     now = time.time_ns()
-    given = answer(reading(cases.sids("A09"), ["S2"]), model=config.SMALL) | {"started_ns": now, "ended_ns": now + 2_000_000_000}
+    came = {s: {"gilt_fuer": "Position", "grund": s == "S2", "aenderung": False} for s in cases.sids("A09")}  # as the model answers
+    given = answer(came, model=config.SMALL) | {"started_ns": now, "ended_ns": now + 2_000_000_000}
     monkeypatch.setattr(models, "_ask_ollama", lambda *a: given)
     from langgraph.checkpoint.memory import InMemorySaver
 
