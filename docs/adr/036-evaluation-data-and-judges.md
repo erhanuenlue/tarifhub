@@ -155,6 +155,16 @@ The product uses `gpt-6.3-astra` for its check of single statements; the Decembe
 
 Evidence, tables and limits: [re-measurement](../evidence/2026-12-28-judge-remeasure/README.md).
 
+## A check that is told the asked position (29 Dec 2026)
+
+The product asks models about a statement twice, in the source check and in the second check. Both read it beside the passages it cites, and neither is told which position the user asked about. So a sentence that stands in its passage is released even where the commentary does not say it about that position. Their wording, their thresholds and every figure measured with them stay as they are.
+
+**What is built.** A third check that is told. Code first finds where the commentary ties the cited passages to the asked position and completes the evidence; where the cited section does not name the position at all, the statement is withheld without a call. Otherwise `gpt-6.3-astra` answers one question: does this statement apply to the asked position? The check can only withhold.
+
+**It is switched off on both routes.** Its development on known cases is no measurement of quality. What switches it on is fixed in a [rule](../evidence/2026-12-29-position-check/rule.md) that was frozen together with the check: new statements, judged blind by the author, and per route three passes that each hold four limits. A route that fails keeps the gate of before, and the result is reported in the same place. The human reference is again one reader.
+
+Evidence, development figures and limits: [the check on the asked position](../evidence/2026-12-29-position-check/README.md).
+
 <!-- page-navigation-end:start -->
 
 Previous: [ADR-035: The Change Analyst imports an approved edition from the browser and reads the commentary by section](035-edition-import-section-reading.md) · [Contents](../index.md) · [Decision register](README.md) · Next: [ADR-037: The answer on the product page is built by code from checked evidence and approved sentences](037-evidence-answer.md)
