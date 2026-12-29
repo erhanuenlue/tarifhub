@@ -1,0 +1,1113 @@
+{
+ "2026-01-01/s1": {
+  "section": "2026-01-01/s1",
+  "cache_key": "57dbec4e6d7a4183f05b5ce79ef909a7e15eceb5d211765fd3f98709853f756c",
+  "model": "ollama/qwen3:4b-instruct-2507-q4_K_M",
+  "prompt_version": "section-reader-4",
+  "status": "read",
+  "links": [],
+  "problems": [],
+  "prompt_tokens": 8194,
+  "output_tokens": 11,
+  "seconds": 29.1,
+  "attempts": 1,
+  "offered": [
+   "G34",
+   "G35",
+   "G36",
+   "G37",
+   "G38",
+   "G39",
+   "G41",
+   "G42",
+   "G43",
+   "G44",
+   "G46",
+   "G47",
+   "G53",
+   "G57",
+   "G64",
+   "G65",
+   "G66",
+   "G68",
+   "G69",
+   "G72",
+   "G2",
+   "G3",
+   "G4",
+   "G5",
+   "G6",
+   "G7",
+   "G8",
+   "G9",
+   "G10",
+   "G11",
+   "G12",
+   "G13",
+   "G14",
+   "G15",
+   "G16",
+   "G17",
+   "G18",
+   "G19",
+   "G20",
+   "G21",
+   "G22",
+   "G23",
+   "G24",
+   "G25",
+   "G26",
+   "G27",
+   "G28",
+   "G29",
+   "G30",
+   "G31",
+   "G32",
+   "G45",
+   "G51",
+   "G67",
+   "G70",
+   "G71"
+  ]
+ },
+ "2026-01-01/s2.1": {
+  "section": "2026-01-01/s2.1",
+  "cache_key": "1bd261d85e408e780d97c2e42c4b9ae1daadfb5fe0cf81e1dd34a789decf72e0",
+  "model": "ollama/qwen3:4b-instruct-2507-q4_K_M",
+  "prompt_version": "section-reader-4",
+  "status": "read",
+  "links": [
+   {
+    "gid": "G52",
+    "change": [
+     "S2"
+    ],
+    "reason": [
+     "S3"
+    ]
+   }
+  ],
+  "problems": [],
+  "prompt_tokens": 8194,
+  "output_tokens": 57,
+  "seconds": 27.8,
+  "attempts": 1,
+  "offered": [
+   "G34",
+   "G35",
+   "G36",
+   "G37",
+   "G38",
+   "G39",
+   "G40",
+   "G41",
+   "G42",
+   "G43",
+   "G46",
+   "G47",
+   "G50",
+   "G52",
+   "G54",
+   "G55",
+   "G56",
+   "G58",
+   "G60",
+   "G61",
+   "G62",
+   "G63",
+   "G64",
+   "G65",
+   "G2",
+   "G3",
+   "G4",
+   "G5",
+   "G6",
+   "G7",
+   "G8",
+   "G9",
+   "G10",
+   "G11",
+   "G12",
+   "G13",
+   "G14",
+   "G15",
+   "G16",
+   "G17",
+   "G18",
+   "G19",
+   "G20",
+   "G21",
+   "G22",
+   "G23",
+   "G24",
+   "G25",
+   "G26",
+   "G27",
+   "G28",
+   "G29",
+   "G30",
+   "G31",
+   "G32",
+   "G45",
+   "G51",
+   "G67",
+   "G70",
+   "G71"
+  ]
+ },
+ "2026-01-01/s2.2": {
+  "section": "2026-01-01/s2.2",
+  "cache_key": "0d67c248ba27f52226e55db599bf708a74fef4bd7cddb3345b373f8b2c13f700",
+  "model": "ollama/qwen3:4b-instruct-2507-q4_K_M",
+  "prompt_version": "section-reader-4",
+  "status": "read",
+  "links": [
+   {
+    "gid": "G1",
+    "change": [
+     "S2"
+    ],
+    "reason": [
+     "S3"
+    ]
+   },
+   {
+    "gid": "G4",
+    "change": [
+     "S2"
+    ],
+    "reason": [
+     "S3"
+    ]
+   }
+  ],
+  "problems": [],
+  "prompt_tokens": 8194,
+  "output_tokens": 61,
+  "seconds": 27.9,
+  "attempts": 1,
+  "offered": [
+   "G1",
+   "G34",
+   "G35",
+   "G36",
+   "G39",
+   "G41",
+   "G42",
+   "G43",
+   "G46",
+   "G47",
+   "G52",
+   "G53",
+   "G57",
+   "G58",
+   "G61",
+   "G62",
+   "G63",
+   "G64",
+   "G65",
+   "G66",
+   "G68",
+   "G69",
+   "G72",
+   "G2",
+   "G3",
+   "G4",
+   "G5",
+   "G6",
+   "G7",
+   "G8",
+   "G9",
+   "G10",
+   "G11",
+   "G12",
+   "G13",
+   "G14",
+   "G15",
+   "G16",
+   "G17",
+   "G18",
+   "G19",
+   "G20",
+   "G21",
+   "G22",
+   "G23",
+   "G24",
+   "G25",
+   "G26",
+   "G27",
+   "G28",
+   "G29",
+   "G30",
+   "G31",
+   "G32",
+   "G45",
+   "G51",
+   "G67",
+   "G70",
+   "G71"
+  ]
+ },
+ "2026-01-01/s2.3": {
+  "section": "2026-01-01/s2.3",
+  "cache_key": "2b9ac978f8d8be00aa53245d60ba77d236c738deabdafe74e9f768d8ff389962",
+  "model": "ollama/qwen3:4b-instruct-2507-q4_K_M",
+  "prompt_version": "section-reader-4",
+  "status": "read",
+  "links": [],
+  "problems": [
+   "unbekannte Sätze ['entfernt', 'eingefügt'] verworfen",
+   "unbekannte Sätze ['Die Bezeichnung wurde korrigiert, um die korrekte deutsche Schreibweise zu gewährleisten.'] verworfen",
+   "unbekannte Gruppe 'G1' verworfen",
+   "unbekannte Sätze ['entfernt', 'eingefügt'] verworfen",
+   "unbekannte Sätze ['Die Bezeichnung wurde korrigiert, um die korrekte deutsche Schreibweise zu gewährleisten.'] verworfen",
+   "unbekannte Sätze ['entfernt', 'eingefügt'] verworfen",
+   "unbekannte Sätze ['Die Bezeichnung wurde korrigiert, um die korrekte deutsche Schreibweise zu gewährleisten.'] verworfen",
+   "unbekannte Sätze ['entfernt', 'eingefügt'] verworfen",
+   "unbekannte Sätze ['Die Bezeichnung wurde korrigiert, um die korrekte deutsche Schreibweise zu gewährleisten.'] verworfen",
+   "unbekannte Sätze ['entfernt', 'eingefügt'] verworfen",
+   "unbekannte Sätze ['Die Bezeichnung wurde korrigiert, um die korrekte deutsche Schreibweise zu gewährleisten.'] verworfen",
+   "unbekannte Sätze ['entfernt', 'eingefügt'] verworfen",
+   "unbekannte Sätze ['Die Bezeichnung wurde korrigiert, um die korrekte deutsche Schreibweise zu gewährleisten.'] verworfen"
+  ],
+  "prompt_tokens": 8194,
+  "output_tokens": 425,
+  "seconds": 43.5,
+  "attempts": 1,
+  "offered": [
+   "G33",
+   "G34",
+   "G35",
+   "G36",
+   "G39",
+   "G41",
+   "G42",
+   "G43",
+   "G44",
+   "G46",
+   "G47",
+   "G48",
+   "G57",
+   "G58",
+   "G59",
+   "G61",
+   "G62",
+   "G63",
+   "G64",
+   "G65",
+   "G66",
+   "G68",
+   "G72",
+   "G2",
+   "G3",
+   "G4",
+   "G5",
+   "G6",
+   "G7",
+   "G8",
+   "G9",
+   "G10",
+   "G11",
+   "G12",
+   "G13",
+   "G14",
+   "G15",
+   "G16",
+   "G17",
+   "G18",
+   "G19",
+   "G20",
+   "G21",
+   "G22",
+   "G23",
+   "G24",
+   "G25",
+   "G26",
+   "G27",
+   "G28",
+   "G29",
+   "G30",
+   "G31",
+   "G32",
+   "G45",
+   "G51",
+   "G67",
+   "G70",
+   "G71"
+  ]
+ },
+ "2026-01-01/s3.1": {
+  "section": "2026-01-01/s3.1",
+  "cache_key": "92452061383a7e07007bb46d72fd8bba2645bc67c6e8d60c674673f6f0b6e973",
+  "model": "ollama/qwen3:4b-instruct-2507-q4_K_M",
+  "prompt_version": "section-reader-4",
+  "status": "read",
+  "links": [
+   {
+    "gid": "G4",
+    "change": [],
+    "reason": [
+     "S3"
+    ]
+   }
+  ],
+  "problems": [
+   "unbekannte Sätze ['entfernt', 'eingefügt'] verworfen",
+   "unbekannte Gruppe 'G1' verworfen"
+  ],
+  "prompt_tokens": 8194,
+  "output_tokens": 69,
+  "seconds": 28.3,
+  "attempts": 1,
+  "offered": [
+   "G34",
+   "G35",
+   "G36",
+   "G37",
+   "G39",
+   "G41",
+   "G42",
+   "G43",
+   "G46",
+   "G47",
+   "G49",
+   "G53",
+   "G54",
+   "G55",
+   "G56",
+   "G57",
+   "G58",
+   "G59",
+   "G61",
+   "G62",
+   "G63",
+   "G64",
+   "G65",
+   "G66",
+   "G68",
+   "G69",
+   "G72",
+   "G2",
+   "G3",
+   "G4",
+   "G5",
+   "G6",
+   "G7",
+   "G8",
+   "G9",
+   "G10",
+   "G11",
+   "G12",
+   "G13",
+   "G14",
+   "G15",
+   "G16",
+   "G17",
+   "G18",
+   "G19",
+   "G20",
+   "G21",
+   "G22",
+   "G23",
+   "G24",
+   "G25",
+   "G26",
+   "G27",
+   "G28",
+   "G29",
+   "G30",
+   "G31",
+   "G32",
+   "G45",
+   "G51",
+   "G67",
+   "G70",
+   "G71"
+  ]
+ },
+ "2026-01-01/s3.2": {
+  "section": "2026-01-01/s3.2",
+  "cache_key": "1a56f804cc31647ea81776fa896af17637e51bb907dbdc46a18b1bc931682b98",
+  "model": "ollama/qwen3:4b-instruct-2507-q4_K_M",
+  "prompt_version": "section-reader-4",
+  "status": "read",
+  "links": [
+   {
+    "gid": "G45",
+    "change": [],
+    "reason": [
+     "S4"
+    ]
+   },
+   {
+    "gid": "G51",
+    "change": [],
+    "reason": [
+     "S4"
+    ]
+   },
+   {
+    "gid": "G67",
+    "change": [],
+    "reason": [
+     "S4"
+    ]
+   },
+   {
+    "gid": "G70",
+    "change": [],
+    "reason": [
+     "S4"
+    ]
+   },
+   {
+    "gid": "G71",
+    "change": [],
+    "reason": [
+     "S4"
+    ]
+   }
+  ],
+  "problems": [
+   "unbekannte Sätze ['G45', 'G51', 'G67', 'G70', 'G71'] verworfen",
+   "unbekannte Gruppe '' verworfen"
+  ],
+  "prompt_tokens": 8194,
+  "output_tokens": 114,
+  "seconds": 30.2,
+  "attempts": 1,
+  "offered": [
+   "G34",
+   "G35",
+   "G36",
+   "G37",
+   "G38",
+   "G39",
+   "G40",
+   "G41",
+   "G42",
+   "G43",
+   "G44",
+   "G46",
+   "G47",
+   "G48",
+   "G50",
+   "G52",
+   "G53",
+   "G54",
+   "G55",
+   "G56",
+   "G57",
+   "G58",
+   "G59",
+   "G61",
+   "G62",
+   "G63",
+   "G64",
+   "G65",
+   "G66",
+   "G68",
+   "G69",
+   "G72",
+   "G2",
+   "G3",
+   "G4",
+   "G5",
+   "G6",
+   "G7",
+   "G8",
+   "G9",
+   "G10",
+   "G11",
+   "G12",
+   "G13",
+   "G14",
+   "G15",
+   "G16",
+   "G17",
+   "G18",
+   "G19",
+   "G20",
+   "G21",
+   "G22",
+   "G23",
+   "G24",
+   "G25",
+   "G26",
+   "G27",
+   "G28",
+   "G29",
+   "G30",
+   "G31",
+   "G32",
+   "G45",
+   "G51",
+   "G67",
+   "G70",
+   "G71"
+  ]
+ },
+ "2026-07-01/s1": {
+  "section": "2026-07-01/s1",
+  "cache_key": "9c8c64f7eef1a549ca556fbc95ff0c692f1457beb1745816763f5b661e6c364f",
+  "model": "ollama/qwen3:4b-instruct-2507-q4_K_M",
+  "prompt_version": "section-reader-4",
+  "status": "read",
+  "links": [],
+  "problems": [],
+  "prompt_tokens": 733,
+  "output_tokens": 8,
+  "seconds": 2.0,
+  "attempts": 1,
+  "offered": [
+   "G18"
+  ]
+ },
+ "2026-07-01/s2.1": {
+  "section": "2026-07-01/s2.1",
+  "cache_key": "8500fc7750e595802c9c55c479c297f313dc1c0a9a3d34b233461117bbdbb2fc",
+  "model": "ollama/qwen3:4b-instruct-2507-q4_K_M",
+  "prompt_version": "section-reader-4",
+  "status": "read",
+  "links": [
+   {
+    "gid": "G13",
+    "change": [
+     "S6"
+    ],
+    "reason": [
+     "S1",
+     "S2",
+     "S3",
+     "S4",
+     "S5"
+    ]
+   },
+   {
+    "gid": "G20",
+    "change": [
+     "S10"
+    ],
+    "reason": [
+     "S10"
+    ]
+   },
+   {
+    "gid": "G21",
+    "change": [
+     "S11"
+    ],
+    "reason": [
+     "S11"
+    ]
+   },
+   {
+    "gid": "G24",
+    "change": [
+     "S12",
+     "S13"
+    ],
+    "reason": [
+     "S12",
+     "S13"
+    ]
+   },
+   {
+    "gid": "G18",
+    "change": [
+     "S9"
+    ],
+    "reason": [
+     "S9"
+    ]
+   }
+  ],
+  "problems": [],
+  "prompt_tokens": 2160,
+  "output_tokens": 139,
+  "seconds": 8.5,
+  "attempts": 1,
+  "offered": [
+   "G13",
+   "G16",
+   "G20",
+   "G21",
+   "G24",
+   "G18"
+  ]
+ },
+ "2026-07-01/s2.2": {
+  "section": "2026-07-01/s2.2",
+  "cache_key": "7d9563eb4c9af314c67e9ae1c27a4ee3aa57ecdaccd2d5df9605ab95e7eb1562",
+  "model": "ollama/qwen3:4b-instruct-2507-q4_K_M",
+  "prompt_version": "section-reader-4",
+  "status": "read",
+  "links": [
+   {
+    "gid": "G15",
+    "change": [
+     "S2",
+     "S3"
+    ],
+    "reason": [
+     "S2",
+     "S3"
+    ]
+   }
+  ],
+  "problems": [],
+  "prompt_tokens": 1962,
+  "output_tokens": 48,
+  "seconds": 5.4,
+  "attempts": 1,
+  "offered": [
+   "G14",
+   "G15",
+   "G16",
+   "G17",
+   "G18"
+  ]
+ },
+ "2026-07-01/s2.3": {
+  "section": "2026-07-01/s2.3",
+  "cache_key": "183b328175eef06bf02b1ca72d32a2f8485ea96940ce63694fb415b36dd819a3",
+  "model": "ollama/qwen3:4b-instruct-2507-q4_K_M",
+  "prompt_version": "section-reader-4",
+  "status": "read",
+  "links": [
+   {
+    "gid": "G14",
+    "change": [
+     "S1",
+     "S8"
+    ],
+    "reason": [
+     "S2",
+     "S3",
+     "S4",
+     "S5",
+     "S7"
+    ]
+   },
+   {
+    "gid": "G16",
+    "change": [
+     "S1",
+     "S8"
+    ],
+    "reason": [
+     "S2",
+     "S3",
+     "S4",
+     "S5",
+     "S7"
+    ]
+   },
+   {
+    "gid": "G17",
+    "change": [
+     "S1",
+     "S8"
+    ],
+    "reason": [
+     "S2",
+     "S3",
+     "S4",
+     "S5",
+     "S7"
+    ]
+   },
+   {
+    "gid": "G22",
+    "change": [
+     "S1",
+     "S8"
+    ],
+    "reason": [
+     "S2",
+     "S3",
+     "S4",
+     "S5",
+     "S7"
+    ]
+   },
+   {
+    "gid": "G23",
+    "change": [
+     "S1",
+     "S8"
+    ],
+    "reason": [
+     "S2",
+     "S3",
+     "S4",
+     "S5",
+     "S7"
+    ]
+   }
+  ],
+  "problems": [],
+  "prompt_tokens": 3688,
+  "output_tokens": 112,
+  "seconds": 11.7,
+  "attempts": 1,
+  "offered": [
+   "G14",
+   "G16",
+   "G17",
+   "G22",
+   "G23",
+   "G18"
+  ]
+ },
+ "2026-07-01/s2.4": {
+  "section": "2026-07-01/s2.4",
+  "cache_key": "ed35da59b523b33532ef553b78ce9e89aeda024307ac3ce54ff15cfd8edd0dcb",
+  "model": "ollama/qwen3:4b-instruct-2507-q4_K_M",
+  "prompt_version": "section-reader-4",
+  "status": "read",
+  "links": [
+   {
+    "gid": "G1",
+    "change": [
+     "S6",
+     "S7"
+    ],
+    "reason": [
+     "S3",
+     "S9",
+     "S11",
+     "S12"
+    ]
+   },
+   {
+    "gid": "G2",
+    "change": [
+     "S6",
+     "S7"
+    ],
+    "reason": [
+     "S3",
+     "S9",
+     "S11",
+     "S12"
+    ]
+   },
+   {
+    "gid": "G3",
+    "change": [
+     "S6",
+     "S7"
+    ],
+    "reason": [
+     "S3",
+     "S9",
+     "S11",
+     "S12"
+    ]
+   },
+   {
+    "gid": "G5",
+    "change": [
+     "S6",
+     "S7"
+    ],
+    "reason": [
+     "S3",
+     "S9",
+     "S11",
+     "S12"
+    ]
+   },
+   {
+    "gid": "G6",
+    "change": [
+     "S6",
+     "S7"
+    ],
+    "reason": [
+     "S3",
+     "S9",
+     "S11",
+     "S12"
+    ]
+   },
+   {
+    "gid": "G7",
+    "change": [
+     "S6",
+     "S7"
+    ],
+    "reason": [
+     "S3",
+     "S9",
+     "S11",
+     "S12"
+    ]
+   },
+   {
+    "gid": "G8",
+    "change": [
+     "S6",
+     "S7"
+    ],
+    "reason": [
+     "S3",
+     "S9",
+     "S11",
+     "S12"
+    ]
+   },
+   {
+    "gid": "G9",
+    "change": [
+     "S6",
+     "S7"
+    ],
+    "reason": [
+     "S3",
+     "S9",
+     "S11",
+     "S12"
+    ]
+   },
+   {
+    "gid": "G10",
+    "change": [
+     "S6",
+     "S7"
+    ],
+    "reason": [
+     "S3",
+     "S9",
+     "S11",
+     "S12"
+    ]
+   },
+   {
+    "gid": "G11",
+    "change": [
+     "S6",
+     "S7"
+    ],
+    "reason": [
+     "S3",
+     "S9",
+     "S11",
+     "S12"
+    ]
+   },
+   {
+    "gid": "G19",
+    "change": [
+     "S6"
+    ],
+    "reason": [
+     "S3",
+     "S9",
+     "S11"
+    ]
+   }
+  ],
+  "problems": [],
+  "prompt_tokens": 2916,
+  "output_tokens": 119,
+  "seconds": 10.3,
+  "attempts": 1,
+  "offered": [
+   "G1",
+   "G2",
+   "G3",
+   "G5",
+   "G6",
+   "G7",
+   "G8",
+   "G9",
+   "G10",
+   "G11",
+   "G12",
+   "G19",
+   "G18"
+  ]
+ },
+ "2026-07-01/s2.5": {
+  "section": "2026-07-01/s2.5",
+  "cache_key": "0c17871e02b10356593e673c0c558b03e78cd0f5ea8fef8792395ae3d45b0083",
+  "model": "ollama/qwen3:4b-instruct-2507-q4_K_M",
+  "prompt_version": "section-reader-4",
+  "status": "read",
+  "links": [
+   {
+    "gid": "G4",
+    "change": [
+     "S16",
+     "S17"
+    ],
+    "reason": [
+     "S8",
+     "S9",
+     "S12",
+     "S13",
+     "S14",
+     "S15"
+    ]
+   },
+   {
+    "gid": "G12",
+    "change": [
+     "S16",
+     "S17"
+    ],
+    "reason": [
+     "S8",
+     "S9",
+     "S12",
+     "S13",
+     "S14",
+     "S15"
+    ]
+   },
+   {
+    "gid": "G18",
+    "change": [
+     "S19",
+     "S20"
+    ],
+    "reason": [
+     "S18"
+    ]
+   }
+  ],
+  "problems": [],
+  "prompt_tokens": 3558,
+  "output_tokens": 81,
+  "seconds": 11.0,
+  "attempts": 1,
+  "offered": [
+   "G4",
+   "G12",
+   "G14",
+   "G16",
+   "G17",
+   "G24",
+   "G18"
+  ]
+ },
+ "2026-07-01/s2.6": {
+  "section": "2026-07-01/s2.6",
+  "cache_key": "29b881add3b593537144eac7d341e2689ec150907914b7d18dcbb82280006dd2",
+  "model": "ollama/qwen3:4b-instruct-2507-q4_K_M",
+  "prompt_version": "section-reader-4",
+  "status": "read",
+  "links": [],
+  "problems": [],
+  "prompt_tokens": 1554,
+  "output_tokens": 8,
+  "seconds": 3.3,
+  "attempts": 1,
+  "offered": [
+   "G14",
+   "G16",
+   "G17",
+   "G18"
+  ]
+ },
+ "2026-07-01/s3.1": {
+  "section": "2026-07-01/s3.1",
+  "cache_key": "5f4e90354b7854d44dbdeac8ce4f2a3f666a2645d3263341445ea37821a8e4bf",
+  "model": "ollama/qwen3:4b-instruct-2507-q4_K_M",
+  "prompt_version": "section-reader-4",
+  "status": "read",
+  "links": [],
+  "problems": [],
+  "prompt_tokens": 2579,
+  "output_tokens": 8,
+  "seconds": 3.5,
+  "attempts": 1,
+  "offered": [
+   "G14",
+   "G16",
+   "G17",
+   "G18"
+  ]
+ },
+ "2026-07-01/s4.1": {
+  "section": "2026-07-01/s4.1",
+  "cache_key": "bf7fcd44dcb53d8f953f344f83d0716825fec4c98e3aad1a45cd3669e2aa8b62",
+  "model": "ollama/qwen3:4b-instruct-2507-q4_K_M",
+  "prompt_version": "section-reader-4",
+  "status": "read",
+  "links": [
+   {
+    "gid": "G22",
+    "change": [
+     "S2"
+    ],
+    "reason": [
+     "S2"
+    ]
+   },
+   {
+    "gid": "G23",
+    "change": [
+     "S5"
+    ],
+    "reason": [
+     "S5"
+    ]
+   },
+   {
+    "gid": "G14",
+    "change": [
+     "S1"
+    ],
+    "reason": [
+     "S1"
+    ]
+   },
+   {
+    "gid": "G15",
+    "change": [
+     "S1",
+     "S3"
+    ],
+    "reason": [
+     "S1",
+     "S3"
+    ]
+   }
+  ],
+  "problems": [],
+  "prompt_tokens": 2159,
+  "output_tokens": 92,
+  "seconds": 5.1,
+  "attempts": 1,
+  "offered": [
+   "G14",
+   "G15",
+   "G16",
+   "G22",
+   "G23",
+   "G18"
+  ]
+ },
+ "2026-07-01/s4.2": {
+  "section": "2026-07-01/s4.2",
+  "cache_key": "491bddd7da61a45e2abe71eb0925c54360967ad2d52d97158240164be93fd531",
+  "model": "ollama/qwen3:4b-instruct-2507-q4_K_M",
+  "prompt_version": "section-reader-4",
+  "status": "read",
+  "links": [],
+  "problems": [],
+  "prompt_tokens": 1552,
+  "output_tokens": 8,
+  "seconds": 1.0,
+  "attempts": 1,
+  "offered": [
+   "G14",
+   "G16",
+   "G17",
+   "G18"
+  ]
+ }
+}

@@ -1576,5 +1576,30 @@
    }
   }
  },
- "today_described": null
+ "today_described": {
+  "new": {
+   "cases": 16,
+   "cases_wrong": 0,
+   "sentences_wrong": 0,
+   "reasons_ticked": 9,
+   "reasons_found": 0.0,
+   "error_free": 11
+  },
+  "known_july": {
+   "cases": 10,
+   "cases_wrong": 3,
+   "sentences_wrong": 5,
+   "reasons_ticked": 10,
+   "reasons_found": 3.0,
+   "error_free": 6
+  },
+  "known_january": {
+   "cases": 3,
+   "cases_wrong": 0,
+   "sentences_wrong": 0,
+   "reasons_ticked": 8,
+   "reasons_found": 1.0,
+   "error_free": 0
+  }
+ }
 }

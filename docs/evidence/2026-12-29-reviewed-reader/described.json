@@ -75,6 +75,31 @@
     "f1": 0.642
    }
   },
+  "local 1": {
+   "cases": 16,
+   "sentences_ticked": 9,
+   "hits": 0.0,
+   "wrong": 0,
+   "missed": 9.0,
+   "precision": null,
+   "recall": 0.0,
+   "f1": 0.0,
+   "without_a_reason": {
+    "cases": 11,
+    "cases_wrong": 0,
+    "sentences_wrong": 0
+   },
+   "with_a_reason": {
+    "cases": 5,
+    "cases_with_every_reason": 0,
+    "hits": 0.0,
+    "wrong": 0,
+    "missed": 9.0,
+    "precision": null,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
   "refuses everything": {
    "cases": 16,
    "sentences_ticked": 9,
@@ -277,6 +302,31 @@
     "precision": 0.89,
     "recall": 0.81,
     "f1": 0.848
+   }
+  },
+  "local 1": {
+   "cases": 10,
+   "sentences_ticked": 10,
+   "hits": 3.0,
+   "wrong": 5,
+   "missed": 7.0,
+   "precision": 0.375,
+   "recall": 0.3,
+   "f1": 0.333,
+   "without_a_reason": {
+    "cases": 4,
+    "cases_wrong": 0,
+    "sentences_wrong": 0
+   },
+   "with_a_reason": {
+    "cases": 6,
+    "cases_with_every_reason": 2,
+    "hits": 3.0,
+    "wrong": 5,
+    "missed": 7.0,
+    "precision": 0.375,
+    "recall": 0.3,
+    "f1": 0.333
    }
   },
   "refuses everything": {
