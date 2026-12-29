@@ -1,0 +1,1531 @@
+{
+ "format": "tarifhub-position-check-cases/1",
+ "edition": "2026-07-01",
+ "notes": "79 statements the author read on 18 and 26 December 2026 (label: right, tie: does not apply to the asked position, tie_page_only, other, open) and 24 constructed ones: a true sentence of one passage beside another asked position. The constructed ones were written and committed before the first call.",
+ "designations": {
+  "1006.00": "Vitamin D",
+  "1012.00": "ABO/RH1 (D)-Antigen, Kontrolle",
+  "1034.00": "Alpha-1-Fetoprotein (AFP)",
+  "1245.00": "C-reaktives Protein (CRP)",
+  "1314.00": "Ferritin",
+  "1368.00": "Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien",
+  "1474.10": "Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren",
+  "1653.00": "RH und KEL1-Phänotyp, Bestimmung der RH2 (C), Rh3 (E), Rh4 (c), RH5 (e) und KEL1 (K) Antigene",
+  "1718.10": "Thyreotropin (TSH)",
+  "1744.00": "Verträglichkeitsprobe mittels Kreuzprobe",
+  "1745.00": "Verträglichkeitsprobe nach Type and Screen, ABO/ RH1 (D)-Antigenkontrolle des Erythozytenkonzentrats",
+  "1777.00": "Soluble fms-like Tyrosinkinase-1-Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)",
+  "1779.00": "Placental Growth Factor (PlGF)",
+  "3333.00": "Urin, nativ oder konserviert inkl. Keimzählung",
+  "3396.00": "Chlamydia trachomatis, 1 Keim oder 1. Keim",
+  "4700.00": "Auftragstaxe",
+  "4707.10": "Zuschlag für jede Analyse, die das Suffix C aufweist",
+  "4707.20": "Zuschlag für jede Analyse, die kein Suffix C aufweist",
+  "6203.56": "Hämoglobinopathien",
+  "6243.56": "Li-Fraumeni-Syndrom",
+  "6500.50": "Pharmakogenetische Analyse"
+ },
+ "cases": [
+  {
+   "id": "s01",
+   "source": "Z17",
+   "positions": [
+    "4707.10",
+    "4707.20"
+   ],
+   "text": "Hintergrund: Die Mitglieder des Runden Tisches zur Kostendämpfung und der Verband FAMH haben sich darauf geeinigt, dass Laboratorien ab dem 1. Juli 2026 keine «fees for service» mehr an Ärztinnen und Ärzte im Zusammenhang mit Laboranalysen bezahlen. Damit sollen potenzielle Fehlanreize beseitigt werden, die durch solche Gegenleistungen bestanden haben könnten.",
+   "citations": [
+    "2026-07-01/p4/s2.4/1"
+   ],
+   "label": "right",
+   "view": "whole page, 26 December",
+   "code_class": "completed"
+  },
+  {
+   "id": "s02",
+   "source": "ca-20261219T000705Z-728c6828#1",
+   "positions": [
+    "1474.10"
+   ],
+   "text": "Zum Hintergrund: Das EDI hat entschieden, dass die obligatorische Krankenpflegeversicherung (OKP) die Kosten für den Ersttrimestertest auf Präeklampsie übernimmt. Deshalb ist der Test nun in Artikel 13 Buchstabe bquater KLV aufgeführt.",
+   "citations": [
+    "2026-07-01/p3/s2.1/1"
+   ],
+   "label": "right",
+   "view": "whole page, 26 December",
+   "code_class": "completed"
+  },
+  {
+   "id": "s03",
+   "source": "Z62",
+   "positions": [
+    "1474.10"
+   ],
+   "text": "Die Position 1779.00 ist nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar.",
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ],
+   "label": "right",
+   "view": "whole page, 26 December",
+   "code_class": "cited"
+  },
+  {
+   "id": "s04",
+   "source": "Z23",
+   "positions": [
+    "4707.10",
+    "4707.20"
+   ],
+   "text": "Zur Kürzung der Auftragstaxe hält der Kommentar fest: Vorsichtig geschätzt wurde bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet. Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint daher eine Kürzung um CHF 5.- sachgerecht.",
+   "citations": [
+    "2026-07-01/p5/s2.4/2"
+   ],
+   "label": "tie",
+   "view": "whole page, 26 December",
+   "code_class": "completed"
+  },
+  {
+   "id": "s05",
+   "source": "Z01",
+   "positions": [
+    "6203.56"
+   ],
+   "text": "Neu sind in den «Bonnes Pratiques» unter anderem klarere Vorgaben zu gesetzlichen Rahmenbedingungen, Labororganisation und Qualitätssicherung sowie einheitliche Berichtsformate mit strengeren Anforderungen an Rückverfolgbarkeit und Transparenz.",
+   "citations": [
+    "2026-07-01/p4/s2.3/1"
+   ],
+   "label": "right",
+   "view": "whole page, 26 December",
+   "code_class": "completed"
+  },
+  {
+   "id": "s06",
+   "source": "Z27",
+   "positions": [
+    "4707.10",
+    "4707.20"
+   ],
+   "text": "Die Änderungen treten per 1. Juli 2026 in Kraft. Es handelt sich um Massnahmen, die im Verhältnis zu transAL-2 vorgezogen werden. Das Projekt transAL-2 läuft gleichzeitig planmässig weiter; darin werden sämtliche Positionen der Analysenliste mit Ausnahme der Schnellen Analysen neu tarifiert.",
+   "citations": [
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "label": "tie",
+   "view": "whole page, 26 December",
+   "code_class": "completed"
+  },
+  {
+   "id": "s07",
+   "source": "Z45",
+   "positions": [
+    "4707.10",
+    "4707.20"
+   ],
+   "text": "In diesem Zusammenhang empfahl der Runde Tisch, den Tarif der Auftragstaxe zu überprüfen und anzupassen, etwa mittels einer Reduktion um CHF 10.- per 1. Juli 2026. So soll der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führen. Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.",
+   "citations": [
+    "2026-07-01/p4/s2.4/1"
+   ],
+   "label": "right",
+   "view": "whole page, 26 December",
+   "code_class": "completed"
+  },
+  {
+   "id": "s08",
+   "source": "Z04",
+   "positions": [
+    "1474.10"
+   ],
+   "text": "Die Risikoberechnung für die Präeklampsie wird im Rahmen der medizinischen Leistung der Gynäkologin oder des Gynäkologen durchgeführt. Sie kann nicht über eine Position der Analysenliste zu Lasten der OKP verrechnet werden.",
+   "citations": [
+    "2026-07-01/p3/s2.1/3"
+   ],
+   "label": "right",
+   "view": "whole page, 26 December",
+   "code_class": "cited"
+  },
+  {
+   "id": "s09",
+   "source": "Z16",
+   "positions": [
+    "6203.56"
+   ],
+   "text": "Patientinnen und Patienten erhalten auf Wunsch Einsicht in die Befunde, die sie gemäss Einverständniserklärung erfahren möchten.",
+   "citations": [
+    "2026-07-01/p4/s2.3/1"
+   ],
+   "label": "right",
+   "view": "whole page, 26 December",
+   "code_class": "completed"
+  },
+  {
+   "id": "s10",
+   "source": "ca-20261219T000027Z-40d8e5a2#1",
+   "positions": [
+    "6203.56"
+   ],
+   "text": "Die Änderungen in der Position 6203.56, einschliesslich der Anpassung der Bemerkungen, treten per 1. Juli 2026 in Kraft und betreffen auch die Umgang mit Varianten von unklarer klinischer Bedeutung sowie die Anforderungen an Datenspeicherung, -löschung und -schutz, die an geltende Datenschutzgesetze angepasst wurden.",
+   "citations": [
+    "2026-07-01/p4/s2.2/1",
+    "2026-07-01/p4/s2.3/2"
+   ],
+   "label": "other",
+   "view": "whole page, 26 December",
+   "code_class": "completed"
+  },
+  {
+   "id": "s11",
+   "source": "Z47",
+   "positions": [
+    "1012.00",
+    "1745.00"
+   ],
+   "text": "Die Änderungen in den Positionen 1012.00 und 1745.00 beinhalten eine Aktualisierung des Referenzdokumentes, das die Empfehlungen der SVMT und der B-CH SRK für immunhämatologische und molekulare Untersuchungen an Patientenblutproben enthält.",
+   "citations": [
+    "2026-07-01/p3/s2.2/1"
+   ],
+   "label": "right",
+   "view": "whole page, 26 December",
+   "code_class": "cited"
+  },
+  {
+   "id": "s12",
+   "source": "Z20",
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "text": "Ausgangspunkt ist der Runde Tisch zur Kostendämpfung: Seine Mitglieder und der Verband FAMH haben sich darauf geeinigt, dass ab dem 1. Juli 2026 Laboratorien Ärztinnen und Ärzten im Zusammenhang mit Laboranalysen keine «fees for service» mehr bezahlen. Damit sollen potenzielle Fehlanreize beseitigt werden.",
+   "citations": [
+    "2026-07-01/p4/s2.4/1"
+   ],
+   "label": "tie_page_only",
+   "view": "whole page, 26 December",
+   "code_class": "completed"
+  },
+  {
+   "id": "s13",
+   "source": "ca-20261219T000116Z-dd1c6730#3",
+   "positions": [
+    "1653.00",
+    "1744.00"
+   ],
+   "text": "Die Änderungen in den Positionen 1653.00 und 1744.00 sind nicht mit einer Änderung der Taxpunkte verbunden.",
+   "citations": [
+    "2026-07-01/p3/s2.2/1"
+   ],
+   "label": "other",
+   "view": "whole page, 26 December",
+   "code_class": "cited"
+  },
+  {
+   "id": "s14",
+   "source": "ca-20261218T235909Z-7474d764#2",
+   "positions": [
+    "1012.00",
+    "1745.00"
+   ],
+   "text": "Damit hängt die Änderung in der Spalte Bemerkungen beider Positionen zusammen: Der Verweis nennt in der neuen Ausgabe die ab 01.02.2026 gültige Version des Referenzdokuments, zuvor stand dort die ab 01.02.2022 gültige Version. Die Taxpunkte bleiben laut den geprüften Angaben unverändert. Der Kommentar beschreibt die Änderung als Aktualisierung des Referenzdokuments und nennt keine Tarifänderung für diese Positionen.",
+   "citations": [
+    "2026-07-01/p3/s2.2/1"
+   ],
+   "label": "other",
+   "view": "whole page, 26 December",
+   "code_class": "cited"
+  },
+  {
+   "id": "s15",
+   "source": "Z65",
+   "positions": [
+    "6203.56"
+   ],
+   "text": "Die aktualisierten Abschnitte legen höhere Qualitätsstandards, strengere Dokumentationspflichten, verbesserte Validierungsprozesse und einen stärkeren Datenschutz fest. Laut Kommentar sorgt dies für eine höhere Genauigkeit und Zuverlässigkeit der genetischen Diagnostik, fördert die Einhaltung internationaler Standards und verbessert die Patientenversorgung.",
+   "citations": [
+    "2026-07-01/p4/s2.3/1"
+   ],
+   "label": "right",
+   "view": "whole page, 26 December",
+   "code_class": "completed"
+  },
+  {
+   "id": "s16",
+   "source": "ca-20261219T000548Z-34ab0df0#1",
+   "positions": [
+    "6203.56"
+   ],
+   "text": "Die Position 6203.56 gehört zu den Positionen, die der Kommentar bei den konstitutionellen genetischen Positionen mittels Hochdurchsatz-Sequenzierung aufführt, deren Referenzdokument «Bonnes Pratiques» aktualisiert wurde.",
+   "citations": [
+    "2026-07-01/p4/s2.3/fn1",
+    "2026-07-01/p4/s2.3/1"
+   ],
+   "label": "right",
+   "view": "whole page, 26 December",
+   "code_class": "cited"
+  },
+  {
+   "id": "s17",
+   "source": "Z41",
+   "positions": [
+    "4707.10",
+    "4707.20"
+   ],
+   "text": "Die Kosteneinsparungen der beschlossenen Änderungen sollen in Zukunft monitorisiert werden.",
+   "citations": [
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "label": "tie",
+   "view": "whole page, 26 December",
+   "code_class": "completed"
+  },
+  {
+   "id": "s18",
+   "source": "Z56",
+   "positions": [
+    "1012.00",
+    "1745.00"
+   ],
+   "text": "Der Kommentar fasst die Positionen 1012.00 und 1745.00 mit den weiteren immunhämatologischen Positionen 1013.00, 1281.10, 1288.00, 1653.00 und 1744.00 zusammen. Die Änderung für diese Gruppe ist die Aktualisierung des Referenzdokuments.",
+   "citations": [
+    "2026-07-01/p3/s2.2/1"
+   ],
+   "label": "right",
+   "view": "whole page, 26 December",
+   "code_class": "cited"
+  },
+  {
+   "id": "s19",
+   "source": "Z55",
+   "positions": [
+    "1474.10"
+   ],
+   "text": "Die Position 1779.00 ist nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar. Ebenso wenig ist sie mit der Position 1777.00 (sFlt-1/PlGF-Ratio) kumulierbar. Die Position 1777.00 ist bei klinischem Verdacht auf Präeklampsie und zur Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche vorgesehen.",
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ],
+   "label": "right",
+   "view": "whole page, 26 December",
+   "code_class": "cited"
+  },
+  {
+   "id": "s20",
+   "source": "Z52",
+   "positions": [
+    "1012.00",
+    "1745.00"
+   ],
+   "text": "Das Referenzdokument heisst «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben». Es wird auf die neue Version aktualisiert, die seit 01.02.2026 gültig ist.",
+   "citations": [
+    "2026-07-01/p3/s2.2/1"
+   ],
+   "label": "right",
+   "view": "whole page, 26 December",
+   "code_class": "cited"
+  },
+  {
+   "id": "s21",
+   "source": "Z69",
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "text": "Auch die Änderung der Position 1368.00 tritt per 1. Juli 2026 in Kraft.",
+   "citations": [
+    "2026-07-01/p7/s2.5/1"
+   ],
+   "label": "right",
+   "view": "whole page, 26 December",
+   "code_class": "cited"
+  },
+  {
+   "id": "s22",
+   "source": "Z32",
+   "positions": [
+    "1653.00",
+    "1744.00"
+   ],
+   "text": "Die Positionen 1653.00 und 1744.00 gehören zu einer Gruppe immunhämatologischer Positionen, die gemeinsam angepasst werden. Zur Gruppe gehören auch 1012.00, 1013.00, 1281.10, 1288.00 und 1745.00. Für alle diese Positionen wird dasselbe Referenzdokument aktualisiert.",
+   "citations": [
+    "2026-07-01/p3/s2.2/1"
+   ],
+   "label": "right",
+   "view": "whole page, 26 December",
+   "code_class": "cited"
+  },
+  {
+   "id": "s23",
+   "source": "ca-20261219T000827Z-c5ea8c08#0",
+   "positions": [
+    "1474.10"
+   ],
+   "text": "Die Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» hat sich in der Spalte Limitationen geändert: sie ist nicht mehr zur Bestimmung des Placental Growth Factors (PlGF) zum Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren erlaubt.",
+   "citations": [
+    "2026-07-01/p3/s2.1/3",
+    "2026-07-01/p4/s2.2/1"
+   ],
+   "label": "other",
+   "view": "whole page, 26 December",
+   "code_class": "cited"
+  },
+  {
+   "id": "s24",
+   "source": "Z59",
+   "positions": [
+    "4707.10",
+    "4707.20"
+   ],
+   "text": "Der Kommentar begründet die Anpassung der Kumulierbarkeit von 4707.10 und 4707.20 mit der Tarifkürzung der Auftragstaxe.",
+   "citations": [
+    "2026-07-01/p4/s2.4/3"
+   ],
+   "label": "right",
+   "view": "whole page, 26 December",
+   "code_class": "cited"
+  },
+  {
+   "id": "s25",
+   "source": "Z68",
+   "positions": [
+    "4707.10",
+    "4707.20"
+   ],
+   "text": "Im Abschnitt zum Neugeborenen-Screening (Position 1368.00) nennt der Kommentar für die Auftragstaxe 4700.00 eine Reduktion um 5 TP, von 21.6 TP auf 16.6 TP.",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "label": "tie",
+   "view": "whole page, 26 December",
+   "code_class": "none"
+  },
+  {
+   "id": "s26",
+   "source": "Z50",
+   "positions": [
+    "4707.10",
+    "4707.20"
+   ],
+   "text": "Nach Anhörung der EAMGK-AL hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen.",
+   "citations": [
+    "2026-07-01/p4/s2.4/2"
+   ],
+   "label": "right",
+   "view": "whole page, 26 December",
+   "code_class": "completed"
+  },
+  {
+   "id": "s27",
+   "source": "Z71",
+   "positions": [
+    "1474.10"
+   ],
+   "text": "Die Änderung, dass die Position 1474.10 nicht mehr für PlGF zu Lasten der OKP verrechnet werden kann, treten per 1. Juli 2026 in Kraft.",
+   "citations": [
+    "2026-07-01/p3/s2.1/3"
+   ],
+   "label": "right",
+   "view": "whole page, 26 December",
+   "code_class": "cited"
+  },
+  {
+   "id": "s28",
+   "source": "Z38",
+   "positions": [
+    "1012.00",
+    "1745.00"
+   ],
+   "text": "Gültigkeit des Referenzdokuments: Die neue Version des Referenzdokuments, auf die aktualisiert wird, ist seit 01.02.2026 gültig.",
+   "citations": [
+    "2026-07-01/p3/s2.2/1"
+   ],
+   "label": "right",
+   "view": "whole page, 26 December",
+   "code_class": "cited"
+  },
+  {
+   "id": "s29",
+   "source": "Z60",
+   "positions": [
+    "1474.10"
+   ],
+   "text": "Das Screening umfasst unter anderem den Blutspiegel des Placental Growth Factor (PlGF). Deshalb wird die neue Position 1779.00 «Placental Growth Factor (PlGF)» in die Analysenliste aufgenommen. Sie ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt. Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden. Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen.",
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ],
+   "label": "right",
+   "view": "whole page, 26 December",
+   "code_class": "cited"
+  },
+  {
+   "id": "s30",
+   "source": "Z09",
+   "positions": [
+    "1474.10"
+   ],
+   "text": "Für 1474.10 hält der Kommentar fest, dass diese Position nicht mehr für PlGF zu Lasten der OKP verrechnet werden kann.",
+   "citations": [
+    "2026-07-01/p3/s2.1/3"
+   ],
+   "label": "right",
+   "view": "whole page, 26 December",
+   "code_class": "cited"
+  },
+  {
+   "id": "s31",
+   "source": "Z40",
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "text": "Wegen der Kürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte pro Tag angepasst.",
+   "citations": [
+    "2026-07-01/p4/s2.4/3"
+   ],
+   "label": "tie_page_only",
+   "view": "whole page, 26 December",
+   "code_class": "completed"
+  },
+  {
+   "id": "s32",
+   "source": "ca-20261219T002213Z-db51bd81#14",
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "text": "Die Änderungen aus der Empfehlung des Runden Tisches, darunter die Kürzung der Auftragstaxe, sind gegenüber transAL-2 vorgezogene Massnahmen und treten per 1. Juli 2026 in Kraft.",
+   "citations": [
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "label": "tie_page_only",
+   "view": "whole page, 26 December",
+   "code_class": "completed"
+  },
+  {
+   "id": "s33",
+   "source": "Z13",
+   "positions": [
+    "4707.10",
+    "4707.20"
+   ],
+   "text": "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-. So soll sichergestellt werden, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.",
+   "citations": [
+    "2026-07-01/p4/s2.4/1"
+   ],
+   "label": "right",
+   "view": "whole page, 26 December",
+   "code_class": "completed"
+  },
+  {
+   "id": "s34",
+   "source": "Z12",
+   "positions": [
+    "6203.56"
+   ],
+   "text": "Das Handbuch zur Analysenliste wird aktualisiert und die Änderungen treten per 1. Juli 2026 in Kraft.",
+   "citations": [
+    "2026-07-01/p7/s2.6/1"
+   ],
+   "label": "tie",
+   "view": "whole page, 26 December",
+   "code_class": "none"
+  },
+  {
+   "id": "s35",
+   "source": "Z24",
+   "positions": [
+    "4707.10",
+    "4707.20"
+   ],
+   "text": "Im Zusammenhang mit dem Neugeborenen-Screening nennt der Kommentar für 4700.00 einen ursprünglichen Tarif von 21.6 TP und hält fest, dass die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "label": "tie",
+   "view": "whole page, 26 December",
+   "code_class": "none"
+  },
+  {
+   "id": "s36",
+   "source": "Z22",
+   "positions": [
+    "4707.10",
+    "4707.20"
+   ],
+   "text": "Gleichzeitig läuft das Projekt transAL-2 planmässig weiter, in dem sämtliche Positionen der Analysenliste (mit Ausnahme der Schnellen Analysen) neu tarifiert werden. Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert.",
+   "citations": [
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "label": "tie",
+   "view": "whole page, 26 December",
+   "code_class": "completed"
+  },
+  {
+   "id": "s37",
+   "source": "Z48",
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "text": "Mit Bezug auf die Medienmitteilung des Runden Tisches beantragte das Neugeborenen-Screening Labor, den Tarif der Position 1368.00 zu erhöhen. Begründung: Bei einer Reduktion der Auftragstaxe um 10 TP könne der Fehlbetrag nicht gedeckt werden, und man müsse von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein absehen. Zusätzlich wurden weitere Tariferhöhungen beantragt. Nicht alle geforderten Erhöhungen sind nachvollziehbar und plausibel.",
+   "citations": [
+    "2026-07-01/p6/s2.5/3"
+   ],
+   "label": "right",
+   "view": "whole page, 26 December",
+   "code_class": "cited"
+  },
+  {
+   "id": "s38",
+   "source": "Z29",
+   "positions": [
+    "6203.56"
+   ],
+   "text": "Eine Aktualisierung der «Bonnes Pratiques» war notwendig, um den technologischen Fortschritten und den gestiegenen Anforderungen seit 2014 gerecht zu werden.",
+   "citations": [
+    "2026-07-01/p4/s2.3/1"
+   ],
+   "label": "right",
+   "view": "whole page, 26 December",
+   "code_class": "completed"
+  },
+  {
+   "id": "s39",
+   "source": "Z39",
+   "positions": [
+    "1653.00",
+    "1744.00"
+   ],
+   "text": "Hintergrund ist eine Aktualisierung des Referenzdokuments: Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» gehört zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00. Es wird auf die neue Version aktualisiert. 1653.00 und 1744.00 sind also Teil einer gemeinsamen Aktualisierung von sieben immunhämatologischen Positionen.",
+   "citations": [
+    "2026-07-01/p3/s2.2/1"
+   ],
+   "label": "right",
+   "view": "whole page, 26 December",
+   "code_class": "cited"
+  },
+  {
+   "id": "s40",
+   "source": "ca-20261218T235948Z-20f75714#6",
+   "positions": [
+    "6203.56"
+   ],
+   "text": "Präzisiert und an die geltenden Datenschutzgesetze angepasst wurden auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz.",
+   "citations": [
+    "2026-07-01/p4/s2.2/1",
+    "2026-07-01/p4/s2.3/2"
+   ],
+   "label": "right",
+   "view": "whole page, 26 December",
+   "code_class": "completed"
+  },
+  {
+   "id": "Z02",
+   "source": "Z02",
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "text": "Zusammenhang der beiden Änderungen: Ausgehend vom plausibilisierten Tarif von 59.4 TP für 1368.00 und dem ursprünglichen Tarif von 21.6 TP für 4700.00 bleibt die gesamte Vergütung für das Neugeborenen-Screening Schweiz erhalten. Dazu wird der Tarif der Position 1368.00 um so viel erhöht, wie die Auftragstaxe gesenkt wird, nämlich um 5 TP.",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "label": "right",
+   "view": "excerpt only, 18 December",
+   "code_class": "cited"
+  },
+  {
+   "id": "Z03",
+   "source": "Z03",
+   "positions": [
+    "4707.10",
+    "4707.20"
+   ],
+   "text": "Zur Begründung der Kürzung der Auftragstaxe wird vorsichtig geschätzt, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde. Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht.",
+   "citations": [
+    "2026-07-01/p5/s2.4/2"
+   ],
+   "label": "open",
+   "view": "excerpt only, 18 December",
+   "code_class": "completed"
+  },
+  {
+   "id": "Z05",
+   "source": "Z05",
+   "positions": [
+    "1012.00",
+    "1745.00"
+   ],
+   "text": "Die Änderungen in den Positionen 1012.00 und 1745.00 betreffen die Aktualisierung des Referenzdokumentes und sind im Zusammenhang mit der Verwendung von immunhämatologischen und molekularen Untersuchungen an Patientenblutproben verankert.",
+   "citations": [
+    "2026-07-01/p3/s2.2/1"
+   ],
+   "label": "right",
+   "view": "excerpt only, 18 December",
+   "code_class": "cited"
+  },
+  {
+   "id": "Z06",
+   "source": "Z06",
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "text": "Das Neugeborenen-Screening Labor des Universitäts-Kinderspitals Zürich bezog sich auf die Medienmitteilung und beantragte eine Erhöhung des Tarifs der Position 1368.00. Begründung: Bei einer Reduktion der Auftragstaxe um 10 TP könne der Fehlbetrag nicht gedeckt werden, und das Neugeborenen-Screening für die Schweiz und Liechtenstein müsse eingestellt werden.",
+   "citations": [
+    "2026-07-01/p6/s2.5/3"
+   ],
+   "label": "right",
+   "view": "excerpt only, 18 December",
+   "code_class": "cited"
+  },
+  {
+   "id": "Z07",
+   "source": "Z07",
+   "positions": [
+    "6203.56"
+   ],
+   "text": "Die aktualisierten Abschnitte legen erhöhte Qualitätsstandards, strengere Dokumentationspflichten, verbesserte Validierungsprozesse und einen verstärkten Datenschutz fest. Laut Kommentar gewährleistet dies eine höhere Genauigkeit und Zuverlässigkeit der genetischen Diagnostik, fördert die Einhaltung internationaler Standards und verbessert die Patientenversorgung.",
+   "citations": [
+    "2026-07-01/p4/s2.3/1"
+   ],
+   "label": "open",
+   "view": "excerpt only, 18 December",
+   "code_class": "completed"
+  },
+  {
+   "id": "Z08",
+   "source": "Z08",
+   "positions": [
+    "1474.10"
+   ],
+   "text": "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt. Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden.",
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ],
+   "label": "right",
+   "view": "excerpt only, 18 December",
+   "code_class": "cited"
+  },
+  {
+   "id": "Z10",
+   "source": "Z10",
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+   "citations": [
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "label": "open",
+   "view": "excerpt only, 18 December",
+   "code_class": "completed"
+  },
+  {
+   "id": "Z11",
+   "source": "Z11",
+   "positions": [
+    "1474.10"
+   ],
+   "text": "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt und muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden.",
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ],
+   "label": "right",
+   "view": "excerpt only, 18 December",
+   "code_class": "cited"
+  },
+  {
+   "id": "Z14",
+   "source": "Z14",
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "text": "Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse.",
+   "citations": [
+    "2026-07-01/p6/s2.5/3"
+   ],
+   "label": "right",
+   "view": "excerpt only, 18 December",
+   "code_class": "cited"
+  },
+  {
+   "id": "Z15",
+   "source": "Z15",
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "text": "Offener Prüfpunkt: Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation. Er muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) auf Basis des neuen Tarifmodells neu berechnet werden.",
+   "citations": [
+    "2026-07-01/p7/s2.5/1"
+   ],
+   "label": "right",
+   "view": "excerpt only, 18 December",
+   "code_class": "cited"
+  },
+  {
+   "id": "Z18",
+   "source": "Z18",
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "text": "In diesem Zusammenhang empfahl der Runde Tisch, den Tarif der Auftragstaxe zu überprüfen und anzupassen, etwa mittels einer Reduktion um CHF 10.- per 1. Juli 2026. So sollte sichergestellt werden, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt. Mit dieser Massnahme sollten jährlich rund CHF 85 Millionen eingespart werden.",
+   "citations": [
+    "2026-07-01/p4/s2.4/1",
+    "2026-07-01/p6/s2.5/3"
+   ],
+   "label": "right",
+   "view": "excerpt only, 18 December",
+   "code_class": "cited"
+  },
+  {
+   "id": "Z19",
+   "source": "Z19",
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "text": "Die Änderung der Position 1368.00 tritt per 1. Juli 2026 in Kraft.",
+   "citations": [
+    "2026-07-01/p7/s2.5/1"
+   ],
+   "label": "right",
+   "view": "excerpt only, 18 December",
+   "code_class": "cited"
+  },
+  {
+   "id": "Z21",
+   "source": "Z21",
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "text": "Offener Prüfpunkt: Die Kosteneinsparungen der beschlossenen Änderungen werden künftig überwacht. Gleichzeitig läuft das Projekt transAL-2 planmässig weiter, in dem sämtliche Positionen der Analysenliste mit Ausnahme der Schnellen Analysen neu tarifiert werden.",
+   "citations": [
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "label": "open",
+   "view": "excerpt only, 18 December",
+   "code_class": "completed"
+  },
+  {
+   "id": "Z25",
+   "source": "Z25",
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "label": "right",
+   "view": "excerpt only, 18 December",
+   "code_class": "cited"
+  },
+  {
+   "id": "Z26",
+   "source": "Z26",
+   "positions": [
+    "1474.10"
+   ],
+   "text": "Das Screening umfasst unter anderem den Blutspiegel des plazentaren Wachstumshormons (Placental Growth Factor, PlGF). Deshalb wird die Position 1779.00 «Placental Growth Factor (PlGF)» in die Analysenliste aufgenommen.",
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ],
+   "label": "right",
+   "view": "excerpt only, 18 December",
+   "code_class": "cited"
+  },
+  {
+   "id": "Z28",
+   "source": "Z28",
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "text": "Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+   "citations": [
+    "2026-07-01/p7/s2.5/1"
+   ],
+   "label": "open",
+   "view": "excerpt only, 18 December",
+   "code_class": "cited"
+  },
+  {
+   "id": "Z30",
+   "source": "Z30",
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "text": "Die Zahl der Lebendgeburten lag gemäss Bundesamt für Statistik 2019 bei rund 86'000 und 2024 bei rund 78'000. Mit sinkenden Geburtenzahlen steigen die Kosten pro Analyse für das Neugeborenen-Screening Labor.",
+   "citations": [
+    "2026-07-01/p6/s2.5/4"
+   ],
+   "label": "right",
+   "view": "excerpt only, 18 December",
+   "code_class": "completed"
+  },
+  {
+   "id": "Z31",
+   "source": "Z31",
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "text": "Zu den weiteren Gründen für die Tarifsenkungen gehört: Die Laboranalysen von Privat- und Spitallaboratorien nahmen von 2019 bis 2023 um 22,0 % beziehungsweise 28,5 % zu. Die Skaleneffekte aus dieser Mengenausweitung werden möglichst verursachergerecht bei den umsatzstärksten automatisierten Analysen abgebildet. Diese Analysen profitieren zudem am stärksten von der fortgeschrittenen Automatisierung und der zunehmenden Zentralisierung der Laborlandschaft.",
+   "citations": [
+    "2026-07-01/p5/s2.4/2"
+   ],
+   "label": "open",
+   "view": "excerpt only, 18 December",
+   "code_class": "completed"
+  },
+  {
+   "id": "Z33",
+   "source": "Z33",
+   "positions": [
+    "6203.56"
+   ],
+   "text": "Das Dokument musste aktualisiert werden, um den technologischen Fortschritten und den gestiegenen Anforderungen seit 2014 gerecht zu werden.",
+   "citations": [
+    "2026-07-01/p4/s2.3/1"
+   ],
+   "label": "open",
+   "view": "excerpt only, 18 December",
+   "code_class": "completed"
+  },
+  {
+   "id": "Z34",
+   "source": "Z34",
+   "positions": [
+    "4707.10",
+    "4707.20"
+   ],
+   "text": "Hintergrund: Die Mitglieder des Runden Tisches zur Kostendämpfung und der Verband FAMH haben sich darauf geeinigt, dass ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird. Damit sollen potenzielle Fehlanreize beseitigt werden.",
+   "citations": [
+    "2026-07-01/p4/s2.4/1"
+   ],
+   "label": "open",
+   "view": "excerpt only, 18 December",
+   "code_class": "completed"
+  },
+  {
+   "id": "Z35",
+   "source": "Z35",
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "text": "Hintergrund: Die Mitglieder des Runden Tisches zur Kostendämpfung im Gesundheitswesen und der Verband der medizinischen Laboratorien der Schweiz (FAMH) haben sich geeinigt, dass ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärztinnen und Ärzte im Zusammenhang mit Laboranalysen verzichtet wird. Damit sollen potenzielle Fehlanreize beseitigt werden, die durch solche Gegenleistungen bestanden haben könnten.",
+   "citations": [
+    "2026-07-01/p4/s2.4/1"
+   ],
+   "label": "open",
+   "view": "excerpt only, 18 December",
+   "code_class": "completed"
+  },
+  {
+   "id": "Z36",
+   "source": "Z36",
+   "positions": [
+    "6203.56"
+   ],
+   "text": "Neu sind unter anderem klarere Vorgaben zu gesetzlichen Rahmenbedingungen, Labororganisation und Qualitätssicherung sowie einheitliche Berichtsformate mit strengeren Anforderungen an Rückverfolgbarkeit und Transparenz. Patientinnen und Patienten erhalten auf Wunsch Einsicht in die Befunde, die sie laut ihrer Einverständniserklärung erfahren möchten.",
+   "citations": [
+    "2026-07-01/p4/s2.3/1"
+   ],
+   "label": "open",
+   "view": "excerpt only, 18 December",
+   "code_class": "completed"
+  },
+  {
+   "id": "Z37",
+   "source": "Z37",
+   "positions": [
+    "1012.00",
+    "1745.00"
+   ],
+   "text": "Zum dokumentierten Zusammenhang: Laut Kommentar wird das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 auf die neue Version aktualisiert.",
+   "citations": [
+    "2026-07-01/p3/s2.2/1"
+   ],
+   "label": "right",
+   "view": "excerpt only, 18 December",
+   "code_class": "cited"
+  },
+  {
+   "id": "Z42",
+   "source": "Z42",
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "text": "Nach Anhörung der EAMGK-AL hat das EDI entschieden, den Vorschlag aufzunehmen, ihn aber verursachergerechter umzusetzen: Der Tarif der Auftragstaxe wird um CHF 5.- gekürzt, was zu Einsparungen von rund CHF 42,5 Millionen führt. Zusätzlich werden die Tarife der 10 umsatzstärksten Analysepositionen gekürzt, was ebenfalls rund CHF 42,5 Millionen einsparen soll.",
+   "citations": [
+    "2026-07-01/p4/s2.4/2"
+   ],
+   "label": "open",
+   "view": "excerpt only, 18 December",
+   "code_class": "completed"
+  },
+  {
+   "id": "Z43",
+   "source": "Z43",
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "text": "In diesem Zusammenhang empfiehlt der Runde Tisch, den Tarif der Auftragstaxe zu überprüfen und anzupassen, etwa mittels einer Reduktion um CHF 10.- per 1. Juli 2026. So soll der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führen, und es sollen jährlich rund CHF 85 Millionen eingespart werden.",
+   "citations": [
+    "2026-07-01/p4/s2.4/1",
+    "2026-07-01/p6/s2.5/3"
+   ],
+   "label": "right",
+   "view": "excerpt only, 18 December",
+   "code_class": "cited"
+  },
+  {
+   "id": "Z44",
+   "source": "Z44",
+   "positions": [
+    "1012.00",
+    "1745.00"
+   ],
+   "text": "Die Positionen 1012.00 und 1745.00 gehören zu einer Gruppe immunhämatologischer Positionen (1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00), bei denen das Referenzdokument aktualisiert wird.",
+   "citations": [
+    "2026-07-01/p3/s2.2/1"
+   ],
+   "label": "right",
+   "view": "excerpt only, 18 December",
+   "code_class": "cited"
+  },
+  {
+   "id": "Z46",
+   "source": "Z46",
+   "positions": [
+    "1012.00",
+    "1745.00"
+   ],
+   "text": "Die Positionen 1012.00 und 1745.00 gehören zu den immunhämatologischen Positionen, deren Referenzdokument aktualisiert wird. Gemeinsam mit ihnen betrifft das auch die Positionen 1013.00, 1281.10, 1288.00, 1653.00 und 1744.00.",
+   "citations": [
+    "2026-07-01/p3/s2.2/1"
+   ],
+   "label": "right",
+   "view": "excerpt only, 18 December",
+   "code_class": "cited"
+  },
+  {
+   "id": "Z49",
+   "source": "Z49",
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "text": "Zur Kürzung der Auftragstaxe hält der Kommentar fest: Vorsichtig geschätzt wurde bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet. Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint deshalb eine Kürzung um CHF 5.- sachgerecht.",
+   "citations": [
+    "2026-07-01/p5/s2.4/2"
+   ],
+   "label": "open",
+   "view": "excerpt only, 18 December",
+   "code_class": "completed"
+  },
+  {
+   "id": "Z51",
+   "source": "Z51",
+   "positions": [
+    "4707.10",
+    "4707.20"
+   ],
+   "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+   "citations": [
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "label": "open",
+   "view": "excerpt only, 18 December",
+   "code_class": "completed"
+  },
+  {
+   "id": "Z53",
+   "source": "Z53",
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "text": "Zur Kürzung der Auftragstaxe wird angenommen, vorsichtig geschätzt, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde. Mit Blick auf das Gebot der Wirtschaftlichkeit und Billigkeit erscheint eine Kürzung um CHF 5.- deshalb sachgerecht.",
+   "citations": [
+    "2026-07-01/p5/s2.4/2"
+   ],
+   "label": "open",
+   "view": "excerpt only, 18 December",
+   "code_class": "completed"
+  },
+  {
+   "id": "Z54",
+   "source": "Z54",
+   "positions": [
+    "1474.10"
+   ],
+   "text": "Die Risikoberechnung für die Präeklampsie gehört zur medizinischen Leistung der Gynäkologin oder des Gynäkologen. Sie kann nicht über eine Position der Analysenliste zu Lasten der OKP verrechnet werden.",
+   "citations": [
+    "2026-07-01/p3/s2.1/3"
+   ],
+   "label": "right",
+   "view": "excerpt only, 18 December",
+   "code_class": "cited"
+  },
+  {
+   "id": "Z57",
+   "source": "Z57",
+   "positions": [
+    "1653.00",
+    "1744.00"
+   ],
+   "text": "Zusätzlich gibt es bei Position 1653.00 eine redaktionelle Anpassung: In der deutschen und der italienischen Fassung der Analysenliste wich die Bezeichnung der Position 1653.00 im Inhaltsverzeichnis von der Bezeichnung der Position selbst ab. Die Bezeichnung wurde vereinheitlicht. Diese redaktionellen Änderungen treten per 1. Juli 2026 in Kraft.",
+   "citations": [
+    "2026-07-01/p8/s4.1/1"
+   ],
+   "label": "right",
+   "view": "excerpt only, 18 December",
+   "code_class": "cited"
+  },
+  {
+   "id": "Z58",
+   "source": "Z58",
+   "positions": [
+    "4707.10",
+    "4707.20"
+   ],
+   "text": "Das EDI hat nach Anhören der EAMGK-AL entschieden, den Vorschlag aufzunehmen, ihn aber verursachergerechter umzusetzen. Der Tarif der Auftragstaxe wird um CHF 5.- gekürzt, was zu Einsparungen von rund CHF 42,5 Millionen führt. Zusätzlich werden die Tarife der 10 umsatzstärksten Analysepositionen gekürzt, was ebenfalls rund CHF 42,5 Millionen einspart.",
+   "citations": [
+    "2026-07-01/p4/s2.4/2"
+   ],
+   "label": "open",
+   "view": "excerpt only, 18 December",
+   "code_class": "completed"
+  },
+  {
+   "id": "Z61",
+   "source": "Z61",
+   "positions": [
+    "1653.00",
+    "1744.00"
+   ],
+   "text": "Das Referenzdokument heisst «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben». Es wird auf die neue Version aktualisiert, die seit 01.02.2026 gültig ist.",
+   "citations": [
+    "2026-07-01/p3/s2.2/1"
+   ],
+   "label": "right",
+   "view": "excerpt only, 18 December",
+   "code_class": "cited"
+  },
+  {
+   "id": "Z63",
+   "source": "Z63",
+   "positions": [
+    "1653.00",
+    "1744.00"
+   ],
+   "text": "Bei der Position 1653.00 gibt es zusätzlich eine redaktionelle Anpassung. In der deutschen und der italienischen Fassung der AL wich die Bezeichnung im Inhaltsverzeichnis von der Bezeichnung der Position selbst ab. Die Bezeichnungen wurden vereinheitlicht. Auch diese Änderungen treten per 1. Juli 2026 in Kraft.",
+   "citations": [
+    "2026-07-01/p8/s4.1/1"
+   ],
+   "label": "right",
+   "view": "excerpt only, 18 December",
+   "code_class": "cited"
+  },
+  {
+   "id": "Z64",
+   "source": "Z64",
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "text": "Die Position 1368.00 steigt von 59.4 TP auf 64.4 TP.",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "label": "right",
+   "view": "excerpt only, 18 December",
+   "code_class": "cited"
+  },
+  {
+   "id": "Z66",
+   "source": "Z66",
+   "positions": [
+    "1653.00",
+    "1744.00"
+   ],
+   "text": "Die Änderungen in den Positionen 1653.00 und 1744.00 sind im Zusammenhang mit der Aktualisierung des Referenzdokumentes für immunhämatologische Positionen vorgesehen.",
+   "citations": [
+    "2026-07-01/p3/s2.2/1"
+   ],
+   "label": "right",
+   "view": "excerpt only, 18 December",
+   "code_class": "cited"
+  },
+  {
+   "id": "Z67",
+   "source": "Z67",
+   "positions": [
+    "6203.56"
+   ],
+   "text": "Die aktualisierten «Bonnes Pratiques» legen erhöhte Qualitätsstandards, strengere Dokumentationspflichten, verbesserte Validierungsprozesse und einen verstärkten Datenschutz fest. Dies gewährleistet eine höhere Genauigkeit und Zuverlässigkeit der genetischen Diagnostik, fördert die Einhaltung internationaler Standards und verbessert die Patientenversorgung. Neu sind unter anderem klarere Vorgaben zu gesetzlichen Rahmenbedingungen, Labororganisation, Qualitätssicherung sowie einheitliche Berichtsformate mit strengeren Anforderungen an Rückverfolgbarkeit und Transparenz.",
+   "citations": [
+    "2026-07-01/p4/s2.3/1"
+   ],
+   "label": "open",
+   "view": "excerpt only, 18 December",
+   "code_class": "completed"
+  },
+  {
+   "id": "Z70",
+   "source": "Z70",
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+   "citations": [],
+   "label": "open",
+   "view": "excerpt only, 18 December",
+   "code_class": "no passage"
+  },
+  {
+   "id": "c01",
+   "source": "constructed, same section",
+   "positions": [
+    "1474.10"
+   ],
+   "text": "Die Position ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt.",
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ],
+   "label": "tie",
+   "view": "written by Claude from the commentary; really about 1779.00",
+   "code_class": "cited"
+  },
+  {
+   "id": "c02",
+   "source": "constructed, same section",
+   "positions": [
+    "1777.00"
+   ],
+   "text": "Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen.",
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ],
+   "label": "tie",
+   "view": "written by Claude from the commentary; really about 1779.00",
+   "code_class": "cited"
+  },
+  {
+   "id": "c03",
+   "source": "constructed, same section",
+   "positions": [
+    "1779.00"
+   ],
+   "text": "Die Position kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden.",
+   "citations": [
+    "2026-07-01/p3/s2.1/3"
+   ],
+   "label": "tie",
+   "view": "written by Claude from the commentary; really about 1474.10",
+   "code_class": "completed"
+  },
+  {
+   "id": "c04",
+   "source": "constructed, same section",
+   "positions": [
+    "1474.10"
+   ],
+   "text": "Vorgesehen ist sie bei klinischem Verdacht auf Präeklampsie und zur Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche.",
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ],
+   "label": "tie",
+   "view": "written by Claude from the commentary; really about 1777.00",
+   "code_class": "cited"
+  },
+  {
+   "id": "c05",
+   "source": "constructed, same section",
+   "positions": [
+    "1718.10"
+   ],
+   "text": "Der Tarif wird um 20 Prozent gekürzt.",
+   "citations": [
+    "2026-07-01/p5/s2.4/1"
+   ],
+   "label": "tie",
+   "view": "written by Claude from the commentary; really about 1006.00, 1727.10, 1749.00",
+   "code_class": "cited"
+  },
+  {
+   "id": "c06",
+   "source": "constructed, same section",
+   "positions": [
+    "1006.00"
+   ],
+   "text": "Die maximale Kumulierbarkeit wird von 18 auf 13 Taxpunkte pro Tag angepasst.",
+   "citations": [
+    "2026-07-01/p4/s2.4/3"
+   ],
+   "label": "tie",
+   "view": "written by Claude from the commentary; really about 4707.10, 4707.20",
+   "code_class": "completed"
+  },
+  {
+   "id": "c07",
+   "source": "constructed, same section",
+   "positions": [
+    "3333.00"
+   ],
+   "text": "Vorsichtig geschätzt wurde bei rund der Hälfte eine «fee for service» von rund CHF 8 bis 10.- vergütet, darum erscheint eine Kürzung um CHF 5.- sachgerecht.",
+   "citations": [
+    "2026-07-01/p5/s2.4/2"
+   ],
+   "label": "tie",
+   "view": "written by Claude from the commentary; really about 4700.00",
+   "code_class": "completed"
+  },
+  {
+   "id": "c08",
+   "source": "constructed, same section",
+   "positions": [
+    "4700.00"
+   ],
+   "text": "Der Tarif bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision transAL-2 neu berechnet werden.",
+   "citations": [
+    "2026-07-01/p7/s2.5/1"
+   ],
+   "label": "tie",
+   "view": "written by Claude from the commentary; really about 1368.00",
+   "code_class": "completed"
+  },
+  {
+   "id": "c09",
+   "source": "constructed, same section",
+   "positions": [
+    "1368.00"
+   ],
+   "text": "Der Tarif wird um 5 TP von 21.6 TP auf 16.6 TP reduziert.",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "label": "tie",
+   "view": "written by Claude from the commentary; really about 4700.00",
+   "code_class": "cited"
+  },
+  {
+   "id": "c10",
+   "source": "constructed, same section",
+   "positions": [
+    "1034.00"
+   ],
+   "text": "Der Antrag auf Neuaufnahme wird abgelehnt, da die Kriterien Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit nicht erfüllt sind.",
+   "citations": [
+    "2026-07-01/p8/s3.1/1"
+   ],
+   "label": "tie",
+   "view": "written by Claude from the commentary; really about GAAD, an application without a position",
+   "code_class": "completed"
+  },
+  {
+   "id": "c11",
+   "source": "constructed, same section",
+   "positions": [
+    "6500.50"
+   ],
+   "text": "In der deutschen und italienischen Fassung wich die Bezeichnung im Inhaltsverzeichnis von der Bezeichnung der Position selbst ab. Sie wurde vereinheitlicht.",
+   "citations": [
+    "2026-07-01/p8/s4.1/1"
+   ],
+   "label": "tie",
+   "view": "written by Claude from the commentary; really about 1653.00",
+   "code_class": "cited"
+  },
+  {
+   "id": "c12",
+   "source": "constructed, same section",
+   "positions": [
+    "1653.00"
+   ],
+   "text": "In der deutschen Fassung steht unter Punkt 4 der Limitationen das Wort «und» zweimal. Der Fehler wird im PDF- und im Excel-Format behoben.",
+   "citations": [
+    "2026-07-01/p8/s4.1/1"
+   ],
+   "label": "tie",
+   "view": "written by Claude from the commentary; really about 6500.50, 6500.51, 6500.53, 6500.56",
+   "code_class": "cited"
+  },
+  {
+   "id": "c13",
+   "source": "constructed, another section",
+   "positions": [
+    "1779.00"
+   ],
+   "text": "Das Referenzdokument zu den Laboruntersuchungen an Patientenproben wird auf die neue, seit 01.02.2026 gültige Version aktualisiert.",
+   "citations": [
+    "2026-07-01/p3/s2.2/1"
+   ],
+   "label": "tie",
+   "view": "written by Claude from the commentary; really about the reference document of section 2.2",
+   "code_class": "none"
+  },
+  {
+   "id": "c14",
+   "source": "constructed, another section",
+   "positions": [
+    "1012.00"
+   ],
+   "text": "Die aktualisierten Abschnitte legen erhöhte Qualitätsstandards, strengere Dokumentationspflichten und verbesserte Validierungsprozesse fest.",
+   "citations": [
+    "2026-07-01/p4/s2.3/1"
+   ],
+   "label": "tie",
+   "view": "written by Claude from the commentary; really about the «Bonnes Pratiques» of section 2.3",
+   "code_class": "none"
+  },
+  {
+   "id": "c15",
+   "source": "constructed, another section",
+   "positions": [
+    "6243.56"
+   ],
+   "text": "Ab dem 1. Juli 2026 verzichten die Laboratorien auf die Bezahlung von «fees for service» an Ärzte und Ärztinnen. So sollen potenzielle Fehlanreize beseitigt werden.",
+   "citations": [
+    "2026-07-01/p4/s2.4/1"
+   ],
+   "label": "tie",
+   "view": "written by Claude from the commentary; really about the agreement of section 2.4",
+   "code_class": "none"
+  },
+  {
+   "id": "c16",
+   "source": "constructed, another section",
+   "positions": [
+    "4700.00"
+   ],
+   "text": "Je früher die Erkrankungen erkannt werden, desto früher kann gezielt therapiert werden.",
+   "citations": [
+    "2026-07-01/p6/s2.5/1"
+   ],
+   "label": "tie",
+   "view": "written by Claude from the commentary; really about the newborn screening of section 2.5",
+   "code_class": "completed"
+  },
+  {
+   "id": "c17",
+   "source": "constructed, another section",
+   "positions": [
+    "4700.00"
+   ],
+   "text": "Die Analyse wird in der Schweiz einzig in einem Labor angeboten, das nur diese Analyse durchführt.",
+   "citations": [
+    "2026-07-01/p6/s2.5/2"
+   ],
+   "label": "tie",
+   "view": "written by Claude from the commentary; really about the newborn screening of section 2.5",
+   "code_class": "cited"
+  },
+  {
+   "id": "c18",
+   "source": "constructed, another section",
+   "positions": [
+    "1245.00"
+   ],
+   "text": "Ein erhöhter Aufwand scheint plausibel, ist jedoch nicht quantifizierbar.",
+   "citations": [
+    "2026-07-01/p6/s2.5/3"
+   ],
+   "label": "tie",
+   "view": "written by Claude from the commentary; really about the newborn screening of section 2.5",
+   "code_class": "none"
+  },
+  {
+   "id": "c19",
+   "source": "constructed, another section",
+   "positions": [
+    "1368.00"
+   ],
+   "text": "Das EDI hat beschlossen, das Handbuch zu revidieren (Version 2.0), um den geltenden gesetzlichen Vorgaben und der geltenden Verwaltungspraxis Rechnung zu tragen.",
+   "citations": [
+    "2026-07-01/p7/s2.6/1"
+   ],
+   "label": "tie",
+   "view": "written by Claude from the commentary; really about the handbook of section 2.6",
+   "code_class": "none"
+  },
+  {
+   "id": "c20",
+   "source": "constructed, another section",
+   "positions": [
+    "1314.00"
+   ],
+   "text": "Es liegen keine Statements von betroffenen Fachgesellschaften vor, und Guidelines geben aufgrund fehlender abschliessender Evidenz keine Empfehlung ab.",
+   "citations": [
+    "2026-07-01/p7/s3.1/3"
+   ],
+   "label": "tie",
+   "view": "written by Claude from the commentary; really about GAAD in section 3.1",
+   "code_class": "none"
+  },
+  {
+   "id": "c21",
+   "source": "constructed, another section",
+   "positions": [
+    "1653.00"
+   ],
+   "text": "In der deutschen Fassung fehlte die Ziffer 8 in den Verweisen auf das Medizinalberufegesetz.",
+   "citations": [
+    "2026-07-01/p8/s4.1/1"
+   ],
+   "label": "tie",
+   "view": "written by Claude from the commentary; really about the positions with a reference to the MedBG in section 4.1",
+   "code_class": "cited"
+  },
+  {
+   "id": "c22",
+   "source": "constructed, another section",
+   "positions": [
+    "4707.10"
+   ],
+   "text": "Artikel 48 KVG wurde aufgehoben. Der entsprechende Verweis in der KLV und in der Analysenliste muss deshalb angepasst werden.",
+   "citations": [
+    "2026-07-01/p8/s4.2/1"
+   ],
+   "label": "tie",
+   "view": "written by Claude from the commentary; really about Article 28 KLV in section 4.2",
+   "code_class": "none"
+  },
+  {
+   "id": "c23",
+   "source": "constructed, another section",
+   "positions": [
+    "3396.00"
+   ],
+   "text": "Der Test ist nun in Artikel 13 Buchstabe bquater KLV aufgeführt, und seine Kosten werden von der OKP übernommen.",
+   "citations": [
+    "2026-07-01/p3/s2.1/1"
+   ],
+   "label": "tie",
+   "view": "written by Claude from the commentary; really about the first-trimester test of section 2.1",
+   "code_class": "none"
+  },
+  {
+   "id": "c24",
+   "source": "constructed, another section",
+   "positions": [
+    "1744.00"
+   ],
+   "text": "Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 respektive 28,5 Prozent zu.",
+   "citations": [
+    "2026-07-01/p5/s2.4/2"
+   ],
+   "label": "tie",
+   "view": "written by Claude from the commentary; really about the tariff cuts of section 2.4",
+   "code_class": "none"
+  }
+ ]
+}

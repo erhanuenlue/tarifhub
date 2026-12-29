@@ -37,3 +37,6 @@ tools/commentary_rag/evidence_block1.json:generic-api-key:2443
 docs/evidence/2026-12-24-local-model-switch/freeze.json:generic-api-key:16
 docs/evidence/2026-12-24-local-model-switch/freeze.json:generic-api-key:35
 docs/evidence/2026-12-24-local-model-switch/hashes.json:generic-api-key:8
+
+# An invented key in a test of commit d1d00068, reworded in the next commit. The squash commit on main does not hold it.
+d1d00068a6d0bd8198751181f7d17506c16383b8:tools/commentary_rag/test_position_check.py:generic-api-key:231

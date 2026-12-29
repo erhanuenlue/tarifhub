@@ -134,7 +134,7 @@ The session that built this (a model, not Erhan) read twenty lines beside their 
 
 ## Independent review
 
-Codex (`gpt-6.3-astra`, effort ultra, read-only) reviewed the programs and the rule before the questions were in. The review of the first freeze (`26025a58`) found no P1, six P2 and two P3; all were corrected, the programs with tests that failed first, a label on the page in the browser. The recheck left two P2 and one P3, which were closed on Erhan's word (`7bebaec8`). A check of only that change found one P1, two P2 and one P3, the P1 being that the count read `wilcoxon.py` a second time past the checked bytes. All four were corrected with tests in `5d69927b`; that last correction was not reviewed again. One finding concerned a described arm: the date filter of T read only the year of a date like 2026-07-01. No ranking had been made with it yet.
+Codex (`gpt-6.3-astra`, effort ultra, read-only) reviewed the programs and the rule before the questions were in the repository. The review of the first freeze (`26025a58`) found no P1, six P2 and two P3; all were corrected, the programs with tests that failed first, a label on the page in the browser. The recheck left two P2 and one P3, which were closed on Erhan's word (`7bebaec8`). A check of only that change found one P1, two P2 and one P3, the P1 being that the count read `wilcoxon.py` a second time past the checked bytes. All four were corrected with tests in `5d69927b`; that last correction was not reviewed again. One finding concerned a described arm: the date filter of T read only the year of a date like 2026-07-01. No ranking had been made with it yet.
 
 ## Count it again
 

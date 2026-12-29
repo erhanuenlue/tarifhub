@@ -179,6 +179,16 @@ model. They are not Erhan's.
   The new agent closed 24 of 81 gaps, the old one 0. They belong to the pair 4700.00 with 1368.00 and to 4700.00 alone. For 1368.00 alone neither finds one.
 - **It also searches where nothing is missing**, as the old one does. H1 to H3 are the hypotheses of
   [21 December](2026-12-21-search-ways/README.md).
+- **With the same number of passages the simple search finds more.** *Added on 29 December 2026, counted afterwards from the stored runs
+  ([equal_amount.py](2026-12-21-search-ways/scripts/equal_amount.py)).* The agent received more to read than the ten passages of the simple search.
+  Given as many passages as the agent in each run, the simple search closes 48 of the 81 gaps, against 24 for the agent with Qwen3.5-9B. In sentences found:
+
+  | Agent, 18 runs each | Passages per run | Simple search, first ten | Agent | Simple search, as many as the agent |
+  |---|---:|---:|---:|---:|
+  | Qwen3.5-9B | 11 to 15, median 13.5 | 129 of 210 | 153 of 210 | 177 of 210 |
+  | Qwen3-4B | 11 to 17, median 13 | 129 of 210 | 129 of 210 | 165 of 210 |
+
+  The ranks after the tenth come from the stored ranking of 21 December; the first ten were the same in every run.
 - **New is not the same as useful.** Of 10 pairs of question and passage only the new agent found, Erhan had rated six on 21 December: 5 «nicht nötig»
   and 1 «fehlt in der Antwort»; 4 were not rated. No new rating was asked for.
 - **It can be shown live:** the agent step has a median of 12.8 s against 8.2 s. The plan's bound for a live demo was 60 s.
@@ -275,7 +285,9 @@ scripts/analyst python docs/evidence/2026-12-24-local-model-switch/recount.py
 ```
 
 The measurement itself, in order. `measure.py run` and `second_passes.py run` call paid checks. `freeze.py check` ran before every counted run; it also
-compares the product folders, so it refuses every later commit that touches one of them, such as this page's change to a README:
+compares the product folders, so it refuses every later commit that touches one of them, such as this page's change to a README. `product-page.cjs` and
+`open-page.cjs` are frozen and open `/change-analyst`, where the product page stood on that commit. Since 28 December 2026 it stands at `/change-analyst/alle-aenderungen`;
+both open it there when the address they are given ends with that path and the sign `#`:
 
 ```bash
 S=docs/evidence/2026-12-24-local-model-switch/scripts

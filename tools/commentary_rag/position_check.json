@@ -1,0 +1,20 @@
+{
+ "format": "tarifhub-position-check/1",
+ "question": "k1-v1",
+ "judge": {
+  "model": "gpt-6.3-astra",
+  "level": "high",
+  "key": "OPENAI_API_KEY",
+  "url": "https://api.openai.com/v1/chat/completions",
+  "api": "Chat Completions v1",
+  "input": "8",
+  "output": "40",
+  "max_output_tokens": 32000,
+  "timeout_s": 600,
+  "source": "the settings, prices and sources of judge_v2.json (provider openai), read there on 2026-12-16; USD per million tokens, no cache discount"
+ },
+ "retry": {"on": "HTTP 429, HTTP 5xx and connection errors", "at_most": 2, "wait_s": [5, 20]},
+ "workers": 16,
+ "modes": {"claude": "baseline", "local": "baseline"},
+ "decision": "Built and switched off: no route uses it. A measurement on new statements that the author judges blind decides, per route."
+}

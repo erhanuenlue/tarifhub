@@ -344,6 +344,25 @@ confirmed, one already withheld, one without a citation, or an entry on missing 
   folder; `second_check_runs.py` exports and counts live runs. The order of all report commands is in
   [the tool's README](../../tools/commentary_rag/README.md).
 
+### The third check: does the statement apply to the position asked about? (both routes, off)
+
+Neither the judges nor the second check are told which position was asked. `position_check.py` is. `position_tie.py` first looks for the
+place where the commentary ties the cited passages to the asked position and completes the evidence with the rest of the cited sections
+and every place of the edition that prints the position. Where the cited section does not name the position at all, the statement is withheld
+without a call. Every other statement goes to gpt-6.3-astra (effort high) with one question, «gilt der Satz für die gefragte Position?», and passes only
+with «ja» and at least one quoted tie, every quoted tie found in the passage it names. It can only withhold.
+
+- **Both routes stand on `baseline`: it asks nothing and changes no answer.** Only a passed measurement on new statements that the author judges blind
+  switches a route on. Development, limits and the frozen rule: [2026-12-29](../evidence/2026-12-29-position-check/README.md).
+- Switch: the modes in `tools/commentary_rag/position_check.json`, or `TARIFHUB_ANALYST_POSITION_CHECK` in the API's environment for the route it
+  runs; the modes mean what they mean for the second check, except that in `shadow` the response does not mention it. No request can set it. An unknown value refuses the run with 503.
+- `enforced`, it is asked about every statement the judges released, at the same time as the second check and within the same time of the question. Where both withhold a
+  statement, the reader sees the second check's reason, and both count it. The response then carries `position_check` with the fields of `second_check`.
+- The run record keeps, under `position_check`, per statement the class of the tie, the passages that completed the evidence, the SHA-256 of the request, the outcome,
+  the model's answer and how each quote compared.
+- `position_check.py`, its settings without the keys `modes` and `decision`, its wording and the measuring scripts are frozen by SHA-256
+  (`freeze.json` beside the evidence page). A change to one of them needs a new development and a new freeze.
+
 ### The attribution (both routes, every mode)
 
 Last in the gate, after the second check and over what every other check left, `attribution.py` (#192) reads the shown

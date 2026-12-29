@@ -94,14 +94,15 @@ test(`${CASE}, ${QUESTION}: one click, the told steps, and every number of the p
   await page.waitForTimeout(2500);
   expect(posts.sort()).toEqual(["/api/analyst/agent-runs", "/api/analyst/evidence-answers"]);
 
-  const cost = run.cost_usd + (run.verification.source_check.cost_usd ?? 0) + (run.verification.second_check?.cost_usd ?? 0);
+  const { source_check: first, second_check: second, position_check: third } = run.verification;
+  const cost = run.cost_usd + (first.cost_usd ?? 0) + (second?.cost_usd ?? 0) + (third?.cost_usd ?? 0);
   if (SHOTS) {
     const steps = told.length ? told.reduce((a, b) => (b.steps.length >= a.steps.length ? b : a)).steps : [];
     const short = steps.map((s) => ({ ...s, passages: Array.isArray(s.passages) ? s.passages.map((p) => (typeof p === "string" ? p : (p as { passage_id: string }).passage_id)) : undefined }));
-    const { released, statements, notice, source_check, second_check } = run.verification;
+    const { released, statements, notice, source_check, second_check, position_check } = run.verification;
     fs.writeFileSync(
       path.join(SHOTS, "run.json"),
-      JSON.stringify({ case: CASE, question: QUESTION, run_id: run.run_id, provider: run.provider, outcome: run.outcome, elapsed_ms: run.elapsed_ms, cost_usd: Number(cost.toFixed(6)), model_cost_usd: run.cost_usd, released, statements, notice, source_check, second_check, asked_progress: told.length, steps: short }, null, 1) + "\n",
+      JSON.stringify({ case: CASE, question: QUESTION, run_id: run.run_id, provider: run.provider, outcome: run.outcome, elapsed_ms: run.elapsed_ms, cost_usd: Number(cost.toFixed(6)), model_cost_usd: run.cost_usd, released, statements, notice, source_check, second_check, position_check, asked_progress: told.length, steps: short }, null, 1) + "\n",
     );
   }
 

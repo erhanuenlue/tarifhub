@@ -108,7 +108,8 @@ describe("ReasonPanel", () => {
 });
 
 describe("the count of the reasons Erhan confirmed", () => {
-  const COUNT = "Geprüft am 24. Dezember 2026: Bei 10 Änderungen dieses Vergleichs hat der Autor 3 der 8 als Grund gezeigten Sätze bestätigt.";
+  const COUNT = "Geprüft am 24. Dezember 2026: Bei 10 Änderungen dieses Vergleichs hat der Autor 3 der 8 als Grund gezeigten Sätze bestätigt. " +
+    "Die anderen 5 betreffen 13 Positionen und sind dort gekennzeichnet.";
   const NONE = "Für diesen Vergleich nicht geprüft.";
 
   // the API says for the whole stored comparison whether it holds the judged reading; an answer
@@ -126,6 +127,37 @@ describe("the count of the reasons Erhan confirmed", () => {
     const p = position("4700.00");
     render(<ReasonPanel position={p.code} reason={p.reason} judged={judged} onOpen={none} />);
     expect(within(screen.getByTestId("reason-header")).getByTestId("reading-judged").textContent).toBe(text);
+  });
+
+  // the fixture is another reading of the same edition; for these three positions it links the same changes and shows,
+  // beside sentences nobody judged (S10 and S20 of 1368.00), the judged ones
+  it.each([
+    ["4700.00", { S8: "Vom Autor geprüft: nicht der Grund dieser Änderung", S16: "Vom Autor für diese Position nicht freigegeben" }],
+    [
+      "1368.00",
+      {
+        ...Object.fromEntries(["S4", "S8", "S9", "S13"].map((sid) => [sid, "Vom Autor geprüft: nicht der Grund dieser Änderung"])),
+        S16: "Vom Autor geprüft: Grund bestätigt",
+        S10: null,
+        S20: null,
+      },
+    ],
+    ["6107.35", { S2: "Vom Autor geprüft: Grund bestätigt" }],
+  ])("%s: each judged sentence says what he found, directly under it, and only beside the judged reading", (code, expected) => {
+    const p = position(code);
+    const { unmount } = render(<ReasonPanel position={p.code} reason={p.reason} judged onOpen={none} />);
+    const quotes = within(screen.getByTestId("role-reasons")).getAllByTestId("reason-quote");
+    const shown = quotes.map((quote) => {
+      const sid = within(quote).getByRole("button").dataset.testid!.split("-").at(-1)!;
+      const mark = within(quote).queryByTestId("reason-mark");
+      if (mark) expect(mark.previousElementSibling!.tagName).toBe("BLOCKQUOTE");
+      return [sid, mark?.textContent ?? null];
+    });
+    expect(Object.fromEntries(shown)).toEqual(expected);
+    expect(screen.getAllByTestId("reason-mark")).toHaveLength(Object.values(expected).filter(Boolean).length);
+    unmount();
+    render(<ReasonPanel position={p.code} reason={p.reason} judged={false} onOpen={none} />);
+    expect(screen.queryAllByTestId("reason-mark")).toEqual([]);
   });
 });
 

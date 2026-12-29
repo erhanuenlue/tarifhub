@@ -105,6 +105,7 @@ import judged_reading
 import list_check
 import local_provider
 import passage_links
+import position_check
 import position_link
 import product_evidence
 import product_index
@@ -1681,12 +1682,12 @@ def answer_problems(outcome: str, responses: list, supplied: list) -> dict[str, 
 
 def _configured(
     heard: run_progress.Silent = run_progress.SILENT, left: Callable[[], float] | None = None
-) -> tuple[tuple, tuple, second_check.SecondCheck]:
-    """The provider, the source check's judges (#176) and the second check (#184) in the mode the
-    server sets for the provider's route; no request can set it. A wrong switch is refused here,
+) -> tuple[tuple, tuple, second_check.SecondCheck, position_check.PositionCheck]:
+    """The provider, the source check's judges (#176), the second check (#184) and the check on the asked
+    position, both in the mode the server sets for the provider's route; no request can set it. A wrong switch is refused here,
     before any model call. Where the page asked for the run's progress, the provider's client and one
     wrapper of the checks' shared client report to ``heard``. ``left`` is what is left of the
-    question's time, which the second check keeps to."""
+    question's time, which the second and the third check keep to."""
     provider = _provider(heard) if heard.on else _provider()
     listening = heard.client(claim_verifier.shared_client)  # nothing without a recorder
     try:
@@ -1697,7 +1698,11 @@ def _configured(
         second = second_check.configured(os.environ, provider[0]["route"], left=left, **listening)
     except ValueError as exc:
         raise _Refusal(503, "Zweite Prüfung falsch eingestellt", str(exc)) from None
-    return provider, judges, second
+    try:
+        third = position_check.configured(os.environ, provider[0]["route"], left=left, **listening)
+    except ValueError as exc:
+        raise _Refusal(503, "Dritte Prüfung falsch eingestellt", str(exc)) from None
+    return provider, judges, second, third
 
 
 def _answering() -> dict:
@@ -2202,7 +2207,7 @@ def _agent_run(
             ]
             for p in built.positions
         }
-    (provider, client, config, books), (judges, unjudged), second = configured
+    (provider, client, config, books), (judges, unjudged), second, third = configured
     index = None
     with _generating(heard, _waits_at_most(arrived)):
         if heard.on and not _search_model_ready():
@@ -2419,7 +2424,7 @@ def _agent_run(
         result = replace(result, outcome=outcome, status=None, detail=detail, answer=None)
     if result.answer is not None:
         heard.add("written", statements=len(result.answer["claims"]))
-        heard.add("checking", models=_check_models(judges, second))
+        heard.add("checking", models=_check_models(judges, second, third))
     else:
         heard.add("failed", code=result.outcome)
     given = dict(initial)
@@ -2444,9 +2449,11 @@ def _agent_run(
             judges=judges,
             off_reason=unjudged,
             second=second,
+            third=third,
         )
         full = gated.protocol["verification"]
         again = gated.protocol["second_check"]
+        tied = gated.protocol["position_check"]
         source = full["source_check"]
         trace.annotate(
             checked,
@@ -2460,6 +2467,11 @@ def _agent_run(
                 "tarifhub.second_check_withheld": again.get("withheld"),
                 "tarifhub.second_check_latency_s": again.get("latency_s"),
                 "tarifhub.second_check_cost_usd": again.get("cost_usd"),
+                "tarifhub.position_check": third.mode,
+                "tarifhub.position_check_asked": tied.get("asked"),
+                "tarifhub.position_check_withheld": tied.get("withheld"),
+                "tarifhub.position_check_latency_s": tied.get("latency_s"),
+                "tarifhub.position_check_cost_usd": tied.get("cost_usd"),
                 "tarifhub.latency_s": source.get("latency_s"),
                 "tarifhub.cost_usd": source.get("cost_usd"),
             },
@@ -2638,12 +2650,11 @@ def _agent_run(
     return response, result
 
 
-def _check_models(judges: Sequence, second: second_check.SecondCheck) -> int:
-    """How many different models can be asked about a statement: a judge or the second check without its
-    key asks none."""
+def _check_models(judges: Sequence, *checks: second_check.SecondCheck | position_check.PositionCheck) -> int:
+    """How many different models can be asked about a statement: a judge, the second or the third check without its key
+    asks none."""
     models = {j.model for j in judges if getattr(j, "_key", "a judge that needs none")}
-    if second.mode != "baseline" and getattr(second.ask, "key", None):
-        models.add(second.about["model"])
+    models |= {c.about["model"] for c in checks if c.mode != "baseline" and getattr(c.ask, "key", None)}
     return len({claim_verifier._bare(m) for m in models})
 
 
