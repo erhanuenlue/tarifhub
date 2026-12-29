@@ -138,7 +138,7 @@ Wurde nichts zurückgehalten, fällt der letzte Satz weg.
 
 **Blick auf die Uhr:** 6:30, geplant 6:15. Bist du dann noch nicht so weit, lässt du auf Folie 7 den Versuch weg, siehe die Tabelle oben.
 
-**Zeigen:** oben den Auftrag, bei «Nimm nur die Stellen» die erste Zeile, bei «nenne zu jeder Aussage die Stelle» die Zeile mit den citations, dann unten links das Werkzeug mit query und seeking, zuletzt unten rechts _bm25 und _dense.
+**Zeigen:** oben den Auftrag, bei «Nimm nur die Stellen» die erste Zeile, bei «nenne zu jeder Aussage die Stelle» die Zeile mit den citations, dann in der Mitte das Werkzeug mit query und seeking, zuletzt unten _bm25 und _dense.
 
 > So sieht das im Code aus. Oben der Auftrag an das Modell: Nimm nur die Stellen, die du bekommst, und nenne zu jeder Aussage die Stelle. In der Mitte sein Werkzeug, die Suche. Das Modell muss angeben, womit es sucht und was ihm noch fehlt. Unten sucht Code damit doppelt, nach Wörtern und nach Sinn. Das Modell kann seinen Auftrag aber verletzen. Darum wird danach geprüft.
 
@@ -146,7 +146,7 @@ Wurde nichts zurückgehalten, fällt der letzte Satz weg.
 
 **Zeigen:** links die Punkte, dann die drei offenen, dann «Die Fragen waren leicht», dann rechts die drei Reihen von oben nach unten, zuletzt unten rechts «kein Vorteil gezeigt».
 
-> Funktioniert das auch? Was die Suche nicht findet, kann kein Modell belegen. Zu 76 Fragen habe ich vorher die Belegsätze markiert. Bei 73 standen alle unter den ersten fünf Treffern. Die Fragen waren aber leicht. Für schwierigere, über neun Kommentare, gibt es einen Versuch neben dem Produkt: Ein Modell schreibt zu jeder Stelle, wovon sie handelt. Das half der Suche bei 25 von 59 Fragen, bei 7 schadete es. Und der Agent? Vier andere Fragen brauchten zusammen 13 Belege. Mit zehn festen Stellen lagen dem Modell elf vor, mit dem Agenten alle 13, bei höchstens gleich vielen Stellen. Zwei grössere Messungen, mit 19 und mit 20 Fragen, zeigten aber keinen Vorteil. Bei den 19 auch nicht mit einem erweiterten Agenten, der zuerst aufschreibt, was ihm noch fehlt. Und an der Antwort, die Code baut, änderte ein Agent in 36 von 36 Läufen nichts, er war langsamer. Darum bleibt dort die einfache Suche.
+> Funktioniert das auch? Was die Suche nicht findet, kann kein Modell belegen. Zu 76 Fragen habe ich vorher die Belegsätze markiert. Bei 73 standen alle unter den ersten fünf Treffern. Die Fragen waren aber leicht. Für schwierigere, über neun Kommentare, gibt es einen Versuch neben dem Produkt: Ein Modell schreibt zu jeder Stelle, wovon sie handelt. Das half der Suche bei 25 von 59 Fragen, bei 7 schadete es. Und der Agent? Vier andere Fragen brauchten zusammen 13 Belege. Mit zehn festen Stellen lagen dem Modell elf vor, mit dem Agenten alle 13, bei höchstens gleich vielen Stellen. Zwei grössere Messungen, mit 19 und mit 20 Fragen, zeigten aber keinen Vorteil. Bei den 19 auch nicht mit einem erweiterten Agenten, der zuerst aufschreibt, was die Frage verlangt und was davon noch fehlt. Und an der Antwort, die Code baut, änderte ein Agent in 36 von 36 Läufen nichts, er war langsamer. Darum bleibt dort die einfache Suche.
 
 ## Folie 8 · 8:10 bis 9:15 · Die Prüfmodelle
 
@@ -166,7 +166,7 @@ Wurde nichts zurückgehalten, fällt der letzte Satz weg.
 
 **Zeigen:** oben die Regel, dann die Reihen von Modell 2 und 3, links vor und rechts nach der Korrektur, dann die leere Reihe von Modell 1, zuletzt unten den Satz zum Produkt.
 
-> Ein getrenntes Experiment, neben dem Produkt: Ein kleines Modell bekam ein Nachtraining, LoRA genannt, damit es Änderungen aus dem Kommentar herausliest. Hilft es, wenn ich die Trainingsdaten von Hand korrigiere? Zwei von drei Modellen fanden danach deutlich mehr, eines fand gar keine mehr. Meine vorher festgelegte Regel verlangt einen Gewinn bei allen dreien, darum ist das Ergebnis nicht entscheidbar. Das Produkt verwendet kein nachtrainiertes Modell.
+> Ein getrenntes Experiment, neben dem Produkt: Ein kleines Modell bekam dreimal ein Nachtraining, LoRA genannt, damit es Änderungen aus dem Kommentar herausliest. Hilft es, wenn ich die Trainingsdaten von Hand korrigiere? Zwei von drei Modellen fanden danach deutlich mehr, eines fand gar keine mehr. Meine vorher festgelegte Regel verlangt einen Gewinn bei allen dreien, darum ist das Ergebnis nicht entscheidbar. Das Produkt verwendet kein nachtrainiertes Modell.
 
 ## Folie 11 · 10:40 bis 11:35 · Was schwierig war, was bleibt
 

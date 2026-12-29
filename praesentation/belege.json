@@ -3700,7 +3700,7 @@
   {
    "id": "s3-fuss",
    "slide": "3",
-   "text": "Plätze unter 31 Stellen, Frage der Demo, Lauf vom 28. Dezember 2026.",
+   "text": "Plätze unter 31 Stellen zum 1. Juli, Frage der Demo, 28. Dezember 2026.",
    "sources": [
     {
      "path": "notebooks/ai-pipeline/gespeichert/schritt-05.json",
@@ -3715,7 +3715,10 @@
      "sha256": "2803ba71c1255704b63ab261c780a15044e88089dbfd37ce01c50fe49a6287bc"
     }
    ],
-   "reread_after": "freeze"
+   "reread_after": "freeze",
+   "derived": {
+    "1": "the commentary of 1 July"
+   }
   },
   {
    "id": "s4-links",
@@ -3982,9 +3985,9 @@
     {
      "path": "tools/commentary_rag/retrieval.py",
      "line": 80,
-     "quote": "return fuse(\n    [\n        [h.passage_id for h in _ordered(self._bm25(query, selected))],\n        [h.passage_id for h in _ordered(self._dense(query, selected))],\n    ]\n)",
+     "quote": "return fuse(\n…\n[h.passage_id for h in _ordered(self._bm25(query, selected))],\n[h.passage_id for h in _ordered(self._dense(query, selected))],",
      "sha256": "7803c83d4f0a3a9e4bcdb94450587878b64d715fd6d77e8176fc50b9f3cf0d5a",
-     "end": 85
+     "end": 83
     }
    ],
    "reread_after": "freeze"
@@ -4114,7 +4117,7 @@
   {
    "id": "s7-links",
    "slide": "7",
-   "text": "Links: 25. Dezember 2026, letzte Zeile 29. Dezember",
+   "text": "Links: 25. Dezember 2026, Versuch 29. Dezember",
    "sources": [
     {
      "path": "docs/evidence/2026-12-25-search-questions/README.md",
@@ -4382,8 +4385,9 @@
     },
     {
      "path": "docs/evidence/2026-12-28-judge-remeasure/results.json",
-     "line": 282,
-     "quote": "\"kappa\": 0.6875,",
+     "line": 277,
+     "end": 282,
+     "quote": "\"pass\": 2,\n…\n\"kappa\": 0.6875,",
      "sha256": "ad66918291c78b82e860ddd5e2523736827271edfc834861196178ff53c6f1bb"
     },
     {
@@ -5600,8 +5604,9 @@
     },
     {
      "path": "docs/evidence/2026-12-29-context-search/results.json",
-     "line": 982,
-     "quote": "\"T\": 10,",
+     "line": 979,
+     "end": 982,
+     "quote": "\"f42\": {\n…\n\"T\": 10,",
      "sha256": "a943a4542e1049b8f2b1b94e28cb9247abd3daf6aeccaca7536a6fd742a588f1"
     },
     {
@@ -5640,8 +5645,9 @@
     },
     {
      "path": "docs/evidence/2026-12-29-context-search/results.json",
-     "line": 984,
-     "quote": "\"K\": 3,",
+     "line": 979,
+     "end": 984,
+     "quote": "\"f42\": {\n…\n\"K\": 3,",
      "sha256": "a943a4542e1049b8f2b1b94e28cb9247abd3daf6aeccaca7536a6fd742a588f1"
     }
    ],
@@ -5654,14 +5660,16 @@
    "sources": [
     {
      "path": "docs/evidence/2026-12-29-context-search/results.json",
-     "line": 982,
-     "quote": "\"T\": 10,",
+     "line": 979,
+     "end": 982,
+     "quote": "\"f42\": {\n…\n\"T\": 10,",
      "sha256": "a943a4542e1049b8f2b1b94e28cb9247abd3daf6aeccaca7536a6fd742a588f1"
     },
     {
      "path": "docs/evidence/2026-12-29-context-search/results.json",
-     "line": 984,
-     "quote": "\"K\": 3,",
+     "line": 979,
+     "end": 984,
+     "quote": "\"f42\": {\n…\n\"K\": 3,",
      "sha256": "a943a4542e1049b8f2b1b94e28cb9247abd3daf6aeccaca7536a6fd742a588f1"
     }
    ],
