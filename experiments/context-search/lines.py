@@ -33,6 +33,11 @@ CACHE_FROM = 2000  # characters: a shorter document lies below the 512 tokens fr
 NUMBER = re.compile(r"(?<![\d.])\d{4}(?:\.\d{2})?(?!\d)")  # a position number or a year
 
 
+def now() -> str:
+    """The time in UTC, to the second."""
+    return datetime.now(UTC).isoformat(timespec="seconds")
+
+
 def document(edition: str) -> str:
     """The whole commentary as the writer reads it: its title and all its passages in their order."""
     own = [p["text"] for p in common.passages() if p["edition"] == edition]
@@ -97,20 +102,25 @@ def ask_local(instruction: str, passage: dict, seed: int) -> dict:
     system, same, rest = parts(instruction, passage["edition"], passage["text"])
     messages = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": same + rest}]
     # truncate and shift off: a request that does not fit is an error, never a shortened commentary
-    body = {"model": LOCAL_WRITER, "messages": messages, "stream": False, "truncate": False, "shift": False, "options": LOCAL_OPTIONS | {"seed": seed}}
+    # think off, said aloud: left open, Ollama can put the whole answer of this model into a field of its own
+    body = {"model": LOCAL_WRITER, "messages": messages, "stream": False, "think": False, "truncate": False, "shift": False, "options": LOCAL_OPTIONS | {"seed": seed}}
     asked = urllib.request.Request(OLLAMA, json.dumps(body).encode(), {"Content-Type": "application/json"})
     direct = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     with open(LOCK, "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
+        began, clock = now(), time.perf_counter()  # the wait for the lock is not the model's time
         with direct.open(asked, timeout=900) as response:
             said = json.load(response)
+        seconds = round(time.perf_counter() - clock, 1)
     return {
+        "asked": began,
+        "seconds": seconds,
         "text": said["message"]["content"],
         "stopped": said.get("done_reason"),
         "finished": said.get("done_reason") == "stop",
         "model": said["model"],
         "tokens": {"input": said.get("prompt_eval_count"), "output": said.get("eval_count")},
-    }
+    } | ({"thinking": said["message"]["thinking"]} if said["message"].get("thinking") else {})
 
 
 def e5_tokens():
@@ -151,7 +161,7 @@ def write(name: str, ask, count, instruction: str) -> None:
     body = load(target) if target.exists() else {
         "what": f"one line per passage, instruction «{instruction}», {LOCAL_WRITER if name == 'local' else WRITER}",
         "instruction": instruction,
-        "settings": LOCAL_OPTIONS if name == "local" else {"effort": WRITER_EFFORT},
+        "settings": LOCAL_OPTIONS | {"think": False} if name == "local" else {"effort": WRITER_EFFORT},
         "lines": {},
     }
     for passage in common.passages():
@@ -159,7 +169,7 @@ def write(name: str, ask, count, instruction: str) -> None:
             continue
         attempts = []
         for number in (1, 2):
-            asked, clock = datetime.now(UTC).isoformat(timespec="seconds"), time.perf_counter()
+            asked, clock = now(), time.perf_counter()
             answer = ask(instruction, passage, number)
             wrong = problems(answer, passage, count, most_words=MOST_WORDS if instruction == "ours" else None)
             attempts.append({"asked": asked, "seconds": round(time.perf_counter() - clock, 1), **answer, "problems": wrong})

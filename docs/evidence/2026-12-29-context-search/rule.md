@@ -23,7 +23,7 @@ Described only, without a test:
 
 - T-e5, U-e5, K-e5: T, U and K with e5 alone.
 - K-other: K with the lines of the other instruction.
-- K-local: K with lines of the local model qwen3:4b-instruct-2507-q4_K_M, written with the instruction of K. A passage whose line failed the check twice goes without a line. This arm exists only if its file of lines is in the list at the end.
+- K-local: K with lines of the local model qwen3:4b-instruct-2507-q4_K_M, written with the instruction of K (temperature 0, seed 1, 16,384 tokens of context, thinking off; seed 2 for the second attempt). A passage whose line failed the check twice goes without a line. That is so for one of the 106, `2026-07-01/p4/s2.4/4`: with either line it would be longer than e5 reads. This arm exists only if its file of lines is in the list at the end.
 - K-swapped: a counter-check in which every passage carries the line of another passage, drawn once with seed 20261228; none keeps its own.
 - T-dates: T with a filter in plain code. A year named in the question, or a month and a year, restricts the editions. Two different years, none, or a date without an edition restrict nothing. A needed passage outside the restriction counts as 30.
 
@@ -86,5 +86,24 @@ multilingual-e5-large at revision `3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3`; th
 
 <!-- frozen files -->
 ```text
+3f9337832a180bfc2d6f8839dbe0badff337c8aa6962c7ddbb8279d0e0f8ab81  experiments/context-search/data/passages.json
+1a604b0a90d3675f7d06007df67e387cdc2e48ae7caa94c81307927c2149bfed  experiments/context-search/data/texts.json
+999f8171c4dabe318e599c75bfea3768fafce6b21568a0adab115824c9b1052a  experiments/context-search/data/places.json
+1e715402424723bba24c9f4c1994873f29fd9fa2c64117700b1422cc628254eb  experiments/context-search/data/headings.json
+3900b0bdee1ecd74fbb02c23fbf65727b54e6cdfdbd3433b01fa9fcc062f3a5c  experiments/context-search/data/choice.json
+c88d80b58d8d2ba2dcd4fcc40516fa9ab5ef4c8fbe011b2e5f066ebfbbb9ce09  experiments/context-search/data/line-instruction.txt
+1e487105564441e1668e426ad03b257bf7d37596a63dc5a5eeffdbab66d40a41  experiments/context-search/data/published-instruction.txt
+fa5734abac662f816658f0d5d05923a6d562f67a7742e41a95a802edf8c0b8f0  experiments/context-search/common.py
+2fc48699aa263d5baa67ee03528e974acce9eb3e731ea0699fad032bf632eb88  experiments/context-search/arms.py
+898a00bc08188b96f06f4e7f509fe3012a40da85d8ac008db49237f1e052165d  experiments/context-search/lines.py
+cb130015cbcf1e761b2d143cf4af9d836ef84b2d98aea6d1146914b28e6af6e2  experiments/context-search/run.py
+45eeb3ec89967e303909b846acc0332b71de96c7c9430aaa0aefe04ccdd23c86  experiments/context-search/wilcoxon.py
+c0cc7e07efc329a6a33e672523b4acf99c16738a80d98bca80d7a9443fc5883d  docs/evidence/2026-12-29-context-search/score.py
+7803c83d4f0a3a9e4bcdb94450587878b64d715fd6d77e8176fc50b9f3cf0d5a  tools/commentary_rag/retrieval.py
+2eee3d471606a7a685b6191ce2f209bc372a7db59152d0ad38f9a33482d9430c  tools/commentary_rag/run_eval.py
+2feff87ab40a2f8b6da60596c116a8e93a0fb2d06984ebdc26b427687ceb2fa3  services/ingestion/src/tarifhub_ingest/embeddings/embedder.py
+4fd451e9ad84122e95cf3ae2fa3d6db967184f5aa5498336848591b1682bec0a  experiments/context-search/data/lines-local.json
+e7d2d356a71979e08582a44119520b3f9eb3d15f21914474a85be55bd32203ca  experiments/context-search/data/lines-ours.json
+3413e6687526fae9f7508cf1c59fa407843063dcacd2815b126a3c96861601d7  experiments/context-search/data/lines-published.json
 ```
 <!-- /frozen files -->

@@ -111,6 +111,8 @@ def test_the_local_model_is_asked_whole_or_not_at_all(monkeypatch, tmp_path):
     said = lines.ask_local("ours", LONG, seed=2)
     assert (said["finished"], said["text"].strip(), said["tokens"]) == (True, "Eine Zeile.", {"input": 9, "output": 3})
     assert asked["options"] == {"temperature": 0, "seed": 2, "num_ctx": 16384}
-    assert (asked["truncate"], asked["shift"], asked["stream"], asked["url"]) == (False, False, False, "http://127.0.0.1:11434/api/chat")
+    assert (asked["think"], asked["truncate"], asked["shift"], asked["stream"]) == (False, False, False, False)
+    assert asked["url"] == "http://127.0.0.1:11434/api/chat"
+    assert said["seconds"] >= 0 and "thinking" not in said
     assert [m["role"] for m in asked["messages"]] == ["system", "user"]
     assert LONG["text"] in asked["messages"][1]["content"]

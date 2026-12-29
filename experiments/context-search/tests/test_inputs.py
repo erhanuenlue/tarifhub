@@ -3,10 +3,9 @@
 import shutil
 import subprocess
 import sys
-from collections import Counter
 
 import pytest
-from common import DATA, ROOT, load, passages, sha256
+from common import DATA, LOCAL_WRITER, ROOT, WRITER, load, passages, sha256
 
 PDFS = {edition: ROOT / d["path"] for edition, d in load(DATA / "documents.json").items()}
 
@@ -61,8 +60,11 @@ def test_t_equals_the_stored_rankings_of_25_december():
     assert check["questions"] == check["first_ten_equal"] == 79
 
 
-@pytest.mark.parametrize("name", ["ours", "published"])
-def test_every_passage_has_its_checked_line_and_none_was_asked_twice_without_a_reason(name):
+@pytest.mark.parametrize(
+    ("name", "model", "twice", "without"),
+    [("ours", WRITER, [], []), ("published", WRITER, [], []), ("local", LOCAL_WRITER, ["2026-07-01/p4/s2.4/4"], ["2026-07-01/p4/s2.4/4"])],
+)
+def test_every_passage_has_its_checked_line_and_none_was_asked_twice_without_a_reason(name, model, twice, without):
     rows = load(DATA / f"lines-{name}.json")["lines"]
     assert sorted(rows) == sorted(p["id"] for p in passages())
     for row in rows.values():
@@ -70,4 +72,6 @@ def test_every_passage_has_its_checked_line_and_none_was_asked_twice_without_a_r
         assert len(rejected) <= 1 and all(a["problems"] for a in rejected)
         assert row["line"] == ("" if last["problems"] else last["text"].strip())
         assert "\n" not in row["line"]
-    assert Counter(a["model"] for r in rows.values() for a in r["attempts"]).keys() == {"claude-opus-5-6"}
+    assert {a["model"] for r in rows.values() for a in r["attempts"]} == {model}
+    assert [pid for pid, r in rows.items() if len(r["attempts"]) > 1] == twice
+    assert [pid for pid, r in rows.items() if not r["line"]] == without

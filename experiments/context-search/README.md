@@ -24,6 +24,7 @@ Only one step ever needs a key: writing the lines (`lines.py ours` and `lines.py
 | Part | Live or stored |
 | --- | --- |
 | The lines of claude-opus-5-6, with model, tokens and time | stored in `data/lines-ours.json` and `data/lines-published.json` |
+| The lines of the small model on this computer, for a described comparison | stored in `data/lines-local.json` |
 | The questions on the page and their two rankings | stored in `page/stored.js`, written by `page_data.py` |
 | A question you type | searched live by `serve.py` |
 | The measurement | stored in [docs/evidence/2026-12-29-context-search](../../docs/evidence/2026-12-29-context-search/) |
