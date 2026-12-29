@@ -1,0 +1,80 @@
+{
+ "schema": "context-search-afterwards/1",
+ "needs_several_editions": {
+  "questions": 17,
+  "arms": {
+   "T": {
+    "questions": 17,
+    "mean": 15.18,
+    "median": 17,
+    "first_5": 5,
+    "first_10": 8
+   },
+   "U": {
+    "questions": 17,
+    "mean": 12,
+    "median": 6,
+    "first_5": 8,
+    "first_10": 9
+   },
+   "K": {
+    "questions": 17,
+    "mean": 11.65,
+    "median": 6,
+    "first_5": 8,
+    "first_10": 10
+   }
+  },
+  "K_against_T": {
+   "fewer": 9,
+   "more": 3,
+   "same": 5
+  },
+  "K_against_U": {
+   "fewer": 4,
+   "more": 4,
+   "same": 9
+  }
+ },
+ "one_edition_is_enough": {
+  "questions": 42,
+  "arms": {
+   "T": {
+    "questions": 42,
+    "mean": 6,
+    "median": 2.0,
+    "first_5": 30,
+    "first_10": 32
+   },
+   "U": {
+    "questions": 42,
+    "mean": 4.48,
+    "median": 2.0,
+    "first_5": 31,
+    "first_10": 37
+   },
+   "K": {
+    "questions": 42,
+    "mean": 2.76,
+    "median": 2.0,
+    "first_5": 36,
+    "first_10": 40
+   }
+  },
+  "K_against_T": {
+   "fewer": 16,
+   "more": 4,
+   "same": 22
+  },
+  "K_against_U": {
+   "fewer": 15,
+   "more": 6,
+   "same": 21
+  },
+  "with_a_selection_across_editions_too": []
+ },
+ "differs_from_kind_verlauf": {
+  "several_editions_but_another_kind": [],
+  "verlauf_but_one_edition_is_enough": []
+ }
+}
