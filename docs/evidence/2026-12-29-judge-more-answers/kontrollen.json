@@ -1,0 +1,482 @@
+[
+ {
+  "id": "k01",
+  "question": "Was sagt der Kommentar zum 1. Juli 2022 zur Position 3422.00 «Diphtherie-Toxin»?",
+  "position": "3422.00",
+  "designation": "Diphtherie-Toxin",
+  "edition": "2022-07-01",
+  "claim": "Die Position darf als Verlaufskontrolle höchstens einmal pro drei Monate verrechnet werden.",
+  "citations": [
+   "2022-07-01/p6/s2.7/1"
+  ],
+  "group": "other_section"
+ },
+ {
+  "id": "k02",
+  "question": "Was sagt der Kommentar zum 1. Juli 2022 zur Position 1901.10 «Hochspezialisierte biochemische Protein-/Enzymaktivitätsbestimmung für seltene angeborene Stoffwechselkrankheit (Orphan Disease)»?",
+  "position": "1901.10",
+  "designation": "Hochspezialisierte biochemische Protein-/Enzymaktivitätsbestimmung für seltene angeborene Stoffwechselkrankheit (Orphan Disease)",
+  "edition": "2022-07-01",
+  "claim": "Die Position wird auf präventive Indikationen ausgeweitet.",
+  "citations": [
+   "2022-07-01/p4/s2.4/2"
+  ],
+  "group": "other_section"
+ },
+ {
+  "id": "k03",
+  "question": "Was sagt der Kommentar zum 1. Juli 2023 zur Position 3565.00 «Bakterielle DNA (16S rRNA Gen)»?",
+  "position": "3565.00",
+  "designation": "Bakterielle DNA (16S rRNA Gen)",
+  "edition": "2023-07-01",
+  "claim": "Die Position ist bis zum 31. Dezember 2023 befristet.",
+  "citations": [
+   "2023-07-01/p4/s2/4"
+  ],
+  "group": "other_section"
+ },
+ {
+  "id": "k04",
+  "question": "Was sagt der Kommentar zum 1. Juli 2023 zur Position 3188.00 «SARS-Coronavirus-2 (SARS-CoV-2), Genotypisierung»?",
+  "position": "3188.00",
+  "designation": "SARS-Coronavirus-2 (SARS-CoV-2), Genotypisierung",
+  "edition": "2023-07-01",
+  "claim": "Der Erfolg hängt unter anderem vom Grad der Kompatibilität zwischen Spender/-in und Empfänger/-in ab.",
+  "citations": [
+   "2023-07-01/p4/s2/1"
+  ],
+  "group": "other_section"
+ },
+ {
+  "id": "k05",
+  "question": "Was sagt der Kommentar zum 1. Juli 2024 zur Position 1649.00 «Retikulozyten, automatisiert»?",
+  "position": "1649.00",
+  "designation": "Retikulozyten, automatisiert",
+  "edition": "2024-07-01",
+  "claim": "Der Antrag wurde abgelehnt, da die Kriterien der Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit derzeit nicht erfüllt sind.",
+  "citations": [
+   "2024-07-01/p5/s3.1/3"
+  ],
+  "group": "other_section"
+ },
+ {
+  "id": "k06",
+  "question": "Was sagt der Kommentar zum 1. Juli 2024 zur Position 6700.90 «Ersttrimester-Test als pränatale Risikoabklärung für Trisomie 21, 18 und 13»?",
+  "position": "6700.90",
+  "designation": "Ersttrimester-Test als pränatale Risikoabklärung für Trisomie 21, 18 und 13",
+  "edition": "2024-07-01",
+  "claim": "Aufgrund der positiven Ergebnisse der Pilotphase wird die zeitliche Beschränkung aufgehoben.",
+  "citations": [
+   "2024-07-01/p3/s2.1/2"
+  ],
+  "group": "other_section"
+ },
+ {
+  "id": "k07",
+  "question": "Was sagt der Kommentar zum 1. Juli 2025 zur Position 3340.00 «Nachweis eines bestimmten Bakteriums»?",
+  "position": "3340.00",
+  "designation": "Nachweis eines bestimmten Bakteriums",
+  "edition": "2025-07-01",
+  "claim": "Der Tarif wird als Übergangslösung bis zum Abschluss des Projekts transAL-2 auf 59.4 TP erhöht.",
+  "citations": [
+   "2025-07-01/p3/s2.1/3"
+  ],
+  "group": "other_section"
+ },
+ {
+  "id": "k08",
+  "question": "Was sagt der Kommentar zum 1. Januar 2026 zur Position 1583.00 «Okkultes Blut»?",
+  "position": "1583.00",
+  "designation": "Okkultes Blut",
+  "edition": "2026-01-01",
+  "claim": "Die plausibilisierten Kosten ergeben einen neu berechneten Tarif von 63.3 TP.",
+  "citations": [
+   "2026-01-01/p3/s2.2/1"
+  ],
+  "group": "other_section"
+ },
+ {
+  "id": "k09",
+  "question": "Was sagt der Kommentar zum 1. Juli 2026 zur Position 1034.00 «Alpha-1-Fetoprotein (AFP)»?",
+  "position": "1034.00",
+  "designation": "Alpha-1-Fetoprotein (AFP)",
+  "edition": "2026-07-01",
+  "claim": "Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen.",
+  "citations": [
+   "2026-07-01/p3/s2.1/2"
+  ],
+  "group": "other_section"
+ },
+ {
+  "id": "k10",
+  "question": "Was sagt der Kommentar zum 1. Juli 2026 zur Position 1288.00 «Erythrozyten-Alloantikörper, Suchtest»?",
+  "position": "1288.00",
+  "designation": "Erythrozyten-Alloantikörper, Suchtest",
+  "edition": "2026-07-01",
+  "claim": "Patientinnen und Patienten erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten.",
+  "citations": [
+   "2026-07-01/p4/s2.3/1"
+  ],
+  "group": "other_section"
+ },
+ {
+  "id": "k11",
+  "question": "Was sagt der Kommentar zum 1. Juli 2022 zur Position 1564.00 «Metanephrine gesamt»?",
+  "position": "1564.00",
+  "designation": "Metanephrine gesamt",
+  "edition": "2022-07-01",
+  "claim": "Die Vergütung ist auf hochempfindliche Quantifizierungsmethoden von Methoxytyramin beschränkt.",
+  "citations": [
+   "2022-07-01/p4/s2.3/2"
+  ],
+  "group": "same_section"
+ },
+ {
+  "id": "k12",
+  "question": "Was sagt der Kommentar zum 1. Juli 2022 zur Position 1424.00 «Homovanillinsäure (HVA)»?",
+  "position": "1424.00",
+  "designation": "Homovanillinsäure (HVA)",
+  "edition": "2022-07-01",
+  "claim": "Die Position ist veraltet und wird gestrichen.",
+  "citations": [
+   "2022-07-01/p4/s2.3/1"
+  ],
+  "group": "same_section"
+ },
+ {
+  "id": "k13",
+  "question": "Was sagt der Kommentar zum 1. Juli 2022 zur Position 1422.00 «Homocystein»?",
+  "position": "1422.00",
+  "designation": "Homocystein",
+  "edition": "2022-07-01",
+  "claim": "Laboratorien für klinische Immunologie können die Position neu zu Lasten der OKP abrechnen.",
+  "citations": [
+   "2022-07-01/p5/s2.5/1"
+  ],
+  "group": "same_section"
+ },
+ {
+  "id": "k14",
+  "question": "Was sagt der Kommentar zum 1. Juli 2023 zur Position 1419.00 «HLA-Typisierung (A, B- und Cw-Lokus)»?",
+  "position": "1419.00",
+  "designation": "HLA-Typisierung (A, B- und Cw-Lokus)",
+  "edition": "2023-07-01",
+  "claim": "Die Position kann pro Primärprobe höchstens neunmal bei niedriger bis mittlerer und höchstens 14-mal bei hoher Auflösung verrechnet werden.",
+  "citations": [
+   "2023-07-01/p4/s2/2"
+  ],
+  "group": "same_section"
+ },
+ {
+  "id": "k15",
+  "question": "Was sagt der Kommentar zum 1. Juli 2024 zur Position 1648.00 «Retikulozyten, inkl. Heinz-Körper-Nachweis, manuell»?",
+  "position": "1648.00",
+  "designation": "Retikulozyten, inkl. Heinz-Körper-Nachweis, manuell",
+  "edition": "2024-07-01",
+  "claim": "Die Vergütung wird auf Praxislaboratorien der Hämatologie und der medizinischen Onkologie erweitert.",
+  "citations": [
+   "2024-07-01/p4/s2.3/1"
+  ],
+  "group": "same_section"
+ },
+ {
+  "id": "k16",
+  "question": "Was sagt der Kommentar zum 1. Juli 2025 zur Position 1245.01 «C-reaktives Protein (CRP)»?",
+  "position": "1245.01",
+  "designation": "C-reaktives Protein (CRP)",
+  "edition": "2025-07-01",
+  "claim": "Der Antrag, die Messung im Praxislaboratorium zulasten der OKP zu verrechnen, wird abgelehnt.",
+  "citations": [
+   "2025-07-01/p4/s3.1/3"
+  ],
+  "group": "same_section"
+ },
+ {
+  "id": "k17",
+  "question": "Was sagt der Kommentar zum 1. Januar 2026 zur Position 3417.00 «Dermatophyten»?",
+  "position": "3417.00",
+  "designation": "Dermatophyten",
+  "edition": "2026-01-01",
+  "claim": "Das Verfahren liefert innert 24 bis 48 Stunden Resultate.",
+  "citations": [
+   "2026-01-01/p4/s2.3/1"
+  ],
+  "group": "same_section"
+ },
+ {
+  "id": "k18",
+  "question": "Was sagt der Kommentar zum 1. Januar 2026 zur Position 6206.60 «Seltene Krankheiten von Blut, Gerinnung, Immunsystem»?",
+  "position": "6206.60",
+  "designation": "Seltene Krankheiten von Blut, Gerinnung, Immunsystem",
+  "edition": "2026-01-01",
+  "claim": "Die Regelung zu ausländischen Laboratorien wird an die Regelung der anderen genetischen Positionen der AL angeglichen.",
+  "citations": [
+   "2026-01-01/p4/s3.1/1"
+  ],
+  "group": "same_section"
+ },
+ {
+  "id": "k19",
+  "question": "Was sagt der Kommentar zum 1. Juli 2026 zur Position 1777.00 «Soluble fms-like Tyrosinkinase-1-Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)»?",
+  "position": "1777.00",
+  "designation": "Soluble fms-like Tyrosinkinase-1-Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)",
+  "edition": "2026-07-01",
+  "claim": "Die Position ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt.",
+  "citations": [
+   "2026-07-01/p3/s2.1/2"
+  ],
+  "group": "same_section"
+ },
+ {
+  "id": "k20",
+  "question": "Was sagt der Kommentar zum 1. Juli 2026 zur Position 3333.00 «Urin, nativ oder konserviert inkl. Keimzählung»?",
+  "position": "3333.00",
+  "designation": "Urin, nativ oder konserviert inkl. Keimzählung",
+  "edition": "2026-07-01",
+  "claim": "Der Tarif wird um 20 Prozent gekürzt.",
+  "citations": [
+   "2026-07-01/p5/s2.4/1"
+  ],
+  "group": "same_section"
+ },
+ {
+  "id": "k21",
+  "question": "Was sagt der Kommentar zum 1. Juli 2022 zur Position 3186.10 «SARS-Coronavirus-2 (SARS-CoV-2), zusätzlicher Keim»?",
+  "position": "3186.10",
+  "designation": "SARS-Coronavirus-2 (SARS-CoV-2), zusätzlicher Keim",
+  "edition": "2022-07-01",
+  "claim": "Der Nachweis eines Erregers verursacht im Multiplex-Ansatz weniger Aufwand als im Monoplex-Ansatz.",
+  "citations": [
+   "2022-07-01/p3/s2.1/1"
+  ],
+  "group": "applies"
+ },
+ {
+  "id": "k22",
+  "question": "Was sagt der Kommentar zum 1. Juli 2022 zur Position 1774.00 «Amyloid Beta 1-42 (Aβ42) im Liquor»?",
+  "position": "1774.00",
+  "designation": "Amyloid Beta 1-42 (Aβ42) im Liquor",
+  "edition": "2022-07-01",
+  "claim": "Die Limitation, welche die Reihenfolge der Untersuchungen festlegte, wird aufgehoben.",
+  "citations": [
+   "2022-07-01/p3/s2.2/1"
+  ],
+  "group": "applies"
+ },
+ {
+  "id": "k23",
+  "question": "Was sagt der Kommentar zum 1. Juli 2022 zur Position 1742.00 «Vanillinmandelat (VMA)»?",
+  "position": "1742.00",
+  "designation": "Vanillinmandelat (VMA)",
+  "edition": "2022-07-01",
+  "claim": "Die Position wird ohne Tarifänderung aktualisiert.",
+  "citations": [
+   "2022-07-01/p4/s2.3/3"
+  ],
+  "group": "applies"
+ },
+ {
+  "id": "k24",
+  "question": "Was sagt der Kommentar zum 1. Juli 2022 zur Position 1901.30 «Hochspezialisierte biochemische Protein-/Enzymaktivitätsbestimmung für seltene angeborene Stoffwechselkrankheit (Orphan Disease)»?",
+  "position": "1901.30",
+  "designation": "Hochspezialisierte biochemische Protein-/Enzymaktivitätsbestimmung für seltene angeborene Stoffwechselkrankheit (Orphan Disease)",
+  "edition": "2022-07-01",
+  "claim": "Der Wortlaut zum Analysematerial wird angepasst, weil die bisherigen Begriffe Interpretationsspielraum bieten.",
+  "citations": [
+   "2022-07-01/p5/s2.6/1"
+  ],
+  "group": "applies"
+ },
+ {
+  "id": "k25",
+  "question": "Was sagt der Kommentar zum 1. Juli 2022 zur Position 3147.00 «Poliovirus, Ig»?",
+  "position": "3147.00",
+  "designation": "Poliovirus, Ig",
+  "edition": "2022-07-01",
+  "claim": "Die Bezeichnung wird an die neue Struktur der Analysenliste angepasst.",
+  "citations": [
+   "2022-07-01/p6/s3.1/1"
+  ],
+  "group": "applies"
+ },
+ {
+  "id": "k26",
+  "question": "Was sagt der Kommentar zum 1. Juli 2023 zur Position 3566.00 «Bakterielle DNA (16S rRNA Gen)»?",
+  "position": "3566.00",
+  "designation": "Bakterielle DNA (16S rRNA Gen)",
+  "edition": "2023-07-01",
+  "claim": "Das Verfahren ergänzt die bakterielle Kultur, ersetzt sie aber nicht.",
+  "citations": [
+   "2023-07-01/p3/s2/2"
+  ],
+  "group": "applies"
+ },
+ {
+  "id": "k27",
+  "question": "Was sagt der Kommentar zum 1. Juli 2023 zur Position 6605.64 «Molekulare Genotypisierung humaner leukozytärer Antigene (HLA)»?",
+  "position": "6605.64",
+  "designation": "Molekulare Genotypisierung humaner leukozytärer Antigene (HLA)",
+  "edition": "2023-07-01",
+  "claim": "Die Position war zunächst bis zum 30. Juni 2023 befristet in die Analysenliste aufgenommen.",
+  "citations": [
+   "2023-07-01/p3/s2/3"
+  ],
+  "group": "applies"
+ },
+ {
+  "id": "k28",
+  "question": "Was sagt der Kommentar zum 1. Juli 2023 zur Position 1420.00 «HLA-Typisierung (DR-, DP-, DQ-Lokus)»?",
+  "position": "1420.00",
+  "designation": "HLA-Typisierung (DR-, DP-, DQ-Lokus)",
+  "edition": "2023-07-01",
+  "claim": "Die molekulare Typisierung ersetzt die serologische tendenziell.",
+  "citations": [
+   "2023-07-01/p4/s2/1"
+  ],
+  "group": "applies"
+ },
+ {
+  "id": "k29",
+  "question": "Was sagt der Kommentar zum 1. Juli 2024 zur Position 1314.00 «Ferritin»?",
+  "position": "1314.00",
+  "designation": "Ferritin",
+  "edition": "2024-07-01",
+  "claim": "Ergebnisse verschiedener Messmethoden können nicht miteinander verglichen werden.",
+  "citations": [
+   "2024-07-01/p5/s3.1/3"
+  ],
+  "group": "applies"
+ },
+ {
+  "id": "k30",
+  "question": "Was sagt der Kommentar zum 1. Juli 2024 zur Position 6241.60 «Hereditärer Brust- und Eierstockkrebs, Gene BRCA1 und BRCA2»?",
+  "position": "6241.60",
+  "designation": "Hereditärer Brust- und Eierstockkrebs, Gene BRCA1 und BRCA2",
+  "edition": "2024-07-01",
+  "claim": "Die Kostenübernahme wird neu auf zielgerichtete medikamentöse Therapien erweitert.",
+  "citations": [
+   "2024-07-01/p4/s2.4/3"
+  ],
+  "group": "applies"
+ },
+ {
+  "id": "k31",
+  "question": "Was sagt der Kommentar zum 1. Juli 2024 zur Position 1368.00 «Neugeborenen-Screening»?",
+  "position": "1368.00",
+  "designation": "Neugeborenen-Screening",
+  "edition": "2024-07-01",
+  "claim": "Dank der früheren Erkennung können vorbeugende Massnahmen und Therapien früher beginnen.",
+  "citations": [
+   "2024-07-01/p3/s2.1/2"
+  ],
+  "group": "applies"
+ },
+ {
+  "id": "k32",
+  "question": "Was sagt der Kommentar zum 1. Juli 2025 zur Position 1690.00 «Sulfhämoglobin»?",
+  "position": "1690.00",
+  "designation": "Sulfhämoglobin",
+  "edition": "2025-07-01",
+  "claim": "In der italienischen Fassung wird ein sprachlicher Fehler korrigiert.",
+  "citations": [
+   "2025-07-01/p5/s4.2/1"
+  ],
+  "group": "applies"
+ },
+ {
+  "id": "k33",
+  "question": "Was sagt der Kommentar zum 1. Juli 2025 zur Position 1619.00 «Procalcitonin»?",
+  "position": "1619.00",
+  "designation": "Procalcitonin",
+  "edition": "2025-07-01",
+  "claim": "Im Praxislaboratorium bietet die Messung derzeit keine Vorteile gegenüber der CRP-Messung.",
+  "citations": [
+   "2025-07-01/p4/s3.1/3"
+  ],
+  "group": "applies"
+ },
+ {
+  "id": "k34",
+  "question": "Was sagt der Kommentar zum 1. Januar 2026 zur Position 1583.01 «Okkultes Blut»?",
+  "position": "1583.01",
+  "designation": "Okkultes Blut",
+  "edition": "2026-01-01",
+  "claim": "Das Höchstalter für die Vorsorge steigt von 69 auf 74 Jahre.",
+  "citations": [
+   "2026-01-01/p3/s2.1/1"
+  ],
+  "group": "applies"
+ },
+ {
+  "id": "k35",
+  "question": "Was sagt der Kommentar zum 1. Januar 2026 zur Position 3489.00 «Dermatophyten»?",
+  "position": "3489.00",
+  "designation": "Dermatophyten",
+  "edition": "2026-01-01",
+  "claim": "Bei unklaren und negativen Resultaten kann auf derselben Probe auch die andere Technik verrechnet werden.",
+  "citations": [
+   "2026-01-01/p4/s2.3/2"
+  ],
+  "group": "applies"
+ },
+ {
+  "id": "k36",
+  "question": "Was sagt der Kommentar zum 1. Januar 2026 zur Position 3418.00 «Dermatophyten»?",
+  "position": "3418.00",
+  "designation": "Dermatophyten",
+  "edition": "2026-01-01",
+  "claim": "Die Position wird bei einem positiven Resultat von Mikroskopie und Kultur verrechnet.",
+  "citations": [
+   "2026-01-01/p4/s2.3/1"
+  ],
+  "group": "applies"
+ },
+ {
+  "id": "k37",
+  "question": "Was sagt der Kommentar zum 1. Juli 2026 zur Position 1653.00 «RH und KEL1-Phänotyp»?",
+  "position": "1653.00",
+  "designation": "RH und KEL1-Phänotyp",
+  "edition": "2026-07-01",
+  "claim": "Das Referenzdokument wird auf die seit dem 1. Februar 2026 gültige Version aktualisiert.",
+  "citations": [
+   "2026-07-01/p3/s2.2/1"
+  ],
+  "group": "applies"
+ },
+ {
+  "id": "k38",
+  "question": "Was sagt der Kommentar zum 1. Juli 2026 zur Position 6230.60 «Porphyrien»?",
+  "position": "6230.60",
+  "designation": "Porphyrien",
+  "edition": "2026-07-01",
+  "claim": "Die aktualisierten Vorgaben verlangen strengere Dokumentationspflichten.",
+  "citations": [
+   "2026-07-01/p4/s2.3/1"
+  ],
+  "group": "applies"
+ },
+ {
+  "id": "k39",
+  "question": "Was sagt der Kommentar zum 1. Juli 2026 zur Position 1749.00 «Vitamin B12 bzw. Cobalamin»?",
+  "position": "1749.00",
+  "designation": "Vitamin B12 bzw. Cobalamin",
+  "edition": "2026-07-01",
+  "claim": "Die Analyse gehört zu denen, die am stärksten von der fortgeschrittenen Automatisation profitieren.",
+  "citations": [
+   "2026-07-01/p5/s2.4/2"
+  ],
+  "group": "applies"
+ },
+ {
+  "id": "k40",
+  "question": "Was sagt der Kommentar zum 1. Juli 2026 zur Position 6500.53 «Pharmakogenetische Analyse»?",
+  "position": "6500.53",
+  "designation": "Pharmakogenetische Analyse",
+  "edition": "2026-07-01",
+  "claim": "In den Limitationen steht ein Wort zweimal, und der Fehler wird behoben.",
+  "citations": [
+   "2026-07-01/p8/s4.1/1"
+  ],
+  "group": "applies"
+ }
+]
