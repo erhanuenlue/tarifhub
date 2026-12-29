@@ -13,6 +13,7 @@
  * forwards a fixed set of read-only paths to ANALYST_BASE_URL on the server, the Change Analyst API
  * started natively (docs/agents/change-analyst.md), so the page and any other client see one contract.
  */
+import { OUTCOMES } from "@/lib/agent-search";
 
 /** One change of a compared field, as the edition comparison reports it (decimal strings). */
 export interface Change {
@@ -985,13 +986,32 @@ export interface AgentAttempt {
   searches?: number;
 }
 
+/** Why the cost books refused or stopped a run, by its own code: the sentence of the product page (analyst_api._BOOKS_REFUSE). */
+const BOOKS_REFUSE: Partial<Record<string, string>> = {
+  budget: OUTCOMES.budget,
+  admission_budget: OUTCOMES.budget,
+  budget_changed: OUTCOMES.books_other_limit,
+  ledger_damaged: OUTCOMES.books_unreadable,
+  books_unreadable: OUTCOMES.books_unreadable,
+  locked: OUTCOMES.books_unwritable,
+  books_not_saved: OUTCOMES.books_unwritable,
+  reservation_not_saved: OUTCOMES.books_unwritable,
+  release_not_saved: OUTCOMES.books_unwritable,
+  settlement_not_saved: OUTCOMES.books_unwritable,
+};
+
+/** The sentence for a run or an attempt the cost books refused or stopped; undefined for any other end. */
+export function booksText(a: Pick<AgentAttempt, "outcome" | "detail">): string | undefined {
+  return (a.outcome === "refused" || a.outcome === "persistence_error") && a.detail ? BOOKS_REFUSE[a.detail] : undefined;
+}
+
 /** How an attempt ended, in plain words. */
 export function attemptOutcomeText(a: Pick<AgentAttempt, "outcome" | "detail">): string {
   if (a.outcome === "answer") return "Antwort erhalten";
   if (a.outcome === "incomplete_generation" && a.detail === "stop_max_tokens")
     return "Ausgabelimit mit Nachdenken ausgeschöpft, keine Antwort";
   if (a.outcome === "invalid_answer" && a.detail === "empty_answer") return "leere Antwort";
-  return a.outcome + (a.detail ? ` (${a.detail})` : "");
+  return booksText(a) ?? a.outcome + (a.detail ? ` (${a.detail})` : "");
 }
 
 /** One attempt as one line: "Versuch 1: Effort high · Antwort erhalten · USD 0.0921". */

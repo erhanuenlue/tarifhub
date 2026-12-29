@@ -20,6 +20,7 @@ import sys
 import threading
 import time
 from collections.abc import Iterator
+from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -1420,6 +1421,88 @@ def test_a_second_attempt_that_no_longer_fits_the_limit_is_refused_unbooked_and_
     books = (tmp_path / "runs" / "books" / "analyst-claude-ledger.jsonl").read_text("utf-8")
     booked = [json.loads(line) for line in books.splitlines()]
     assert {e["case"] for e in booked if e["event"] == "settle"} == {run["run_id"]}
+    assert run["notice"] == "Lauf verweigert: Kostengrenze erreicht: kein weiterer Modellaufruf."
+
+
+@pytest.mark.parametrize(("detail", "says"), [
+    ("admission_budget", "Kostengrenze erreicht"), ("budget", "Kostengrenze erreicht"),
+    ("budget_changed", "Kostengrenze geändert, die Kostenbücher gelten noch für die alte"),
+    ("ledger_damaged", "Kostenbücher nicht lesbar"), ("books_unreadable", "Kostenbücher nicht lesbar"),
+    ("locked", "Kostenbücher nicht beschreibbar"), ("already_run", None), ("request_not_saved", None),
+    ("reservation_not_saved", "Kostenbücher nicht beschreibbar"), ("books_not_saved", "Kostenbücher nicht beschreibbar"),
+    ("release_not_saved", "Kostenbücher nicht beschreibbar"), ("settlement_not_saved", "Kostenbücher nicht beschreibbar"),
+])
+def test_a_run_its_books_refuse_says_so_in_the_words_of_the_product_page(api, monkeypatch, caplog, detail, says):
+    """The loop reads the books itself and ends with the outcome ``refused``: the reader gets the product
+    page's sentence, the server's log the cause. A line that cannot be written ends a run that has begun, so the
+    reader also learns that it is not booked whole. Any other end keeps its code."""
+    claude = ThinkingClaude(exhausted=set(), searches={})
+    _claude(monkeypatch, claude)
+    monkeypatch.setenv("TARIFHUB_ANALYST_LIMIT_USD", "1")  # one attempt's worst case is USD 4.4352
+    call = analyst_api.evidence_agent.run_case
+
+    def refused(*args, **kwargs):
+        ended = call(*args, **kwargs)
+        assert (ended.outcome, ended.detail) == ("refused", "admission_budget")
+        return replace(ended, outcome=outcome, detail=detail)
+
+    outcome = "persistence_error" if detail.endswith("_not_saved") else "refused"
+    monkeypatch.setattr(analyst_api.evidence_agent, "run_case", refused)
+    with caplog.at_level("WARNING", logger="uvicorn.error"):
+        run = api.post("/api/v1/agent-runs", json=ASKED).json()
+    assert (run["outcome"], run["detail"], run["cost_usd"], claude.efforts) == (outcome, detail, 0, [])
+    told = f"{says}: kein weiterer Modellaufruf."
+    assert run["notice"] == (says and (
+        f"Lauf verweigert: {told}" if outcome == "refused"
+        else f"Keine Antwort: {told} Der Lauf ist nicht vollständig verbucht und aufgezeichnet."
+    ))
+    assert (f"The books stopped a run: {detail}" in caplog.text) == (says is not None)
+
+
+def test_a_second_attempt_does_not_wait_again_for_books_the_first_could_not_reach(api, monkeypatch):
+    """Another process takes the books while the first attempt runs and does not let go."""
+    claude, waited = ThinkingClaude(exhausted={"high"}), []
+    _claude(monkeypatch, claude)
+    take = analyst_api.agent_search._locked
+
+    def busy(lock):
+        if not claude.efforts:
+            return take(lock)
+        waited.append(lock)
+        raise TimeoutError("another process holds the lock of the books")
+
+    monkeypatch.setattr(analyst_api.agent_search, "_locked", busy)
+    refused = api.post("/api/v1/agent-runs", json=ASKED)
+    assert (refused.status_code, refused.json()["title"]) == (409, "Lauf verweigert")
+    assert refused.json()["detail"] == "Kostenbücher nicht beschreibbar: kein weiterer Modellaufruf."
+    assert (claude.efforts, len(waited)) == (["high"], 1)
+
+
+@pytest.mark.parametrize(("limit", "fails", "outcome", "notice"), [
+    ("25", False, "answer", None),  # it is paid for and whole
+    ("1", False, "refused", "Lauf verweigert: Kostengrenze erreicht: kein weiterer Modellaufruf."),
+    ("25", True, "provider_error", "Keine Antwort: provider_error (http_500). Der Lauf ist nicht vollständig verbucht und aufgezeichnet."),
+])
+def test_a_run_whose_record_cannot_be_saved_still_says_how_it_ended(  # noqa: PLR0913 - one row per way a run ends
+    api, monkeypatch, caplog, limit, fails, outcome, notice
+):
+    claude = ThinkingClaude(exhausted=set())
+    _claude(monkeypatch, (lambda request: httpx.Response(500, json={})) if fails else claude)
+    monkeypatch.setenv("TARIFHUB_ANALYST_LIMIT_USD", limit)
+    write = Path.write_text
+
+    def full(path, *args, **kwargs):
+        if path.parent == analyst_api.runs_dir() and path.name.startswith("ca-"):
+            raise OSError(28, "No space left on device")
+        return write(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "write_text", full)
+    with caplog.at_level("WARNING", logger="uvicorn.error"):
+        answered = api.post("/api/v1/agent-runs", json=ASKED)
+    assert answered.status_code == 200
+    run = answered.json()
+    assert (run["outcome"], run["notice"]) == (outcome, notice)
+    assert f"The record of the run {run['run_id']} cannot be saved" in caplog.text
 
 
 def test_an_answer_lost_to_thinking_twice_ends_with_a_stated_outcome_not_an_empty_one(

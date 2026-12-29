@@ -248,26 +248,31 @@ for (const width of [1280, 320]) {
   }
 }
 
-test("someone who reads the list keeps it in view when the general change arrives below it", async ({ page }) => {
-  let go = () => undefined as void;
-  const gate = new Promise<void>((resolve) => (go = resolve));
-  await page.route(/\/comparisons\/[0-9a-f]+\/list-check/, async (route) => {
-    await gate;
-    await route.continue();
+for (const height of [720, 1600]) {
+  test(`neither the list nor the answer moves when the general change arrives between them, in a window ${height} px high`, async ({ page }) => {
+    let go = () => undefined as void;
+    const gate = new Promise<void>((resolve) => (go = resolve));
+    await page.route(/\/comparisons\/[0-9a-f]+\/list-check/, async (route) => {
+      await gate;
+      await route.continue();
+    });
+    await page.setViewportSize({ width: 1280, height });
+    await page.goto("/change-analyst/alle-aenderungen");
+    await expect(page.getByTestId("picker-list")).toBeVisible();
+    await page.getByTestId("ask").click();
+    await expect(page.getByTestId("answer-phase")).toHaveAttribute("data-phase", "done");
+    await expect(page.getByTestId("reading-notes-phase")).toHaveAttribute("data-phase", "done");
+    await page.getByTestId("picker").evaluate((e) => window.scrollBy(0, e.getBoundingClientRect().top + 20)); // its first line is out of the window
+    const tops = () =>
+      page.evaluate(() => ["picker-list", "evidence-answer"].map((id) => Math.round(document.querySelector(`[data-testid="${id}"]`)!.getBoundingClientRect().top)));
+    const before = await tops();
+    expect(before[1] < height / 2, "the answer starts in the upper half of a tall window alone").toBe(height === 1600);
+    go();
+    await expect(page.getByTestId("general-change")).toBeAttached();
+    await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+    expect(await tops()).toEqual(before);
   });
-  await page.setViewportSize({ width: 1280, height: 720 });
-  await page.goto("/change-analyst/alle-aenderungen");
-  await expect(page.getByTestId("picker-list")).toBeVisible();
-  await page.getByTestId("ask").click();
-  await expect(page.getByTestId("answer-phase")).toHaveAttribute("data-phase", "done");
-  await page.getByTestId("picker").evaluate((e) => window.scrollBy(0, e.getBoundingClientRect().top + 20)); // its first line is out of the window
-  const top = () => page.getByTestId("picker-list").evaluate((e) => Math.round(e.getBoundingClientRect().top));
-  const before = await top();
-  go();
-  await expect(page.getByTestId("general-change")).toBeAttached();
-  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
-  expect(await top()).toBe(before);
-});
+}
 
 test("someone still at the form keeps it in view when the list arrives", async ({ page }) => {
   let go = () => undefined as void;

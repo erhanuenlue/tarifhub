@@ -370,6 +370,7 @@ Each module stands once in the table. The third column shortens the first senten
 | LoRA extractor | `extractor_dataset_v2.py` | the second version of the data, with the author's corrections |
 | LoRA extractor | `extractor_rules_v2.py` | two rules of the training data, corrected after his hand check |
 | LoRA extractor | `extractor_sheet_check.py` | checks the unchanged positions of the data in three language sheets |
+| LoRA extractor | `extractor_records.py` | builds the records of a next data version without the known causes of wrong labels; nothing is trained on them |
 | LoRA extractor | `extractor_mlx.py` | training and generation on Apple silicon |
 | LoRA extractor | `extractor_export.py` | exports the adapter to another format and checks it against the original |
 | LoRA extractor | `extractor_metrics.py` | the frozen measures and the decision rule H2 |

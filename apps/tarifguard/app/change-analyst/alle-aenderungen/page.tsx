@@ -8,7 +8,7 @@ import { AgentSearchView } from "@/components/analyst/AgentSearchView";
 import { EvidenceAnswerView } from "@/components/analyst/EvidenceAnswerView";
 import { AGENT_UNREADABLE, type AgentFacts, parseAgentFacts, SEARCH_WAYS, type SearchWay } from "@/lib/agent-search";
 import { EvidenceSourceViewer } from "@/components/analyst/EvidenceSourceViewer";
-import { GeneralChangeView } from "@/components/analyst/GeneralChangeView";
+import { GeneralChangePlace, GeneralChangeView } from "@/components/analyst/GeneralChangeView";
 import { ListNotices } from "@/components/analyst/ListNotices";
 import { OrderLine, OrderView } from "@/components/analyst/OrderView";
 import { QuestionPicker } from "@/components/analyst/QuestionPicker";
@@ -441,7 +441,7 @@ export default function ChangeAnalystPage() {
               Liste der geänderten Positionen: {listTitle}
             </p>
           ) : null}
-          {general ? <GeneralChangeView key={"general-" + key} change={general} onOpen={setOpen} /> : null}
+          {general ? <GeneralChangeView key={"general-" + key} change={general} onOpen={setOpen} /> : key ? <GeneralChangePlace /> : null}
         </div>
         <fieldset className="space-y-1 text-sm sm:col-span-2" data-testid="order-way">
           <legend className="block text-xs font-medium text-muted">Reihenfolge</legend>

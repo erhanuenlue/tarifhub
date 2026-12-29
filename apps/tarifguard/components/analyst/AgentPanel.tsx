@@ -22,6 +22,7 @@ import {
   amendmentPages,
   answerProblemsText,
   attemptText,
+  booksText,
   checksRanText,
   confirmedText,
   gateNoticeText,
@@ -326,7 +327,7 @@ export function AgentPanel({
                 {byAttempt
                   ? `${run.evidence.agent_search_rounds} ${run.evidence.agent_search_rounds === 1 ? "Suche" : "Suchen"} des Modells je Versuch`
                   : `${run.evidence.agent_search_rounds} Suchen`}
-                ; Ende des Laufs: {run.outcome}
+                ; Ende des Laufs: {booksText(run) ?? run.outcome}
               </p>
             ) : null}
             {byAttempt ? (
