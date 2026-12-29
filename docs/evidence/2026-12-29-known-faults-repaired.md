@@ -105,7 +105,7 @@ of the positions while the start of the answer is in the upper half, one of the 
 
 Added <<DATE>>. The corrections no reviewer had read were read and tried after the landing (commit `6925c886`), in a session of its own that had not written them. No fault of the highest class was found. Each of the six Python commits of that
 part was taken back once, and its tests failed. An index was built with the code before this change and opened with the code after it: the sealed document came out of no revision, a corrected one stayed readable. What that reading found,
-and the two points left open above, are repaired:
+the two points left open above, and one fault another session met, are repaired:
 
 | What was wrong | What holds now | Test |
 | --- | --- | --- |
@@ -113,6 +113,7 @@ and the two points left open above, are repaired:
 | When the cost books refuse a run, the main page and the comparison page showed the service's English text. For a cut line in the books it was the message of the JSON reader. | They say the sentence of the product page. The API's terminal names the cause. | `test_model_step_limit.py`: `test_a_comparison_whose_books_cannot_be_written_…`, `test_a_comparison_whose_books_are_damaged_…` |
 | While another process held the books, a question waited ten seconds for each hold that was still to be given back, not once. | It waits once. | `test_model_step_limit.py`: `test_holds_that_wait_to_be_given_back_…` |
 | A run that ended without giving its hold back could stop another one that was reading the open holds just then. | It cannot. | `test_model_step_limit.py`: `test_a_run_that_ends_while_another_reads_the_open_holds_…` |
+| A download from the BAG often lost its end. After three such attempts the installation gave up, on 29 December in a run of the notebook on Windows. The library behind it asks the server to close the connection after its answer. Of ten downloads of the list of 1 July 2026 (12.9 MB) that asked for it, six ended short, of ten that did not, none. | The request no longer asks for it. A cut download cannot be continued, because the server answers with the whole file again: each of the three attempts still begins anew, and a file counts only with its SHA-256. | `test_missing_originals.py`: `test_the_server_is_not_asked_to_close_the_connection_…` |
 
 ### The training records
 
@@ -159,3 +160,11 @@ scripts/analyst python docs/evidence/2026-12-29-known-faults-repaired/marked_sig
 ```
 
 For the state before, run the same script in a worktree of commit cc96e0c7.
+
+The cut downloads show with curl, which says how many bytes arrived. Each way a few times, the second line is what the code sends now:
+
+```bash
+LIST='https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf'
+curl -sS --http1.1 -H 'Connection: close' -o /dev/null -w '%{size_download} of 12913141\n' "$LIST"
+curl -sS --http1.1 -o /dev/null -w '%{size_download} of 12913141\n' "$LIST"
+```

@@ -65,13 +65,18 @@ class _Wire(io.RawIOBase):
 
 
 class _Socket:
-    def __init__(self, sent: bytes, end: Exception | None) -> None:
-        self.wire = _Wire(sent, end)
+    """``sent`` is what the server sends, or a function that says it from the request it got."""
 
-    def sendall(self, data) -> None: ...
+    def __init__(self, sent, end: Exception | None) -> None:
+        self.sent, self.end, self.asked = sent, end, b""
+
+    def sendall(self, data) -> None:
+        self.asked += data
+
     def close(self) -> None: ...
     def makefile(self, mode: str) -> io.BufferedReader:
-        return io.BufferedReader(self.wire)
+        sent = self.sent(self.asked) if callable(self.sent) else self.sent
+        return io.BufferedReader(_Wire(sent, self.end))
 
 
 def answer(body: bytes = b"", *, status: str = "200 OK", length: int | None = None, more: str = ""):
@@ -89,8 +94,8 @@ def chunked(body: bytes, *, cut: int | None = None) -> bytes:
 @pytest.fixture()
 def bag(monkeypatch) -> SimpleNamespace:
     """The BAG's addresses: ``answers`` maps the end of an address to its answers, one per
-    connection, the last one repeated (bytes; an error to connect with; or bytes and the error
-    they end with). ``hosts`` and ``paths`` record every connection, ``pauses`` every wait."""
+    connection, the last one repeated (bytes, or a function that gives them for the request; an
+    error to connect with; or bytes and the error they end with). ``hosts`` and ``paths`` record every connection, ``pauses`` every wait."""
     script = SimpleNamespace(answers={}, hosts=[], paths=[], pauses=[])
     request = http.client.HTTPSConnection.request
 
@@ -164,6 +169,21 @@ def test_a_download_that_breaks_off_is_tried_again(bag, tmp_path, how):
     assert bag.hosts == [HOST, HOST]
     assert len(bag.pauses) == 1 and 0 < bag.pauses[0] <= 10
     assert [p.name for p in target.parent.iterdir()] == ["doc.pdf"]
+
+
+def test_the_server_is_not_asked_to_close_the_connection_and_so_sends_the_whole_file(bag, tmp_path):
+    """The BAG's server: told that the connection ends with the answer, it closes before the last
+    part of a large file is out; otherwise it sends all of it and keeps the connection open."""
+
+    def server(asked: bytes) -> bytes:
+        cut = b"connection: close" in asked.lower()
+        return answer(BODY[:-1000] if cut else BODY, length=len(BODY))
+
+    # whoever reads on after the stated length would wait until the timeout
+    bag.answers["doc.pdf"] = [(server, TimeoutError("The read operation timed out"))]
+    assert analyst_provision.download(URL, tmp_path / "doc.pdf", PINNED) == len(BODY)
+    assert (tmp_path / "doc.pdf").read_bytes() == BODY
+    assert bag.hosts == [HOST] and bag.pauses == []
 
 
 @pytest.mark.parametrize("how", BROKEN)

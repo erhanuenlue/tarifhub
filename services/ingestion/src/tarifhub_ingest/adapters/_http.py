@@ -10,6 +10,7 @@ the rejected ``Location``. This is the only network seam and it is never used by
 
 from __future__ import annotations
 
+import http.client
 import urllib.request
 from typing import Any
 
@@ -32,7 +33,36 @@ class _RefuseRedirects(urllib.request.HTTPRedirectHandler):
         )
 
 
-_OPENER = urllib.request.build_opener(_RefuseRedirects())
+class _KeptOpen(http.client.HTTPSConnection):
+    """An HTTPS connection that does not ask the server to close it after its answer.
+
+    ``urllib`` puts ``Connection: close`` on every request. Asked that way for a large file, the
+    BAG's server often closes before the last part of it is out: on 29 December 2026 six of ten
+    downloads of the 12.9 MB list of July 2026 ended up to 1 MB short, and none of ten without
+    the header, in pairs side by side. It answers a request for the missing range with the whole
+    file, so a cut download cannot be continued. ``urllib`` lets go of the connection once the
+    head of the answer is there, so it still closes with the response.
+    """
+
+    def request(
+        self, method: str, url: str, body: Any = None, headers: Any = None, **more: Any
+    ) -> None:
+        """Send the request without the header (``http.client`` override)."""
+
+        kept = {name: v for name, v in (headers or {}).items() if name.lower() != "connection"}
+        super().request(method, url, body, kept, **more)
+
+
+class _KeptOpenHandler(urllib.request.HTTPSHandler):
+    """``urllib``'s own HTTPS handler, on :class:`_KeptOpen`."""
+
+    def https_open(self, req: urllib.request.Request) -> Any:
+        """Open ``req`` as the parent does, certificate check included (urllib override hook)."""
+
+        return self.do_open(_KeptOpen, req, context=self._context)
+
+
+_OPENER = urllib.request.build_opener(_RefuseRedirects(), _KeptOpenHandler())
 
 
 def open_no_redirect(request: urllib.request.Request, *, timeout: float) -> Any:
