@@ -1,0 +1,2235 @@
+{
+ "what": "one line per passage, instruction «ours», claude-opus-5-6",
+ "instruction": "ours",
+ "settings": {
+  "effort": "medium"
+ },
+ "lines": {
+  "2022-07-01/p3/s1/1": {
+   "line": "Kommentar des BAG zur Analysenliste, gültig ab 1. Juli 2022, Kapitel 1 Einleitung: leitet ein, wer entscheidet, welche Leistungen und Laboranalysen die Krankenkasse (Grundversicherung, OKP) bezahlt; Zuständigkeit des EDI für Anpassungen der KLV und ihrer Anhänge, Empfehlungen der beratenden Kommissionen ELGK, EAMGK und EAK, ohne einzelne Positionen.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:09:49+00:00",
+     "seconds": 2.6,
+     "text": "Kommentar des BAG zur Analysenliste, gültig ab 1. Juli 2022, Kapitel 1 Einleitung: leitet ein, wer entscheidet, welche Leistungen und Laboranalysen die Krankenkasse (Grundversicherung, OKP) bezahlt; Zuständigkeit des EDI für Anpassungen der KLV und ihrer Anhänge, Empfehlungen der beratenden Kommissionen ELGK, EAMGK und EAK, ohne einzelne Positionen.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 425,
+      "cache_write": 5630,
+      "cache_read": 0,
+      "output": 184
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p3/s2.1/1": {
+   "line": "Ausgabe gültig ab 1. Juli 2022, Kapitel 2.1 Inhaltliche Änderungen, Position 3186.10 SARS-Coronavirus-2, zusätzlicher Keim (Corona-Test, Covid, PCR): Die Stelle leitet ein und nennt den Grund, warum der Erregernachweis mittels Nukleinsäure-Amplifikation im Monoplex- oder Multiplex-Ansatz, also einzeln oder mehrere Erreger zusammen, wegen des Aufwands unterschiedlich vergütet wird.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:09:52+00:00",
+     "seconds": 2.5,
+     "text": "Ausgabe gültig ab 1. Juli 2022, Kapitel 2.1 Inhaltliche Änderungen, Position 3186.10 SARS-Coronavirus-2, zusätzlicher Keim (Corona-Test, Covid, PCR): Die Stelle leitet ein und nennt den Grund, warum der Erregernachweis mittels Nukleinsäure-Amplifikation im Monoplex- oder Multiplex-Ansatz, also einzeln oder mehrere Erreger zusammen, wegen des Aufwands unterschiedlich vergütet wird.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 436,
+      "cache_write": 0,
+      "cache_read": 5630,
+      "output": 205
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p3/s2.1/2": {
+   "line": "Analysenliste gültig ab 1. Juli 2022, Kapitel 2.1 Inhaltliche Änderungen, Position 3186.10 neben 3186.00: regelt neu, dass SARS-CoV-2 (Corona, Covid-19, PCR-Test) mittels Nukleinsäure-Amplifikation auch als «zusätzlicher Keim» im Multiplex-Ansatz, also zusammen mit anderen Erregern getestet, Pflichtleistung der OKP ist und von der Krankenkasse (Grundversicherung) vergütet wird; bisherige Ausnahme entfällt.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:09:54+00:00",
+     "seconds": 2.6,
+     "text": "Analysenliste gültig ab 1. Juli 2022, Kapitel 2.1 Inhaltliche Änderungen, Position 3186.10 neben 3186.00: regelt neu, dass SARS-CoV-2 (Corona, Covid-19, PCR-Test) mittels Nukleinsäure-Amplifikation auch als «zusätzlicher Keim» im Multiplex-Ansatz, also zusammen mit anderen Erregern getestet, Pflichtleistung der OKP ist und von der Krankenkasse (Grundversicherung) vergütet wird; bisherige Ausnahme entfällt.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 217,
+      "cache_write": 0,
+      "cache_read": 5630,
+      "output": 217
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p3/s2.2/1": {
+   "line": "Analysenliste gültig ab 1. Juli 2022, Kapitel 2 Inhaltliche Änderungen des Anhangs 3 der KLV: Demenz- und Alzheimer-Abklärung mit Liquor-Biomarkern (Nervenwasser, Hirnwasser), Positionen 1774 Amyloid Beta 1-42, 1775 Gesamt-Tau, 1776 Phospho-Tau; Stelle regelt neu und begründet: Limitation zur Reihenfolge gegenüber FDG-PET (Hirnscan) wird aufgehoben.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:09:57+00:00",
+     "seconds": 2.4,
+     "text": "Analysenliste gültig ab 1. Juli 2022, Kapitel 2 Inhaltliche Änderungen des Anhangs 3 der KLV: Demenz- und Alzheimer-Abklärung mit Liquor-Biomarkern (Nervenwasser, Hirnwasser), Positionen 1774 Amyloid Beta 1-42, 1775 Gesamt-Tau, 1776 Phospho-Tau; Stelle regelt neu und begründet: Limitation zur Reihenfolge gegenüber FDG-PET (Hirnscan) wird aufgehoben.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 501,
+      "cache_write": 0,
+      "cache_read": 5630,
+      "output": 208
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p4/s2.3/1": {
+   "line": "BAG-Kommentar zur Analysenliste, gültig ab 1. Juli 2022, Kapitel 2.3 Inhaltliche Änderungen: regelt neu die Bestimmung der Metanephrine mit Methoxytyramin (Blut- oder Urintest auf hormonproduzierende Tumoren, Nebennierentumor, Phäochromozytom, Paragangliom, Neuroblastom); neue Positionen 1563.00 und 1564.00, Anpassung von 1011.00, 1424.00, 1489.00, 1742.00, Streichung von 1562.00, weil veraltet.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:09:59+00:00",
+     "seconds": 2.5,
+     "text": "BAG-Kommentar zur Analysenliste, gültig ab 1. Juli 2022, Kapitel 2.3 Inhaltliche Änderungen: regelt neu die Bestimmung der Metanephrine mit Methoxytyramin (Blut- oder Urintest auf hormonproduzierende Tumoren, Nebennierentumor, Phäochromozytom, Paragangliom, Neuroblastom); neue Positionen 1563.00 und 1564.00, Anpassung von 1011.00, 1424.00, 1489.00, 1742.00, Streichung von 1562.00, weil veraltet.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 344,
+      "cache_write": 0,
+      "cache_read": 5630,
+      "output": 214
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p4/s2.3/2": {
+   "line": "Gültig ab 1. Juli 2022, Inhaltliche Änderungen, Kapitel 2.3 Metanephrine und Methoxytyramin: regelt neu und begründet, warum die veraltete Position 1562.00 «Metanephrin plus Normetanephrin, frei und konjugiert» ersetzt wird; Blut- oder Urintest auf Stresshormon-Abbauprodukte bei Verdacht auf Tumor der Nebenniere (Phäochromozytom, Paragangliom), Vergütung nur mit hochempfindlicher Messmethode.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:10:02+00:00",
+     "seconds": 2.3,
+     "text": "Gültig ab 1. Juli 2022, Inhaltliche Änderungen, Kapitel 2.3 Metanephrine und Methoxytyramin: regelt neu und begründet, warum die veraltete Position 1562.00 «Metanephrin plus Normetanephrin, frei und konjugiert» ersetzt wird; Blut- oder Urintest auf Stresshormon-Abbauprodukte bei Verdacht auf Tumor der Nebenniere (Phäochromozytom, Paragangliom), Vergütung nur mit hochempfindlicher Messmethode.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 425,
+      "cache_write": 0,
+      "cache_read": 5630,
+      "output": 203
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p4/s2.3/3": {
+   "line": "Ausgabe gültig ab 1. Juli 2022, Kapitel 2.3 Inhaltliche Änderungen, Methoxytyramin und Metanephrine: 5-Hydroxyindolacetat (HIA), Homovanillinsäure (HVA), Katecholamine und Vanillinmandelsäure (VMA), Positionen 1011.00, 1424.00, 1489.00, 1742.00, Laboranalysen zur Diagnose von Neuroblastomen (Tumor); Stelle regelt Aktualisierung an Stand von Wissenschaft und Labortechnik, Preis/Tarif bleibt gleich, und gibt Inkrafttreten an.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:10:04+00:00",
+     "seconds": 2.7,
+     "text": "Ausgabe gültig ab 1. Juli 2022, Kapitel 2.3 Inhaltliche Änderungen, Methoxytyramin und Metanephrine: 5-Hydroxyindolacetat (HIA), Homovanillinsäure (HVA), Katecholamine und Vanillinmandelsäure (VMA), Positionen 1011.00, 1424.00, 1489.00, 1742.00, Laboranalysen zur Diagnose von Neuroblastomen (Tumor); Stelle regelt Aktualisierung an Stand von Wissenschaft und Labortechnik, Preis/Tarif bleibt gleich, und gibt Inkrafttreten an.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 116,
+      "cache_write": 0,
+      "cache_read": 5630,
+      "output": 239
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p4/s2.4/1": {
+   "line": "Gültig ab 1. Juli 2022, Kapitel 2.4 inhaltliche Änderungen: leitet die Ausweitung genetischer Analysen auf präventive Indikationen ein und nennt den Grund, das aktualisierte Referenzdokument zur Brustkrebsvorsorge; Gentest, Bluttest auf erblichen Brustkrebs in der Familie, Vorsorge, Kostenübernahme durch die Krankenkasse; bezieht sich auf 6243.55, 6243.56 (TP53, Li-Fraumeni-Syndrom), 6247.55 und 6247.56 (seltene hereditäre Neoplasien).",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:10:07+00:00",
+     "seconds": 2.9,
+     "text": "Gültig ab 1. Juli 2022, Kapitel 2.4 inhaltliche Änderungen: leitet die Ausweitung genetischer Analysen auf präventive Indikationen ein und nennt den Grund, das aktualisierte Referenzdokument zur Brustkrebsvorsorge; Gentest, Bluttest auf erblichen Brustkrebs in der Familie, Vorsorge, Kostenübernahme durch die Krankenkasse; bezieht sich auf 6243.55, 6243.56 (TP53, Li-Fraumeni-Syndrom), 6247.55 und 6247.56 (seltene hereditäre Neoplasien).",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 350,
+      "cache_write": 0,
+      "cache_read": 5630,
+      "output": 233
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p4/s2.4/2": {
+   "line": "BAG-Kommentar zur Analysenliste, gültig ab 1. Juli 2022, Kapitel 2.4 Inhaltliche Änderungen, genetische Positionen und Brustkrebsvorsorge: weitet die Vergütung von Gentests (6243.55, 6243.56, 6247.55, 6247.56; TP53, Li-Fraumeni-Syndrom, STK11, PTEN, CDH1, PALB2) auf präventive Indikationen aus, also Vorsorge bei erblichem, familiärem Krebsrisiko neben BRCA1/2, und gibt die Gültigkeit an.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:10:10+00:00",
+     "seconds": 2.3,
+     "text": "BAG-Kommentar zur Analysenliste, gültig ab 1. Juli 2022, Kapitel 2.4 Inhaltliche Änderungen, genetische Positionen und Brustkrebsvorsorge: weitet die Vergütung von Gentests (6243.55, 6243.56, 6247.55, 6247.56; TP53, Li-Fraumeni-Syndrom, STK11, PTEN, CDH1, PALB2) auf präventive Indikationen aus, also Vorsorge bei erblichem, familiärem Krebsrisiko neben BRCA1/2, und gibt die Gültigkeit an.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 235,
+      "cache_write": 0,
+      "cache_read": 5630,
+      "output": 219
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p5/s2.5/1": {
+   "line": "Analysenliste gültig ab 1. Juli 2022, Kapitel 2 Inhaltliche Änderungen, 2.5: regelt neu und begründet, welche Analysen Labors für Klinische Immunologie über die Krankenkasse (OKP) abrechnen dürfen, etwa Verträglichkeitsproben vor Organtransplantation, Spender-Test, Eiweiss-Auftrennung im Blut; gestrichen aus dem Laborbereich: Homocystein, Fibronectin, Haemopexin, Ersttrimester-Test in der Schwangerschaft; Analysetechnik korrigiert.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:10:12+00:00",
+     "seconds": 2.6,
+     "text": "Analysenliste gültig ab 1. Juli 2022, Kapitel 2 Inhaltliche Änderungen, 2.5: regelt neu und begründet, welche Analysen Labors für Klinische Immunologie über die Krankenkasse (OKP) abrechnen dürfen, etwa Verträglichkeitsproben vor Organtransplantation, Spender-Test, Eiweiss-Auftrennung im Blut; gestrichen aus dem Laborbereich: Homocystein, Fibronectin, Haemopexin, Ersttrimester-Test in der Schwangerschaft; Analysetechnik korrigiert.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 455,
+      "cache_write": 0,
+      "cache_read": 5630,
+      "output": 221
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p5/s2.5/2": {
+   "line": "Analysenliste gültig ab 1. Juli 2022, Kapitel 2.5 inhaltliche Änderungen, Laborbereich Klinische Immunologie: regelt neu, dass Immunologie-Labors Protein-Elektrophorese (Auftrennung der Eiweisse, 1636.00, 1637.00) über die Krankenkasse abrechnen dürfen; streicht dort Fibronectin, Haemopexin, Homocystein, Ersttrimester-Test (Schwangerschaft); passt Analysetechnik der Leukozyten-Verträglichkeit (1530.00, 1531.00, Spender, Organe) redaktionell an, mit Gültigkeitsdatum.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:10:15+00:00",
+     "seconds": 2.7,
+     "text": "Analysenliste gültig ab 1. Juli 2022, Kapitel 2.5 inhaltliche Änderungen, Laborbereich Klinische Immunologie: regelt neu, dass Immunologie-Labors Protein-Elektrophorese (Auftrennung der Eiweisse, 1636.00, 1637.00) über die Krankenkasse abrechnen dürfen; streicht dort Fibronectin, Haemopexin, Homocystein, Ersttrimester-Test (Schwangerschaft); passt Analysetechnik der Leukozyten-Verträglichkeit (1530.00, 1531.00, Spender, Organe) redaktionell an, mit Gültigkeitsdatum.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 260,
+      "cache_write": 0,
+      "cache_read": 5630,
+      "output": 246
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p5/s2.6/1": {
+   "line": "Ausgabe gültig ab 1. Juli 2022, Kapitel 2 Inhaltliche Änderungen des Anhangs 3 der KLV: Positionen 1901.00 bis 1901.40, hochspezialisierte biochemische Protein-/Enzymaktivitätsbestimmung bei seltener angeborener Stoffwechselkrankheit (Orphan Disease), Enzymtest bei seltener Erbkrankheit; passt den Wortlaut der Rubrik «Analysematerial» (Probenmaterial, menschliches Gewebe, Zellen) an, nennt als Grund unklare Begriffe mit Interpretationsspielraum und gibt das Inkrafttreten an.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:10:17+00:00",
+     "seconds": 2.6,
+     "text": "Ausgabe gültig ab 1. Juli 2022, Kapitel 2 Inhaltliche Änderungen des Anhangs 3 der KLV: Positionen 1901.00 bis 1901.40, hochspezialisierte biochemische Protein-/Enzymaktivitätsbestimmung bei seltener angeborener Stoffwechselkrankheit (Orphan Disease), Enzymtest bei seltener Erbkrankheit; passt den Wortlaut der Rubrik «Analysematerial» (Probenmaterial, menschliches Gewebe, Zellen) an, nennt als Grund unklare Begriffe mit Interpretationsspielraum und gibt das Inkrafttreten an.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 228,
+      "cache_write": 0,
+      "cache_read": 5630,
+      "output": 248
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p5/s2.7/1": {
+   "line": "Analysenliste gültig ab 1. Juli 2022, Kapitel 2 Inhaltliche Änderungen, Position 1006.00 «Vitamin D»: Einführung von Limitationen; Vitamin-D-Spiegel im Blut messen, Bluttest auf Vitamin-D-Mangel, wann zahlt die Krankenkasse; nennt als Grund den starken Anstieg der Verrechnungen und das HTA, regelt die Vergütung neu mit Positivliste, beginnend mit Knochenerkrankungen wie Osteoporose, Osteopenie, Rachitis; Prävention grundsätzlich nur bei ausdrücklicher Aufführung.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:10:20+00:00",
+     "seconds": 2.6,
+     "text": "Analysenliste gültig ab 1. Juli 2022, Kapitel 2 Inhaltliche Änderungen, Position 1006.00 «Vitamin D»: Einführung von Limitationen; Vitamin-D-Spiegel im Blut messen, Bluttest auf Vitamin-D-Mangel, wann zahlt die Krankenkasse; nennt als Grund den starken Anstieg der Verrechnungen und das HTA, regelt die Vergütung neu mit Positivliste, beginnend mit Knochenerkrankungen wie Osteoporose, Osteopenie, Rachitis; Prävention grundsätzlich nur bei ausdrücklicher Aufführung.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 520,
+      "cache_write": 0,
+      "cache_read": 5630,
+      "output": 242
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p6/s2.7/1": {
+   "line": "Analysenliste gültig ab 1. Juli 2022, Kapitel 2.7 Inhaltliche Änderungen, Position 1006.00 «Vitamin D», Einführung von Limitationen: regelt neu, wann die Krankenkasse (OKP) den Vitamin-D-Test im Blut bezahlt, Positivliste der Indikationen wie Knochenbruch, Sturz im Alter, Nieren-, Leber-, Darmkrankheiten, Medikamente; keine Vergütung zur Vorsorge, Verlaufskontrolle höchstens alle drei Monate.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:10:23+00:00",
+     "seconds": 2.3,
+     "text": "Analysenliste gültig ab 1. Juli 2022, Kapitel 2.7 Inhaltliche Änderungen, Position 1006.00 «Vitamin D», Einführung von Limitationen: regelt neu, wann die Krankenkasse (OKP) den Vitamin-D-Test im Blut bezahlt, Positivliste der Indikationen wie Knochenbruch, Sturz im Alter, Nieren-, Leber-, Darmkrankheiten, Medikamente; keine Vergütung zur Vorsorge, Verlaufskontrolle höchstens alle drei Monate.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 482,
+      "cache_write": 0,
+      "cache_read": 5630,
+      "output": 210
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p6/s3.1/1": {
+   "line": "Analysenliste, gültig ab 1. Juli 2022, Kapitel 3 Redaktionelle Anpassungen: Die Stelle passt die Bezeichnung der Position 3147.00 «Poliovirus, Ig» (Antikörper gegen Polio, Kinderlähmung, Bluttest im Labor) redaktionell an die seit 1. Januar 2021 geltende neue Struktur der Analysenliste an und nennt das Inkrafttreten; neuer Name der Position nicht genannt.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:10:25+00:00",
+     "seconds": 2.3,
+     "text": "Analysenliste, gültig ab 1. Juli 2022, Kapitel 3 Redaktionelle Anpassungen: Die Stelle passt die Bezeichnung der Position 3147.00 «Poliovirus, Ig» (Antikörper gegen Polio, Kinderlähmung, Bluttest im Labor) redaktionell an die seit 1. Januar 2021 geltende neue Struktur der Analysenliste an und nennt das Inkrafttreten; neuer Name der Position nicht genannt.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 141,
+      "cache_write": 0,
+      "cache_read": 5630,
+      "output": 180
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p6/s3.2/1": {
+   "line": "BAG-Kommentar zur Analysenliste, gültig ab 1. Juli 2022, Kapitel 3 Redaktionelle Anpassungen: Position 3422.00 «Diphtherie-Toxin» (Labortest auf das Gift der Diphtherie-Erreger) wird redaktionell angepasst; neue Bezeichnung der Position, in der Rubrik «Resultat» steht «qualitativ» statt «positiv», mit Angabe des Inkrafttretens.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:10:27+00:00",
+     "seconds": 2.0,
+     "text": "BAG-Kommentar zur Analysenliste, gültig ab 1. Juli 2022, Kapitel 3 Redaktionelle Anpassungen: Position 3422.00 «Diphtherie-Toxin» (Labortest auf das Gift der Diphtherie-Erreger) wird redaktionell angepasst; neue Bezeichnung der Position, in der Rubrik «Resultat» steht «qualitativ» statt «positiv», mit Angabe des Inkrafttretens.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 133,
+      "cache_write": 0,
+      "cache_read": 5630,
+      "output": 172
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p6/s3.3/1": {
+   "line": "Ausgabe gültig ab 1. Juli 2022, Kapitel 3 Redaktionelle Anpassungen: Positionen 3432.00 «Helicobacter pylori» und 3433.00 «Helicobacter pylori, inkl. 13C-Harnstoff» (Magenkeim, Test auf Helicobacter-Bakterien, Harnstoff-Test); die Stelle passt redaktionell den Verweis auf die aktualisierte Version des Epidemiengesetzes an und gibt das Inkrafttreten an.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:10:29+00:00",
+     "seconds": 2.1,
+     "text": "Ausgabe gültig ab 1. Juli 2022, Kapitel 3 Redaktionelle Anpassungen: Positionen 3432.00 «Helicobacter pylori» und 3433.00 «Helicobacter pylori, inkl. 13C-Harnstoff» (Magenkeim, Test auf Helicobacter-Bakterien, Harnstoff-Test); die Stelle passt redaktionell den Verweis auf die aktualisierte Version des Epidemiengesetzes an und gibt das Inkrafttreten an.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 141,
+      "cache_write": 0,
+      "cache_read": 5630,
+      "output": 189
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-08-01/p3/s1/1": {
+   "line": "BAG-Kommentar zur Analysenliste, gültig ab 1. August 2022, Kapitel 1 Einleitung: leitet ein und erklärt, wer die von der OKP (Grundversicherung, Krankenkasse) vergüteten Leistungen in KLV und Anhängen festlegt und anpasst, nämlich das EDI, beraten von den Kommissionen ELGK, EAMGK und EAK; Anlass ist die lineare Tarifsenkung bei Laboranalysen, ausgenommen Schnelle Analysen.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:10:31+00:00",
+     "seconds": 1.8,
+     "text": "BAG-Kommentar zur Analysenliste, gültig ab 1. August 2022, Kapitel 1 Einleitung: leitet ein und erklärt, wer die von der OKP (Grundversicherung, Krankenkasse) vergüteten Leistungen in KLV und Anhängen festlegt und anpasst, nämlich das EDI, beraten von den Kommissionen ELGK, EAMGK und EAK; Anlass ist die lineare Tarifsenkung bei Laboranalysen, ausgenommen Schnelle Analysen.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 425,
+      "cache_write": 1700,
+      "cache_read": 0,
+      "output": 192
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-08-01/p3/s2.1/1": {
+   "line": "Gültig ab 1. August 2022, Kapitel 2.1 Inhaltliche Änderungen, lineare Tarifsenkung bei allen Positionen ausser Schnellen Analysen: nennt Hintergrund und Grund, Revision der Analysenliste (transAL, transAL2) in zwei Phasen, Tarifüberprüfung, neuer Tarif nicht vor 2025; Alltagswörter: Laborpreise, Blutuntersuchung beim Labor billiger, Laborkosten, Preissenkung 10%, warum neue Labortarife so lange dauern.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:10:33+00:00",
+     "seconds": 2.1,
+     "text": "Gültig ab 1. August 2022, Kapitel 2.1 Inhaltliche Änderungen, lineare Tarifsenkung bei allen Positionen ausser Schnellen Analysen: nennt Hintergrund und Grund, Revision der Analysenliste (transAL, transAL2) in zwei Phasen, Tarifüberprüfung, neuer Tarif nicht vor 2025; Alltagswörter: Laborpreise, Blutuntersuchung beim Labor billiger, Laborkosten, Preissenkung 10%, warum neue Labortarife so lange dauern.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 459,
+      "cache_write": 0,
+      "cache_read": 1700,
+      "output": 207
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-08-01/p3/s2.1/2": {
+   "line": "Analysenliste gültig ab 1. August 2022, Kapitel 2.1 Lineare Tarifsenkung: regelt neu und begründet mit Einsparungen für OKP und Prämienzahlende, dass Laboranalysen (Laboruntersuchungen, Bluttests beim Labor) 10% weniger vergütet werden, billiger werden; ausgenommen Schnelle Analysen, meist beim Hausarzt; Übergangstarif gültig bis Abschluss transAL-2, Tarifüberprüfung läuft weiter.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:10:35+00:00",
+     "seconds": 2.0,
+     "text": "Analysenliste gültig ab 1. August 2022, Kapitel 2.1 Lineare Tarifsenkung: regelt neu und begründet mit Einsparungen für OKP und Prämienzahlende, dass Laboranalysen (Laboruntersuchungen, Bluttests beim Labor) 10% weniger vergütet werden, billiger werden; ausgenommen Schnelle Analysen, meist beim Hausarzt; Übergangstarif gültig bis Abschluss transAL-2, Tarifüberprüfung läuft weiter.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 373,
+      "cache_write": 0,
+      "cache_read": 1700,
+      "output": 193
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-03-01/p3/s1/1": {
+   "line": "Ausgabe gültig ab 1. März 2023, Kapitel 1 Einleitung: leitet den BAG-Kommentar zur Analysenliste (Anhang 3 KLV) ein und erklärt, wer entscheidet, welche Leistungen und Laboranalysen die Grundversicherung (OKP, Krankenkasse) bezahlt: das EDI passt die Verordnung an, beraten von Kommissionen wie ELGK, EAMGK und EAK; Zuständigkeit, Rechtsgrundlage.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:10:37+00:00",
+     "seconds": 2.4,
+     "text": "Ausgabe gültig ab 1. März 2023, Kapitel 1 Einleitung: leitet den BAG-Kommentar zur Analysenliste (Anhang 3 KLV) ein und erklärt, wer entscheidet, welche Leistungen und Laboranalysen die Grundversicherung (OKP, Krankenkasse) bezahlt: das EDI passt die Verordnung an, beraten von Kommissionen wie ELGK, EAMGK und EAK; Zuständigkeit, Rechtsgrundlage.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 424,
+      "cache_write": 1680,
+      "cache_read": 0,
+      "output": 187
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-03-01/p3/s2/1": {
+   "line": "Analysenliste gültig ab 1. März 2023, Kapitel 2.1 Neue Positionen 3191.00 und 3191.10 Affenpockenvirus (Monkeypox virus): Einleitung und Hintergrund zur Aufnahme des PCR-Tests auf Affenpocken, mit Angaben zu Krankheit, Ausbruch seit Mai 2022, Ansteckung von Mensch zu Mensch, Fieber, Hautausschlag, Betroffenen, Verlauf und Risikofaktoren.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:10:40+00:00",
+     "seconds": 2.3,
+     "text": "Analysenliste gültig ab 1. März 2023, Kapitel 2.1 Neue Positionen 3191.00 und 3191.10 Affenpockenvirus (Monkeypox virus): Einleitung und Hintergrund zur Aufnahme des PCR-Tests auf Affenpocken, mit Angaben zu Krankheit, Ausbruch seit Mai 2022, Ansteckung von Mensch zu Mensch, Fieber, Hautausschlag, Betroffenen, Verlauf und Risikofaktoren.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 473,
+      "cache_write": 0,
+      "cache_read": 1680,
+      "output": 189
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-03-01/p3/s2/2": {
+   "line": "Analysenliste gültig ab 1. März 2023, inhaltliche Änderungen Anhang 3 KLV, neue Positionen 3191.00 und 3191.10 Affenpockenvirus (Monkeypox virus): regelt neu, wann die Krankenkasse (OKP) den PCR-Test auf Affenpocken bezahlt, nämlich nur bei Patienten mit Symptomen, nicht bei Kontaktpersonen ohne Beschwerden oder aus Gründen der Spitalhygiene; Franchise und Selbstbehalt gelten; gibt Inkrafttreten an.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:10:42+00:00",
+     "seconds": 2.5,
+     "text": "Analysenliste gültig ab 1. März 2023, inhaltliche Änderungen Anhang 3 KLV, neue Positionen 3191.00 und 3191.10 Affenpockenvirus (Monkeypox virus): regelt neu, wann die Krankenkasse (OKP) den PCR-Test auf Affenpocken bezahlt, nämlich nur bei Patienten mit Symptomen, nicht bei Kontaktpersonen ohne Beschwerden oder aus Gründen der Spitalhygiene; Franchise und Selbstbehalt gelten; gibt Inkrafttreten an.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 340,
+      "cache_write": 0,
+      "cache_read": 1680,
+      "output": 214
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-07-01/p3/s1/1": {
+   "line": "Analysenliste gültig ab 1. Juli 2023, Kapitel 1 Einleitung: leitet den Kommentar ein und erklärt, wer bestimmt, welche Leistungen und Laboranalysen die Grundversicherung (Krankenkasse, OKP) bezahlt: Das EDI passt KLV und Anhänge an und berücksichtigt dabei Empfehlungen der beratenden Kommissionen ELGK, EAMGK und EAK; Zuständigkeit, Rechtsgrundlage, keine einzelne Position betroffen.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:10:44+00:00",
+     "seconds": 2.9,
+     "text": "Analysenliste gültig ab 1. Juli 2023, Kapitel 1 Einleitung: leitet den Kommentar ein und erklärt, wer bestimmt, welche Leistungen und Laboranalysen die Grundversicherung (Krankenkasse, OKP) bezahlt: Das EDI passt KLV und Anhänge an und berücksichtigt dabei Empfehlungen der beratenden Kommissionen ELGK, EAMGK und EAK; Zuständigkeit, Rechtsgrundlage, keine einzelne Position betroffen.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 424,
+      "cache_write": 3597,
+      "cache_read": 0,
+      "output": 198
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-07-01/p3/s2/1": {
+   "line": "Analysenliste gültig ab 1. Juli 2023, Kapitel 2.1 Inhaltliche Änderungen, Neuaufnahme der Positionen 3565.00 und 3566.00 Bakterielle DNA (16S rRNA Gen): Stelle leitet ein und nennt Gründe für die Breitspektrum-PCR mit Sequenzierung, einen Gentest zum Bakteriennachweis bei schweren Infektionen (Herzklappen, Prothesen), wenn die Bakterienkultur negativ bleibt, etwa nach Antibiotika.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:10:47+00:00",
+     "seconds": 2.8,
+     "text": "Analysenliste gültig ab 1. Juli 2023, Kapitel 2.1 Inhaltliche Änderungen, Neuaufnahme der Positionen 3565.00 und 3566.00 Bakterielle DNA (16S rRNA Gen): Stelle leitet ein und nennt Gründe für die Breitspektrum-PCR mit Sequenzierung, einen Gentest zum Bakteriennachweis bei schweren Infektionen (Herzklappen, Prothesen), wenn die Bakterienkultur negativ bleibt, etwa nach Antibiotika.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 526,
+      "cache_write": 0,
+      "cache_read": 3597,
+      "output": 205
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-07-01/p3/s2/2": {
+   "line": "Gültig ab 1. Juli 2023, Kapitel 2.1 Neuaufnahme der Positionen 3565.00 und 3566.00, Bakterielle DNA (16S rRNA Gen): begründet Aufnahme und Einschränkung der Breitspektrum-PCR, eines Gentests auf Bakterien bei schweren Infektionen (Herzklappen, Prothesen), wenn die Bakterienkultur nach zwei Tagen negativ bleibt; Krankenkasse (OKP) zahlt neu auch ambulant, im Spital gilt die Fallpauschale.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:10:50+00:00",
+     "seconds": 2.5,
+     "text": "Gültig ab 1. Juli 2023, Kapitel 2.1 Neuaufnahme der Positionen 3565.00 und 3566.00, Bakterielle DNA (16S rRNA Gen): begründet Aufnahme und Einschränkung der Breitspektrum-PCR, eines Gentests auf Bakterien bei schweren Infektionen (Herzklappen, Prothesen), wenn die Bakterienkultur nach zwei Tagen negativ bleibt; Krankenkasse (OKP) zahlt neu auch ambulant, im Spital gilt die Fallpauschale.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 549,
+      "cache_write": 0,
+      "cache_read": 3597,
+      "output": 210
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-07-01/p3/s2/3": {
+   "line": "Kommentar zur Analysenliste, gültig ab 1. Juli 2023, Kapitel 2.1/2.2 Inhaltliche Änderungen: gibt das Inkrafttreten der neuen Positionen 3565.00 und 3566.00 Bakterielle DNA (16S rRNA Gen, Breitspektrum-PCR, Bakteriennachweis) an und leitet zur Position 6605.64 HLA-Typisierung (Gewebetypisierung, Verträglichkeit von Spender und Empfänger bei Transplantation) über; nennt den Grund der bisherigen Befristung: wegen Corona fehlende Informationen.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:10:53+00:00",
+     "seconds": 2.4,
+     "text": "Kommentar zur Analysenliste, gültig ab 1. Juli 2023, Kapitel 2.1/2.2 Inhaltliche Änderungen: gibt das Inkrafttreten der neuen Positionen 3565.00 und 3566.00 Bakterielle DNA (16S rRNA Gen, Breitspektrum-PCR, Bakteriennachweis) an und leitet zur Position 6605.64 HLA-Typisierung (Gewebetypisierung, Verträglichkeit von Spender und Empfänger bei Transplantation) über; nennt den Grund der bisherigen Befristung: wegen Corona fehlende Informationen.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 282,
+      "cache_write": 0,
+      "cache_read": 3597,
+      "output": 229
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-07-01/p4/s2/1": {
+   "line": "Gültig ab 1. Juli 2023, Kapitel 2.2 zur endgültigen Evaluation der bisher befristeten Position 6605.64, molekulare HLA-Genotypisierung: Die Stelle nennt den Grund für die Regelung, nämlich bessere Verträglichkeit von Spender und Empfänger bei Organtransplantation und Stammzelltransplantation (Gewebetypisierung, passender Spender, weniger Abstossung), und die tendenzielle Ablösung der serologischen Typisierung 1419.00 und 1420.00.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:10:55+00:00",
+     "seconds": 2.5,
+     "text": "Gültig ab 1. Juli 2023, Kapitel 2.2 zur endgültigen Evaluation der bisher befristeten Position 6605.64, molekulare HLA-Genotypisierung: Die Stelle nennt den Grund für die Regelung, nämlich bessere Verträglichkeit von Spender und Empfänger bei Organtransplantation und Stammzelltransplantation (Gewebetypisierung, passender Spender, weniger Abstossung), und die tendenzielle Ablösung der serologischen Typisierung 1419.00 und 1420.00.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 409,
+      "cache_write": 0,
+      "cache_read": 3597,
+      "output": 199
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-07-01/p4/s2/2": {
+   "line": "Analysenliste gültig ab 1. Juli 2023, Kapitel 2.2 und 2.3, inhaltliche Änderungen: regelt Position 6605.64 neu, molekulare HLA-Typisierung (Gewebeverträglichkeit Spender/Empfänger bei Transplantation, Organspende, Stammzellen), nicht kumulierbar mit 1419.00 und 1420.00, Höchstzahl pro Probe; leitet Änderung zu 3188.00 ein, SARS-CoV-2-Genotypisierung (Corona-Virusvariante bestimmen), Kostenübernahme Bund, dann Krankenkasse.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:10:57+00:00",
+     "seconds": 2.7,
+     "text": "Analysenliste gültig ab 1. Juli 2023, Kapitel 2.2 und 2.3, inhaltliche Änderungen: regelt Position 6605.64 neu, molekulare HLA-Typisierung (Gewebeverträglichkeit Spender/Empfänger bei Transplantation, Organspende, Stammzellen), nicht kumulierbar mit 1419.00 und 1420.00, Höchstzahl pro Probe; leitet Änderung zu 3188.00 ein, SARS-CoV-2-Genotypisierung (Corona-Virusvariante bestimmen), Kostenübernahme Bund, dann Krankenkasse.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 479,
+      "cache_write": 0,
+      "cache_read": 3597,
+      "output": 231
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-07-01/p4/s2/3": {
+   "line": "Analysenliste gültig ab 1. Juli 2023, Kapitel 2.3 inhaltliche Änderungen: Position 3188.00 SARS-Coronavirus-2, Genotypisierung (Corona-Test auf Virusvariante, Covid-19); die Stelle beschreibt als Ausgangslage der Neuregelung, in welchen klinischen Situationen die Krankenkasse (OKP) bisher zahlte: erneute Ansteckung, Infektion trotz Impfung, schwerer Verlauf, Verdacht auf Medikamentenresistenz.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:11:00+00:00",
+     "seconds": 2.5,
+     "text": "Analysenliste gültig ab 1. Juli 2023, Kapitel 2.3 inhaltliche Änderungen: Position 3188.00 SARS-Coronavirus-2, Genotypisierung (Corona-Test auf Virusvariante, Covid-19); die Stelle beschreibt als Ausgangslage der Neuregelung, in welchen klinischen Situationen die Krankenkasse (OKP) bisher zahlte: erneute Ansteckung, Infektion trotz Impfung, schwerer Verlauf, Verdacht auf Medikamentenresistenz.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 164,
+      "cache_write": 0,
+      "cache_read": 3597,
+      "output": 204
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-07-01/p4/s2/4": {
+   "line": "Analysenliste gültig ab 1. Juli 2023, Kapitel 2.3 Inhaltliche Änderungen Anhang 3 KLV, Position 3188.00 SARS-CoV-2-Genotypisierung (Corona-Test auf Virusvariante, Covid): begründet und regelt neu, wann Labors zulasten der OKP (Krankenkasse, Grundversicherung) verrechnen dürfen; nicht mehr bei Reinfektion (erneuter Ansteckung) oder Infektion nach Impfung; neue Therapien; Befristung bis 31. Dezember 2023 bleibt.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:11:03+00:00",
+     "seconds": 2.4,
+     "text": "Analysenliste gültig ab 1. Juli 2023, Kapitel 2.3 Inhaltliche Änderungen Anhang 3 KLV, Position 3188.00 SARS-CoV-2-Genotypisierung (Corona-Test auf Virusvariante, Covid): begründet und regelt neu, wann Labors zulasten der OKP (Krankenkasse, Grundversicherung) verrechnen dürfen; nicht mehr bei Reinfektion (erneuter Ansteckung) oder Infektion nach Impfung; neue Therapien; Befristung bis 31. Dezember 2023 bleibt.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 399,
+      "cache_write": 0,
+      "cache_read": 3597,
+      "output": 219
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-11-01/p3/s1/1": {
+   "line": "Kommentar zur Analysenliste, gültig ab 1. November 2023, Kapitel 1 Einleitung: leitet ein und erklärt die Rechtsgrundlage KLV und deren Anhänge, also welche Leistungen und Laboranalysen die Grundversicherung (OKP, Krankenkasse) bezahlt, wer das anpasst (EDI) und welche beratenden Kommissionen Empfehlungen abgeben (ELGK, EAMGK, EAK); noch ohne inhaltliche Änderung zu einzelnen Positionen.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:11:05+00:00",
+     "seconds": 2.4,
+     "text": "Kommentar zur Analysenliste, gültig ab 1. November 2023, Kapitel 1 Einleitung: leitet ein und erklärt die Rechtsgrundlage KLV und deren Anhänge, also welche Leistungen und Laboranalysen die Grundversicherung (OKP, Krankenkasse) bezahlt, wer das anpasst (EDI) und welche beratenden Kommissionen Empfehlungen abgeben (ELGK, EAMGK, EAK); noch ohne inhaltliche Änderung zu einzelnen Positionen.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 424,
+      "cache_write": 2766,
+      "cache_read": 0,
+      "output": 198
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-11-01/p3/s2.1/1": {
+   "line": "Gültig ab 1. November 2023, Kapitel 2.1 Inhaltliche Änderungen Anhang 3 KLV: Troponin T oder I, Positionen 1734.01 und neu 1778.01, Bluttest bei Verdacht auf Herzinfarkt (akuter Myokardinfarkt); nennt als Grund für die neue Position, dass sensitive Messmethoden Infarkte ohne EKG-Veränderungen erkennen, die konventionelle verfehlen, gestützt auf ESC-Richtlinien und Praxis der Spitallabore.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:11:07+00:00",
+     "seconds": 2.1,
+     "text": "Gültig ab 1. November 2023, Kapitel 2.1 Inhaltliche Änderungen Anhang 3 KLV: Troponin T oder I, Positionen 1734.01 und neu 1778.01, Bluttest bei Verdacht auf Herzinfarkt (akuter Myokardinfarkt); nennt als Grund für die neue Position, dass sensitive Messmethoden Infarkte ohne EKG-Veränderungen erkennen, die konventionelle verfehlen, gestützt auf ESC-Richtlinien und Praxis der Spitallabore.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 480,
+      "cache_write": 0,
+      "cache_read": 2766,
+      "output": 203
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-11-01/p3/s2.1/2": {
+   "line": "Gültig ab 1. November 2023, Kapitel 2.1 inhaltliche Änderungen Anhang 3 KLV, Positionen 1734.01 und 1778.01 Troponin, T oder I: Vorgeschichte und Begründung der Übergangsphase für konventionelle Methoden im Praxislabor, Bluttest beim Hausarzt bei Verdacht auf Herzinfarkt (Myokardinfarkt), Vergütung durch die Krankenkasse, Fachgesellschaften fordern Verlängerung der Frist.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:11:10+00:00",
+     "seconds": 2.1,
+     "text": "Gültig ab 1. November 2023, Kapitel 2.1 inhaltliche Änderungen Anhang 3 KLV, Positionen 1734.01 und 1778.01 Troponin, T oder I: Vorgeschichte und Begründung der Übergangsphase für konventionelle Methoden im Praxislabor, Bluttest beim Hausarzt bei Verdacht auf Herzinfarkt (Myokardinfarkt), Vergütung durch die Krankenkasse, Fachgesellschaften fordern Verlängerung der Frist.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 555,
+      "cache_write": 0,
+      "cache_read": 2766,
+      "output": 194
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-11-01/p3/s2.1/3": {
+   "line": "Gültig ab 1. November 2023, Kapitel 2.1 Inhaltliche Änderungen Anhang 3 KLV, Positionen 1734.01 und 1778.01 Troponin, T oder I: begründet und regelt die verlängerte Übergangsfrist bis 31. Dezember 2024 für konventionelle Methoden zu reduziertem Tarif, weil viele Praxislaboratorien noch nicht auf sensitive Methoden umgestellt haben; Herzinfarkt-Bluttest beim Hausarzt, alte Geräte, Vergütung durch Krankenkasse.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:11:12+00:00",
+     "seconds": 2.6,
+     "text": "Gültig ab 1. November 2023, Kapitel 2.1 Inhaltliche Änderungen Anhang 3 KLV, Positionen 1734.01 und 1778.01 Troponin, T oder I: begründet und regelt die verlängerte Übergangsfrist bis 31. Dezember 2024 für konventionelle Methoden zu reduziertem Tarif, weil viele Praxislaboratorien noch nicht auf sensitive Methoden umgestellt haben; Herzinfarkt-Bluttest beim Hausarzt, alte Geräte, Vergütung durch Krankenkasse.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 559,
+      "cache_write": 0,
+      "cache_read": 2766,
+      "output": 213
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-11-01/p4/s2.1/1": {
+   "line": "Analysenliste gültig ab 1. November 2023, Kapitel 2.1 inhaltliche Änderungen Anhang 3 KLV, Troponin T oder I: regelt Tarif und Gültigkeit neu, Bluttest bei Verdacht auf Herzinfarkt; neue Position für sensitive Methoden, bisherige Position für konventionelle Methoden in Praxislaboratorien befristet, eingeschränkt und zu reduziertem Tarif verlängert; Aufruf des EDI an Fachgesellschaften zur raschen Umstellung.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:11:14+00:00",
+     "seconds": 3.7,
+     "text": "Analysenliste gültig ab 1. November 2023, Kapitel 2.1 inhaltliche Änderungen Anhang 3 KLV, Troponin T oder I: regelt Tarif und Gültigkeit neu, Bluttest bei Verdacht auf Herzinfarkt; neue Position für sensitive Methoden, bisherige Position für konventionelle Methoden in Praxislaboratorien befristet, eingeschränkt und zu reduziertem Tarif verlängert; Aufruf des EDI an Fachgesellschaften zur raschen Umstellung.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 337,
+      "cache_write": 0,
+      "cache_read": 2766,
+      "output": 339
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p3/s1/1": {
+   "line": "Kommentar des BAG zur Analysenliste, gültig ab 1. Juli 2024, Kapitel 1 Einleitung: leitet ein und erklärt, wer entscheidet, welche Laboranalysen und Leistungen die Grundversicherung (Krankenkasse, OKP) bezahlt, nämlich das EDI durch Anpassung von KLV und Anhängen, beraten durch die Kommissionen ELGK, EAMGK und EAK; ohne Bezug auf einzelne Positionen.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:11:18+00:00",
+     "seconds": 2.6,
+     "text": "Kommentar des BAG zur Analysenliste, gültig ab 1. Juli 2024, Kapitel 1 Einleitung: leitet ein und erklärt, wer entscheidet, welche Laboranalysen und Leistungen die Grundversicherung (Krankenkasse, OKP) bezahlt, nämlich das EDI durch Anpassung von KLV und Anhängen, beraten durch die Kommissionen ELGK, EAMGK und EAK; ohne Bezug auf einzelne Positionen.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 424,
+      "cache_write": 7164,
+      "cache_read": 0,
+      "output": 181
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p3/s2.1/1": {
+   "line": "Gültig ab 1. Juli 2024, Kapitel 2 Inhaltliche Änderungen, Position 1368.00: Neugeborenen-Screening (Bluttest bei Babys kurz nach der Geburt), definitive Aufnahme der schweren angeborenen Immundefekte (SCID, angeborene Immunschwäche); die Stelle leitet die Neuregelung ein, erklärt die Krankheit und nennt als Grund frühere, zuverlässige Diagnosen, vorher befristete Vergütung durch die Krankenkasse (OKP).",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:11:21+00:00",
+     "seconds": 2.7,
+     "text": "Gültig ab 1. Juli 2024, Kapitel 2 Inhaltliche Änderungen, Position 1368.00: Neugeborenen-Screening (Bluttest bei Babys kurz nach der Geburt), definitive Aufnahme der schweren angeborenen Immundefekte (SCID, angeborene Immunschwäche); die Stelle leitet die Neuregelung ein, erklärt die Krankheit und nennt als Grund frühere, zuverlässige Diagnosen, vorher befristete Vergütung durch die Krankenkasse (OKP).",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 433,
+      "cache_write": 0,
+      "cache_read": 7164,
+      "output": 200
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p3/s2.1/2": {
+   "line": "Gültig ab 1. Juli 2024, Kapitel 2.1 Inhaltliche Änderungen, Position 1368.00: Neugeborenen-Screening (Bluttest beim Baby nach der Geburt) auf schwere angeborene Immundefekte (SCID, angeborene Immunschwäche); begründet die definitive Aufnahme nach der Pilotstudie, hebt die Befristung bis 31. Dezember 2024 auf, Krankenkasse (OKP) vergütet unbefristet.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:11:23+00:00",
+     "seconds": 2.9,
+     "text": "Gültig ab 1. Juli 2024, Kapitel 2.1 Inhaltliche Änderungen, Position 1368.00: Neugeborenen-Screening (Bluttest beim Baby nach der Geburt) auf schwere angeborene Immundefekte (SCID, angeborene Immunschwäche); begründet die definitive Aufnahme nach der Pilotstudie, hebt die Befristung bis 31. Dezember 2024 auf, Krankenkasse (OKP) vergütet unbefristet.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 367,
+      "cache_write": 0,
+      "cache_read": 7164,
+      "output": 181
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p3/s2.2/1": {
+   "line": "Analysenliste gültig ab 1. Juli 2024, Kapitel 2 Inhaltliche Änderungen: leitet die Erweiterung von Position 1368.00 Neugeborenen-Screening auf Spinale Muskelatrophie (SMA) ein und beschreibt die Krankheit; Bluttest beim Baby nach der Geburt, seltene angeborene Muskelkrankheit, Muskelschwund, Muskelschwäche, Probleme beim Atmen, Schlucken, Sitzen, Gehen, Sprechen, Tod im Säuglingsalter durch Atemversagen.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:11:26+00:00",
+     "seconds": 3.0,
+     "text": "Analysenliste gültig ab 1. Juli 2024, Kapitel 2 Inhaltliche Änderungen: leitet die Erweiterung von Position 1368.00 Neugeborenen-Screening auf Spinale Muskelatrophie (SMA) ein und beschreibt die Krankheit; Bluttest beim Baby nach der Geburt, seltene angeborene Muskelkrankheit, Muskelschwund, Muskelschwäche, Probleme beim Atmen, Schlucken, Sitzen, Gehen, Sprechen, Tod im Säuglingsalter durch Atemversagen.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 421,
+      "cache_write": 0,
+      "cache_read": 7164,
+      "output": 215
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p3/s2.2/2": {
+   "line": "Kommentar zur Analysenliste, gültig ab 1. Juli 2024, Kapitel Inhaltliche Änderungen, Position 1368.00 Neugeborenen-Screening, Erweiterung auf Spinale Muskelatrophie (SMA): nennt als Grund, dass krankheitsmodifizierende, von der OKP (Krankenkasse, Grundversicherung) bezahlte Medikamente bei früher Erkennung vor ersten Symptomen besser wirken; Bluttest bei Babys nach der Geburt, Muskelschwund, Muskelschwäche.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:11:29+00:00",
+     "seconds": 2.9,
+     "text": "Kommentar zur Analysenliste, gültig ab 1. Juli 2024, Kapitel Inhaltliche Änderungen, Position 1368.00 Neugeborenen-Screening, Erweiterung auf Spinale Muskelatrophie (SMA): nennt als Grund, dass krankheitsmodifizierende, von der OKP (Krankenkasse, Grundversicherung) bezahlte Medikamente bei früher Erkennung vor ersten Symptomen besser wirken; Bluttest bei Babys nach der Geburt, Muskelschwund, Muskelschwäche.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 200,
+      "cache_write": 0,
+      "cache_read": 7164,
+      "output": 208
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p4/s2.2/1": {
+   "line": "Analysenliste gültig ab 1. Juli 2024, Kapitel 2.2 Inhaltliche Änderungen: Position 1368.00, Neugeborenen-Screening (Bluttest beim Baby nach der Geburt), Erweiterung auf Spinale Muskelatrophie (SMA, angeborener Muskelschwund, Muskelschwäche beim Säugling); Stelle begründet die Aufnahme mit früher Erkennung und Behandlung mit Medikamenten vor ersten Symptomen und gibt das Inkrafttreten an.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:11:32+00:00",
+     "seconds": 2.8,
+     "text": "Analysenliste gültig ab 1. Juli 2024, Kapitel 2.2 Inhaltliche Änderungen: Position 1368.00, Neugeborenen-Screening (Bluttest beim Baby nach der Geburt), Erweiterung auf Spinale Muskelatrophie (SMA, angeborener Muskelschwund, Muskelschwäche beim Säugling); Stelle begründet die Aufnahme mit früher Erkennung und Behandlung mit Medikamenten vor ersten Symptomen und gibt das Inkrafttreten an.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 249,
+      "cache_write": 0,
+      "cache_read": 7164,
+      "output": 198
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p4/s2.3/1": {
+   "line": "Gültig ab 1. Juli 2024, Kapitel 2 Inhaltliche Änderungen, Position 1649.00 «Retikulozyten, automatisiert» (manuell: 1648.00): regelt neu und begründet, dass die Krankenkasse (OKP) die automatisierte Zählung junger roter Blutkörperchen, Blutwert bei Blutarmut (Anämie), auch im Praxislabor von Ärztinnen und Ärzten für Hämatologie und medizinische Onkologie (Blut- und Krebsspezialisten) vergütet.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:11:35+00:00",
+     "seconds": 2.8,
+     "text": "Gültig ab 1. Juli 2024, Kapitel 2 Inhaltliche Änderungen, Position 1649.00 «Retikulozyten, automatisiert» (manuell: 1648.00): regelt neu und begründet, dass die Krankenkasse (OKP) die automatisierte Zählung junger roter Blutkörperchen, Blutwert bei Blutarmut (Anämie), auch im Praxislabor von Ärztinnen und Ärzten für Hämatologie und medizinische Onkologie (Blut- und Krebsspezialisten) vergütet.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 522,
+      "cache_write": 0,
+      "cache_read": 7164,
+      "output": 201
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p4/s2.3/2": {
+   "line": "Gültig ab 1. Juli 2024, inhaltliche Änderungen: nennt Grund (geringe Kosteneinsparung für die OKP/Krankenkasse) und Inkrafttreten der Erweiterung von Position 1649.00 «Retikulozyten, automatisiert» auf Praxislaboratorien der Hämatologie und medizinischen Onkologie; automatisierte Zählung junger roter Blutkörperchen günstiger als manuelle (1648.00), Blutarmut, Bluttest beim Blut- oder Krebsarzt.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:11:38+00:00",
+     "seconds": 2.6,
+     "text": "Gültig ab 1. Juli 2024, inhaltliche Änderungen: nennt Grund (geringe Kosteneinsparung für die OKP/Krankenkasse) und Inkrafttreten der Erweiterung von Position 1649.00 «Retikulozyten, automatisiert» auf Praxislaboratorien der Hämatologie und medizinischen Onkologie; automatisierte Zählung junger roter Blutkörperchen günstiger als manuelle (1648.00), Blutarmut, Bluttest beim Blut- oder Krebsarzt.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 99,
+      "cache_write": 0,
+      "cache_read": 7164,
+      "output": 197
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p4/s2.4/1": {
+   "line": "Gültig ab 1. Juli 2024, Kapitel 2 Inhaltliche Änderungen: Einleitung zur Erweiterung der Positionen 6241.55, 6241.56, 6241.60 (BRCA1, BRCA2) auf zielgerichtete medikamentöse Therapien mit PARP Inhibitoren; erklärt das erbliche Brust- und Eierstockkrebssyndrom, also familiären Krebs durch veränderte Gene, Gentest bei Brustkrebs, Eierstockkrebs, Prostatakrebs, Bauchspeicheldrüsenkrebs, schwarzem Hautkrebs.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:11:40+00:00",
+     "seconds": 2.8,
+     "text": "Gültig ab 1. Juli 2024, Kapitel 2 Inhaltliche Änderungen: Einleitung zur Erweiterung der Positionen 6241.55, 6241.56, 6241.60 (BRCA1, BRCA2) auf zielgerichtete medikamentöse Therapien mit PARP Inhibitoren; erklärt das erbliche Brust- und Eierstockkrebssyndrom, also familiären Krebs durch veränderte Gene, Gentest bei Brustkrebs, Eierstockkrebs, Prostatakrebs, Bauchspeicheldrüsenkrebs, schwarzem Hautkrebs.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 442,
+      "cache_write": 0,
+      "cache_read": 7164,
+      "output": 230
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p4/s2.4/2": {
+   "line": "Gültig ab 1. Juli 2024, Kapitel 2.4 Inhaltliche Änderungen, Positionen 6241.55, 6241.56, 6241.60 «Hereditärer Brust- und Eierstockkrebs, Gene BRCA1 und BRCA2»: nennt den Grund für die Erweiterung auf zielgerichtete Therapien mit PARP-Inhibitoren; Gentest auf erblichen Brustkrebs, Bluttest vor Krebsmedikament, Keimbahnmutation, familiäre Veranlagung, Angehörige, Vergütung durch Krankenkasse (OKP).",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:11:43+00:00",
+     "seconds": 3.0,
+     "text": "Gültig ab 1. Juli 2024, Kapitel 2.4 Inhaltliche Änderungen, Positionen 6241.55, 6241.56, 6241.60 «Hereditärer Brust- und Eierstockkrebs, Gene BRCA1 und BRCA2»: nennt den Grund für die Erweiterung auf zielgerichtete Therapien mit PARP-Inhibitoren; Gentest auf erblichen Brustkrebs, Bluttest vor Krebsmedikament, Keimbahnmutation, familiäre Veranlagung, Angehörige, Vergütung durch Krankenkasse (OKP).",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 417,
+      "cache_write": 0,
+      "cache_read": 7164,
+      "output": 224
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p4/s2.4/3": {
+   "line": "Analysenliste gültig ab 1. Juli 2024, Kapitel 2.4 Inhaltliche Änderungen, Positionen 6241.55, 6241.56, 6241.60 Hereditärer Brust- und Eierstockkrebs, BRCA1 und BRCA2: regelt neu, dass die Krankenkasse (OKP) den Gentest auf vererbte Brustkrebs-Gene auch für zielgerichtete Krebsmedikamente (PARP-Inhibitoren) bezahlt, und gibt die Gültigkeit an.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:11:46+00:00",
+     "seconds": 2.8,
+     "text": "Analysenliste gültig ab 1. Juli 2024, Kapitel 2.4 Inhaltliche Änderungen, Positionen 6241.55, 6241.56, 6241.60 Hereditärer Brust- und Eierstockkrebs, BRCA1 und BRCA2: regelt neu, dass die Krankenkasse (OKP) den Gentest auf vererbte Brustkrebs-Gene auch für zielgerichtete Krebsmedikamente (PARP-Inhibitoren) bezahlt, und gibt die Gültigkeit an.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 143,
+      "cache_write": 0,
+      "cache_read": 7164,
+      "output": 197
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p5/s3.1/1": {
+   "line": "Gültig ab 1. Juli 2024, Kapitel 3 «Abgelehnte Anträge», 3.1 Ferritin-Bestimmung im Praxislaboratorium der Grundversorgung: Die Stelle leitet den abgelehnten Antrag ein und erklärt, wozu Ferritin gemessen wird – Eisenwert, Eisenspeicher im Blut beim Hausarzt testen, Müdigkeit, Eisenmangel, Blutarmut (Anämie), Blutbild, CRP, Kontrolle der Eisenbehandlung, Resultat noch während der Konsultation.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:11:49+00:00",
+     "seconds": 2.9,
+     "text": "Gültig ab 1. Juli 2024, Kapitel 3 «Abgelehnte Anträge», 3.1 Ferritin-Bestimmung im Praxislaboratorium der Grundversorgung: Die Stelle leitet den abgelehnten Antrag ein und erklärt, wozu Ferritin gemessen wird – Eisenwert, Eisenspeicher im Blut beim Hausarzt testen, Müdigkeit, Eisenmangel, Blutarmut (Anämie), Blutbild, CRP, Kontrolle der Eisenbehandlung, Resultat noch während der Konsultation.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 540,
+      "cache_write": 0,
+      "cache_read": 7164,
+      "output": 217
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p5/s3.1/2": {
+   "line": "Kommentar gültig ab 1. Juli 2024, Kapitel 3.1 Abgelehnte Anträge, Ferritin-Bestimmung im Praxislaboratorium der Grundversorgung: Die Stelle erläutert als Hintergrund zum abgelehnten Antrag Wartezeit und Aufwand, wenn der Eisenwert (Eisenspeicher, Eisenmangel, Müdigkeit) direkt beim Hausarzt gemessen oder die Blutprobe ins Auftragslabor geschickt und der Befund später per Telefon, E-Mail, Brief oder zweiter Konsultation mitgeteilt wird.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:11:52+00:00",
+     "seconds": 3.0,
+     "text": "Kommentar gültig ab 1. Juli 2024, Kapitel 3.1 Abgelehnte Anträge, Ferritin-Bestimmung im Praxislaboratorium der Grundversorgung: Die Stelle erläutert als Hintergrund zum abgelehnten Antrag Wartezeit und Aufwand, wenn der Eisenwert (Eisenspeicher, Eisenmangel, Müdigkeit) direkt beim Hausarzt gemessen oder die Blutprobe ins Auftragslabor geschickt und der Befund später per Telefon, E-Mail, Brief oder zweiter Konsultation mitgeteilt wird.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 384,
+      "cache_write": 0,
+      "cache_read": 7164,
+      "output": 232
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p5/s3.1/3": {
+   "line": "Analysenliste gültig ab 1. Juli 2024, Kapitel 3 Abgelehnte Anträge, 3.1 Ferritin-Bestimmung im Praxislaboratorium der Grundversorgung: lehnt den Antrag auf Vergütung durch die OKP (Grundversicherung, Krankenkasse) ab und nennt als Grund nicht vergleichbare Messmethoden; Eisenmangel, Eisenwert, Eisenspeicher im Blut beim Hausarzt messen, Müdigkeit, WHO-Werte, WZW-Kriterien nicht erfüllt.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:11:55+00:00",
+     "seconds": 3.0,
+     "text": "Analysenliste gültig ab 1. Juli 2024, Kapitel 3 Abgelehnte Anträge, 3.1 Ferritin-Bestimmung im Praxislaboratorium der Grundversorgung: lehnt den Antrag auf Vergütung durch die OKP (Grundversicherung, Krankenkasse) ab und nennt als Grund nicht vergleichbare Messmethoden; Eisenmangel, Eisenwert, Eisenspeicher im Blut beim Hausarzt messen, Müdigkeit, WHO-Werte, WZW-Kriterien nicht erfüllt.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 442,
+      "cache_write": 0,
+      "cache_read": 7164,
+      "output": 216
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p5/s3.1/4": {
+   "line": "Gültig ab 1. Juli 2024, Kapitel Abgelehnte Anträge: Gründe für die Ablehnung der Ferritin-Bestimmung (Eisenmangel, Eisenwert, Eisenspeicher im Blut messen) im Praxislaboratorium der Grundversorgung, also direkt beim Hausarzt: fehlende Vergleichsstudien mit Auftragslaboratorien, ungenaue Messung bei niedrigen Ferritinwerten, Risiko von Überdiagnose und Fehldiagnosen, Beschränkung auf Gerät eines einzigen Herstellers wegen Monopol nicht zulässig.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:11:58+00:00",
+     "seconds": 3.2,
+     "text": "Gültig ab 1. Juli 2024, Kapitel Abgelehnte Anträge: Gründe für die Ablehnung der Ferritin-Bestimmung (Eisenmangel, Eisenwert, Eisenspeicher im Blut messen) im Praxislaboratorium der Grundversorgung, also direkt beim Hausarzt: fehlende Vergleichsstudien mit Auftragslaboratorien, ungenaue Messung bei niedrigen Ferritinwerten, Risiko von Überdiagnose und Fehldiagnosen, Beschränkung auf Gerät eines einzigen Herstellers wegen Monopol nicht zulässig.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 516,
+      "cache_write": 0,
+      "cache_read": 7164,
+      "output": 234
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p5/s3.1/5": {
+   "line": "Gültig ab 1. Juli 2024, Kapitel Abgelehnte Anträge, 3.1 Ferritin-Bestimmung im Praxislaboratorium der Grundversorgung: nennt Gründe für die Ablehnung, Eisenmangel-Test (Eisenspeicher, Blutwert bei Müdigkeit) direkt in der Hausarztpraxis zulasten der OKP (Krankenkasse) zu bestimmen: fehlende Leistungs- und Qualitätskriterien für alle Messgeräte, Ferritin nur einer von mehreren Laborwerten, Befundmitteilung umfasst mehr als Ferritin.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:12:01+00:00",
+     "seconds": 3.1,
+     "text": "Gültig ab 1. Juli 2024, Kapitel Abgelehnte Anträge, 3.1 Ferritin-Bestimmung im Praxislaboratorium der Grundversorgung: nennt Gründe für die Ablehnung, Eisenmangel-Test (Eisenspeicher, Blutwert bei Müdigkeit) direkt in der Hausarztpraxis zulasten der OKP (Krankenkasse) zu bestimmen: fehlende Leistungs- und Qualitätskriterien für alle Messgeräte, Ferritin nur einer von mehreren Laborwerten, Befundmitteilung umfasst mehr als Ferritin.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 239,
+      "cache_write": 0,
+      "cache_read": 7164,
+      "output": 234
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p6/s3.1/1": {
+   "line": "Analysenliste gültig ab 1. Juli 2024, Kapitel abgelehnte Anträge: Ferritin-Bestimmung im Praxislaboratorium der Grundversorgung (Eisenwert, Eisenspeicher, Eisenmangel, Müdigkeit, Bluttest direkt beim Hausarzt); nennt Gründe der Ablehnung: gesamter diagnostischer Prozess mit Zeit- und Administrationsaufwand zu berücksichtigen, finanzielle Folgen für die OKP (Krankenkasse, Kosten) zu unsicher, Wirtschaftlichkeit nicht belegbar.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:12:04+00:00",
+     "seconds": 3.0,
+     "text": "Analysenliste gültig ab 1. Juli 2024, Kapitel abgelehnte Anträge: Ferritin-Bestimmung im Praxislaboratorium der Grundversorgung (Eisenwert, Eisenspeicher, Eisenmangel, Müdigkeit, Bluttest direkt beim Hausarzt); nennt Gründe der Ablehnung: gesamter diagnostischer Prozess mit Zeit- und Administrationsaufwand zu berücksichtigen, finanzielle Folgen für die OKP (Krankenkasse, Kosten) zu unsicher, Wirtschaftlichkeit nicht belegbar.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 261,
+      "cache_write": 0,
+      "cache_read": 7164,
+      "output": 230
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p6/s3.2/1": {
+   "line": "Gültig ab 1. Juli 2024, Kapitel 3 Abgelehnte Anträge, 3.2: leitet den abgelehnten Antrag auf Reevaluation des Tarifes der Position 1368.00 Neugeborenen-Screening ein (Preis, Vergütung für Bluttest bei Babys nach der Geburt auf angeborene Krankheiten, NGS); beschreibt Nutzen, frühe Diagnose und Therapie sowie Durchführung im Labor am Universitäts-Kinderspital Zürich.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:12:07+00:00",
+     "seconds": 2.7,
+     "text": "Gültig ab 1. Juli 2024, Kapitel 3 Abgelehnte Anträge, 3.2: leitet den abgelehnten Antrag auf Reevaluation des Tarifes der Position 1368.00 Neugeborenen-Screening ein (Preis, Vergütung für Bluttest bei Babys nach der Geburt auf angeborene Krankheiten, NGS); beschreibt Nutzen, frühe Diagnose und Therapie sowie Durchführung im Labor am Universitäts-Kinderspital Zürich.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 465,
+      "cache_write": 0,
+      "cache_read": 7164,
+      "output": 192
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p6/s3.2/2": {
+   "line": "Ausgabe gültig ab 1. Juli 2024, Kapitel 3 Abgelehnte Anträge: BAG lehnt Reevaluation des Tarifs der Position 1368.00 Neugeborenen-Screening (Bluttest beim Baby nach der Geburt auf angeborene Krankheiten, NGS) ab und nennt den Grund: Preis nach 10%-Tarifsenkung vom August 2022 laut Antrag nicht kostendeckend, Revision aller Tarife erfolgt im Projekt transAL-2.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:12:10+00:00",
+     "seconds": 2.7,
+     "text": "Ausgabe gültig ab 1. Juli 2024, Kapitel 3 Abgelehnte Anträge: BAG lehnt Reevaluation des Tarifs der Position 1368.00 Neugeborenen-Screening (Bluttest beim Baby nach der Geburt auf angeborene Krankheiten, NGS) ab und nennt den Grund: Preis nach 10%-Tarifsenkung vom August 2022 laut Antrag nicht kostendeckend, Revision aller Tarife erfolgt im Projekt transAL-2.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 190,
+      "cache_write": 0,
+      "cache_read": 7164,
+      "output": 193
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p6/s4.1/1": {
+   "line": "Analysenliste gültig ab 1. Juli 2024, Kapitel Redaktionelle Anpassungen: Beim Ersttrimester-Test (pränatale Risikoabklärung Trisomie 21, 18 und 13, Test in der Schwangerschaft), Positionen 6700.90 und 6701.90, wird in der deutschen Version der nicht gebräuchliche Begriff «Biochemische Dosierung» für die Analysentechnik redaktionell durch «Biochemische Bestimmung» ersetzt, mit Angabe der Gültigkeit.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:12:12+00:00",
+     "seconds": 2.9,
+     "text": "Analysenliste gültig ab 1. Juli 2024, Kapitel Redaktionelle Anpassungen: Beim Ersttrimester-Test (pränatale Risikoabklärung Trisomie 21, 18 und 13, Test in der Schwangerschaft), Positionen 6700.90 und 6701.90, wird in der deutschen Version der nicht gebräuchliche Begriff «Biochemische Dosierung» für die Analysentechnik redaktionell durch «Biochemische Bestimmung» ersetzt, mit Angabe der Gültigkeit.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 237,
+      "cache_write": 0,
+      "cache_read": 7164,
+      "output": 200
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2025-07-01/p3/s1/1": {
+   "line": "Gültig ab 1. Juli 2025, Kapitel 1 Einleitung zu den Änderungen der Analysenliste (Anhang 3 der KLV): leitet ein und erklärt, wo die von der OKP vergüteten Leistungen bezeichnet sind, wer sie anpasst (EDI) und welche Kommissionen beraten (ELGK, EAMGK, EAK); alltagssprachlich: wer bestimmt, welche Laboruntersuchungen und Bluttests die Krankenkasse, also die Grundversicherung, bezahlt.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:12:15+00:00",
+     "seconds": 2.7,
+     "text": "Gültig ab 1. Juli 2025, Kapitel 1 Einleitung zu den Änderungen der Analysenliste (Anhang 3 der KLV): leitet ein und erklärt, wo die von der OKP vergüteten Leistungen bezeichnet sind, wer sie anpasst (EDI) und welche Kommissionen beraten (ELGK, EAMGK, EAK); alltagssprachlich: wer bestimmt, welche Laboruntersuchungen und Bluttests die Krankenkasse, also die Grundversicherung, bezahlt.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 424,
+      "cache_write": 4030,
+      "cache_read": 0,
+      "output": 198
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2025-07-01/p3/s2.1/1": {
+   "line": "Gültig ab 1. Juli 2025, Kapitel 2 Inhaltliche Änderungen des Anhangs 3 der KLV, Position 1368.00 Neugeborenen-Screening, Erhöhung des Tarifes: Die Stelle leitet ein und erklärt den Nutzen des Bluttests beim Baby nach der Geburt, Früherkennung von 11 angeborenen Krankheiten wie Phenylketonurie, zystische Fibrose und Spinale Muskelatrophie, damit früh behandelt werden kann.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:12:18+00:00",
+     "seconds": 2.6,
+     "text": "Gültig ab 1. Juli 2025, Kapitel 2 Inhaltliche Änderungen des Anhangs 3 der KLV, Position 1368.00 Neugeborenen-Screening, Erhöhung des Tarifes: Die Stelle leitet ein und erklärt den Nutzen des Bluttests beim Baby nach der Geburt, Früherkennung von 11 angeborenen Krankheiten wie Phenylketonurie, zystische Fibrose und Spinale Muskelatrophie, damit früh behandelt werden kann.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 442,
+      "cache_write": 0,
+      "cache_read": 4030,
+      "output": 193
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2025-07-01/p3/s2.1/2": {
+   "line": "Ausgabe gültig ab 1. Juli 2025, Kapitel 2 Inhaltliche Änderungen, Position 1368.00 Neugeborenen-Screening (Bluttest beim Baby nach der Geburt auf angeborene Krankheiten): nennt Gründe für die Tariferhöhung auf 59.4 TP, also mehr Vergütung, weil Kosten seit der Kürzung um 10 % nicht gedeckt sind; früherer Antrag im Juni 2024 vom EDI abgelehnt, transAL-2, einziges Labor am Kinderspital Zürich.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:12:21+00:00",
+     "seconds": 2.6,
+     "text": "Ausgabe gültig ab 1. Juli 2025, Kapitel 2 Inhaltliche Änderungen, Position 1368.00 Neugeborenen-Screening (Bluttest beim Baby nach der Geburt auf angeborene Krankheiten): nennt Gründe für die Tariferhöhung auf 59.4 TP, also mehr Vergütung, weil Kosten seit der Kürzung um 10 % nicht gedeckt sind; früherer Antrag im Juni 2024 vom EDI abgelehnt, transAL-2, einziges Labor am Kinderspital Zürich.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 462,
+      "cache_write": 0,
+      "cache_read": 4030,
+      "output": 212
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2025-07-01/p3/s2.1/3": {
+   "line": "Gültig ab 1. Juli 2025, Kapitel 2.1 Inhaltliche Änderungen, Position 1368.00 Neugeborenen-Screening (Bluttest beim Baby nach der Geburt auf angeborene Krankheiten, Labor am Universitäts-Kinderspital Zürich): begründet fehlende Querfinanzierung und Mengenausweitung, regelt Tariferhöhung auf 59.4 TP neu als Übergangslösung bis Abschluss transAL-2, Kostenübernahme durch Krankenkasse in Evaluation, befristet bis 30. Juni 2028.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:12:23+00:00",
+     "seconds": 2.8,
+     "text": "Gültig ab 1. Juli 2025, Kapitel 2.1 Inhaltliche Änderungen, Position 1368.00 Neugeborenen-Screening (Bluttest beim Baby nach der Geburt auf angeborene Krankheiten, Labor am Universitäts-Kinderspital Zürich): begründet fehlende Querfinanzierung und Mengenausweitung, regelt Tariferhöhung auf 59.4 TP neu als Übergangslösung bis Abschluss transAL-2, Kostenübernahme durch Krankenkasse in Evaluation, befristet bis 30. Juni 2028.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 253,
+      "cache_write": 0,
+      "cache_read": 4030,
+      "output": 219
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2025-07-01/p3/s2.2/1": {
+   "line": "Gültig ab 1. Juli 2025, Kapitel 2 Inhaltliche Änderungen des Anhangs 3 der KLV: Position 1619.00 Procalcitonin (PCT), Laboranalyse/Blutwert zur Unterscheidung von bakteriellem und viralem Infekt; Anpassung Analysentechnik, die unklare Formulierung «Sensitive Methode» wird mit Quantifizierungsgrenze (LoQ) < 0.1 μg/l präzisiert, Begründung gemäss SGKC, mit Angabe des Inkrafttretens.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:12:26+00:00",
+     "seconds": 2.7,
+     "text": "Gültig ab 1. Juli 2025, Kapitel 2 Inhaltliche Änderungen des Anhangs 3 der KLV: Position 1619.00 Procalcitonin (PCT), Laboranalyse/Blutwert zur Unterscheidung von bakteriellem und viralem Infekt; Anpassung Analysentechnik, die unklare Formulierung «Sensitive Methode» wird mit Quantifizierungsgrenze (LoQ) < 0.1 μg/l präzisiert, Begründung gemäss SGKC, mit Angabe des Inkrafttretens.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 277,
+      "cache_write": 0,
+      "cache_read": 4030,
+      "output": 209
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2025-07-01/p4/s3.1/1": {
+   "line": "Gültig ab 1. Juli 2025, Kapitel 3 Abgelehnte Anträge: Einleitung zum abgelehnten Antrag, Procalcitonin (PCT, Position 1619.00) im Praxislaboratorium der Grundversorgung zu vergüten, also Bluttest beim Hausarzt; nennt als Hintergrund Antibiotikaresistenz, unsachgemäss verschriebene Antibiotika und die schwierige Unterscheidung, ob Atemwegsinfektionen (Husten, Lungenentzündung) viral oder bakteriell sind, vgl. CRP 1245.01.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:12:29+00:00",
+     "seconds": 2.8,
+     "text": "Gültig ab 1. Juli 2025, Kapitel 3 Abgelehnte Anträge: Einleitung zum abgelehnten Antrag, Procalcitonin (PCT, Position 1619.00) im Praxislaboratorium der Grundversorgung zu vergüten, also Bluttest beim Hausarzt; nennt als Hintergrund Antibiotikaresistenz, unsachgemäss verschriebene Antibiotika und die schwierige Unterscheidung, ob Atemwegsinfektionen (Husten, Lungenentzündung) viral oder bakteriell sind, vgl. CRP 1245.01.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 471,
+      "cache_write": 0,
+      "cache_read": 4030,
+      "output": 222
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2025-07-01/p4/s3.1/2": {
+   "line": "Ausgabe gültig ab 1. Juli 2025, Kapitel Abgelehnte Anträge, Procalcitonin (PCT, Position 1619.00) im Praxislaboratorium der Grundversorgung: Bluttest beim Hausarzt, ob Atemwegsinfektion viral oder bakteriell ist, Antibiotika nötig oder nicht; Vergleich mit CRP (1245.01, 1245.00), bisherige Vergütung durch Krankenkasse/Grundversicherung (OKP); Stelle beschreibt Ausgangslage und Antrag, nennt wenig untersuchte Messung als Ablehnungsgrund.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:12:32+00:00",
+     "seconds": 3.1,
+     "text": "Ausgabe gültig ab 1. Juli 2025, Kapitel Abgelehnte Anträge, Procalcitonin (PCT, Position 1619.00) im Praxislaboratorium der Grundversorgung: Bluttest beim Hausarzt, ob Atemwegsinfektion viral oder bakteriell ist, Antibiotika nötig oder nicht; Vergleich mit CRP (1245.01, 1245.00), bisherige Vergütung durch Krankenkasse/Grundversicherung (OKP); Stelle beschreibt Ausgangslage und Antrag, nennt wenig untersuchte Messung als Ablehnungsgrund.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 540,
+      "cache_write": 0,
+      "cache_read": 4030,
+      "output": 233
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2025-07-01/p4/s3.1/3": {
+   "line": "Gültig ab 1. Juli 2025, Kapitel 3 Abgelehnte Anträge: Procalcitonin (PCT, Position 1619.00) im Praxislaboratorium der Grundversorgung, also Bluttest beim Hausarzt zur Unterscheidung bakterieller und viraler Atemwegsinfektionen (Antibiotika ja oder nein); die Stelle begründet die Ablehnung der Vergütung durch die Grundversicherung (OKP) mit fehlenden Vergleichsstudien, fehlenden Vorteilen gegenüber CRP (1245.01) und höherem Tarif.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:12:35+00:00",
+     "seconds": 2.7,
+     "text": "Gültig ab 1. Juli 2025, Kapitel 3 Abgelehnte Anträge: Procalcitonin (PCT, Position 1619.00) im Praxislaboratorium der Grundversorgung, also Bluttest beim Hausarzt zur Unterscheidung bakterieller und viraler Atemwegsinfektionen (Antibiotika ja oder nein); die Stelle begründet die Ablehnung der Vergütung durch die Grundversicherung (OKP) mit fehlenden Vergleichsstudien, fehlenden Vorteilen gegenüber CRP (1245.01) und höherem Tarif.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 450,
+      "cache_write": 0,
+      "cache_read": 4030,
+      "output": 221
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2025-07-01/p5/s4.1/1": {
+   "line": "Gültig ab 1. Juli 2025, Kapitel 4 Redaktionelle Anpassungen: Die Stelle korrigiert redaktionell die italienische Fassung der Positionen 3340.00 und 3341.00 «Nachweis eines bestimmten Bakteriums», sprachliche Korrektur der Kumulierbarkeit, also ein Schreibfehler im italienischen Text zur Bakterienkultur (Bakterientest im Labor, zusammen mit einer anderen Kultur verrechnen), und gibt das Inkrafttreten an.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:12:37+00:00",
+     "seconds": 2.6,
+     "text": "Gültig ab 1. Juli 2025, Kapitel 4 Redaktionelle Anpassungen: Die Stelle korrigiert redaktionell die italienische Fassung der Positionen 3340.00 und 3341.00 «Nachweis eines bestimmten Bakteriums», sprachliche Korrektur der Kumulierbarkeit, also ein Schreibfehler im italienischen Text zur Bakterienkultur (Bakterientest im Labor, zusammen mit einer anderen Kultur verrechnen), und gibt das Inkrafttreten an.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 218,
+      "cache_write": 0,
+      "cache_read": 4030,
+      "output": 199
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2025-07-01/p5/s4.2/1": {
+   "line": "BAG-Kommentar zur Analysenliste, gültig ab 1. Juli 2025, Kapitel 4 Redaktionelle Anpassungen: Position 1690.00 Sulfhämoglobin, sprachliche Korrektur der Limitation nur in der italienischen Version, also ein Schreibfehler im italienischen Text beim Wort für Vergiftung («un avvelenamento»); die Stelle passt redaktionell an und nennt das Inkrafttreten.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:12:40+00:00",
+     "seconds": 2.5,
+     "text": "BAG-Kommentar zur Analysenliste, gültig ab 1. Juli 2025, Kapitel 4 Redaktionelle Anpassungen: Position 1690.00 Sulfhämoglobin, sprachliche Korrektur der Limitation nur in der italienischen Version, also ein Schreibfehler im italienischen Text beim Wort für Vergiftung («un avvelenamento»); die Stelle passt redaktionell an und nennt das Inkrafttreten.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 160,
+      "cache_write": 0,
+      "cache_read": 4030,
+      "output": 168
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-01-01/p3/s1/1": {
+   "line": "Kommentar zur Analysenliste, gültig ab 1. Januar 2026, Kapitel 1 Einleitung: leitet ein und erklärt, wer entscheidet, welche Leistungen und Laboranalysen die Grundversicherung (Krankenkasse, OKP) bezahlt; Zuständigkeit des EDI für Anpassungen der KLV und ihrer Anhänge, Empfehlungen der beratenden Kommissionen ELGK, EAMGK und EAK; ohne Bezug auf einzelne Positionen.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:12:42+00:00",
+     "seconds": 2.4,
+     "text": "Kommentar zur Analysenliste, gültig ab 1. Januar 2026, Kapitel 1 Einleitung: leitet ein und erklärt, wer entscheidet, welche Leistungen und Laboranalysen die Grundversicherung (Krankenkasse, OKP) bezahlt; Zuständigkeit des EDI für Anpassungen der KLV und ihrer Anhänge, Empfehlungen der beratenden Kommissionen ELGK, EAMGK und EAK; ohne Bezug auf einzelne Positionen.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 424,
+      "cache_write": 4478,
+      "cache_read": 0,
+      "output": 191
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-01-01/p3/s2.1/1": {
+   "line": "Analysenliste gültig ab 1. Januar 2026, Kapitel 2.1 Inhaltliche Änderungen, Positionen 1583.00 und 1583.01 Okkultes Blut: regelt die Limitationen nach Artikel 12e Buchstabe d KLV neu und nennt den Grund, Höchstalter der Darmkrebsvorsorge 74 statt 69 Jahre; Stuhltest, Blut im Stuhl, Darmkrebs-Früherkennung alle zwei Jahre, Altersgrenze, Krankenkasse, medizinisches Labor und Praxislabor.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:12:45+00:00",
+     "seconds": 2.7,
+     "text": "Analysenliste gültig ab 1. Januar 2026, Kapitel 2.1 Inhaltliche Änderungen, Positionen 1583.00 und 1583.01 Okkultes Blut: regelt die Limitationen nach Artikel 12e Buchstabe d KLV neu und nennt den Grund, Höchstalter der Darmkrebsvorsorge 74 statt 69 Jahre; Stuhltest, Blut im Stuhl, Darmkrebs-Früherkennung alle zwei Jahre, Altersgrenze, Krankenkasse, medizinisches Labor und Praxislabor.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 450,
+      "cache_write": 0,
+      "cache_read": 4478,
+      "output": 216
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-01-01/p3/s2.2/1": {
+   "line": "Gültig ab 1. Januar 2026, Kapitel 2.2 Inhaltliche Änderungen: Tarifrevision Position 1619.00 «Procalcitonin» (Laborwert zur Unterscheidung von bakteriellen und viralen Infekten, etwa bei Verdacht auf Blutvergiftung); regelt Tarif neu, Preis sinkt von 75.6 auf 63.3 Taxpunkte, Grund: Anhaltspunkte für Übertarifierung, Kostenausweis der Schweizerischen Gesellschaft für Klinische Chemie, Übergangslösung bis transAL-2.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:12:48+00:00",
+     "seconds": 2.7,
+     "text": "Gültig ab 1. Januar 2026, Kapitel 2.2 Inhaltliche Änderungen: Tarifrevision Position 1619.00 «Procalcitonin» (Laborwert zur Unterscheidung von bakteriellen und viralen Infekten, etwa bei Verdacht auf Blutvergiftung); regelt Tarif neu, Preis sinkt von 75.6 auf 63.3 Taxpunkte, Grund: Anhaltspunkte für Übertarifierung, Kostenausweis der Schweizerischen Gesellschaft für Klinische Chemie, Übergangslösung bis transAL-2.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 503,
+      "cache_write": 0,
+      "cache_read": 4478,
+      "output": 224
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-01-01/p3/s2.3/1": {
+   "line": "Gültig ab 1. Januar 2026, Kapitel 2 Inhaltliche Änderungen, 2.3 neue Position 3489.00 Dermatophyten (Dermatophyten-PCR, molekularbiologischer Nachweis): Die Stelle leitet ein und beschreibt Krankheitslast und Beschwerden bei Hautpilz, Nagelpilz (Onychomykose) und Kopfhautpilz (Tinea capitis) wie Haarausfall, Juckreiz, Abszesse, Narben; Pilztest im Labor, bisher Mikroskopie und Kultur 3417.00, 3418.00.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:12:50+00:00",
+     "seconds": 2.7,
+     "text": "Gültig ab 1. Januar 2026, Kapitel 2 Inhaltliche Änderungen, 2.3 neue Position 3489.00 Dermatophyten (Dermatophyten-PCR, molekularbiologischer Nachweis): Die Stelle leitet ein und beschreibt Krankheitslast und Beschwerden bei Hautpilz, Nagelpilz (Onychomykose) und Kopfhautpilz (Tinea capitis) wie Haarausfall, Juckreiz, Abszesse, Narben; Pilztest im Labor, bisher Mikroskopie und Kultur 3417.00, 3418.00.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 275,
+      "cache_write": 0,
+      "cache_read": 4478,
+      "output": 225
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-01-01/p4/s2.3/1": {
+   "line": "Gültig ab 1. Januar 2026, Kapitel 2.3 Inhaltliche Änderungen, neue Position 3489.00 Dermatophyten-PCR: nennt Gründe für die Aufnahme, Vergleich des molekularbiologischen Nachweises mit Mikroskopie und Kultur (3417.00 negativ, 3418.00 positiv), Tarife, schnelleres Resultat; Alltagswörter: Pilztest, Hautpilz, Kopfhautpilz, Pilzinfektion an Haut und Haaren, Labortest auf Pilze, Tabletten gegen Pilz.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:12:53+00:00",
+     "seconds": 2.9,
+     "text": "Gültig ab 1. Januar 2026, Kapitel 2.3 Inhaltliche Änderungen, neue Position 3489.00 Dermatophyten-PCR: nennt Gründe für die Aufnahme, Vergleich des molekularbiologischen Nachweises mit Mikroskopie und Kultur (3417.00 negativ, 3418.00 positiv), Tarife, schnelleres Resultat; Alltagswörter: Pilztest, Hautpilz, Kopfhautpilz, Pilzinfektion an Haut und Haaren, Labortest auf Pilze, Tabletten gegen Pilz.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 443,
+      "cache_write": 0,
+      "cache_read": 4478,
+      "output": 220
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-01-01/p4/s2.3/2": {
+   "line": "Gültig ab 1. Januar 2026, Kapitel 2.3 Inhaltliche Änderungen, neue Position 3489.00 Dermatophyten-PCR (Pilztest, Hautpilz, Kopfhautpilz, Haare, Nagelpilz/Onychomykose): nennt Gründe für die Aufnahme (schnellere Diagnose als Pilzkultur, 3417.00, 3418.00) und regelt die Vergütung durch die Krankenkasse (OKP) bei unklarem oder negativem Resultat sowie zur Therapieerfolgskontrolle nach der Behandlung.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:12:56+00:00",
+     "seconds": 2.5,
+     "text": "Gültig ab 1. Januar 2026, Kapitel 2.3 Inhaltliche Änderungen, neue Position 3489.00 Dermatophyten-PCR (Pilztest, Hautpilz, Kopfhautpilz, Haare, Nagelpilz/Onychomykose): nennt Gründe für die Aufnahme (schnellere Diagnose als Pilzkultur, 3417.00, 3418.00) und regelt die Vergütung durch die Krankenkasse (OKP) bei unklarem oder negativem Resultat sowie zur Therapieerfolgskontrolle nach der Behandlung.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 507,
+      "cache_write": 0,
+      "cache_read": 4478,
+      "output": 218
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-01-01/p4/s2.3/3": {
+   "line": "Ausgabe gültig ab 1. Januar 2026, Kapitel Inhaltliche Änderungen, 2.3 Dermatophyten: Dermatophyten-PCR (molekularbiologischer Nachweis, Pilztest im Labor), neue Position 3489.00, neben Kultur 3417.00 und 3418.00; Stelle regelt, dass die Krankenkasse (OKP) bei Nagelpilz (Onychomykose) keine Kontrolle des Therapieerfolgs nach der Behandlung vergütet, und gibt das Inkrafttreten an.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:12:59+00:00",
+     "seconds": 2.5,
+     "text": "Ausgabe gültig ab 1. Januar 2026, Kapitel Inhaltliche Änderungen, 2.3 Dermatophyten: Dermatophyten-PCR (molekularbiologischer Nachweis, Pilztest im Labor), neue Position 3489.00, neben Kultur 3417.00 und 3418.00; Stelle regelt, dass die Krankenkasse (OKP) bei Nagelpilz (Onychomykose) keine Kontrolle des Therapieerfolgs nach der Behandlung vergütet, und gibt das Inkrafttreten an.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 107,
+      "cache_write": 0,
+      "cache_read": 4478,
+      "output": 205
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-01-01/p4/s3.1/1": {
+   "line": "Gültig ab 1. Januar 2026, Kapitel 3.1 Redaktionelle Anpassungen: passt einleitende Bemerkungen der Analysenliste, den GUMV-Verweis bei seltenen genetischen Krankheiten (Erbkrankheiten, Gentests) und die Regelung zu ausländischen Laboratorien (Labor im Ausland) bei Position 6604.50 redaktionell an, Molekulare Genotypisierung foetaler Antigene, also Blutgruppe und Rhesusfaktor des ungeborenen Kindes sowie Blutplättchen-Merkmale.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:13:01+00:00",
+     "seconds": 2.6,
+     "text": "Gültig ab 1. Januar 2026, Kapitel 3.1 Redaktionelle Anpassungen: passt einleitende Bemerkungen der Analysenliste, den GUMV-Verweis bei seltenen genetischen Krankheiten (Erbkrankheiten, Gentests) und die Regelung zu ausländischen Laboratorien (Labor im Ausland) bei Position 6604.50 redaktionell an, Molekulare Genotypisierung foetaler Antigene, also Blutgruppe und Rhesusfaktor des ungeborenen Kindes sowie Blutplättchen-Merkmale.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 413,
+      "cache_write": 0,
+      "cache_read": 4478,
+      "output": 218
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-01-01/p4/s3.1/2": {
+   "line": "Analysenliste gültig ab 1. Januar 2026, Kapitel 3.1 Redaktionelle Anpassungen: passt redaktionell die Anmerkungen zur Hochdurchsatz-Sequenzierung 6206.60 Seltene Krankheiten von Blut, Gerinnung, Immunsystem (Gentest, Erbkrankheiten, Blutkrankheiten, Abwehrschwäche) an andere Gewebe an, vereinheitlicht Facharzttitel, Rechtszitate, Krankheitsnamen, Links, Inhaltsverzeichnis, korrigiert Schreibfehler und gibt die Gültigkeit an.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:13:04+00:00",
+     "seconds": 2.7,
+     "text": "Analysenliste gültig ab 1. Januar 2026, Kapitel 3.1 Redaktionelle Anpassungen: passt redaktionell die Anmerkungen zur Hochdurchsatz-Sequenzierung 6206.60 Seltene Krankheiten von Blut, Gerinnung, Immunsystem (Gentest, Erbkrankheiten, Blutkrankheiten, Abwehrschwäche) an andere Gewebe an, vereinheitlicht Facharzttitel, Rechtszitate, Krankheitsnamen, Links, Inhaltsverzeichnis, korrigiert Schreibfehler und gibt die Gültigkeit an.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 343,
+      "cache_write": 0,
+      "cache_read": 4478,
+      "output": 237
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-01-01/p5/s3.2/1": {
+   "line": "Analysenliste gültig ab 1. Januar 2026, Kapitel 3 Redaktionelle Anpassungen, 3.2 Änderung von Artikel 42 KLV: Die Stelle nennt den Grund der Anpassung, nämlich das präzisierte FAMH-Weiterbildungsreglement; Anforderungen an Hochschulausbildung und Master-Abschluss der Laborleitung in Spitallaboratorien und Auftragslaboratorien, also welches Studium es braucht, um ein Labor zu leiten.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:13:06+00:00",
+     "seconds": 2.9,
+     "text": "Analysenliste gültig ab 1. Januar 2026, Kapitel 3 Redaktionelle Anpassungen, 3.2 Änderung von Artikel 42 KLV: Die Stelle nennt den Grund der Anpassung, nämlich das präzisierte FAMH-Weiterbildungsreglement; Anforderungen an Hochschulausbildung und Master-Abschluss der Laborleitung in Spitallaboratorien und Auftragslaboratorien, also welches Studium es braucht, um ein Labor zu leiten.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 504,
+      "cache_write": 0,
+      "cache_read": 4478,
+      "output": 190
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-01-01/p5/s3.2/2": {
+   "line": "Gültig ab 1. Januar 2026, Kapitel 3.2 Redaktionelle Anpassungen, Änderung von Artikel 42 KLV: regelt neu, welche Hochschulausbildung (Studium, konsekutiver Master, Life Sciences) die Leitung von Spitallaboratorien und Auftragslaboratorien braucht, also wer ein Labor leiten darf; nennt Absatz 1bis, Inkrafttreten und Fundort des FAMH-Weiterbildungsreglements für Spezialisten für Labormedizin.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:13:09+00:00",
+     "seconds": 2.8,
+     "text": "Gültig ab 1. Januar 2026, Kapitel 3.2 Redaktionelle Anpassungen, Änderung von Artikel 42 KLV: regelt neu, welche Hochschulausbildung (Studium, konsekutiver Master, Life Sciences) die Leitung von Spitallaboratorien und Auftragslaboratorien braucht, also wer ein Labor leiten darf; nennt Absatz 1bis, Inkrafttreten und Fundort des FAMH-Weiterbildungsreglements für Spezialisten für Labormedizin.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 192,
+      "cache_write": 0,
+      "cache_read": 4478,
+      "output": 197
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p3/s1/1": {
+   "line": "Kommentar zur Analysenliste, gültig ab 1. Juli 2026, Kapitel 1 Einleitung: Die Stelle leitet ein und erklärt, wer bestimmt, welche Leistungen und Laboranalysen die Grundversicherung (OKP, Krankenkasse) bezahlt: Das EDI passt die Krankenpflege-Leistungsverordnung (KLV) und ihre Anhänge an und berücksichtigt Empfehlungen der beratenden Kommissionen ELGK, EAMGK und EAK.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:13:12+00:00",
+     "seconds": 2.1,
+     "text": "Kommentar zur Analysenliste, gültig ab 1. Juli 2026, Kapitel 1 Einleitung: Die Stelle leitet ein und erklärt, wer bestimmt, welche Leistungen und Laboranalysen die Grundversicherung (OKP, Krankenkasse) bezahlt: Das EDI passt die Krankenpflege-Leistungsverordnung (KLV) und ihre Anhänge an und berücksichtigt Empfehlungen der beratenden Kommissionen ELGK, EAMGK und EAK.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 424,
+      "cache_write": 10661,
+      "cache_read": 0,
+      "output": 193
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p3/s2.1/1": {
+   "line": "Gültig ab 1. Juli 2026, Kapitel 2.1 Inhaltliche Änderungen, Position 1779.00 Placental Growth Factor (PlGF): Einleitung und Begründung zur neuen Kostenübernahme des Ersttrimestertests auf Präeklampsie (Schwangerschaftsvergiftung) durch die OKP; Krankenkasse zahlt Bluttest für Schwangere in den ersten drei Monaten, Früherkennung, Vorbeugung mit niedrig dosiertem Aspirin, Artikel 13 Buchstabe bquater KLV.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:13:14+00:00",
+     "seconds": 2.1,
+     "text": "Gültig ab 1. Juli 2026, Kapitel 2.1 Inhaltliche Änderungen, Position 1779.00 Placental Growth Factor (PlGF): Einleitung und Begründung zur neuen Kostenübernahme des Ersttrimestertests auf Präeklampsie (Schwangerschaftsvergiftung) durch die OKP; Krankenkasse zahlt Bluttest für Schwangere in den ersten drei Monaten, Früherkennung, Vorbeugung mit niedrig dosiertem Aspirin, Artikel 13 Buchstabe bquater KLV.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 453,
+      "cache_write": 0,
+      "cache_read": 10661,
+      "output": 214
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p3/s2.1/2": {
+   "line": "Analysenliste gültig ab 1. Juli 2026, Kapitel 2.1 Inhaltliche Änderungen, Position 1779.00 PlGF, Ersttrimestertest auf Präeklampsie (Bluttest auf Risiko für Schwangerschaftsvergiftung in den ersten Schwangerschaftsmonaten): regelt die Neuaufnahme mit Bedingungen für Verordnung, Labor und Qualitätskontrolle sowie das Verbot, sie zusammen mit 1777.00 (sFlt-1/PlGF) oder 1474.10 (Zytokine) abzurechnen.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:13:16+00:00",
+     "seconds": 2.5,
+     "text": "Analysenliste gültig ab 1. Juli 2026, Kapitel 2.1 Inhaltliche Änderungen, Position 1779.00 PlGF, Ersttrimestertest auf Präeklampsie (Bluttest auf Risiko für Schwangerschaftsvergiftung in den ersten Schwangerschaftsmonaten): regelt die Neuaufnahme mit Bedingungen für Verordnung, Labor und Qualitätskontrolle sowie das Verbot, sie zusammen mit 1777.00 (sFlt-1/PlGF) oder 1474.10 (Zytokine) abzurechnen.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 475,
+      "cache_write": 0,
+      "cache_read": 10661,
+      "output": 222
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p3/s2.1/3": {
+   "line": "Analysenliste gültig ab 1. Juli 2026, Kapitel 2.1 Inhaltliche Änderungen, Position 1779.00 Placental Growth Factor (PlGF), Ersttrimestertest auf Präeklampsie (Schwangerschaftsvergiftung, Bluttest in der Frühschwangerschaft): regelt neu, dass PlGF nicht mehr über Zytokine/Adhäsionsmoleküle abrechenbar ist und die Krankenkasse die Risikoberechnung beim Frauenarzt nicht als Laboranalyse zahlt; nennt das Inkrafttreten.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:13:19+00:00",
+     "seconds": 2.3,
+     "text": "Analysenliste gültig ab 1. Juli 2026, Kapitel 2.1 Inhaltliche Änderungen, Position 1779.00 Placental Growth Factor (PlGF), Ersttrimestertest auf Präeklampsie (Schwangerschaftsvergiftung, Bluttest in der Frühschwangerschaft): regelt neu, dass PlGF nicht mehr über Zytokine/Adhäsionsmoleküle abrechenbar ist und die Krankenkasse die Risikoberechnung beim Frauenarzt nicht als Laboranalyse zahlt; nennt das Inkrafttreten.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 178,
+      "cache_write": 0,
+      "cache_read": 10661,
+      "output": 222
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p3/s2.2/1": {
+   "line": "Kommentar zur Analysenliste, gültig ab 1. Juli 2026, Kapitel 2 Inhaltliche Änderungen, 2.2 Immunhämatologie: aktualisiert für die Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben» (Empfehlungen von SVMT und B-CH SRK) auf die seit 01.02.2026 gültige Version; Alltagswörter: Blutuntersuchung, Bluttransfusion, Laborempfehlungen.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:13:21+00:00",
+     "seconds": 2.6,
+     "text": "Kommentar zur Analysenliste, gültig ab 1. Juli 2026, Kapitel 2 Inhaltliche Änderungen, 2.2 Immunhämatologie: aktualisiert für die Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben» (Empfehlungen von SVMT und B-CH SRK) auf die seit 01.02.2026 gültige Version; Alltagswörter: Blutuntersuchung, Bluttransfusion, Laborempfehlungen.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 300,
+      "cache_write": 0,
+      "cache_read": 10661,
+      "output": 237
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p4/s2.2/1": {
+   "line": "Ausgabe gültig ab 1. Juli 2026, Kapitel 2.2 Inhaltliche Änderungen, Immunhämatologie: Gültigkeit (Inkrafttreten) der Aktualisierung des Referenzdokuments «Transfusionsmedizinische Laboruntersuchungen an Patientenproben» von SVMT und B-CH SRK, neue Version seit 01.02.2026, Blutuntersuchungen rund um Transfusion, Bluttransfusion, Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:13:24+00:00",
+     "seconds": 4.6,
+     "text": "Ausgabe gültig ab 1. Juli 2026, Kapitel 2.2 Inhaltliche Änderungen, Immunhämatologie: Gültigkeit (Inkrafttreten) der Aktualisierung des Referenzdokuments «Transfusionsmedizinische Laboruntersuchungen an Patientenproben» von SVMT und B-CH SRK, neue Version seit 01.02.2026, Blutuntersuchungen rund um Transfusion, Bluttransfusion, Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 44,
+      "cache_write": 0,
+      "cache_read": 10661,
+      "output": 531
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p4/s2.3/1": {
+   "line": "Analysenliste gültig ab 1. Juli 2026, Kapitel 2.3 Inhaltliche Änderungen Anhang 3 KLV: begründet und beschreibt die Aktualisierung des Referenzdokuments «Bonnes Pratiques» der SGMG zur Hochdurchsatz-Sequenzierung (HDS) bei konstitutionellen genetischen Positionen (62xx, 65xx); Alltagswörter: Gentest, Erbgut-Untersuchung, neue Regeln für Labors, Qualität, Datenschutz, Befund einsehen.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:13:28+00:00",
+     "seconds": 2.3,
+     "text": "Analysenliste gültig ab 1. Juli 2026, Kapitel 2.3 Inhaltliche Änderungen Anhang 3 KLV: begründet und beschreibt die Aktualisierung des Referenzdokuments «Bonnes Pratiques» der SGMG zur Hochdurchsatz-Sequenzierung (HDS) bei konstitutionellen genetischen Positionen (62xx, 65xx); Alltagswörter: Gentest, Erbgut-Untersuchung, neue Regeln für Labors, Qualität, Datenschutz, Befund einsehen.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 546,
+      "cache_write": 0,
+      "cache_read": 10661,
+      "output": 207
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p4/s2.3/2": {
+   "line": "Ausgabe gültig ab 1. Juli 2026, Kapitel 2.3 Inhaltliche Änderungen: Aktualisierung des Referenzdokuments «Bonnes Pratiques» der SGMG zur Hochdurchsatz-Sequenzierung (HDS) bei konstitutionellen genetischen Positionen, also Gentests auf Erbkrankheiten; regelt unklare Genvarianten (unklare Befunde), Speicherung, Löschung und Schutz der Patientendaten neu, passt den Verweis in der Analysenliste an und gibt die Gültigkeit an.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:13:31+00:00",
+     "seconds": 2.4,
+     "text": "Ausgabe gültig ab 1. Juli 2026, Kapitel 2.3 Inhaltliche Änderungen: Aktualisierung des Referenzdokuments «Bonnes Pratiques» der SGMG zur Hochdurchsatz-Sequenzierung (HDS) bei konstitutionellen genetischen Positionen, also Gentests auf Erbkrankheiten; regelt unklare Genvarianten (unklare Befunde), Speicherung, Löschung und Schutz der Patientendaten neu, passt den Verweis in der Analysenliste an und gibt die Gültigkeit an.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 160,
+      "cache_write": 0,
+      "cache_read": 10661,
+      "output": 214
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p4/s2.4/1": {
+   "line": "Gültig ab 1. Juli 2026, Kapitel 2.4 Tarifanpassung Analysenliste, inhaltliche Änderungen: leitet die Kürzung der Auftragstaxe (Position 4700.00, Grundgebühr pro Laborauftrag) ein und nennt den Grund: Runder Tisch Kostendämpfung und FAMH vereinbaren Verzicht auf «fees for service», also Zahlungen der Labors an Ärzte für Laboranalysen, Blutuntersuchungen; Empfehlung minus CHF 10.-, Sparziel CHF 85 Millionen, EDI entschied danach CHF 5.-.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:13:33+00:00",
+     "seconds": 2.6,
+     "text": "Gültig ab 1. Juli 2026, Kapitel 2.4 Tarifanpassung Analysenliste, inhaltliche Änderungen: leitet die Kürzung der Auftragstaxe (Position 4700.00, Grundgebühr pro Laborauftrag) ein und nennt den Grund: Runder Tisch Kostendämpfung und FAMH vereinbaren Verzicht auf «fees for service», also Zahlungen der Labors an Ärzte für Laboranalysen, Blutuntersuchungen; Empfehlung minus CHF 10.-, Sparziel CHF 85 Millionen, EDI entschied danach CHF 5.-.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 534,
+      "cache_write": 0,
+      "cache_read": 10661,
+      "output": 234
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p4/s2.4/2": {
+   "line": "Gültig ab 1. Juli 2026, Kapitel 2.4 Tarifanpassung Analysenliste, Runder Tisch Kostendämpfung: regelt Tarife neu, EDI kürzt Auftragstaxe (4700.00) um CHF 5.- und die 10 umsatzstärksten Analysepositionen, u. a. Vitamin D, Vitamin B12, Ferritin, CRP, TSH; Laborkosten senken, Blutuntersuchungen günstiger, Sparmassnahme beim Labortarif, Einsparungen je rund 42,5 Millionen.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:13:36+00:00",
+     "seconds": 2.4,
+     "text": "Gültig ab 1. Juli 2026, Kapitel 2.4 Tarifanpassung Analysenliste, Runder Tisch Kostendämpfung: regelt Tarife neu, EDI kürzt Auftragstaxe (4700.00) um CHF 5.- und die 10 umsatzstärksten Analysepositionen, u. a. Vitamin D, Vitamin B12, Ferritin, CRP, TSH; Laborkosten senken, Blutuntersuchungen günstiger, Sparmassnahme beim Labortarif, Einsparungen je rund 42,5 Millionen.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 233,
+      "cache_write": 0,
+      "cache_read": 10661,
+      "output": 211
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p4/s2.4/3": {
+   "line": "Gültig ab 1. Juli 2026, Kapitel 2.4 Tarifanpassung nach Empfehlung Runder Tisch Kostendämpfung: regelt neu, wie viele Taxpunkte pro Tag die Zuschläge zur Auftragstaxe (Position 4700.00) höchstens zusammen ergeben dürfen, also Tagesmaximum, Obergrenze, Laborzuschlag, tiefere Laborpauschale; dazu Fussnotenliste der Positionen zu Kapitel 2.3, konstitutionelle Genetik, Gentests mittels Hochdurchsatz-Sequenzierung, Referenzdokument «Bonnes Pratiques» der SGMG.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:13:38+00:00",
+     "seconds": 2.8,
+     "text": "Gültig ab 1. Juli 2026, Kapitel 2.4 Tarifanpassung nach Empfehlung Runder Tisch Kostendämpfung: regelt neu, wie viele Taxpunkte pro Tag die Zuschläge zur Auftragstaxe (Position 4700.00) höchstens zusammen ergeben dürfen, also Tagesmaximum, Obergrenze, Laborzuschlag, tiefere Laborpauschale; dazu Fussnotenliste der Positionen zu Kapitel 2.3, konstitutionelle Genetik, Gentests mittels Hochdurchsatz-Sequenzierung, Referenzdokument «Bonnes Pratiques» der SGMG.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 368,
+      "cache_write": 0,
+      "cache_read": 10661,
+      "output": 253
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p4/s2.4/4": {
+   "line": "Analysenliste gültig ab 1. Juli 2026, Kapitel 2.3 Inhaltliche Änderungen: Teil der Fussnoten-Liste konstitutioneller genetischer Positionen mittels Hochdurchsatz-Sequenzierung (HDS), also Gentests, Erbgut-Untersuchung im Labor; die Stelle zählt Positionsnummern auf, bei denen der Verweis auf das aktualisierte Referenzdokument «Bonnes Pratiques» der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) angepasst wird.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:13:41+00:00",
+     "seconds": 3.5,
+     "text": "Analysenliste gültig ab 1. Juli 2026, Kapitel 2.3 Inhaltliche Änderungen: Teil der Fussnoten-Liste konstitutioneller genetischer Positionen mittels Hochdurchsatz-Sequenzierung (HDS), also Gentests, Erbgut-Untersuchung im Labor; die Stelle zählt Positionsnummern auf, bei denen der Verweis auf das aktualisierte Referenzdokument «Bonnes Pratiques» der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) angepasst wird.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 316,
+      "cache_write": 0,
+      "cache_read": 10661,
+      "output": 398
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p4/s2.4/5": {
+   "line": "Analysenliste gültig ab 1. Juli 2026, Kapitel 2.3 Inhaltliche Änderungen: Fussnote mit Positionsnummern der konstitutionellen genetischen Analysen mittels Hochdurchsatz-Sequenzierung (HDS), also Gentests auf angeborene Veränderungen, bei denen der Verweis auf das aktualisierte Referenzdokument «Bonnes Pratiques» der SGMG angepasst wird; dazu Fussnote mit Weblink zum Runden Tisch Kostendämpfung aus Kapitel 2.4 (Tarifanpassung, Auftragstaxe).",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:13:45+00:00",
+     "seconds": 4.2,
+     "text": "Analysenliste gültig ab 1. Juli 2026, Kapitel 2.3 Inhaltliche Änderungen: Fussnote mit Positionsnummern der konstitutionellen genetischen Analysen mittels Hochdurchsatz-Sequenzierung (HDS), also Gentests auf angeborene Veränderungen, bei denen der Verweis auf das aktualisierte Referenzdokument «Bonnes Pratiques» der SGMG angepasst wird; dazu Fussnote mit Weblink zum Runden Tisch Kostendämpfung aus Kapitel 2.4 (Tarifanpassung, Auftragstaxe).",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 305,
+      "cache_write": 0,
+      "cache_read": 10661,
+      "output": 461
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p5/s2.4/1": {
+   "line": "Gültig ab 1. Juli 2026, Kapitel 2.4 Tarifanpassung Analysenliste (Runder Tisch Kostendämpfung): Die Stelle regelt neu, welche der 10 umsatzstärksten Laboranalysen um 10 oder 20 % gekürzt werden, neben der Senkung der Auftragstaxe 4700.00; Blutwerte, Vitamine, Eisenspeicher, Entzündungswert, Schilddrüse, Blutbild, Allergietest, Urinprobe, Chlamydien werden billiger, Laborkosten, Preissenkung.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:13:49+00:00",
+     "seconds": 2.7,
+     "text": "Gültig ab 1. Juli 2026, Kapitel 2.4 Tarifanpassung Analysenliste (Runder Tisch Kostendämpfung): Die Stelle regelt neu, welche der 10 umsatzstärksten Laboranalysen um 10 oder 20 % gekürzt werden, neben der Senkung der Auftragstaxe 4700.00; Blutwerte, Vitamine, Eisenspeicher, Entzündungswert, Schilddrüse, Blutbild, Allergietest, Urinprobe, Chlamydien werden billiger, Laborkosten, Preissenkung.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 430,
+      "cache_write": 0,
+      "cache_read": 10661,
+      "output": 215
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p5/s2.4/2": {
+   "line": "Ausgabe gültig ab 1. Juli 2026, Kapitel 2.4 Tarifanpassung Analysenliste (Runder Tisch Kostendämpfung): nennt die Gründe, warum Auftragstaxe (4700.00) und umsatzstärkste Analysen wie Vitamin D (1006.00), Vitamin B12 (1749.00), Ferritin (1314.00), CRP (1245.00) und TSH (1718.10) gekürzt werden; warum Labortests und Blutuntersuchungen billiger werden, Zahlungen der Labore an Ärzte, mehr Analysen, Automatisierung.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:13:51+00:00",
+     "seconds": 2.5,
+     "text": "Ausgabe gültig ab 1. Juli 2026, Kapitel 2.4 Tarifanpassung Analysenliste (Runder Tisch Kostendämpfung): nennt die Gründe, warum Auftragstaxe (4700.00) und umsatzstärkste Analysen wie Vitamin D (1006.00), Vitamin B12 (1749.00), Ferritin (1314.00), CRP (1245.00) und TSH (1718.10) gekürzt werden; warum Labortests und Blutuntersuchungen billiger werden, Zahlungen der Labore an Ärzte, mehr Analysen, Automatisierung.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 416,
+      "cache_write": 0,
+      "cache_read": 10661,
+      "output": 223
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p5/s2.4/3": {
+   "line": "Gültig ab 1. Juli 2026, Kapitel 2.4 Tarifanpassung Analysenliste (Runder Tisch Kostendämpfung): Zur Kürzung von Auftragstaxe (4700.00) und zehn umsatzstärksten Analysen wie Vitamin D (1006.00), CRP, Ferritin, TSH nennt die Stelle frühere Tarifsenkungen und Einsparungen, gibt Inkrafttreten an, verweist auf transAL-2, begründet Basisjahr 2019; Laborkosten sparen, Blutuntersuchungen billiger, Labortarife gesenkt.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:13:54+00:00",
+     "seconds": 2.7,
+     "text": "Gültig ab 1. Juli 2026, Kapitel 2.4 Tarifanpassung Analysenliste (Runder Tisch Kostendämpfung): Zur Kürzung von Auftragstaxe (4700.00) und zehn umsatzstärksten Analysen wie Vitamin D (1006.00), CRP, Ferritin, TSH nennt die Stelle frühere Tarifsenkungen und Einsparungen, gibt Inkrafttreten an, verweist auf transAL-2, begründet Basisjahr 2019; Laborkosten sparen, Blutuntersuchungen billiger, Labortarife gesenkt.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 509,
+      "cache_write": 0,
+      "cache_read": 10661,
+      "output": 225
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p6/s2.5/1": {
+   "line": "Gültig ab 1. Juli 2026, Kapitel 2.5 Inhaltliche Änderungen der Analysenliste: leitet die Tarifanpassung (Erhöhung von 59.4 auf 64.4 Taxpunkte) der Position 1368.00 Neugeborenen-Screening ein, also Bluttest beim Baby nach der Geburt auf 11 angeborene Krankheiten, Neugeborenen-Screening Labor Universitäts-Kinderspital Zürich, im Zusammenhang mit der gesenkten Auftragstaxe 4700.00; erklärt Nutzen der Früherkennung.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:13:57+00:00",
+     "seconds": 2.6,
+     "text": "Gültig ab 1. Juli 2026, Kapitel 2.5 Inhaltliche Änderungen der Analysenliste: leitet die Tarifanpassung (Erhöhung von 59.4 auf 64.4 Taxpunkte) der Position 1368.00 Neugeborenen-Screening ein, also Bluttest beim Baby nach der Geburt auf 11 angeborene Krankheiten, Neugeborenen-Screening Labor Universitäts-Kinderspital Zürich, im Zusammenhang mit der gesenkten Auftragstaxe 4700.00; erklärt Nutzen der Früherkennung.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 413,
+      "cache_write": 0,
+      "cache_read": 10661,
+      "output": 223
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p6/s2.5/2": {
+   "line": "Gültig ab 1. Juli 2026, Kapitel 2.5 Inhaltliche Änderungen, Anpassung des Tarifs: Neugeborenen-Screening (Fersenbluttest-ähnliche Alltagswörter: Test bei Babys nach der Geburt auf angeborene Krankheiten), Position 1368.00, Auftragstaxe 4700.00, Universitäts-Kinderspital Zürich; nennt Gründe und Vorgeschichte: Antrag auf höheren Preis, nicht kostendeckend, einziges Labor, bisherige Vergütung CHF 81.- pro Analyse.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:13:59+00:00",
+     "seconds": 2.6,
+     "text": "Gültig ab 1. Juli 2026, Kapitel 2.5 Inhaltliche Änderungen, Anpassung des Tarifs: Neugeborenen-Screening (Fersenbluttest-ähnliche Alltagswörter: Test bei Babys nach der Geburt auf angeborene Krankheiten), Position 1368.00, Auftragstaxe 4700.00, Universitäts-Kinderspital Zürich; nennt Gründe und Vorgeschichte: Antrag auf höheren Preis, nicht kostendeckend, einziges Labor, bisherige Vergütung CHF 81.- pro Analyse.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 467,
+      "cache_write": 0,
+      "cache_read": 10661,
+      "output": 223
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p6/s2.5/3": {
+   "line": "Analysenliste gültig ab 1. Juli 2026, Kapitel 2.5 Inhaltliche Änderungen, Anpassung des Tarifs Position 1368.00 Neugeborenen-Screening (Bluttest beim Baby nach der Geburt, angeborene Krankheiten): nennt Gründe zum Antrag des Zürcher Kinderspital-Labors auf höhere Vergütung wegen Kürzung der Auftragstaxe 4700.00; Forderungen nur teilweise nachvollziehbar, Mehraufwand beim Erfassen der Neugeborenen plausibel.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:14:02+00:00",
+     "seconds": 2.3,
+     "text": "Analysenliste gültig ab 1. Juli 2026, Kapitel 2.5 Inhaltliche Änderungen, Anpassung des Tarifs Position 1368.00 Neugeborenen-Screening (Bluttest beim Baby nach der Geburt, angeborene Krankheiten): nennt Gründe zum Antrag des Zürcher Kinderspital-Labors auf höhere Vergütung wegen Kürzung der Auftragstaxe 4700.00; Forderungen nur teilweise nachvollziehbar, Mehraufwand beim Erfassen der Neugeborenen plausibel.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 502,
+      "cache_write": 0,
+      "cache_read": 10661,
+      "output": 215
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p6/s2.5/4": {
+   "line": "Analysenliste gültig ab 1. Juli 2026, Kapitel 2.5 Tarifanpassung Position 1368.00 Neugeborenen-Screening (Bluttest bei Babys nach der Geburt, Labor Universitäts-Kinderspital Zürich): nennt Gründe für höhere Kosten pro Analyse, Papierrechnungen an Eltern, weniger Geburten, und verweist auf die Senkung der Auftragstaxe 4700.00 sowie umsatzstärkster Laboranalysen wie Vitamin D, Ferritin, TSH.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:14:04+00:00",
+     "seconds": 2.3,
+     "text": "Analysenliste gültig ab 1. Juli 2026, Kapitel 2.5 Tarifanpassung Position 1368.00 Neugeborenen-Screening (Bluttest bei Babys nach der Geburt, Labor Universitäts-Kinderspital Zürich): nennt Gründe für höhere Kosten pro Analyse, Papierrechnungen an Eltern, weniger Geburten, und verweist auf die Senkung der Auftragstaxe 4700.00 sowie umsatzstärkster Laboranalysen wie Vitamin D, Ferritin, TSH.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 377,
+      "cache_write": 0,
+      "cache_read": 10661,
+      "output": 206
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p6/s2.5/5": {
+   "line": "Gültig ab 1. Juli 2026, Kapitel 2.5 inhaltliche Änderungen, Anpassung des Tarifs: Fersenbluttest bzw. Bluttest beim Baby nach der Geburt auf angeborene Krankheiten, Labor am Universitäts-Kinderspital Zürich; regelt den Preis neu und begründet, warum die Vergütung trotz tieferer Auftragstaxe insgesamt gleich bleibt.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:14:06+00:00",
+     "seconds": 2.3,
+     "text": "Gültig ab 1. Juli 2026, Kapitel 2.5 inhaltliche Änderungen, Anpassung des Tarifs: Fersenbluttest bzw. Bluttest beim Baby nach der Geburt auf angeborene Krankheiten, Labor am Universitäts-Kinderspital Zürich; regelt den Preis neu und begründet, warum die Vergütung trotz tieferer Auftragstaxe insgesamt gleich bleibt.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 379,
+      "cache_write": 0,
+      "cache_read": 10661,
+      "output": 165
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p7/s2.5/1": {
+   "line": "Gültig ab 1. Juli 2026, Kapitel 2.5 Inhaltliche Änderungen, Position 1368.00 Neugeborenen-Screening (Bluttest bei Babys nach der Geburt auf angeborene Krankheiten), Kinderspital Zürich: nennt Gründe, warum die Kürzung der Auftragstaxe 4700.00 hier nicht passt und der Tarif von 59.4 auf 64.4 Taxpunkte steigt; gibt Evaluation bis 30. Juni 2028, Neuberechnung mit transAL-2 und Inkrafttreten an.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:14:09+00:00",
+     "seconds": 2.2,
+     "text": "Gültig ab 1. Juli 2026, Kapitel 2.5 Inhaltliche Änderungen, Position 1368.00 Neugeborenen-Screening (Bluttest bei Babys nach der Geburt auf angeborene Krankheiten), Kinderspital Zürich: nennt Gründe, warum die Kürzung der Auftragstaxe 4700.00 hier nicht passt und der Tarif von 59.4 auf 64.4 Taxpunkte steigt; gibt Evaluation bis 30. Juni 2028, Neuberechnung mit transAL-2 und Inkrafttreten an.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 262,
+      "cache_write": 0,
+      "cache_read": 10661,
+      "output": 216
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p7/s2.6/1": {
+   "line": "Analysenliste gültig ab 1. Juli 2026, Kapitel 2 Inhaltliche Änderungen: Das EDI revidiert das Handbuch zur Analysenliste (AL), neue Version 2.0, also die Anleitung mit Erläuterungen, wie Labore Laboranalysen richtig abrechnen und wie Rechnungen kontrolliert werden; die Stelle nennt als Grund die Anpassung an gesetzliche Vorgaben und Verwaltungspraxis und gibt die Gültigkeit an.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:14:11+00:00",
+     "seconds": 2.1,
+     "text": "Analysenliste gültig ab 1. Juli 2026, Kapitel 2 Inhaltliche Änderungen: Das EDI revidiert das Handbuch zur Analysenliste (AL), neue Version 2.0, also die Anleitung mit Erläuterungen, wie Labore Laboranalysen richtig abrechnen und wie Rechnungen kontrolliert werden; die Stelle nennt als Grund die Anpassung an gesetzliche Vorgaben und Verwaltungspraxis und gibt die Gültigkeit an.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 235,
+      "cache_write": 0,
+      "cache_read": 10661,
+      "output": 191
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p7/s3.1/1": {
+   "line": "Gültig ab 1. Juli 2026, Kapitel 3 Abgelehnte Anträge, 3.1: Einleitung zum abgelehnten Antrag auf Neuaufnahme von GAAD (Geschlecht, Alter, AFP Position 1034.00, DCP) zur Früherkennung des hepatozellulären Karzinoms (HCC), also Bluttest auf Leberkrebs bei Leberzirrhose; beschreibt Krankheit, Häufigkeit, Todesfälle und medizinischen Bedarf, Krankenkasse zahlt nicht.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:14:13+00:00",
+     "seconds": 2.2,
+     "text": "Gültig ab 1. Juli 2026, Kapitel 3 Abgelehnte Anträge, 3.1: Einleitung zum abgelehnten Antrag auf Neuaufnahme von GAAD (Geschlecht, Alter, AFP Position 1034.00, DCP) zur Früherkennung des hepatozellulären Karzinoms (HCC), also Bluttest auf Leberkrebs bei Leberzirrhose; beschreibt Krankheit, Häufigkeit, Todesfälle und medizinischen Bedarf, Krankenkasse zahlt nicht.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 426,
+      "cache_write": 0,
+      "cache_read": 10661,
+      "output": 207
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p7/s3.1/2": {
+   "line": "Gültig ab 1. Juli 2026, Kapitel 3 Abgelehnte Anträge, 3.1 GAAD (gender, age, AFP, DCP) zur Früherkennung des Hepatozellulären Karzinoms (HCC), Leberkrebs, Bluttest zur Vorsorge bei Leberzirrhose: Die Stelle leitet zur Ablehnung hin, beschreibt die heutige Früherkennung mit Ultraschall und Alpha-Fetoprotein (Position 1034.00) sowie die Risikobewertung des beantragten Tests aus Geschlecht, Alter und Biomarkern.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:14:15+00:00",
+     "seconds": 2.3,
+     "text": "Gültig ab 1. Juli 2026, Kapitel 3 Abgelehnte Anträge, 3.1 GAAD (gender, age, AFP, DCP) zur Früherkennung des Hepatozellulären Karzinoms (HCC), Leberkrebs, Bluttest zur Vorsorge bei Leberzirrhose: Die Stelle leitet zur Ablehnung hin, beschreibt die heutige Früherkennung mit Ultraschall und Alpha-Fetoprotein (Position 1034.00) sowie die Risikobewertung des beantragten Tests aus Geschlecht, Alter und Biomarkern.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 458,
+      "cache_write": 0,
+      "cache_read": 10661,
+      "output": 225
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p7/s3.1/3": {
+   "line": "Analysenliste gültig ab 1. Juli 2026, Kapitel 3 Abgelehnte Anträge, 3.1 GAAD (gender, age, AFP, DCP): Das BAG begründet die Ablehnung des Bluttests mit Risikobewertung zur Früherkennung des hepatozellulären Karzinoms (HCC, Leberkrebs), etwa bei Leberzirrhose; Wirksamkeit und Zweckmässigkeit nicht erfüllt, Krankenkasse (OKP) zahlt nicht, Biomarker Alpha-Fetoprotein und Des-Gamma-Carboxy-Prothrombin.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:14:17+00:00",
+     "seconds": 2.4,
+     "text": "Analysenliste gültig ab 1. Juli 2026, Kapitel 3 Abgelehnte Anträge, 3.1 GAAD (gender, age, AFP, DCP): Das BAG begründet die Ablehnung des Bluttests mit Risikobewertung zur Früherkennung des hepatozellulären Karzinoms (HCC, Leberkrebs), etwa bei Leberzirrhose; Wirksamkeit und Zweckmässigkeit nicht erfüllt, Krankenkasse (OKP) zahlt nicht, Biomarker Alpha-Fetoprotein und Des-Gamma-Carboxy-Prothrombin.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 448,
+      "cache_write": 0,
+      "cache_read": 10661,
+      "output": 232
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p8/s3.1/1": {
+   "line": "Gültig ab 1. Juli 2026, Kapitel 3 Abgelehnte Anträge: Antrag auf Neuaufnahme von GAAD (gender, age, AFP, DCP) zur Früherkennung des Hepatozellulären Karzinoms (HCC) abgelehnt, also Bluttest mit Risikobewertung für Leberkrebs, keine Vergütung durch Krankenkasse (OKP); nennt Gründe: herstellergebundene Berechnung und Reagenzien, Wirtschaftlichkeit nicht erfüllt, fehlende Guideline-Empfehlungen.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:14:20+00:00",
+     "seconds": 2.4,
+     "text": "Gültig ab 1. Juli 2026, Kapitel 3 Abgelehnte Anträge: Antrag auf Neuaufnahme von GAAD (gender, age, AFP, DCP) zur Früherkennung des Hepatozellulären Karzinoms (HCC) abgelehnt, also Bluttest mit Risikobewertung für Leberkrebs, keine Vergütung durch Krankenkasse (OKP); nennt Gründe: herstellergebundene Berechnung und Reagenzien, Wirtschaftlichkeit nicht erfüllt, fehlende Guideline-Empfehlungen.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 363,
+      "cache_write": 0,
+      "cache_read": 10661,
+      "output": 217
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p8/s4.1/1": {
+   "line": "Gültig ab 1. Juli 2026, Kapitel 4 Redaktionelle Anpassungen, 4.1 Diverse Änderungen: Die Stelle passt die Analysenliste (Laborliste, Labortarif) redaktionell an, also Schreibfehler und Textkorrekturen: fehlende Ziffer im Verweis auf das Medizinalberufegesetz, vereinheitlichte Bezeichnung der immunhämatologischen Position 1653.00 im Inhaltsverzeichnis, doppeltes «und» in den Limitationen von 6500.50, 6500.51, 6500.53, 6500.56.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:14:22+00:00",
+     "seconds": 2.3,
+     "text": "Gültig ab 1. Juli 2026, Kapitel 4 Redaktionelle Anpassungen, 4.1 Diverse Änderungen: Die Stelle passt die Analysenliste (Laborliste, Labortarif) redaktionell an, also Schreibfehler und Textkorrekturen: fehlende Ziffer im Verweis auf das Medizinalberufegesetz, vereinheitlichte Bezeichnung der immunhämatologischen Position 1653.00 im Inhaltsverzeichnis, doppeltes «und» in den Limitationen von 6500.50, 6500.51, 6500.53, 6500.56.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 388,
+      "cache_write": 0,
+      "cache_read": 10661,
+      "output": 223
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p8/s4.2/1": {
+   "line": "Analysenliste gültig ab 1. Juli 2026, Kapitel 4 Redaktionelle Anpassungen: Verweis auf den aufgehobenen Artikel 48 KVG wird in der Krankenpflege-Leistungsverordnung (KLV) und in der Analysenliste (AL) angepasst, Folge der KVG-Änderung zur Kostendämpfung mit Kosten- und Qualitätszielen; alltagssprachlich: Gesetzesverweis korrigiert, weil ein Artikel im Krankenversicherungsgesetz weggefallen ist.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:14:25+00:00",
+     "seconds": 2.3,
+     "text": "Analysenliste gültig ab 1. Juli 2026, Kapitel 4 Redaktionelle Anpassungen: Verweis auf den aufgehobenen Artikel 48 KVG wird in der Krankenpflege-Leistungsverordnung (KLV) und in der Analysenliste (AL) angepasst, Folge der KVG-Änderung zur Kostendämpfung mit Kosten- und Qualitätszielen; alltagssprachlich: Gesetzesverweis korrigiert, weil ein Artikel im Krankenversicherungsgesetz weggefallen ist.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 223,
+      "cache_write": 0,
+      "cache_read": 10661,
+      "output": 206
+     },
+     "problems": []
+    }
+   ]
+  }
+ }
+}

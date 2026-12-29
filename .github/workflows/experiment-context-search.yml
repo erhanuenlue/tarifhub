@@ -1,0 +1,31 @@
+# The offline tests of experiments/context-search: no key, no network, no model. Not a required check.
+# One test is skipped here by name, test_the_passages_are_what_the_products_cutter_makes_of_the_nine_pdfs: it reads the nine
+# PDFs of the BAG, which are not in Git. It runs where data/raw/ holds them.
+name: experiment-context-search
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - experiments/context-search/**
+      - docs/evidence/2026-12-29-context-search/**
+      - .github/workflows/experiment-context-search.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: experiment-context-search-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v8.2.0 # exact tag: astral-sh has no floating v8 alias yet
+      - name: Lint and offline tests
+        run: |
+          (cd services/ingestion && uv sync --quiet --frozen --extra dev)
+          uvx ruff check --config services/ingestion/pyproject.toml experiments/context-search docs/evidence/2026-12-29-context-search
+          uv run --project services/ingestion --no-sync python -m pytest experiments/context-search/tests -q -rs --disable-socket --allow-unix-socket

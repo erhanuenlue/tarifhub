@@ -1,0 +1,56 @@
+{
+ "2022-07-01": {
+  "source_url": "https://www.bag.admin.ch/dam/de/sd-web/eGN04VvYS3vy/kommentar-aenderungen-al-01072022.PDF",
+  "sha256": "2e659780506876cde7bcf2265f4b15089d6ba6239b98ab8ffc197e236c40d0a6",
+  "path": "data/raw/bag/al/2022-07-01/kommentar-aenderungen-al-01072022.PDF",
+  "manifest": "bag-al-commentaries-2021-2023.json"
+ },
+ "2022-08-01": {
+  "source_url": "https://www.bag.admin.ch/dam/de/sd-web/RlJy7aAqUU6f/kommentar_aenderungen_al_010822.pdf",
+  "sha256": "54035bcea99d3b345f2de8727e5b4d6a402ec8bcf607d67bc1e3a10348e7bbc3",
+  "path": "data/raw/bag/al/2022-08-01/kommentar_aenderungen_al_010822.pdf",
+  "manifest": "bag-al-commentaries-2021-2023.json"
+ },
+ "2023-03-01": {
+  "source_url": "https://www.bag.admin.ch/dam/de/sd-web/GGUmWtf3tYik/klv_anh3_kommentar_aenderungen_010323.pdf",
+  "sha256": "46df5eae462b28e4352f2694cf9fe5b5c1b75deaa290eec23a50648872e240e7",
+  "path": "data/raw/bag/al/2023-03-01/klv_anh3_kommentar_aenderungen_010323.pdf",
+  "manifest": "bag-al-commentaries-2021-2023.json"
+ },
+ "2023-07-01": {
+  "source_url": "https://www.bag.admin.ch/dam/de/sd-web/kTgiv8VUDAIm/kommentar_aenderungen_anh3_010723.pdf",
+  "sha256": "3757f895997a631b7d342d0c8e276054acb0eb8331fa9eacf1b05d20da91c0dd",
+  "path": "data/raw/bag/al/2023-07-01/kommentar_aenderungen_anh3_010723.pdf",
+  "manifest": "bag-al-commentaries-2021-2023.json"
+ },
+ "2023-11-01": {
+  "source_url": "https://www.bag.admin.ch/dam/de/sd-web/ugLbCOyBn6Rt/kommentar-aenderungen-al-01112023.pdf",
+  "sha256": "23247baa8e6ec00a339945913eb79aa33239a2a5a97954ecaf59f6fb67ad33b0",
+  "path": "data/raw/bag/al/2023-11-01/kommentar-aenderungen-al-01112023.pdf",
+  "manifest": "bag-al-commentaries-2021-2023.json"
+ },
+ "2024-07-01": {
+  "source_url": "https://www.bag.admin.ch/dam/de/sd-web/ZgI8A0wqAPPC/al-kommentar-01072024.pdf",
+  "sha256": "3e3e9017c4ae6459656d4c5a799d196918d5a1a8e66d54047ac49b33076454cc",
+  "path": "data/raw/bag/al/2024-07-01/al-kommentar-01072024.pdf",
+  "manifest": "bag-al-2024-2025.json"
+ },
+ "2025-07-01": {
+  "source_url": "https://www.bag.admin.ch/dam/de/sd-web/8dMJK4PMfF-t/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%201.7.2025.pdf",
+  "sha256": "ae9e480c177c6e81605bb946320be91a7944c7fb189a09a91edcccce5c5c5a0c",
+  "path": "data/raw/bag/al/2025-07-01/Kommentar zu den Änderungen des Anh. 3 KLV per 1.7.2025.pdf",
+  "manifest": "bag-al-2024-2025.json"
+ },
+ "2026-01-01": {
+  "source_url": "https://www.bag.admin.ch/dam/de/sd-web/0qHwQnPwQLSf/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.01.26.pdf",
+  "sha256": "0d335bd46adec0254a91e260cebe976f86fd0cfb54bb97ea8ecf98cadfd7e4fc",
+  "path": "data/raw/bag/al/2026-01-01/Kommentar zu den Änderungen des Anh. 3 KLV per 01.01.26.pdf",
+  "manifest": "bag-al.json"
+ },
+ "2026-07-01": {
+  "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+  "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+  "path": "data/raw/bag/al/2026-07-01/Kommentar zu den Änderungen des Anh. 3 KLV per 01.07.26_final.pdf",
+  "manifest": "bag-al.json"
+ }
+}

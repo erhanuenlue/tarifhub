@@ -112,6 +112,7 @@ The Change Analyst is the project work in the CAS AI Engineering at FFHS and sta
     - [Release gate of the comparison arm](architecture/10-quality-and-evaluation.md#release-gate-of-the-comparison-arm)
     - [Section reader of the import](architecture/10-quality-and-evaluation.md#section-reader-of-the-import)
     - [Reader, critic and a rewritten instruction](architecture/10-quality-and-evaluation.md#reader-critic-and-a-rewritten-instruction)
+    - [Search with a context line](architecture/10-quality-and-evaluation.md#search-with-a-context-line)
     - [Local models](architecture/10-quality-and-evaluation.md#local-models)
     - [Cost, tokens and latency](architecture/10-quality-and-evaluation.md#cost-tokens-and-latency)
     - [Human ratings](architecture/10-quality-and-evaluation.md#human-ratings)

@@ -1,0 +1,2235 @@
+{
+ "what": "one line per passage, instruction «published», claude-opus-5-6",
+ "instruction": "published",
+ "settings": {
+  "effort": "medium"
+ },
+ "lines": {
+  "2022-07-01/p3/s1/1": {
+   "line": "Einleitender Abschnitt (Kapitel 1) des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2022. Er beschreibt die rechtlichen Grundlagen, die Zuständigkeit des EDI für Anpassungen der KLV und die beratenden Kommissionen (ELGK, EAMGK, EAK), bevor in den folgenden Kapiteln die inhaltlichen Änderungen (u. a. SARS-CoV-2, Demenz-Liquormarker, Metanephrine, Brustkrebs-Genmutationen, Vitamin D) und redaktionellen Anpassungen erläutert werden.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:14:32+00:00",
+     "seconds": 3.1,
+     "text": "Einleitender Abschnitt (Kapitel 1) des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2022. Er beschreibt die rechtlichen Grundlagen, die Zuständigkeit des EDI für Anpassungen der KLV und die beratenden Kommissionen (ELGK, EAMGK, EAK), bevor in den folgenden Kapiteln die inhaltlichen Änderungen (u. a. SARS-CoV-2, Demenz-Liquormarker, Metanephrine, Brustkrebs-Genmutationen, Vitamin D) und redaktionellen Anpassungen erläutert werden.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 506,
+      "cache_write": 5188,
+      "cache_read": 0,
+      "output": 252
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p3/s2.1/1": {
+   "line": "Der Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2022, und bildet den Beginn von Kapitel 2 «Inhaltliche Änderungen», Ziffer 2.1. Er erläutert die unterschiedliche Vergütung von Monoplex- und Multiplex-Nachweisen (Nukleinsäure-Amplifikation) als Begründung für die neue Position 3186.10 «SARS-CoV-2, zusätzlicher Keim», die ab dem 1. Juli 2022 Pflichtleistung der OKP ist; zuvor gab es für SARS-CoV-2 nur die Position 3186.00 «1 Keim oder 1. Keim».",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:14:36+00:00",
+     "seconds": 3.2,
+     "text": "Der Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2022, und bildet den Beginn von Kapitel 2 «Inhaltliche Änderungen», Ziffer 2.1. Er erläutert die unterschiedliche Vergütung von Monoplex- und Multiplex-Nachweisen (Nukleinsäure-Amplifikation) als Begründung für die neue Position 3186.10 «SARS-CoV-2, zusätzlicher Keim», die ab dem 1. Juli 2022 Pflichtleistung der OKP ist; zuvor gab es für SARS-CoV-2 nur die Position 3186.00 «1 Keim oder 1. Keim».",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 517,
+      "cache_write": 0,
+      "cache_read": 5188,
+      "output": 280
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p3/s2.1/2": {
+   "line": "Der Abschnitt stammt aus Kapitel 2.1 des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2022. Er behandelt die neue Position 3186.10 für den Nachweis von SARS-CoV-2 als zusätzlicher Keim im Multiplex-Ansatz (Nukleinsäure-Amplifikation/PCR), der wegen des geringeren Aufwands anders vergütet wird als der Monoplex-Nachweis, sowie die Kostenübernahme durch die obligatorische Krankenpflegeversicherung (OKP).",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:14:39+00:00",
+     "seconds": 3.0,
+     "text": "Der Abschnitt stammt aus Kapitel 2.1 des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2022. Er behandelt die neue Position 3186.10 für den Nachweis von SARS-CoV-2 als zusätzlicher Keim im Multiplex-Ansatz (Nukleinsäure-Amplifikation/PCR), der wegen des geringeren Aufwands anders vergütet wird als der Monoplex-Nachweis, sowie die Kostenübernahme durch die obligatorische Krankenpflegeversicherung (OKP).",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 298,
+      "cache_write": 0,
+      "cache_read": 5188,
+      "output": 230
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p3/s2.2/1": {
+   "line": "Dieser Abschnitt stammt aus dem Kommentar des Bundesamts für Gesundheit (BAG) zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2022, Kapitel 2 «Inhaltliche Änderungen». Er erläutert die Aufhebung der Limitation zur Untersuchungsreihenfolge (Liquor-Biomarker vs. FDG-PET) bei der Demenz- bzw. Alzheimer-Diagnostik für die OKP-vergüteten Positionen 1774 (Amyloid Beta 1-42), 1775 (Gesamt-Tau) und 1776 (Phospho-Tau).",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:14:42+00:00",
+     "seconds": 2.9,
+     "text": "Dieser Abschnitt stammt aus dem Kommentar des Bundesamts für Gesundheit (BAG) zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2022, Kapitel 2 «Inhaltliche Änderungen». Er erläutert die Aufhebung der Limitation zur Untersuchungsreihenfolge (Liquor-Biomarker vs. FDG-PET) bei der Demenz- bzw. Alzheimer-Diagnostik für die OKP-vergüteten Positionen 1774 (Amyloid Beta 1-42), 1775 (Gesamt-Tau) und 1776 (Phospho-Tau).",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 582,
+      "cache_write": 0,
+      "cache_read": 5188,
+      "output": 250
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p4/s2.3/1": {
+   "line": "Dieser Abschnitt stammt aus Kapitel 2 «Inhaltliche Änderungen des Anhangs 3 der KLV» des BAG-Kommentars zu den Änderungen der Analysenliste (AL), gültig ab 1. Juli 2022. Er leitet Ziffer 2.3 ein und fasst die Neuerungen bei der Labordiagnostik von Phäochromozytomen, Paragangliomen und Neuroblastomen zusammen: neue OKP-pflichtige Positionen 1563.00 und 1564.00 als Ersatz für die gestrichene Position 1562.00 sowie Aktualisierung der Positionen 1011.00, 1424.00, 1489.00 und 1742.00 ohne Tarifänderung. Die Begründung (Leitlinien der Gesellschaft für Endokrinologie, Erstlinien- und Bestätigungstest, Methoxytyramin als Dopamin-Metabolit) folgt im unmittelbar anschliessenden Text.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:14:45+00:00",
+     "seconds": 3.6,
+     "text": "Dieser Abschnitt stammt aus Kapitel 2 «Inhaltliche Änderungen des Anhangs 3 der KLV» des BAG-Kommentars zu den Änderungen der Analysenliste (AL), gültig ab 1. Juli 2022. Er leitet Ziffer 2.3 ein und fasst die Neuerungen bei der Labordiagnostik von Phäochromozytomen, Paragangliomen und Neuroblastomen zusammen: neue OKP-pflichtige Positionen 1563.00 und 1564.00 als Ersatz für die gestrichene Position 1562.00 sowie Aktualisierung der Positionen 1011.00, 1424.00, 1489.00 und 1742.00 ohne Tarifänderung. Die Begründung (Leitlinien der Gesellschaft für Endokrinologie, Erstlinien- und Bestätigungstest, Methoxytyramin als Dopamin-Metabolit) folgt im unmittelbar anschliessenden Text.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 425,
+      "cache_write": 0,
+      "cache_read": 5188,
+      "output": 354
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p4/s2.3/2": {
+   "line": "Dieser Abschnitt stammt aus Kapitel 2.3 des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2022. Er erläutert die Streichung der veralteten Position 1562.00 «Metanephrin plus Normetanephrin, frei und konjugiert» und deren Ersatz durch die neuen Positionen 1563.00 und 1564.00 sowie die Ergänzung von Methoxytyramin zur Diagnose und Behandlung von Phäochromozytomen, Paragangliomen und Neuroblastomen, einschliesslich der Vergütungsbeschränkung durch die OKP.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:14:48+00:00",
+     "seconds": 2.8,
+     "text": "Dieser Abschnitt stammt aus Kapitel 2.3 des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2022. Er erläutert die Streichung der veralteten Position 1562.00 «Metanephrin plus Normetanephrin, frei und konjugiert» und deren Ersatz durch die neuen Positionen 1563.00 und 1564.00 sowie die Ergänzung von Methoxytyramin zur Diagnose und Behandlung von Phäochromozytomen, Paragangliomen und Neuroblastomen, einschliesslich der Vergütungsbeschränkung durch die OKP.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 506,
+      "cache_write": 0,
+      "cache_read": 5188,
+      "output": 246
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p4/s2.3/3": {
+   "line": "Dieser Abschnitt stammt aus Kapitel 2.3 des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 KLV) per 1. Juli 2022. Das Kapitel behandelt die Ergänzung von Methoxytyramin zur Bestimmung von Metanephrinen bei Phäochromozytomen, Paragangliomen und Neuroblastomen (neue Positionen 1563.00 und 1564.00, Streichung von 1562.00). Der Abschnitt betrifft die Anpassung der bestehenden Positionen 5-Hydroxyindolacetat (HIA, 1011.00), Homovanillinsäure (HVA, 1424.00), Katecholamine (1489.00) und Vanillinmandelsäure (VMA, 1742.00) an den aktuellen Stand von Wissenschaft und Labortechnik.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:14:51+00:00",
+     "seconds": 3.2,
+     "text": "Dieser Abschnitt stammt aus Kapitel 2.3 des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 KLV) per 1. Juli 2022. Das Kapitel behandelt die Ergänzung von Methoxytyramin zur Bestimmung von Metanephrinen bei Phäochromozytomen, Paragangliomen und Neuroblastomen (neue Positionen 1563.00 und 1564.00, Streichung von 1562.00). Der Abschnitt betrifft die Anpassung der bestehenden Positionen 5-Hydroxyindolacetat (HIA, 1011.00), Homovanillinsäure (HVA, 1424.00), Katecholamine (1489.00) und Vanillinmandelsäure (VMA, 1742.00) an den aktuellen Stand von Wissenschaft und Labortechnik.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 197,
+      "cache_write": 0,
+      "cache_read": 5188,
+      "output": 311
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p4/s2.4/1": {
+   "line": "Dieser Abschnitt stammt aus dem Kommentar des Bundesamts für Gesundheit (BAG) zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2022, Kapitel 2 «Inhaltliche Änderungen». Er bildet den ersten Teil von Ziffer 2.4 und erläutert den Hintergrund (Brustkrebsvorsorge, Risikogene BRCA1/2, STK11, TP53, PTEN, CDH1, PALB2) für die anschliessend beschriebene Ausweitung der Positionen 6243.55/6243.56 (TP53, Li-Fraumeni-Syndrom) und 6247.55/6247.56 (seltene hereditäre Neoplasien) auf präventive Indikationen zulasten der obligatorischen Krankenpflegeversicherung (OKP).",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:14:54+00:00",
+     "seconds": 3.2,
+     "text": "Dieser Abschnitt stammt aus dem Kommentar des Bundesamts für Gesundheit (BAG) zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2022, Kapitel 2 «Inhaltliche Änderungen». Er bildet den ersten Teil von Ziffer 2.4 und erläutert den Hintergrund (Brustkrebsvorsorge, Risikogene BRCA1/2, STK11, TP53, PTEN, CDH1, PALB2) für die anschliessend beschriebene Ausweitung der Positionen 6243.55/6243.56 (TP53, Li-Fraumeni-Syndrom) und 6247.55/6247.56 (seltene hereditäre Neoplasien) auf präventive Indikationen zulasten der obligatorischen Krankenpflegeversicherung (OKP).",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 431,
+      "cache_write": 0,
+      "cache_read": 5188,
+      "output": 313
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p4/s2.4/2": {
+   "line": "Dieser Abschnitt stammt aus Kapitel 2.4 des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2022. Er behandelt die Erweiterung der Indikation genetischer Analysen auf präventive Untersuchungen im Rahmen der Brustkrebsvorsorge bei familiär erhöhtem Risiko (Art. 12d Bst. d KLV). Hintergrund ist das per 1. Januar 2021 aktualisierte Referenzdokument, wonach neben BRCA1/2 auch Mutationen in STK11, TP53, PTEN, CDH1 und PALB2 als erhöhte Risikofaktoren für Brustkrebs gelten; die BRCA1/2-Positionen (6241.55 und 6241.56) sind bereits präventiv verrechenbar.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:14:57+00:00",
+     "seconds": 3.4,
+     "text": "Dieser Abschnitt stammt aus Kapitel 2.4 des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2022. Er behandelt die Erweiterung der Indikation genetischer Analysen auf präventive Untersuchungen im Rahmen der Brustkrebsvorsorge bei familiär erhöhtem Risiko (Art. 12d Bst. d KLV). Hintergrund ist das per 1. Januar 2021 aktualisierte Referenzdokument, wonach neben BRCA1/2 auch Mutationen in STK11, TP53, PTEN, CDH1 und PALB2 als erhöhte Risikofaktoren für Brustkrebs gelten; die BRCA1/2-Positionen (6241.55 und 6241.56) sind bereits präventiv verrechenbar.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 316,
+      "cache_write": 0,
+      "cache_read": 5188,
+      "output": 314
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p5/s2.5/1": {
+   "line": "Dieser Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2022, Kapitel 2 «Inhaltliche Änderungen», Ziffer 2.5. Er beschreibt die Anpassung der Positionen, die Laboratorien für klinische Immunologie zulasten der OKP abrechnen können: neu die Leukozyten-Verträglichkeit (1530.00, 1531.00) und die Protein-Elektrophorese (1636.00, 1637.00), gestrichen werden Fibronectin, Haemopexin, Homocystein und der Ersttrimester-Test, da sie von diesem Laborbereich nicht durchgeführt werden.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:15:01+00:00",
+     "seconds": 3.1,
+     "text": "Dieser Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2022, Kapitel 2 «Inhaltliche Änderungen», Ziffer 2.5. Er beschreibt die Anpassung der Positionen, die Laboratorien für klinische Immunologie zulasten der OKP abrechnen können: neu die Leukozyten-Verträglichkeit (1530.00, 1531.00) und die Protein-Elektrophorese (1636.00, 1637.00), gestrichen werden Fibronectin, Haemopexin, Homocystein und der Ersttrimester-Test, da sie von diesem Laborbereich nicht durchgeführt werden.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 536,
+      "cache_write": 0,
+      "cache_read": 5188,
+      "output": 271
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p5/s2.5/2": {
+   "line": "Der Abschnitt stammt aus Kapitel 2.5 des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2022. Er behandelt Anpassungen im Laborbereich Klinische Immunologie: «Diese Laboratorien» sind die Laboratorien für klinische Immunologie, die neben der Leukozyten-Verträglichkeit (Positionen 1530.00 und 1531.00) neu auch Protein-Elektrophoresen zu Lasten der OKP abrechnen können, während mehrere andere Positionen aus diesem Laborbereich gestrichen werden.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:15:04+00:00",
+     "seconds": 2.8,
+     "text": "Der Abschnitt stammt aus Kapitel 2.5 des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2022. Er behandelt Anpassungen im Laborbereich Klinische Immunologie: «Diese Laboratorien» sind die Laboratorien für klinische Immunologie, die neben der Leukozyten-Verträglichkeit (Positionen 1530.00 und 1531.00) neu auch Protein-Elektrophoresen zu Lasten der OKP abrechnen können, während mehrere andere Positionen aus diesem Laborbereich gestrichen werden.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 341,
+      "cache_write": 0,
+      "cache_read": 5188,
+      "output": 236
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p5/s2.6/1": {
+   "line": "Dieser Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2022, und gehört zu Kapitel 2 «Inhaltliche Änderungen». Er erläutert die sprachliche Präzisierung der Rubrik «Analysematerial» bei den von der OKP vergüteten Positionen 1901.00–1901.40 (Protein-/Enzymaktivitätsbestimmung bei seltenen angeborenen Stoffwechselkrankheiten) und steht zwischen den Änderungen im Laborbereich Klinische Immunologie (2.5) und den neuen Limitationen für Vitamin D (2.7).",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:15:07+00:00",
+     "seconds": 2.9,
+     "text": "Dieser Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2022, und gehört zu Kapitel 2 «Inhaltliche Änderungen». Er erläutert die sprachliche Präzisierung der Rubrik «Analysematerial» bei den von der OKP vergüteten Positionen 1901.00–1901.40 (Protein-/Enzymaktivitätsbestimmung bei seltenen angeborenen Stoffwechselkrankheiten) und steht zwischen den Änderungen im Laborbereich Klinische Immunologie (2.5) und den neuen Limitationen für Vitamin D (2.7).",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 309,
+      "cache_write": 0,
+      "cache_read": 5188,
+      "output": 261
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p5/s2.7/1": {
+   "line": "Dieser Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2022, Kapitel 2 «Inhaltliche Änderungen». Er erläutert die neue Limitation der OKP-Vergütung der Vitamin-D-Bestimmung (Position 1006.00) auf eine Positivliste medizinischer Indikationen, deren Hintergrund (starker Mengenanstieg, HTA) und den Beginn der Liste. Der nachfolgende Teil führt weitere Indikationen auf (u. a. Frakturen, Sturz bzw. Frakturrisiko ab 65 Jahren, Nieren-, Leber- und gastrointestinale Erkrankungen, Malabsorption, Medikamente), schliesst präventive Bestimmungen von der Vergütung aus und begrenzt Verlaufskontrollen auf maximal eine pro drei Monate.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:15:10+00:00",
+     "seconds": 3.7,
+     "text": "Dieser Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2022, Kapitel 2 «Inhaltliche Änderungen». Er erläutert die neue Limitation der OKP-Vergütung der Vitamin-D-Bestimmung (Position 1006.00) auf eine Positivliste medizinischer Indikationen, deren Hintergrund (starker Mengenanstieg, HTA) und den Beginn der Liste. Der nachfolgende Teil führt weitere Indikationen auf (u. a. Frakturen, Sturz bzw. Frakturrisiko ab 65 Jahren, Nieren-, Leber- und gastrointestinale Erkrankungen, Malabsorption, Medikamente), schliesst präventive Bestimmungen von der Vergütung aus und begrenzt Verlaufskontrollen auf maximal eine pro drei Monate.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 601,
+      "cache_write": 0,
+      "cache_read": 5188,
+      "output": 348
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p6/s2.7/1": {
+   "line": "Der Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2022, und bildet den zweiten Teil von Kapitel 2.7 «Position 1006.00 Vitamin D: Einführung von Limitationen». Er führt die Positivliste der Indikationen fort (nach Osteomalazie, Rachitis, Osteopenie und Osteoporose), bei denen die OKP die Vitamin-D-Bestimmung vergütet, und nennt den Ausschluss präventiver Analysen sowie die Begrenzung der Verlaufskontrollen auf maximal einmal pro drei Monate. Hintergrund ist die starke Zunahme der verrechneten Vitamin-D-Tests und ein dazu gestartetes Health Technology Assessment (HTA).",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:15:13+00:00",
+     "seconds": 3.3,
+     "text": "Der Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2022, und bildet den zweiten Teil von Kapitel 2.7 «Position 1006.00 Vitamin D: Einführung von Limitationen». Er führt die Positivliste der Indikationen fort (nach Osteomalazie, Rachitis, Osteopenie und Osteoporose), bei denen die OKP die Vitamin-D-Bestimmung vergütet, und nennt den Ausschluss präventiver Analysen sowie die Begrenzung der Verlaufskontrollen auf maximal einmal pro drei Monate. Hintergrund ist die starke Zunahme der verrechneten Vitamin-D-Tests und ein dazu gestartetes Health Technology Assessment (HTA).",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 563,
+      "cache_write": 0,
+      "cache_read": 5188,
+      "output": 309
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p6/s3.1/1": {
+   "line": "Dieser Abschnitt stammt aus dem Kommentar des Bundesamts für Gesundheit (BAG) zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2022. Er leitet Kapitel 3 zu den rein redaktionellen Anpassungen ein, das auf die inhaltlichen Änderungen (Kapitel 2) folgt, und betrifft die Umbenennung der Position 3147.00 «Poliovirus, Ig» (Antikörpernachweis); weitere redaktionelle Anpassungen betreffen Diphtherie-Toxin (3422.00) und Helicobacter pylori (3432.00, 3433.00).",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:15:17+00:00",
+     "seconds": 2.7,
+     "text": "Dieser Abschnitt stammt aus dem Kommentar des Bundesamts für Gesundheit (BAG) zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2022. Er leitet Kapitel 3 zu den rein redaktionellen Anpassungen ein, das auf die inhaltlichen Änderungen (Kapitel 2) folgt, und betrifft die Umbenennung der Position 3147.00 «Poliovirus, Ig» (Antikörpernachweis); weitere redaktionelle Anpassungen betreffen Diphtherie-Toxin (3422.00) und Helicobacter pylori (3432.00, 3433.00).",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 222,
+      "cache_write": 0,
+      "cache_read": 5188,
+      "output": 250
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p6/s3.2/1": {
+   "line": "Der Abschnitt stammt aus Kapitel 3 «Redaktionelle Anpassungen» des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 der KLV, OKP-Pflichtleistungen), gültig ab 1. Juli 2022. Er beschreibt die rein redaktionelle Anpassung der Position 3422.00 «Diphtherie-Toxin» (Bezeichnung und Rubrik «Resultat»), neben ähnlichen Anpassungen bei den Positionen 3147.00 «Poliovirus, Ig» sowie 3432.00/3433.00 «Helicobacter pylori».",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:15:19+00:00",
+     "seconds": 2.9,
+     "text": "Der Abschnitt stammt aus Kapitel 3 «Redaktionelle Anpassungen» des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 der KLV, OKP-Pflichtleistungen), gültig ab 1. Juli 2022. Er beschreibt die rein redaktionelle Anpassung der Position 3422.00 «Diphtherie-Toxin» (Bezeichnung und Rubrik «Resultat»), neben ähnlichen Anpassungen bei den Positionen 3147.00 «Poliovirus, Ig» sowie 3432.00/3433.00 «Helicobacter pylori».",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 214,
+      "cache_write": 0,
+      "cache_read": 5188,
+      "output": 233
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-07-01/p6/s3.3/1": {
+   "line": "Dieser Abschnitt stammt aus Kapitel 3 «Redaktionelle Anpassungen» des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2022. Er beschreibt als letzter Punkt des Dokuments die rein redaktionelle Aktualisierung des Verweises auf das Epidemiengesetz bei den Helicobacter-pylori-Positionen 3432.00 und 3433.00 (inkl. 13C-Harnstoff), im Unterschied zu den inhaltlichen Änderungen in Kapitel 2.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:15:22+00:00",
+     "seconds": 2.6,
+     "text": "Dieser Abschnitt stammt aus Kapitel 3 «Redaktionelle Anpassungen» des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2022. Er beschreibt als letzter Punkt des Dokuments die rein redaktionelle Aktualisierung des Verweises auf das Epidemiengesetz bei den Helicobacter-pylori-Positionen 3432.00 und 3433.00 (inkl. 13C-Harnstoff), im Unterschied zu den inhaltlichen Änderungen in Kapitel 2.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 222,
+      "cache_write": 0,
+      "cache_read": 5188,
+      "output": 223
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-08-01/p3/s1/1": {
+   "line": "Einleitung des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. August 2022: Der Abschnitt erläutert die rechtlichen Grundlagen der OKP-Leistungsvergütung, die Kompetenz des EDI zur Anpassung der KLV und ihrer Anhänge sowie die Rolle der beratenden Kommissionen (ELGK, EAMGK, EAK). Er geht den inhaltlichen Änderungen voran, insbesondere der linearen Tarifsenkung um 10 % bei allen Laboranalysen ausser den Schnellen Analysen (Projekt transAL-2).",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:15:25+00:00",
+     "seconds": 2.5,
+     "text": "Einleitung des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. August 2022: Der Abschnitt erläutert die rechtlichen Grundlagen der OKP-Leistungsvergütung, die Kompetenz des EDI zur Anpassung der KLV und ihrer Anhänge sowie die Rolle der beratenden Kommissionen (ELGK, EAMGK, EAK). Er geht den inhaltlichen Änderungen voran, insbesondere der linearen Tarifsenkung um 10 % bei allen Laboranalysen ausser den Schnellen Analysen (Projekt transAL-2).",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 506,
+      "cache_write": 1258,
+      "cache_read": 0,
+      "output": 241
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-08-01/p3/s2.1/1": {
+   "line": "Dieser Abschnitt stammt aus dem Kommentar des Bundesamts für Gesundheit (BAG) zu den per 1. August 2022 gültigen Änderungen der Analysenliste (Anhang 3 KLV). Er folgt auf die Einleitung und erläutert die Vorgeschichte der linearen Tarifsenkung von 10% (ausgenommen Schnelle Analysen): die Revision der Analysenliste in zwei Phasen (transAL und transAL-2) sowie den Zeithorizont der Tarifüberprüfung (nicht vor 2025), der die Etappierung mit einem Übergangstarif zugunsten der OKP begründet.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:15:27+00:00",
+     "seconds": 2.9,
+     "text": "Dieser Abschnitt stammt aus dem Kommentar des Bundesamts für Gesundheit (BAG) zu den per 1. August 2022 gültigen Änderungen der Analysenliste (Anhang 3 KLV). Er folgt auf die Einleitung und erläutert die Vorgeschichte der linearen Tarifsenkung von 10% (ausgenommen Schnelle Analysen): die Revision der Analysenliste in zwei Phasen (transAL und transAL-2) sowie den Zeithorizont der Tarifüberprüfung (nicht vor 2025), der die Etappierung mit einem Übergangstarif zugunsten der OKP begründet.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 540,
+      "cache_write": 0,
+      "cache_read": 1258,
+      "output": 236
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2022-08-01/p3/s2.1/2": {
+   "line": "Dieser Abschnitt stammt aus Kapitel 2.1 («Lineare Tarifsenkung bei allen Positionen der Analysenliste mit Ausnahme der Schnellen Analysen») des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. August 2022. Er folgt auf die Beschreibung der zweiphasigen Revision der Analysenliste (transAL/transAL-2), deren neuer Tarif für rund 1'260 Positionen nicht vor 2025 in Kraft treten kann, und erläutert die vom EDI beschlossene Etappierung mit einer linearen Tarifsenkung von 10% als Übergangslösung.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:15:30+00:00",
+     "seconds": 2.7,
+     "text": "Dieser Abschnitt stammt aus Kapitel 2.1 («Lineare Tarifsenkung bei allen Positionen der Analysenliste mit Ausnahme der Schnellen Analysen») des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. August 2022. Er folgt auf die Beschreibung der zweiphasigen Revision der Analysenliste (transAL/transAL-2), deren neuer Tarif für rund 1'260 Positionen nicht vor 2025 in Kraft treten kann, und erläutert die vom EDI beschlossene Etappierung mit einer linearen Tarifsenkung von 10% als Übergangslösung.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 454,
+      "cache_write": 0,
+      "cache_read": 1258,
+      "output": 256
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-03-01/p3/s1/1": {
+   "line": "Einleitender Abschnitt des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. März 2023. Er erläutert die rechtlichen Grundlagen (KLV, OKP), die Zuständigkeit des EDI und die beratenden Kommissionen (ELGK, EAMGK, EAK) und geht den inhaltlichen Änderungen voraus, nämlich den neuen Positionen 3191.00 und 3191.10 zum PCR-Nachweis des Affenpockenvirus (Monkeypox virus).",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:15:33+00:00",
+     "seconds": 2.9,
+     "text": "Einleitender Abschnitt des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. März 2023. Er erläutert die rechtlichen Grundlagen (KLV, OKP), die Zuständigkeit des EDI und die beratenden Kommissionen (ELGK, EAMGK, EAK) und geht den inhaltlichen Änderungen voraus, nämlich den neuen Positionen 3191.00 und 3191.10 zum PCR-Nachweis des Affenpockenvirus (Monkeypox virus).",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 505,
+      "cache_write": 1238,
+      "cache_read": 0,
+      "output": 208
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-03-01/p3/s2/1": {
+   "line": "Dieser Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. März 2023. Er folgt auf die Einleitung und erläutert den medizinischen und epidemiologischen Hintergrund der neuen Positionen 3191.00 und 3191.10 zum Nachweis des Affenpockenvirus (Monkeypox virus, Mpox); im Anschluss werden die PCR-Diagnostik und die auf symptomatische Patientinnen und Patienten beschränkte Kostenübernahme durch die obligatorische Krankenpflegeversicherung (OKP) beschrieben.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:15:36+00:00",
+     "seconds": 3.1,
+     "text": "Dieser Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. März 2023. Er folgt auf die Einleitung und erläutert den medizinischen und epidemiologischen Hintergrund der neuen Positionen 3191.00 und 3191.10 zum Nachweis des Affenpockenvirus (Monkeypox virus, Mpox); im Anschluss werden die PCR-Diagnostik und die auf symptomatische Patientinnen und Patienten beschränkte Kostenübernahme durch die obligatorische Krankenpflegeversicherung (OKP) beschrieben.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 554,
+      "cache_write": 0,
+      "cache_read": 1238,
+      "output": 243
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-03-01/p3/s2/2": {
+   "line": "Dieser Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. März 2023. Er gehört zu Kapitel 2.1 über die neuen Positionen 3191.00 und 3191.10 Affenpockenvirus (Monkeypox virus) und erläutert nach der Beschreibung von Krankheit und Ausbruch 2022 die PCR-Diagnostik sowie die Voraussetzungen und Einschränkungen der Kostenübernahme durch die OKP.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:15:39+00:00",
+     "seconds": 2.8,
+     "text": "Dieser Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. März 2023. Er gehört zu Kapitel 2.1 über die neuen Positionen 3191.00 und 3191.10 Affenpockenvirus (Monkeypox virus) und erläutert nach der Beschreibung von Krankheit und Ausbruch 2022 die PCR-Diagnostik sowie die Voraussetzungen und Einschränkungen der Kostenübernahme durch die OKP.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 421,
+      "cache_write": 0,
+      "cache_read": 1238,
+      "output": 205
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-07-01/p3/s1/1": {
+   "line": "Einleitung des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2023. Der Abschnitt beschreibt die rechtliche Grundlage (KLV), die Anpassungskompetenz des EDI und die beratenden Kommissionen (ELGK, EAMGK, EAK). Er steht vor den inhaltlichen Änderungen zu den Positionen 3565.00/3566.00 (bakterielle DNA, 16S rRNA Gen), 6605.64 (HLA-Genotypisierung) und 3188.00 (SARS-CoV-2-Genotypisierung).",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:15:42+00:00",
+     "seconds": 3.1,
+     "text": "Einleitung des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2023. Der Abschnitt beschreibt die rechtliche Grundlage (KLV), die Anpassungskompetenz des EDI und die beratenden Kommissionen (ELGK, EAMGK, EAK). Er steht vor den inhaltlichen Änderungen zu den Positionen 3565.00/3566.00 (bakterielle DNA, 16S rRNA Gen), 6605.64 (HLA-Genotypisierung) und 3188.00 (SARS-CoV-2-Genotypisierung).",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 505,
+      "cache_write": 3155,
+      "cache_read": 0,
+      "output": 234
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-07-01/p3/s2/1": {
+   "line": "Dieser Abschnitt stammt aus dem Kommentar des Bundesamts für Gesundheit (BAG) zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2023. Er bildet den Anfang von Kapitel 2.1 und begründet die Neuaufnahme der Positionen 3565.00 und 3566.00 (bakterielle Breitspektrum-PCR, 16S rRNA Gen) in die Vergütung durch die obligatorische Krankenpflegeversicherung (OKP), indem er den medizinischen Nutzen der Analyse zur Erregeridentifikation bei schweren Infektionen mit negativer Bakterienkultur erläutert. Die Einschränkungen der Anwendung (Kultur-negative Proben aus primär sterilen Körperkompartimenten, negativer Kulturnachweis nach zwei Tagen) und die ambulante Verrechnung folgen im anschliessenden Text.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:15:45+00:00",
+     "seconds": 3.3,
+     "text": "Dieser Abschnitt stammt aus dem Kommentar des Bundesamts für Gesundheit (BAG) zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2023. Er bildet den Anfang von Kapitel 2.1 und begründet die Neuaufnahme der Positionen 3565.00 und 3566.00 (bakterielle Breitspektrum-PCR, 16S rRNA Gen) in die Vergütung durch die obligatorische Krankenpflegeversicherung (OKP), indem er den medizinischen Nutzen der Analyse zur Erregeridentifikation bei schweren Infektionen mit negativer Bakterienkultur erläutert. Die Einschränkungen der Anwendung (Kultur-negative Proben aus primär sterilen Körperkompartimenten, negativer Kulturnachweis nach zwei Tagen) und die ambulante Verrechnung folgen im anschliessenden Text.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 607,
+      "cache_write": 0,
+      "cache_read": 3155,
+      "output": 347
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-07-01/p3/s2/2": {
+   "line": "Dieser Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2023, und gehört zu Kapitel 2.1 über die Neuaufnahme der Positionen 3565.00 und 3566.00 «Bakterielle DNA (16S rRNA Gen)». Er erläutert den Nutzen der bakteriellen Breitspektrum-PCR als Ergänzung zur Bakterienkultur, die Einschränkung auf kulturnegative Proben (negativer Kulturnachweis nach zwei Tagen) aus primär sterilen Körperkompartimenten sowie die neue Vergütung durch die OKP im ambulanten Bereich.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:15:48+00:00",
+     "seconds": 2.8,
+     "text": "Dieser Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2023, und gehört zu Kapitel 2.1 über die Neuaufnahme der Positionen 3565.00 und 3566.00 «Bakterielle DNA (16S rRNA Gen)». Er erläutert den Nutzen der bakteriellen Breitspektrum-PCR als Ergänzung zur Bakterienkultur, die Einschränkung auf kulturnegative Proben (negativer Kulturnachweis nach zwei Tagen) aus primär sterilen Körperkompartimenten sowie die neue Vergütung durch die OKP im ambulanten Bereich.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 630,
+      "cache_write": 0,
+      "cache_read": 3155,
+      "output": 269
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-07-01/p3/s2/3": {
+   "line": "Der Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (AL, Anhang 3 der KLV) per 1. Juli 2023, Kapitel 2 «Inhaltliche Änderungen». Er schliesst Abschnitt 2.1 zur Neuaufnahme der Positionen 3565.00 und 3566.00 (Bakterielle DNA, 16S rRNA Gen, Breitspektrum-PCR) ab und leitet Abschnitt 2.2 zur molekularen HLA-Typisierung (Position 6605.64) ein, deren bisher befristete Aufnahme endgültig evaluiert wird. Die Position wird in geänderter Form ab 1. Juli 2023 weitergeführt (keine Kumulation mit der serologischen HLA-Typisierung 1419.00/1420.00, maximale Verrechnung je nach Auflösungsgrad).",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:15:51+00:00",
+     "seconds": 2.9,
+     "text": "Der Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (AL, Anhang 3 der KLV) per 1. Juli 2023, Kapitel 2 «Inhaltliche Änderungen». Er schliesst Abschnitt 2.1 zur Neuaufnahme der Positionen 3565.00 und 3566.00 (Bakterielle DNA, 16S rRNA Gen, Breitspektrum-PCR) ab und leitet Abschnitt 2.2 zur molekularen HLA-Typisierung (Position 6605.64) ein, deren bisher befristete Aufnahme endgültig evaluiert wird. Die Position wird in geänderter Form ab 1. Juli 2023 weitergeführt (keine Kumulation mit der serologischen HLA-Typisierung 1419.00/1420.00, maximale Verrechnung je nach Auflösungsgrad).",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 363,
+      "cache_write": 0,
+      "cache_read": 3155,
+      "output": 327
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-07-01/p4/s2/1": {
+   "line": "Dieser Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2023, Kapitel 2.2 zur Position 6605.64 (molekulare HLA-Genotypisierung, Lokus A, B, C, DRB1, DRB3/4/5, DQA1, DQB1, DPA1, DPB1). Er erläutert den medizinischen Hintergrund der HLA-Typisierung bei Transplantationen und begründet damit die endgültige Evaluation der zuvor bis 30. Juni 2023 befristeten Position sowie deren Anpassungen (keine Kumulierbarkeit mit den serologischen Positionen 1419.00 und 1420.00, maximale Verrechnungsanzahl pro Primärprobe je nach Auflösungsgrad).",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:15:54+00:00",
+     "seconds": 3.2,
+     "text": "Dieser Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2023, Kapitel 2.2 zur Position 6605.64 (molekulare HLA-Genotypisierung, Lokus A, B, C, DRB1, DRB3/4/5, DQA1, DQB1, DPA1, DPB1). Er erläutert den medizinischen Hintergrund der HLA-Typisierung bei Transplantationen und begründet damit die endgültige Evaluation der zuvor bis 30. Juni 2023 befristeten Position sowie deren Anpassungen (keine Kumulierbarkeit mit den serologischen Positionen 1419.00 und 1420.00, maximale Verrechnungsanzahl pro Primärprobe je nach Auflösungsgrad).",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 490,
+      "cache_write": 0,
+      "cache_read": 3155,
+      "output": 309
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-07-01/p4/s2/2": {
+   "line": "Der Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (AL, Anhang 3 der KLV) per 1. Juli 2023, Kapitel 2 «Inhaltliche Änderungen». Er umfasst den Schluss von Ziffer 2.2 zur molekularen HLA-Typisierung bei Transplantationen (Position 6605.64, zuvor bis 30. Juni 2023 befristet; neue Kumulations- und Verrechnungsregeln) sowie den Beginn von Ziffer 2.3 zur SARS-CoV-2-Genotypisierung (Position 3188.00) mit dem Hintergrund zum Übergang der Kostenübernahme vom Bund zur obligatorischen Krankenpflegeversicherung (OKP) per 1. Januar 2023.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:15:57+00:00",
+     "seconds": 2.8,
+     "text": "Der Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (AL, Anhang 3 der KLV) per 1. Juli 2023, Kapitel 2 «Inhaltliche Änderungen». Er umfasst den Schluss von Ziffer 2.2 zur molekularen HLA-Typisierung bei Transplantationen (Position 6605.64, zuvor bis 30. Juni 2023 befristet; neue Kumulations- und Verrechnungsregeln) sowie den Beginn von Ziffer 2.3 zur SARS-CoV-2-Genotypisierung (Position 3188.00) mit dem Hintergrund zum Übergang der Kostenübernahme vom Bund zur obligatorischen Krankenpflegeversicherung (OKP) per 1. Januar 2023.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 560,
+      "cache_write": 0,
+      "cache_read": 3155,
+      "output": 297
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-07-01/p4/s2/3": {
+   "line": "Dieser Abschnitt stammt aus Kapitel 2.3 des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2023. Er beschreibt die bisherigen Indikationen für die OKP-Vergütung der Position 3188.00 (SARS-CoV-2-Genotypisierung), bevor diese wegen der veränderten Epidemiologie und Behandlung angepasst wurden: Reinfektion und Infektion nach Impfung entfallen als Indikation, neue Therapiemodalitäten werden berücksichtigt; die Position bleibt bis 31. Dezember 2023 befristet.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:16:00+00:00",
+     "seconds": 2.5,
+     "text": "Dieser Abschnitt stammt aus Kapitel 2.3 des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2023. Er beschreibt die bisherigen Indikationen für die OKP-Vergütung der Position 3188.00 (SARS-CoV-2-Genotypisierung), bevor diese wegen der veränderten Epidemiologie und Behandlung angepasst wurden: Reinfektion und Infektion nach Impfung entfallen als Indikation, neue Therapiemodalitäten werden berücksichtigt; die Position bleibt bis 31. Dezember 2023 befristet.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 245,
+      "cache_write": 0,
+      "cache_read": 3155,
+      "output": 243
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-07-01/p4/s2/4": {
+   "line": "Der Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (AL, Anhang 3 der KLV), gültig ab 1. Juli 2023, und bildet den Schluss von Kapitel 2.3 zur Position 3188.00 «SARS-Coronavirus-2 (SARS-CoV-2), Genotypisierung». Er begründet die Anpassung der klinischen Indikationen, bei denen die Analyse zu Lasten der obligatorischen Krankenpflegeversicherung (OKP) verrechnet werden darf. Bisher waren dies Reinfektion oder Infektion nach Impfung, schwerer oder ungewöhnlicher klinischer Verlauf und/oder Verdacht auf Resistenz gegen ein antivirales Medikament.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:16:02+00:00",
+     "seconds": 2.8,
+     "text": "Der Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (AL, Anhang 3 der KLV), gültig ab 1. Juli 2023, und bildet den Schluss von Kapitel 2.3 zur Position 3188.00 «SARS-Coronavirus-2 (SARS-CoV-2), Genotypisierung». Er begründet die Anpassung der klinischen Indikationen, bei denen die Analyse zu Lasten der obligatorischen Krankenpflegeversicherung (OKP) verrechnet werden darf. Bisher waren dies Reinfektion oder Infektion nach Impfung, schwerer oder ungewöhnlicher klinischer Verlauf und/oder Verdacht auf Resistenz gegen ein antivirales Medikament.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 480,
+      "cache_write": 0,
+      "cache_read": 3155,
+      "output": 287
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-11-01/p3/s1/1": {
+   "line": "Dieser Abschnitt ist die Einleitung des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. November 2023. Er erläutert die rechtlichen Grundlagen, die Zuständigkeit des EDI und die beratenden Kommissionen (ELGK, EAMGK, EAK) und geht den inhaltlichen Änderungen zu den Troponin-Positionen 1734.01 (konventionelle Methoden, verlängerte Übergangsphase bis 31. Dezember 2024) und 1778.01 (neue Position für sensitive Methoden) voraus.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:16:05+00:00",
+     "seconds": 2.2,
+     "text": "Dieser Abschnitt ist die Einleitung des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. November 2023. Er erläutert die rechtlichen Grundlagen, die Zuständigkeit des EDI und die beratenden Kommissionen (ELGK, EAMGK, EAK) und geht den inhaltlichen Änderungen zu den Troponin-Positionen 1734.01 (konventionelle Methoden, verlängerte Übergangsphase bis 31. Dezember 2024) und 1778.01 (neue Position für sensitive Methoden) voraus.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 505,
+      "cache_write": 2324,
+      "cache_read": 0,
+      "output": 228
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-11-01/p3/s2.1/1": {
+   "line": "Dieser Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. November 2023, und folgt direkt auf die Einleitung. Er liefert die medizinische Begründung für die Anpassung der Position 1734.01 (konventionelle Troponin-Messung) und die Einführung der neuen Position 1778.01 (sensitive Troponin-Messmethoden). Die anschliessenden Abschnitte behandeln die bis 31. Dezember 2024 verlängerte Übergangsphase für konventionelle Methoden in Praxislaboratorien sowie die Tarife (43.7 bzw. 29.1 Taxpunkte) zulasten der OKP.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:16:07+00:00",
+     "seconds": 2.5,
+     "text": "Dieser Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. November 2023, und folgt direkt auf die Einleitung. Er liefert die medizinische Begründung für die Anpassung der Position 1734.01 (konventionelle Troponin-Messung) und die Einführung der neuen Position 1778.01 (sensitive Troponin-Messmethoden). Die anschliessenden Abschnitte behandeln die bis 31. Dezember 2024 verlängerte Übergangsphase für konventionelle Methoden in Praxislaboratorien sowie die Tarife (43.7 bzw. 29.1 Taxpunkte) zulasten der OKP.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 561,
+      "cache_write": 0,
+      "cache_read": 2324,
+      "output": 268
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-11-01/p3/s2.1/2": {
+   "line": "Der Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. November 2023, Kapitel 2.1 zur Anpassung der Position 1734.01 (Troponin, T oder I) und Einführung der neuen Position 1778.01 für sensitive Troponin-Messmethoden. Er beschreibt die Vorgeschichte: Verrechnung durch Praxislaboratorien seit 2015, Evaluation 2019–2021, Limitierung auf sensitive Methoden ab 2022 mit Übergangsphase bis 31. Dezember 2023 sowie die Forderung der Fachgesellschaften nach Verlängerung. Diese führte zum EDI-Entscheid, konventionelle Methoden noch bis 31. Dezember 2024 eingeschränkt und zu reduziertem Tarif (29.1 Taxpunkte) durch die OKP zu vergüten.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:16:10+00:00",
+     "seconds": 3.2,
+     "text": "Der Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. November 2023, Kapitel 2.1 zur Anpassung der Position 1734.01 (Troponin, T oder I) und Einführung der neuen Position 1778.01 für sensitive Troponin-Messmethoden. Er beschreibt die Vorgeschichte: Verrechnung durch Praxislaboratorien seit 2015, Evaluation 2019–2021, Limitierung auf sensitive Methoden ab 2022 mit Übergangsphase bis 31. Dezember 2023 sowie die Forderung der Fachgesellschaften nach Verlängerung. Diese führte zum EDI-Entscheid, konventionelle Methoden noch bis 31. Dezember 2024 eingeschränkt und zu reduziertem Tarif (29.1 Taxpunkte) durch die OKP zu vergüten.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 636,
+      "cache_write": 0,
+      "cache_read": 2324,
+      "output": 345
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-11-01/p3/s2.1/3": {
+   "line": "Dieser Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. November 2023, Kapitel 2.1 zur Anpassung der Position 1734.01 (Troponin, T oder I, konventionelle Methoden) und zur Einführung der neuen Position 1778.01 (sensitive Troponin-Messmethoden). Er begründet, weshalb das EDI die Übergangsphase für die Vergütung konventioneller Troponin-Tests in Praxislaboratorien durch die OKP vom 31. Dezember 2023 bis zum 31. Dezember 2024 zu reduziertem Tarif verlängert, nachdem medizinische Fachgesellschaften vor Lieferengpässen und Versorgungsrisiken gewarnt hatten.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:16:13+00:00",
+     "seconds": 2.7,
+     "text": "Dieser Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. November 2023, Kapitel 2.1 zur Anpassung der Position 1734.01 (Troponin, T oder I, konventionelle Methoden) und zur Einführung der neuen Position 1778.01 (sensitive Troponin-Messmethoden). Er begründet, weshalb das EDI die Übergangsphase für die Vergütung konventioneller Troponin-Tests in Praxislaboratorien durch die OKP vom 31. Dezember 2023 bis zum 31. Dezember 2024 zu reduziertem Tarif verlängert, nachdem medizinische Fachgesellschaften vor Lieferengpässen und Versorgungsrisiken gewarnt hatten.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 640,
+      "cache_write": 0,
+      "cache_read": 2324,
+      "output": 300
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2023-11-01/p4/s2.1/1": {
+   "line": "Der Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. November 2023, und bildet den Schluss von Kapitel 2.1 zu den Troponin-Positionen 1734.01 (Troponin, T oder I) und 1778.01 (sensitive Methoden). Er enthält den Aufruf des EDI an die Fachgesellschaften zur raschen Umstellung der Praxislaboratorien auf sensitive Methoden sowie die Tarife und Limitationen beider Positionen, nachdem die Übergangsphase für die OKP-Vergütung konventioneller Methoden um ein Jahr bis zum 31. Dezember 2024 zu reduziertem Tarif verlängert wurde.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:16:16+00:00",
+     "seconds": 2.6,
+     "text": "Der Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. November 2023, und bildet den Schluss von Kapitel 2.1 zu den Troponin-Positionen 1734.01 (Troponin, T oder I) und 1778.01 (sensitive Methoden). Er enthält den Aufruf des EDI an die Fachgesellschaften zur raschen Umstellung der Praxislaboratorien auf sensitive Methoden sowie die Tarife und Limitationen beider Positionen, nachdem die Übergangsphase für die OKP-Vergütung konventioneller Methoden um ein Jahr bis zum 31. Dezember 2024 zu reduziertem Tarif verlängert wurde.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 418,
+      "cache_write": 0,
+      "cache_read": 2324,
+      "output": 282
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p3/s1/1": {
+   "line": "Einleitender Abschnitt (Kapitel 1) des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2024. Er erläutert die Rechtsgrundlage, die Zuständigkeit des EDI und die beratenden Kommissionen (ELGK, EAMGK, EAK) für die OKP-Leistungsvergütung, bevor die inhaltlichen Änderungen (u. a. Neugeborenen-Screening auf SCID und SMA, Retikulozyten, BRCA1/BRCA2), abgelehnte Anträge (u. a. Ferritin im Praxislabor) und redaktionelle Anpassungen folgen.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:16:18+00:00",
+     "seconds": 2.7,
+     "text": "Einleitender Abschnitt (Kapitel 1) des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2024. Er erläutert die Rechtsgrundlage, die Zuständigkeit des EDI und die beratenden Kommissionen (ELGK, EAMGK, EAK) für die OKP-Leistungsvergütung, bevor die inhaltlichen Änderungen (u. a. Neugeborenen-Screening auf SCID und SMA, Retikulozyten, BRCA1/BRCA2), abgelehnte Anträge (u. a. Ferritin im Praxislabor) und redaktionelle Anpassungen folgen.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 505,
+      "cache_write": 6722,
+      "cache_read": 0,
+      "output": 257
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p3/s2.1/1": {
+   "line": "Dieser Abschnitt stammt aus dem Kommentar des Bundesamts für Gesundheit (BAG) zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2024. Er bildet den Beginn von Kapitel 2 (Inhaltliche Änderungen), Ziffer 2.1, und erläutert die definitive, zeitlich unbeschränkte Aufnahme des Neugeborenen-Screenings auf schwere angeborene Immundefekte (SCID) in die Position 1368.00 und damit die Vergütung durch die OKP, nachdem diese zuvor im Rahmen einer 5-jährigen Pilotstudie bis 31. Dezember 2024 befristet war.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:16:21+00:00",
+     "seconds": 2.8,
+     "text": "Dieser Abschnitt stammt aus dem Kommentar des Bundesamts für Gesundheit (BAG) zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2024. Er bildet den Beginn von Kapitel 2 (Inhaltliche Änderungen), Ziffer 2.1, und erläutert die definitive, zeitlich unbeschränkte Aufnahme des Neugeborenen-Screenings auf schwere angeborene Immundefekte (SCID) in die Position 1368.00 und damit die Vergütung durch die OKP, nachdem diese zuvor im Rahmen einer 5-jährigen Pilotstudie bis 31. Dezember 2024 befristet war.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 514,
+      "cache_write": 0,
+      "cache_read": 6722,
+      "output": 266
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p3/s2.1/2": {
+   "line": "Dieser Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2024, Kapitel 2.1 zu den inhaltlichen Änderungen. Er begründet die definitive, unbefristete Aufnahme des Neugeborenen-Screenings (NGS) auf schwere angeborene Immundefekte (SCID) in die Position 1368.00 und damit die dauerhafte Vergütung durch die obligatorische Krankenpflegeversicherung (OKP) nach Abschluss der Pilotphase.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:16:24+00:00",
+     "seconds": 2.8,
+     "text": "Dieser Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2024, Kapitel 2.1 zu den inhaltlichen Änderungen. Er begründet die definitive, unbefristete Aufnahme des Neugeborenen-Screenings (NGS) auf schwere angeborene Immundefekte (SCID) in die Position 1368.00 und damit die dauerhafte Vergütung durch die obligatorische Krankenpflegeversicherung (OKP) nach Abschluss der Pilotphase.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 448,
+      "cache_write": 0,
+      "cache_read": 6722,
+      "output": 221
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p3/s2.2/1": {
+   "line": "Dieser Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2024, Kapitel 2 «Inhaltliche Änderungen». Er leitet Ziffer 2.2 ein, die Erweiterung des von der OKP vergüteten Neugeborenen-Screenings (Position 1368.00) auf Spinale Muskelatrophie (SMA), und beschreibt das Krankheitsbild. Die anschliessende Begründung verweist auf die Früherkennung und den präsymptomatischen Therapiebeginn mit krankheitsmodifizierenden Medikamenten.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:16:27+00:00",
+     "seconds": 2.8,
+     "text": "Dieser Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2024, Kapitel 2 «Inhaltliche Änderungen». Er leitet Ziffer 2.2 ein, die Erweiterung des von der OKP vergüteten Neugeborenen-Screenings (Position 1368.00) auf Spinale Muskelatrophie (SMA), und beschreibt das Krankheitsbild. Die anschliessende Begründung verweist auf die Früherkennung und den präsymptomatischen Therapiebeginn mit krankheitsmodifizierenden Medikamenten.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 502,
+      "cache_write": 0,
+      "cache_read": 6722,
+      "output": 247
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p3/s2.2/2": {
+   "line": "Dieser Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (Anhang 3 KLV) per 1. Juli 2024, Kapitel 2.2 zur Erweiterung des Neugeborenen-Screenings (Position 1368.00) auf Spinale Muskelatrophie (SMA). Er begründet die Aufnahme der SMA ins Screening mit den neuen, von der OKP vergüteten krankheitsmodifizierenden Medikamenten, die bei früher Diagnose und präsymptomatischem Therapiebeginn besonders wirksam sind.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:16:30+00:00",
+     "seconds": 2.6,
+     "text": "Dieser Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (Anhang 3 KLV) per 1. Juli 2024, Kapitel 2.2 zur Erweiterung des Neugeborenen-Screenings (Position 1368.00) auf Spinale Muskelatrophie (SMA). Er begründet die Aufnahme der SMA ins Screening mit den neuen, von der OKP vergüteten krankheitsmodifizierenden Medikamenten, die bei früher Diagnose und präsymptomatischem Therapiebeginn besonders wirksam sind.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 281,
+      "cache_write": 0,
+      "cache_read": 6722,
+      "output": 219
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p4/s2.2/1": {
+   "line": "Dieser Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (Anhang 3 KLV) per 1. Juli 2024, Kapitel 2.2 «Inhaltliche Änderungen». Er bildet den Schluss der Begründung für die Erweiterung des Neugeborenen-Screenings (Position 1368.00) auf Spinale Muskelatrophie (SMA), das von der obligatorischen Krankenpflegeversicherung (OKP) vergütet wird, und nennt den Nutzen der Früherkennung für die präsymptomatische Therapie sowie das Datum des Inkrafttretens.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:16:32+00:00",
+     "seconds": 2.7,
+     "text": "Dieser Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (Anhang 3 KLV) per 1. Juli 2024, Kapitel 2.2 «Inhaltliche Änderungen». Er bildet den Schluss der Begründung für die Erweiterung des Neugeborenen-Screenings (Position 1368.00) auf Spinale Muskelatrophie (SMA), das von der obligatorischen Krankenpflegeversicherung (OKP) vergütet wird, und nennt den Nutzen der Früherkennung für die präsymptomatische Therapie sowie das Datum des Inkrafttretens.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 330,
+      "cache_write": 0,
+      "cache_read": 6722,
+      "output": 234
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p4/s2.3/1": {
+   "line": "Der Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2024, Kapitel 2 «Inhaltliche Änderungen». Er erläutert die Erweiterung der OKP-Vergütung der automatisierten Retikulozytenzählung (Position 1649.00) auf Praxislaboratorien von Ärztinnen und Ärzten mit Weiterbildungstitel Hämatologie und medizinische Onkologie. Laut dem anschliessenden Text führt dies zu einer geringen Kosteneinsparung für die OKP, da die automatisierte Methode kostengünstiger ist als die manuelle (Position 1648.00).",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:16:35+00:00",
+     "seconds": 2.8,
+     "text": "Der Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2024, Kapitel 2 «Inhaltliche Änderungen». Er erläutert die Erweiterung der OKP-Vergütung der automatisierten Retikulozytenzählung (Position 1649.00) auf Praxislaboratorien von Ärztinnen und Ärzten mit Weiterbildungstitel Hämatologie und medizinische Onkologie. Laut dem anschliessenden Text führt dies zu einer geringen Kosteneinsparung für die OKP, da die automatisierte Methode kostengünstiger ist als die manuelle (Position 1648.00).",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 603,
+      "cache_write": 0,
+      "cache_read": 6722,
+      "output": 266
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p4/s2.3/2": {
+   "line": "Dieser Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (Anhang 3 KLV) per 1. Juli 2024, Kapitel 2.3 zur Position 1649.00 «Retikulozyten, automatisiert». Er beschreibt die Kostenfolgen für die OKP und das Inkrafttreten der Erweiterung der Vergütung auf Praxislaboratorien von Ärztinnen und Ärzten mit Weiterbildungstitel Hämatologie und medizinische Onkologie, im Vergleich zur manuellen Methode (Position 1648.00).",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:16:38+00:00",
+     "seconds": 2.6,
+     "text": "Dieser Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (Anhang 3 KLV) per 1. Juli 2024, Kapitel 2.3 zur Position 1649.00 «Retikulozyten, automatisiert». Er beschreibt die Kostenfolgen für die OKP und das Inkrafttreten der Erweiterung der Vergütung auf Praxislaboratorien von Ärztinnen und Ärzten mit Weiterbildungstitel Hämatologie und medizinische Onkologie, im Vergleich zur manuellen Methode (Position 1648.00).",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 180,
+      "cache_write": 0,
+      "cache_read": 6722,
+      "output": 223
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p4/s2.4/1": {
+   "line": "Dieser Abschnitt stammt aus Kapitel 2 «Inhaltliche Änderungen des Anhang 3 der KLV» des BAG-Kommentars zu den Änderungen der Analysenliste, gültig ab 1. Juli 2024. Er leitet Ziffer 2.4 ein und beschreibt den medizinischen Hintergrund (BRCA1/BRCA2-Genveränderungen, erhöhtes Krebsrisiko) zur Erweiterung der OKP-Kostenübernahme der BRCA-Keimbahnanalysen (Positionen 6241.55, 6241.56, 6241.60) auf zielgerichtete medikamentöse Therapien, namentlich PARP-Inhibitoren.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:16:40+00:00",
+     "seconds": 2.7,
+     "text": "Dieser Abschnitt stammt aus Kapitel 2 «Inhaltliche Änderungen des Anhang 3 der KLV» des BAG-Kommentars zu den Änderungen der Analysenliste, gültig ab 1. Juli 2024. Er leitet Ziffer 2.4 ein und beschreibt den medizinischen Hintergrund (BRCA1/BRCA2-Genveränderungen, erhöhtes Krebsrisiko) zur Erweiterung der OKP-Kostenübernahme der BRCA-Keimbahnanalysen (Positionen 6241.55, 6241.56, 6241.60) auf zielgerichtete medikamentöse Therapien, namentlich PARP-Inhibitoren.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 523,
+      "cache_write": 0,
+      "cache_read": 6722,
+      "output": 259
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p4/s2.4/2": {
+   "line": "Der Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2024, Kapitel 2.4 «Hereditärer Brust- und Eierstockkrebs, Gene BRCA1 und BRCA2» (Positionen 6241.55, 6241.56, 6241.60). Er begründet mit der Wirkweise der PARP-Inhibitoren und der bisherigen Funktion dieser Positionen, warum die OKP-Vergütung der BRCA-Keimbahnanalysen neu auf zielgerichtete medikamentöse Therapien erweitert wird.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:16:43+00:00",
+     "seconds": 2.7,
+     "text": "Der Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2024, Kapitel 2.4 «Hereditärer Brust- und Eierstockkrebs, Gene BRCA1 und BRCA2» (Positionen 6241.55, 6241.56, 6241.60). Er begründet mit der Wirkweise der PARP-Inhibitoren und der bisherigen Funktion dieser Positionen, warum die OKP-Vergütung der BRCA-Keimbahnanalysen neu auf zielgerichtete medikamentöse Therapien erweitert wird.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 498,
+      "cache_write": 0,
+      "cache_read": 6722,
+      "output": 240
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p4/s2.4/3": {
+   "line": "Der Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2024, und bildet den Schluss von Kapitel 2.4 zu den Positionen 6241.55, 6241.56 und 6241.60 «Hereditärer Brust- und Eierstockkrebs, Gene BRCA1 und BRCA2». Er beschreibt die Erweiterung der OKP-Vergütung dieser Keimbahnanalysen, die bisher nur bei Verdacht auf eine Prädisposition für eine familiäre Krebserkrankung galt, auf zielgerichtete Therapien, insbesondere mit PARP-Inhibitoren.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:16:46+00:00",
+     "seconds": 2.9,
+     "text": "Der Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2024, und bildet den Schluss von Kapitel 2.4 zu den Positionen 6241.55, 6241.56 und 6241.60 «Hereditärer Brust- und Eierstockkrebs, Gene BRCA1 und BRCA2». Er beschreibt die Erweiterung der OKP-Vergütung dieser Keimbahnanalysen, die bisher nur bei Verdacht auf eine Prädisposition für eine familiäre Krebserkrankung galt, auf zielgerichtete Therapien, insbesondere mit PARP-Inhibitoren.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 224,
+      "cache_write": 0,
+      "cache_read": 6722,
+      "output": 264
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p5/s3.1/1": {
+   "line": "Dieser Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2024, und leitet Kapitel 3 «Abgelehnte Anträge» ein. Er beschreibt den medizinischen Hintergrund (Müdigkeit, Eisenmangel) des Antrags, die Ferritin-Bestimmung im Praxislaboratorium der Grundversorgung durch die OKP zu vergüten. Der Antrag wurde abgelehnt, weil die Kriterien der Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit (WZW) derzeit nicht erfüllt sind, u. a. wegen mangelnder Vergleichbarkeit und Präzision der Messmethoden, fehlender Studien und unsicherer Kostenfolgen.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:16:49+00:00",
+     "seconds": 3.3,
+     "text": "Dieser Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2024, und leitet Kapitel 3 «Abgelehnte Anträge» ein. Er beschreibt den medizinischen Hintergrund (Müdigkeit, Eisenmangel) des Antrags, die Ferritin-Bestimmung im Praxislaboratorium der Grundversorgung durch die OKP zu vergüten. Der Antrag wurde abgelehnt, weil die Kriterien der Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit (WZW) derzeit nicht erfüllt sind, u. a. wegen mangelnder Vergleichbarkeit und Präzision der Messmethoden, fehlender Studien und unsicherer Kostenfolgen.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 621,
+      "cache_write": 0,
+      "cache_read": 6722,
+      "output": 318
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p5/s3.1/2": {
+   "line": "Der Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 KLV) per 1. Juli 2024, Kapitel 3 «Abgelehnte Anträge», Ziffer 3.1 «Ferritin-Bestimmung im Praxislaboratorium der Grundversorgung». Er vergleicht die Ferritin-Bestimmung zur Abklärung eines Eisenmangels bei Müdigkeit im Praxislaboratorium (Wartezeit für Patienten, Besprechung vor Ort) mit dem Versand an ein Auftragslaboratorium (spätere Befundmitteilung, administrativer Mehraufwand für die Arztpraxis). Er geht der Begründung voraus, weshalb die Vergütung durch die OKP mangels erfüllter Kriterien der Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit abgelehnt wurde.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:16:52+00:00",
+     "seconds": 3.5,
+     "text": "Der Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 KLV) per 1. Juli 2024, Kapitel 3 «Abgelehnte Anträge», Ziffer 3.1 «Ferritin-Bestimmung im Praxislaboratorium der Grundversorgung». Er vergleicht die Ferritin-Bestimmung zur Abklärung eines Eisenmangels bei Müdigkeit im Praxislaboratorium (Wartezeit für Patienten, Besprechung vor Ort) mit dem Versand an ein Auftragslaboratorium (spätere Befundmitteilung, administrativer Mehraufwand für die Arztpraxis). Er geht der Begründung voraus, weshalb die Vergütung durch die OKP mangels erfüllter Kriterien der Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit abgelehnt wurde.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 465,
+      "cache_write": 0,
+      "cache_read": 6722,
+      "output": 345
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p5/s3.1/3": {
+   "line": "Der Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2024, Kapitel 3 «Abgelehnte Anträge», Ziffer 3.1 «Ferritin-Bestimmung im Praxislaboratorium der Grundversorgung». Er enthält den Ablehnungsentscheid zur OKP-Vergütung der Ferritin-Bestimmung (Abklärung von Eisenmangel, z. B. bei Müdigkeit) in Praxislaboratorien wegen nicht erfüllter WZW-Kriterien sowie den ersten Ablehnungsgrund: die fehlende Vergleichbarkeit der Messmethoden. Weitere Gründe (fehlende Vergleichsstudien, ungenügende Präzision bei niedrigen Werten, Monopolproblematik, unsichere Kostenfolgen) folgen im Anschluss.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:16:55+00:00",
+     "seconds": 3.5,
+     "text": "Der Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2024, Kapitel 3 «Abgelehnte Anträge», Ziffer 3.1 «Ferritin-Bestimmung im Praxislaboratorium der Grundversorgung». Er enthält den Ablehnungsentscheid zur OKP-Vergütung der Ferritin-Bestimmung (Abklärung von Eisenmangel, z. B. bei Müdigkeit) in Praxislaboratorien wegen nicht erfüllter WZW-Kriterien sowie den ersten Ablehnungsgrund: die fehlende Vergleichbarkeit der Messmethoden. Weitere Gründe (fehlende Vergleichsstudien, ungenügende Präzision bei niedrigen Werten, Monopolproblematik, unsichere Kostenfolgen) folgen im Anschluss.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 523,
+      "cache_write": 0,
+      "cache_read": 6722,
+      "output": 347
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p5/s3.1/4": {
+   "line": "Der Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (Anhang 3 KLV) per 1. Juli 2024, Kapitel 3 «Abgelehnte Anträge», Ziffer 3.1 «Ferritin-Bestimmung im Praxislaboratorium der Grundversorgung». Er enthält einen Teil der Begründung, weshalb die OKP-Vergütung der Ferritin-Messung (Abklärung von Eisenmangel) in Praxislaboratorien mangels Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit abgelehnt wurde: fehlende Vergleichsstudien mit Auftragslaboratorien, ungenügende Präzision bei tiefen Ferritinwerten und Unzulässigkeit der Beschränkung auf einen einzigen Hersteller.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:16:59+00:00",
+     "seconds": 3.3,
+     "text": "Der Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (Anhang 3 KLV) per 1. Juli 2024, Kapitel 3 «Abgelehnte Anträge», Ziffer 3.1 «Ferritin-Bestimmung im Praxislaboratorium der Grundversorgung». Er enthält einen Teil der Begründung, weshalb die OKP-Vergütung der Ferritin-Messung (Abklärung von Eisenmangel) in Praxislaboratorien mangels Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit abgelehnt wurde: fehlende Vergleichsstudien mit Auftragslaboratorien, ungenügende Präzision bei tiefen Ferritinwerten und Unzulässigkeit der Beschränkung auf einen einzigen Hersteller.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 597,
+      "cache_write": 0,
+      "cache_read": 6722,
+      "output": 317
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p5/s3.1/5": {
+   "line": "Dieser Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2024, Kapitel 3 «Abgelehnte Anträge», Ziffer 3.1 «Ferritin-Bestimmung im Praxislaboratorium der Grundversorgung». Er gehört zur Begründung, weshalb die Vergütung der Ferritin-Bestimmung in Praxislaboratorien durch die OKP mangels erfüllter Kriterien der Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit abgelehnt wurde: Es fehlen Leistungs- und Qualitätskriterien für die Messgeräte (Problem der Beschränkung auf einen einzigen Hersteller), und Ferritin ist nur ein Parameter im gesamten diagnostischen Prozess, etwa bei der Abklärung von Müdigkeit und Eisenmangel.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:17:02+00:00",
+     "seconds": 3.6,
+     "text": "Dieser Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2024, Kapitel 3 «Abgelehnte Anträge», Ziffer 3.1 «Ferritin-Bestimmung im Praxislaboratorium der Grundversorgung». Er gehört zur Begründung, weshalb die Vergütung der Ferritin-Bestimmung in Praxislaboratorien durch die OKP mangels erfüllter Kriterien der Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit abgelehnt wurde: Es fehlen Leistungs- und Qualitätskriterien für die Messgeräte (Problem der Beschränkung auf einen einzigen Hersteller), und Ferritin ist nur ein Parameter im gesamten diagnostischen Prozess, etwa bei der Abklärung von Müdigkeit und Eisenmangel.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 320,
+      "cache_write": 0,
+      "cache_read": 6722,
+      "output": 355
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p6/s3.1/1": {
+   "line": "Der Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (Anhang 3 KLV) per 1. Juli 2024, Kapitel 3 «Abgelehnte Anträge», Ziffer 3.1 «Ferritin-Bestimmung im Praxislaboratorium der Grundversorgung». Er enthält die letzten Begründungspunkte für die Ablehnung der OKP-Vergütung der Ferritin-Bestimmung in Praxislaboratorien (Eisenmangel-Abklärung bei Müdigkeit): Die Ergebnismitteilung durch den Arzt oder die Ärztin beschränkt sich nicht auf Ferritin, weshalb der Aufwand des gesamten diagnostischen Prozesses zu berücksichtigen ist, und die Wirtschaftlichkeit ist wegen unsicherer Kostenmodelle nicht belegt (WZW-Kriterien nicht erfüllt).",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:17:06+00:00",
+     "seconds": 3.3,
+     "text": "Der Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (Anhang 3 KLV) per 1. Juli 2024, Kapitel 3 «Abgelehnte Anträge», Ziffer 3.1 «Ferritin-Bestimmung im Praxislaboratorium der Grundversorgung». Er enthält die letzten Begründungspunkte für die Ablehnung der OKP-Vergütung der Ferritin-Bestimmung in Praxislaboratorien (Eisenmangel-Abklärung bei Müdigkeit): Die Ergebnismitteilung durch den Arzt oder die Ärztin beschränkt sich nicht auf Ferritin, weshalb der Aufwand des gesamten diagnostischen Prozesses zu berücksichtigen ist, und die Wirtschaftlichkeit ist wegen unsicherer Kostenmodelle nicht belegt (WZW-Kriterien nicht erfüllt).",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 342,
+      "cache_write": 0,
+      "cache_read": 6722,
+      "output": 349
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p6/s3.2/1": {
+   "line": "Dieser Abschnitt stammt aus Kapitel 3 «Abgelehnte Anträge» des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2024. Er leitet den abgelehnten Antrag auf Reevaluation des Tarifs der Position 1368.00 (Neugeborenen-Screening) ein. Der Antrag wurde damit begründet, dass der Tarif seit der linearen Tarifsenkung um 10% per 1. August 2022 nicht mehr kostendeckend sei; abgelehnt wurde er, weil alle Tarife der Analysenliste im Rahmen des Projekts transAL-2 revidiert werden. Die inhaltlichen Änderungen derselben Position (definitive Aufnahme von SCID, Erweiterung auf SMA) werden in den Abschnitten 2.1 und 2.2 behandelt.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:17:09+00:00",
+     "seconds": 3.2,
+     "text": "Dieser Abschnitt stammt aus Kapitel 3 «Abgelehnte Anträge» des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2024. Er leitet den abgelehnten Antrag auf Reevaluation des Tarifs der Position 1368.00 (Neugeborenen-Screening) ein. Der Antrag wurde damit begründet, dass der Tarif seit der linearen Tarifsenkung um 10% per 1. August 2022 nicht mehr kostendeckend sei; abgelehnt wurde er, weil alle Tarife der Analysenliste im Rahmen des Projekts transAL-2 revidiert werden. Die inhaltlichen Änderungen derselben Position (definitive Aufnahme von SCID, Erweiterung auf SMA) werden in den Abschnitten 2.1 und 2.2 behandelt.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 546,
+      "cache_write": 0,
+      "cache_read": 6722,
+      "output": 331
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p6/s3.2/2": {
+   "line": "Der Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2024, Kapitel 3 «Abgelehnte Anträge», Ziffer 3.2. Er begründet, weshalb der Antrag auf Reevaluation des Tarifs für das Neugeborenen-Screening (NGS, Position 1368.00), das im Neugeborenen-Screening Labor am Universitäts-Kinderspital Zürich durchgeführt wird, abgelehnt wurde.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:17:12+00:00",
+     "seconds": 2.4,
+     "text": "Der Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2024, Kapitel 3 «Abgelehnte Anträge», Ziffer 3.2. Er begründet, weshalb der Antrag auf Reevaluation des Tarifs für das Neugeborenen-Screening (NGS, Position 1368.00), das im Neugeborenen-Screening Labor am Universitäts-Kinderspital Zürich durchgeführt wird, abgelehnt wurde.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 271,
+      "cache_write": 0,
+      "cache_read": 6722,
+      "output": 206
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2024-07-01/p6/s4.1/1": {
+   "line": "Dieser Abschnitt ist das letzte Kapitel (4. Redaktionelle Anpassungen) des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2024. Er folgt auf die inhaltlichen Änderungen (Kapitel 2) und die abgelehnten Anträge (Kapitel 3) und beschreibt eine rein sprachliche Anpassung der deutschen Version beim Ersttrimester-Test (Positionen 6700.90 und 6701.90): «Biochemische Bestimmung» statt «Biochemische Dosierung».",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:17:15+00:00",
+     "seconds": 2.7,
+     "text": "Dieser Abschnitt ist das letzte Kapitel (4. Redaktionelle Anpassungen) des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2024. Er folgt auf die inhaltlichen Änderungen (Kapitel 2) und die abgelehnten Anträge (Kapitel 3) und beschreibt eine rein sprachliche Anpassung der deutschen Version beim Ersttrimester-Test (Positionen 6700.90 und 6701.90): «Biochemische Bestimmung» statt «Biochemische Dosierung».",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 318,
+      "cache_write": 0,
+      "cache_read": 6722,
+      "output": 227
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2025-07-01/p3/s1/1": {
+   "line": "Einleitender Abschnitt (Kapitel 1) des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2025. Er beschreibt die Rechtsgrundlage, die Zuständigkeit des EDI und die beratenden Kommissionen (ELGK, EAMGK, EAK). Danach folgen die inhaltlichen Änderungen (Neugeborenen-Screening, Procalcitonin), abgelehnte Anträge (Procalcitonin im Praxislaboratorium) und redaktionelle Anpassungen.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:17:17+00:00",
+     "seconds": 2.4,
+     "text": "Einleitender Abschnitt (Kapitel 1) des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2025. Er beschreibt die Rechtsgrundlage, die Zuständigkeit des EDI und die beratenden Kommissionen (ELGK, EAMGK, EAK). Danach folgen die inhaltlichen Änderungen (Neugeborenen-Screening, Procalcitonin), abgelehnte Anträge (Procalcitonin im Praxislaboratorium) und redaktionelle Anpassungen.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 505,
+      "cache_write": 3588,
+      "cache_read": 0,
+      "output": 218
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2025-07-01/p3/s2.1/1": {
+   "line": "Der Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2025, und leitet Kapitel 2 «Inhaltliche Änderungen» ein. Er beschreibt Hintergrund und Nutzen des Neugeborenen-Screenings (Position 1368.00), dessen Tarif als Übergangslösung bis zum Abschluss des Projekts transAL-2 auf 59.4 Taxpunkte (TP) erhöht wird, wobei die Kostenübernahme durch die OKP bis 30. Juni 2028 in Evaluation gesetzt ist. Die Begründung der Tariferhöhung (fehlende Kostendeckung seit der linearen Kürzung um 10 % per 1. August 2022, einziges Labor am Universitäts-Kinderspital Zürich) folgt unmittelbar danach.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:17:20+00:00",
+     "seconds": 2.7,
+     "text": "Der Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2025, und leitet Kapitel 2 «Inhaltliche Änderungen» ein. Er beschreibt Hintergrund und Nutzen des Neugeborenen-Screenings (Position 1368.00), dessen Tarif als Übergangslösung bis zum Abschluss des Projekts transAL-2 auf 59.4 Taxpunkte (TP) erhöht wird, wobei die Kostenübernahme durch die OKP bis 30. Juni 2028 in Evaluation gesetzt ist. Die Begründung der Tariferhöhung (fehlende Kostendeckung seit der linearen Kürzung um 10 % per 1. August 2022, einziges Labor am Universitäts-Kinderspital Zürich) folgt unmittelbar danach.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 523,
+      "cache_write": 0,
+      "cache_read": 3588,
+      "output": 331
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2025-07-01/p3/s2.1/2": {
+   "line": "Der Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2025, Kapitel 2.1 zu Position 1368.00 «Neugeborenen-Screening». Er erläutert Hintergrund und Begründung der Tariferhöhung auf 59.4 Taxpunkte (TP), die als Übergangslösung bis zum Abschluss des Projekts transAL-2 gilt, mit Kostenübernahme durch die OKP in Evaluation bis 30. Juni 2028.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:17:23+00:00",
+     "seconds": 2.8,
+     "text": "Der Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2025, Kapitel 2.1 zu Position 1368.00 «Neugeborenen-Screening». Er erläutert Hintergrund und Begründung der Tariferhöhung auf 59.4 Taxpunkte (TP), die als Übergangslösung bis zum Abschluss des Projekts transAL-2 gilt, mit Kostenübernahme durch die OKP in Evaluation bis 30. Juni 2028.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 543,
+      "cache_write": 0,
+      "cache_read": 3588,
+      "output": 213
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2025-07-01/p3/s2.1/3": {
+   "line": "Dieser Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (Anhang 3 KLV) per 1. Juli 2025, Kapitel 2.1 zur Position 1368.00 «Neugeborenen-Screening». Er schliesst die Begründung der Tariferhöhung ab: «Sie» bezieht sich auf die Eigenheiten des einzigen Schweizer Neugeborenen-Screening-Labors am Universitäts-Kinderspital Zürich, das nur diese Analyse durchführt und dessen Kosten seit der linearen Tarifkürzung um 10 % per 1. August 2022 gemäss Antragsteller nicht mehr gedeckt sind.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:17:25+00:00",
+     "seconds": 3.1,
+     "text": "Dieser Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (Anhang 3 KLV) per 1. Juli 2025, Kapitel 2.1 zur Position 1368.00 «Neugeborenen-Screening». Er schliesst die Begründung der Tariferhöhung ab: «Sie» bezieht sich auf die Eigenheiten des einzigen Schweizer Neugeborenen-Screening-Labors am Universitäts-Kinderspital Zürich, das nur diese Analyse durchführt und dessen Kosten seit der linearen Tarifkürzung um 10 % per 1. August 2022 gemäss Antragsteller nicht mehr gedeckt sind.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 334,
+      "cache_write": 0,
+      "cache_read": 3588,
+      "output": 259
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2025-07-01/p3/s2.2/1": {
+   "line": "Dieser Abschnitt stammt aus dem Kommentar des Bundesamts für Gesundheit (BAG) zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2025, Kapitel 2 «Inhaltliche Änderungen». Er erläutert die Präzisierung der Analysetechnik (Quantifizierungsgrenze LoQ < 0.1 μg/l) bei Position 1619.00 Procalcitonin (PCT), die zulasten der OKP nur in medizinischen Auftragslaboratorien verrechnet werden kann (75.6 Taxpunkte); der separate Antrag auf Vergütung von PCT im Praxislaboratorium wurde abgelehnt (Abschnitt 3.1).",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:17:29+00:00",
+     "seconds": 2.7,
+     "text": "Dieser Abschnitt stammt aus dem Kommentar des Bundesamts für Gesundheit (BAG) zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2025, Kapitel 2 «Inhaltliche Änderungen». Er erläutert die Präzisierung der Analysetechnik (Quantifizierungsgrenze LoQ < 0.1 μg/l) bei Position 1619.00 Procalcitonin (PCT), die zulasten der OKP nur in medizinischen Auftragslaboratorien verrechnet werden kann (75.6 Taxpunkte); der separate Antrag auf Vergütung von PCT im Praxislaboratorium wurde abgelehnt (Abschnitt 3.1).",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 358,
+      "cache_write": 0,
+      "cache_read": 3588,
+      "output": 277
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2025-07-01/p4/s3.1/1": {
+   "line": "Dieser Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2025. Er leitet Kapitel 3 «Abgelehnte Anträge» ein und beschreibt den Hintergrund (Antibiotikaresistenzen, StAR-Strategie, Unterscheidung viraler und bakterieller Atemwegsinfektionen) zum Antrag, die Procalcitonin-Messung (PCT) im Praxislaboratorium zulasten der OKP zu vergüten. Der Antrag wurde abgelehnt, da Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit derzeit nicht erfüllt sind und keine Vorteile gegenüber der bereits vergüteten CRP-Messung (Position 1245.01) bestehen; im Auftragslaboratorium ist PCT über Position 1619.00 abrechenbar.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:17:31+00:00",
+     "seconds": 3.4,
+     "text": "Dieser Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2025. Er leitet Kapitel 3 «Abgelehnte Anträge» ein und beschreibt den Hintergrund (Antibiotikaresistenzen, StAR-Strategie, Unterscheidung viraler und bakterieller Atemwegsinfektionen) zum Antrag, die Procalcitonin-Messung (PCT) im Praxislaboratorium zulasten der OKP zu vergüten. Der Antrag wurde abgelehnt, da Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit derzeit nicht erfüllt sind und keine Vorteile gegenüber der bereits vergüteten CRP-Messung (Position 1245.01) bestehen; im Auftragslaboratorium ist PCT über Position 1619.00 abrechenbar.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 552,
+      "cache_write": 0,
+      "cache_read": 3588,
+      "output": 350
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2025-07-01/p4/s3.1/2": {
+   "line": "Dieser Abschnitt stammt aus Kapitel 3.1 («Abgelehnte Anträge») des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2025. Er behandelt den abgelehnten Antrag, Procalcitonin (PCT) für Praxislaboratorien der Grundversorgung in die Analysenliste aufzunehmen, um bei akuten Infektionen der unteren Atemwege virale von bakteriellen Infekten zu unterscheiden und Antibiotikaresistenzen zu vermindern. Beschrieben wird die geltende OKP-Vergütung von CRP (Positionen 1245.00/1245.01) und Procalcitonin (Position 1619.00); anschliessend folgt die Begründung der Ablehnung wegen nicht erfüllter Kriterien der Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:17:35+00:00",
+     "seconds": 3.1,
+     "text": "Dieser Abschnitt stammt aus Kapitel 3.1 («Abgelehnte Anträge») des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2025. Er behandelt den abgelehnten Antrag, Procalcitonin (PCT) für Praxislaboratorien der Grundversorgung in die Analysenliste aufzunehmen, um bei akuten Infektionen der unteren Atemwege virale von bakteriellen Infekten zu unterscheiden und Antibiotikaresistenzen zu vermindern. Beschrieben wird die geltende OKP-Vergütung von CRP (Positionen 1245.00/1245.01) und Procalcitonin (Position 1619.00); anschliessend folgt die Begründung der Ablehnung wegen nicht erfüllter Kriterien der Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 621,
+      "cache_write": 0,
+      "cache_read": 3588,
+      "output": 345
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2025-07-01/p4/s3.1/3": {
+   "line": "Dieser Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2025, Kapitel 3 «Abgelehnte Anträge», Ziffer 3.1. Er enthält die Begründung für die Ablehnung des Antrags, Procalcitonin (PCT) für Praxislaboratorien der Grundversorgung in die Analysenliste aufzunehmen (Unterscheidung viraler und bakterieller Atemwegsinfektionen, Kontext Antibiotikaresistenz). PCT bleibt damit nur in medizinischen Auftragslaboratorien (Position 1619.00) zulasten der OKP verrechenbar.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:17:38+00:00",
+     "seconds": 3.1,
+     "text": "Dieser Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2025, Kapitel 3 «Abgelehnte Anträge», Ziffer 3.1. Er enthält die Begründung für die Ablehnung des Antrags, Procalcitonin (PCT) für Praxislaboratorien der Grundversorgung in die Analysenliste aufzunehmen (Unterscheidung viraler und bakterieller Atemwegsinfektionen, Kontext Antibiotikaresistenz). PCT bleibt damit nur in medizinischen Auftragslaboratorien (Position 1619.00) zulasten der OKP verrechenbar.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 531,
+      "cache_write": 0,
+      "cache_read": 3588,
+      "output": 266
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2025-07-01/p5/s4.1/1": {
+   "line": "Dieser Abschnitt stammt aus Kapitel 4 (Redaktionelle Anpassungen) des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2025. Er beschreibt eine rein sprachliche Korrektur der italienischen Fassung der Positionen 3340.00 und 3341.00 (Nachweis eines bestimmten Bakteriums, Kumulierbarkeit), ohne inhaltliche Änderung oder Tarifanpassung, im Unterschied zu den inhaltlichen Änderungen in Kapitel 2 (Neugeborenen-Screening, Procalcitonin).",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:17:41+00:00",
+     "seconds": 2.9,
+     "text": "Dieser Abschnitt stammt aus Kapitel 4 (Redaktionelle Anpassungen) des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2025. Er beschreibt eine rein sprachliche Korrektur der italienischen Fassung der Positionen 3340.00 und 3341.00 (Nachweis eines bestimmten Bakteriums, Kumulierbarkeit), ohne inhaltliche Änderung oder Tarifanpassung, im Unterschied zu den inhaltlichen Änderungen in Kapitel 2 (Neugeborenen-Screening, Procalcitonin).",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 299,
+      "cache_write": 0,
+      "cache_read": 3588,
+      "output": 247
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2025-07-01/p5/s4.2/1": {
+   "line": "Der Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2025, und gehört zu Kapitel 4 «Redaktionelle Anpassungen». Er beschreibt eine rein sprachliche Korrektur der Limitation in der italienischen Fassung der Position 1690.00 «Sulfhämoglobin», ohne inhaltliche Änderung oder Tarifanpassung.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:17:44+00:00",
+     "seconds": 2.6,
+     "text": "Der Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2025, und gehört zu Kapitel 4 «Redaktionelle Anpassungen». Er beschreibt eine rein sprachliche Korrektur der Limitation in der italienischen Fassung der Position 1690.00 «Sulfhämoglobin», ohne inhaltliche Änderung oder Tarifanpassung.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 241,
+      "cache_write": 0,
+      "cache_read": 3588,
+      "output": 179
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-01-01/p3/s1/1": {
+   "line": "Einleitender Abschnitt (Kapitel 1) des BAG-Kommentars zu den Änderungen der Analysenliste (AL, Anhang 3 der KLV), gültig ab 1. Januar 2026. Er beschreibt die Rechtsgrundlage (KLV), die Zuständigkeit des EDI für Anpassungen und die beratenden Kommissionen (ELGK, EAMGK, EAK). Danach folgen die inhaltlichen Änderungen (okkultes Blut, Procalcitonin, Dermatophyten-PCR) sowie redaktionelle Anpassungen und die Änderung von Artikel 42 KLV.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:17:46+00:00",
+     "seconds": 2.3,
+     "text": "Einleitender Abschnitt (Kapitel 1) des BAG-Kommentars zu den Änderungen der Analysenliste (AL, Anhang 3 der KLV), gültig ab 1. Januar 2026. Er beschreibt die Rechtsgrundlage (KLV), die Zuständigkeit des EDI für Anpassungen und die beratenden Kommissionen (ELGK, EAMGK, EAK). Danach folgen die inhaltlichen Änderungen (okkultes Blut, Procalcitonin, Dermatophyten-PCR) sowie redaktionelle Anpassungen und die Änderung von Artikel 42 KLV.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 505,
+      "cache_write": 4036,
+      "cache_read": 0,
+      "output": 230
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-01-01/p3/s2.1/1": {
+   "line": "Dieser Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Januar 2026, und eröffnet das Kapitel 2 zu den inhaltlichen Änderungen (Ziffer 2.1, vor Procalcitonin 1619.00 und Dermatophyten-PCR 3489.00). Er erläutert die Anpassung der Limitationen für den Test auf okkultes Blut im Stuhl (Positionen 1583.00 und 1583.01) an die Erhöhung des Höchstalters für die von der OKP vergütete Darmkrebsvorsorge von 69 auf 74 Jahre.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:17:49+00:00",
+     "seconds": 2.5,
+     "text": "Dieser Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Januar 2026, und eröffnet das Kapitel 2 zu den inhaltlichen Änderungen (Ziffer 2.1, vor Procalcitonin 1619.00 und Dermatophyten-PCR 3489.00). Er erläutert die Anpassung der Limitationen für den Test auf okkultes Blut im Stuhl (Positionen 1583.00 und 1583.01) an die Erhöhung des Höchstalters für die von der OKP vergütete Darmkrebsvorsorge von 69 auf 74 Jahre.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 531,
+      "cache_write": 0,
+      "cache_read": 4036,
+      "output": 251
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-01-01/p3/s2.2/1": {
+   "line": "Dieser Abschnitt stammt aus Kapitel 2 «Inhaltliche Änderungen des Anhangs 3 der KLV» des BAG-Kommentars zu den Änderungen der Analysenliste (AL), gültig ab 1. Januar 2026. Er erläutert die Tarifsenkung der Laboranalyse Procalcitonin (Position 1619.00) von 75.6 auf 63.3 Taxpunkte als Übergangslösung bis zur Gesamtrevision der AL-Tarife (transAL-2), neben den weiteren inhaltlichen Änderungen zu okkultem Blut (1583.00/1583.01) und Dermatophyten-PCR (3489.00).",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:17:51+00:00",
+     "seconds": 2.8,
+     "text": "Dieser Abschnitt stammt aus Kapitel 2 «Inhaltliche Änderungen des Anhangs 3 der KLV» des BAG-Kommentars zu den Änderungen der Analysenliste (AL), gültig ab 1. Januar 2026. Er erläutert die Tarifsenkung der Laboranalyse Procalcitonin (Position 1619.00) von 75.6 auf 63.3 Taxpunkte als Übergangslösung bis zur Gesamtrevision der AL-Tarife (transAL-2), neben den weiteren inhaltlichen Änderungen zu okkultem Blut (1583.00/1583.01) und Dermatophyten-PCR (3489.00).",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 584,
+      "cache_write": 0,
+      "cache_read": 4036,
+      "output": 247
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-01-01/p3/s2.3/1": {
+   "line": "Dieser Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Januar 2026, Kapitel 2 «Inhaltliche Änderungen». Er leitet die Erläuterung zur neuen Position 3489.00 ein, dem molekularbiologischen Nachweis von Dermatophyten (Dermatophyten-PCR), der neu von der OKP vergütet wird, und beschreibt Erreger und Krankheitslast (Onychomykose, Tinea capitis). Die anschliessenden Abschnitte behandeln den Vergleich mit Mikroskopie/Kultur (Positionen 3417.00 und 3418.00) sowie die Verrechnung der Therapieerfolgskontrolle.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:17:54+00:00",
+     "seconds": 2.7,
+     "text": "Dieser Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Januar 2026, Kapitel 2 «Inhaltliche Änderungen». Er leitet die Erläuterung zur neuen Position 3489.00 ein, dem molekularbiologischen Nachweis von Dermatophyten (Dermatophyten-PCR), der neu von der OKP vergütet wird, und beschreibt Erreger und Krankheitslast (Onychomykose, Tinea capitis). Die anschliessenden Abschnitte behandeln den Vergleich mit Mikroskopie/Kultur (Positionen 3417.00 und 3418.00) sowie die Verrechnung der Therapieerfolgskontrolle.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 356,
+      "cache_write": 0,
+      "cache_read": 4036,
+      "output": 286
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-01-01/p4/s2.3/1": {
+   "line": "Der Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Januar 2026, Kapitel 2.3 zur neuen Position 3489.00 «Dermatophyten» (Dermatophyten-PCR). Er begründet die Aufnahme des molekularbiologischen Nachweises in die OKP-Vergütung durch den Vergleich mit dem bisherigen Verfahren aus Mikroskopie und Kultur (Positionen 3417.00 und 3418.00) hinsichtlich Tarif, Nachweishäufigkeit und Zeit bis zum Resultat bei Pilzinfektionen von Haut, Haaren (Tinea capitis) und Nägeln (Onychomykose).",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:17:57+00:00",
+     "seconds": 2.7,
+     "text": "Der Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Januar 2026, Kapitel 2.3 zur neuen Position 3489.00 «Dermatophyten» (Dermatophyten-PCR). Er begründet die Aufnahme des molekularbiologischen Nachweises in die OKP-Vergütung durch den Vergleich mit dem bisherigen Verfahren aus Mikroskopie und Kultur (Positionen 3417.00 und 3418.00) hinsichtlich Tarif, Nachweishäufigkeit und Zeit bis zum Resultat bei Pilzinfektionen von Haut, Haaren (Tinea capitis) und Nägeln (Onychomykose).",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 524,
+      "cache_write": 0,
+      "cache_read": 4036,
+      "output": 283
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-01-01/p4/s2.3/2": {
+   "line": "Dieser Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Januar 2026, Kapitel 2.3 zur neuen Position 3489.00 «Dermatophyten» (molekularbiologischer Nachweis mittels Dermatophyten-PCR). Er beschreibt die Vorteile der PCR gegenüber dem bisherigen Verfahren aus Mikroskopie und Kultur (Positionen 3417.00 und 3418.00), die ergänzende Verrechenbarkeit beider Techniken zulasten der OKP sowie die Vergütung der laborseitigen Therapieerfolgskontrolle bei Haut- und Haarinfektionen (z. B. Tinea capitis), nicht jedoch bei Nagelpilz (Onychomykose).",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:17:59+00:00",
+     "seconds": 3.2,
+     "text": "Dieser Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Januar 2026, Kapitel 2.3 zur neuen Position 3489.00 «Dermatophyten» (molekularbiologischer Nachweis mittels Dermatophyten-PCR). Er beschreibt die Vorteile der PCR gegenüber dem bisherigen Verfahren aus Mikroskopie und Kultur (Positionen 3417.00 und 3418.00), die ergänzende Verrechenbarkeit beider Techniken zulasten der OKP sowie die Vergütung der laborseitigen Therapieerfolgskontrolle bei Haut- und Haarinfektionen (z. B. Tinea capitis), nicht jedoch bei Nagelpilz (Onychomykose).",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 588,
+      "cache_write": 0,
+      "cache_read": 4036,
+      "output": 308
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-01-01/p4/s2.3/3": {
+   "line": "Dieser Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Januar 2026, und bildet den Schluss von Kapitel 2.3 zur neuen Position 3489.00 «Dermatophyten» (molekularbiologischer Nachweis mittels Dermatophyten-PCR). Er hält die Einschränkung der OKP-Vergütung fest: Während die PCR bei Pilzinfektionen der Haut und Haare (z. B. Tinea capitis) auch zur Therapieerfolgskontrolle verrechnet werden kann, gilt bei Nagelpilz (Onychomykose) der klinische Nachweis des Therapieerfolgs als zweckmässig.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:18:03+00:00",
+     "seconds": 2.6,
+     "text": "Dieser Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Januar 2026, und bildet den Schluss von Kapitel 2.3 zur neuen Position 3489.00 «Dermatophyten» (molekularbiologischer Nachweis mittels Dermatophyten-PCR). Er hält die Einschränkung der OKP-Vergütung fest: Während die PCR bei Pilzinfektionen der Haut und Haare (z. B. Tinea capitis) auch zur Therapieerfolgskontrolle verrechnet werden kann, gilt bei Nagelpilz (Onychomykose) der klinische Nachweis des Therapieerfolgs als zweckmässig.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 188,
+      "cache_write": 0,
+      "cache_read": 4036,
+      "output": 277
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-01-01/p4/s3.1/1": {
+   "line": "Der Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (AL, Anhang 3 der KLV), gültig ab 1. Januar 2026. Er bildet den Beginn von Kapitel 3 «Redaktionelle Anpassungen» (Ziffer 3.1), das auf die inhaltlichen Änderungen (okkultes Blut, Procalcitonin, Dermatophyten-PCR) folgt, und behandelt die Überarbeitung der einleitenden Bemerkungen, die Korrektur der GUMV-Verweise bei seltenen genetischen Krankheiten sowie die Angleichung der Regelung zu ausländischen Laboratorien bei Position 6604.50 (foetale Blutgruppen- und Thrombozytenantigene).",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:18:05+00:00",
+     "seconds": 2.7,
+     "text": "Der Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (AL, Anhang 3 der KLV), gültig ab 1. Januar 2026. Er bildet den Beginn von Kapitel 3 «Redaktionelle Anpassungen» (Ziffer 3.1), das auf die inhaltlichen Änderungen (okkultes Blut, Procalcitonin, Dermatophyten-PCR) folgt, und behandelt die Überarbeitung der einleitenden Bemerkungen, die Korrektur der GUMV-Verweise bei seltenen genetischen Krankheiten sowie die Angleichung der Regelung zu ausländischen Laboratorien bei Position 6604.50 (foetale Blutgruppen- und Thrombozytenantigene).",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 494,
+      "cache_write": 0,
+      "cache_read": 4036,
+      "output": 286
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-01-01/p4/s3.1/2": {
+   "line": "Dieser Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Januar 2026, und bildet den Schluss von Kapitel 3.1 «Redaktionelle Anpassungen» (Anpassung der Referenzierung auf die GUMV und redaktionelle Anpassungen). Er behandelt die Abstimmung der Anmerkungen zur Position 6206.60 (Hochdurchsatz-Sequenzierung bei seltenen genetischen Krankheiten) sowie weitere formale Korrekturen der Analysenliste.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:18:08+00:00",
+     "seconds": 2.3,
+     "text": "Dieser Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Januar 2026, und bildet den Schluss von Kapitel 3.1 «Redaktionelle Anpassungen» (Anpassung der Referenzierung auf die GUMV und redaktionelle Anpassungen). Er behandelt die Abstimmung der Anmerkungen zur Position 6206.60 (Hochdurchsatz-Sequenzierung bei seltenen genetischen Krankheiten) sowie weitere formale Korrekturen der Analysenliste.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 424,
+      "cache_write": 0,
+      "cache_read": 4036,
+      "output": 227
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-01-01/p5/s3.2/1": {
+   "line": "Dieser Abschnitt stammt aus Kapitel 3 «Redaktionelle Anpassungen» des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Januar 2026. Er erläutert die Anpassung von Artikel 42 Absatz 1 KLV und das Einfügen eines neuen Absatzes 1bis: Die Anforderungen an die Hochschulausbildung der Laborleitung (Spital- und Auftragslaboratorien) werden an das per 1. Juli 2024 revidierte FAMH-Weiterbildungsreglement für Labormedizin angeglichen, insbesondere bezüglich der anerkannten Master-Abschlüsse.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:18:10+00:00",
+     "seconds": 2.6,
+     "text": "Dieser Abschnitt stammt aus Kapitel 3 «Redaktionelle Anpassungen» des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Januar 2026. Er erläutert die Anpassung von Artikel 42 Absatz 1 KLV und das Einfügen eines neuen Absatzes 1bis: Die Anforderungen an die Hochschulausbildung der Laborleitung (Spital- und Auftragslaboratorien) werden an das per 1. Juli 2024 revidierte FAMH-Weiterbildungsreglement für Labormedizin angeglichen, insbesondere bezüglich der anerkannten Master-Abschlüsse.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 585,
+      "cache_write": 0,
+      "cache_read": 4036,
+      "output": 262
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-01-01/p5/s3.2/2": {
+   "line": "Dieser Abschnitt bildet den Schluss von Kapitel 3.2 «Änderung von Artikel 42 KLV aufgrund BAG-Kriterien» im BAG-Kommentar zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Januar 2026. Er betrifft die Anforderungen an die Hochschulausbildung von Laborleitungen (Spitallaboratorien und Auftragslaboratorien, Art. 54 KVV). «Diese Aufzählung» bezieht sich auf die im FAMH-Weiterbildungsreglement für Labormedizin per 1. Juli 2024 präzisierten konsekutiven Master-Abschlüsse in Medizin, Zahnmedizin, Veterinärmedizin, Pharmazie, Chemie, Biologie, Mikrobiologie, Biochemie oder gleichwertigen Life-Sciences-Fächern.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:18:13+00:00",
+     "seconds": 3.1,
+     "text": "Dieser Abschnitt bildet den Schluss von Kapitel 3.2 «Änderung von Artikel 42 KLV aufgrund BAG-Kriterien» im BAG-Kommentar zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Januar 2026. Er betrifft die Anforderungen an die Hochschulausbildung von Laborleitungen (Spitallaboratorien und Auftragslaboratorien, Art. 54 KVV). «Diese Aufzählung» bezieht sich auf die im FAMH-Weiterbildungsreglement für Labormedizin per 1. Juli 2024 präzisierten konsekutiven Master-Abschlüsse in Medizin, Zahnmedizin, Veterinärmedizin, Pharmazie, Chemie, Biologie, Mikrobiologie, Biochemie oder gleichwertigen Life-Sciences-Fächern.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 273,
+      "cache_write": 0,
+      "cache_read": 4036,
+      "output": 332
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p3/s1/1": {
+   "line": "Einleitender Abschnitt (Kapitel 1) des BAG-Kommentars zu den Änderungen der Analysenliste (AL, Anhang 3 der KLV), gültig ab 1. Juli 2026. Er beschreibt die Rechtsgrundlage, die Zuständigkeit des EDI und die beratenden Kommissionen (ELGK, EAMGK, EAK). Darauf folgen die inhaltlichen Änderungen (u. a. PlGF/Präeklampsie-Screening, Senkung der Auftragstaxe und umsatzstarker Analysen, Neugeborenen-Screening), abgelehnte Anträge (GAAD) und redaktionelle Anpassungen.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:18:16+00:00",
+     "seconds": 3.0,
+     "text": "Einleitender Abschnitt (Kapitel 1) des BAG-Kommentars zu den Änderungen der Analysenliste (AL, Anhang 3 der KLV), gültig ab 1. Juli 2026. Er beschreibt die Rechtsgrundlage, die Zuständigkeit des EDI und die beratenden Kommissionen (ELGK, EAMGK, EAK). Darauf folgen die inhaltlichen Änderungen (u. a. PlGF/Präeklampsie-Screening, Senkung der Auftragstaxe und umsatzstarker Analysen, Neugeborenen-Screening), abgelehnte Anträge (GAAD) und redaktionelle Anpassungen.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 505,
+      "cache_write": 10219,
+      "cache_read": 0,
+      "output": 248
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p3/s2.1/1": {
+   "line": "Dieser Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2026. Er eröffnet Kapitel 2 «Inhaltliche Änderungen» und begründet in Ziffer 2.1 die Aufnahme der neuen Position 1779.00 «Placental Growth Factor (PlGF)» sowie die OKP-Kostenübernahme des Präeklampsie-Screenings im ersten Trimester (Art. 13 Bst. b^quater KLV). Die anschliessenden Absätze regeln Limitationen, Qualitätskontrollen und die Nicht-Kumulierbarkeit mit den Positionen 1777.00 (sFlt-1/PlGF) und 1474.10.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:18:19+00:00",
+     "seconds": 3.3,
+     "text": "Dieser Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2026. Er eröffnet Kapitel 2 «Inhaltliche Änderungen» und begründet in Ziffer 2.1 die Aufnahme der neuen Position 1779.00 «Placental Growth Factor (PlGF)» sowie die OKP-Kostenübernahme des Präeklampsie-Screenings im ersten Trimester (Art. 13 Bst. b^quater KLV). Die anschliessenden Absätze regeln Limitationen, Qualitätskontrollen und die Nicht-Kumulierbarkeit mit den Positionen 1777.00 (sFlt-1/PlGF) und 1474.10.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 534,
+      "cache_write": 0,
+      "cache_read": 10219,
+      "output": 287
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p3/s2.1/2": {
+   "line": "Dieser Abschnitt stammt aus Kapitel 2.1 (Inhaltliche Änderungen des Anhangs 3 der KLV) des BAG-Kommentars zu den Änderungen der Analysenliste, gültig ab 1. Juli 2026. Er beschreibt die Neuaufnahme der Position 1779.00 (PlGF) für den von der OKP vergüteten Ersttrimestertest auf Präeklampsie, einschliesslich Limitationen, Anforderungen an die Qualitätskontrolle und Nicht-Kumulierbarkeit mit den Positionen 1777.00 (sFlt-1/PlGF) und 1474.10.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:18:22+00:00",
+     "seconds": 2.9,
+     "text": "Dieser Abschnitt stammt aus Kapitel 2.1 (Inhaltliche Änderungen des Anhangs 3 der KLV) des BAG-Kommentars zu den Änderungen der Analysenliste, gültig ab 1. Juli 2026. Er beschreibt die Neuaufnahme der Position 1779.00 (PlGF) für den von der OKP vergüteten Ersttrimestertest auf Präeklampsie, einschliesslich Limitationen, Anforderungen an die Qualitätskontrolle und Nicht-Kumulierbarkeit mit den Positionen 1777.00 (sFlt-1/PlGF) und 1474.10.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 556,
+      "cache_write": 0,
+      "cache_read": 10219,
+      "output": 236
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p3/s2.1/3": {
+   "line": "Dieser Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (AL, Anhang 3 KLV) per 1. Juli 2026 und bildet den Schluss von Abschnitt 2.1 zur Neuaufnahme der Position 1779.00 «Placental Growth Factor (PlGF)» für den Ersttrimestertest auf Präeklampsie bei asymptomatischen Schwangeren (Art. 13 Bst. bquater KLV). Er regelt die Abrechnungseinschränkungen: PlGF ist nicht mehr über die Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» verrechenbar, und die Risikoberechnung ist Teil der gynäkologischen Leistung statt einer AL-Position.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:18:25+00:00",
+     "seconds": 3.5,
+     "text": "Dieser Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (AL, Anhang 3 KLV) per 1. Juli 2026 und bildet den Schluss von Abschnitt 2.1 zur Neuaufnahme der Position 1779.00 «Placental Growth Factor (PlGF)» für den Ersttrimestertest auf Präeklampsie bei asymptomatischen Schwangeren (Art. 13 Bst. bquater KLV). Er regelt die Abrechnungseinschränkungen: PlGF ist nicht mehr über die Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» verrechenbar, und die Risikoberechnung ist Teil der gynäkologischen Leistung statt einer AL-Position.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 259,
+      "cache_write": 0,
+      "cache_read": 10219,
+      "output": 303
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p3/s2.2/1": {
+   "line": "Abschnitt 2.2 aus dem BAG-Kommentar zu den Änderungen der Analysenliste (AL, Anhang 3 KLV), gültig ab 1. Juli 2026, Kapitel 2 «Inhaltliche Änderungen»: Aktualisierung des Referenzdokuments der SVMT und B-CH SRK (Transfusionsmedizin) für die immunhämatologischen Analysepositionen; steht zwischen der Neuaufnahme von PlGF für das Präeklampsie-Screening (2.1) und der Aktualisierung der «Bonnes Pratiques» zur Hochdurchsatz-Sequenzierung (2.3). Inkrafttreten per 1. Juli 2026.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:18:29+00:00",
+     "seconds": 3.2,
+     "text": "Abschnitt 2.2 aus dem BAG-Kommentar zu den Änderungen der Analysenliste (AL, Anhang 3 KLV), gültig ab 1. Juli 2026, Kapitel 2 «Inhaltliche Änderungen»: Aktualisierung des Referenzdokuments der SVMT und B-CH SRK (Transfusionsmedizin) für die immunhämatologischen Analysepositionen; steht zwischen der Neuaufnahme von PlGF für das Präeklampsie-Screening (2.1) und der Aktualisierung der «Bonnes Pratiques» zur Hochdurchsatz-Sequenzierung (2.3). Inkrafttreten per 1. Juli 2026.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 381,
+      "cache_write": 0,
+      "cache_read": 10219,
+      "output": 256
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p4/s2.2/1": {
+   "line": "Der Satz steht im Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 KLV). Er bildet dort als eigener Absatz den Abschluss von Abschnitt 2.2 und nennt das Inkrafttreten der Aktualisierung des Referenzdokuments «Transfusionsmedizinische Laboruntersuchungen an Patientenproben» (SVMT / B-CH SRK, Version gültig seit 01.02.2026) für die immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00. Gleichlautende Sätze zum Inkrafttreten finden sich auch in anderen Abschnitten, z. B. zu PlGF/Präeklampsie (2.1) und zur Hochdurchsatz-Sequenzierung (2.3).",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:18:32+00:00",
+     "seconds": 4.4,
+     "text": "Der Satz steht im Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 KLV). Er bildet dort als eigener Absatz den Abschluss von Abschnitt 2.2 und nennt das Inkrafttreten der Aktualisierung des Referenzdokuments «Transfusionsmedizinische Laboruntersuchungen an Patientenproben» (SVMT / B-CH SRK, Version gültig seit 01.02.2026) für die immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00. Gleichlautende Sätze zum Inkrafttreten finden sich auch in anderen Abschnitten, z. B. zu PlGF/Präeklampsie (2.1) und zur Hochdurchsatz-Sequenzierung (2.3).",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 125,
+      "cache_write": 0,
+      "cache_read": 10219,
+      "output": 410
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p4/s2.3/1": {
+   "line": "Dieser Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2026, Kapitel 2 «Inhaltliche Änderungen». Er erläutert in Ziffer 2.3 die Aktualisierung des SGMG-Referenzdokuments «Bonnes Pratiques» zur Hochdurchsatz-Sequenzierung (HDS/NGS), auf das die konstitutionellen genetischen Positionen der Analysenliste (u. a. 62xx.xx, 6500.56, 6501.xx) verweisen. Im Anschluss folgen Präzisierungen zu Varianten unklarer klinischer Bedeutung, Datenspeicherung und Datenschutz sowie die Anpassung der Referenzierung in den betroffenen Positionen.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:18:36+00:00",
+     "seconds": 3.6,
+     "text": "Dieser Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 der KLV), gültig ab 1. Juli 2026, Kapitel 2 «Inhaltliche Änderungen». Er erläutert in Ziffer 2.3 die Aktualisierung des SGMG-Referenzdokuments «Bonnes Pratiques» zur Hochdurchsatz-Sequenzierung (HDS/NGS), auf das die konstitutionellen genetischen Positionen der Analysenliste (u. a. 62xx.xx, 6500.56, 6501.xx) verweisen. Im Anschluss folgen Präzisierungen zu Varianten unklarer klinischer Bedeutung, Datenspeicherung und Datenschutz sowie die Anpassung der Referenzierung in den betroffenen Positionen.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 627,
+      "cache_write": 0,
+      "cache_read": 10219,
+      "output": 310
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p4/s2.3/2": {
+   "line": "Dieser Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (AL, Anhang 3 KLV) per 1. Juli 2026 und bildet den Schluss von Kapitel 2.3 zu den konstitutionellen genetischen Positionen mittels Hochdurchsatz-Sequenzierung (HDS). Er beschreibt die Aktualisierung des Referenzdokumentes «Bonnes Pratiques» der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), insbesondere zu Varianten unklarer klinischer Bedeutung und Datenschutz, sowie die Anpassung der Verweise in den betroffenen AL-Positionen (62xx.xx und 65xx.xx).",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:18:40+00:00",
+     "seconds": 3.2,
+     "text": "Dieser Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (AL, Anhang 3 KLV) per 1. Juli 2026 und bildet den Schluss von Kapitel 2.3 zu den konstitutionellen genetischen Positionen mittels Hochdurchsatz-Sequenzierung (HDS). Er beschreibt die Aktualisierung des Referenzdokumentes «Bonnes Pratiques» der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), insbesondere zu Varianten unklarer klinischer Bedeutung und Datenschutz, sowie die Anpassung der Verweise in den betroffenen AL-Positionen (62xx.xx und 65xx.xx).",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 241,
+      "cache_write": 0,
+      "cache_read": 10219,
+      "output": 277
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p4/s2.4/1": {
+   "line": "Dieser Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (Anhang 3 KLV) per 1. Juli 2026 und leitet Kapitel 2.4 innerhalb der inhaltlichen Änderungen ein. Er beschreibt die Ausgangslage der Tarifanpassung: den Verzicht auf «fees for service» und die Empfehlung des Runden Tisches Kostendämpfung, die Auftragstaxe (Position 4700.00) um CHF 10.- zu senken. Das EDI setzte dies anschliessend abweichend um: Kürzung der Auftragstaxe um CHF 5.- (von 21.6 auf 16.6 Taxpunkte) sowie Tarifsenkungen von 10 bzw. 20 % bei den 10 umsatzstärksten Analysepositionen (z. B. Vitamin D, CRP, Ferritin, TSH), mit Einsparungen von je rund CHF 42,5 Millionen.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:18:43+00:00",
+     "seconds": 3.8,
+     "text": "Dieser Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (Anhang 3 KLV) per 1. Juli 2026 und leitet Kapitel 2.4 innerhalb der inhaltlichen Änderungen ein. Er beschreibt die Ausgangslage der Tarifanpassung: den Verzicht auf «fees for service» und die Empfehlung des Runden Tisches Kostendämpfung, die Auftragstaxe (Position 4700.00) um CHF 10.- zu senken. Das EDI setzte dies anschliessend abweichend um: Kürzung der Auftragstaxe um CHF 5.- (von 21.6 auf 16.6 Taxpunkte) sowie Tarifsenkungen von 10 bzw. 20 % bei den 10 umsatzstärksten Analysepositionen (z. B. Vitamin D, CRP, Ferritin, TSH), mit Einsparungen von je rund CHF 42,5 Millionen.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 615,
+      "cache_write": 0,
+      "cache_read": 10219,
+      "output": 357
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p4/s2.4/2": {
+   "line": "Dieser Abschnitt stammt aus Kapitel 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2026. Er beschreibt den Entscheid des EDI zur Umsetzung der Empfehlung des Runden Tisches, der wegen des Verzichts auf «fees for service» der Laboratorien an Ärzte eine Senkung der Auftragstaxe (Position 4700.00) um CHF 10.- mit Einsparungen von rund CHF 85 Millionen jährlich vorgeschlagen hatte. Stattdessen wird die Einsparung hälftig auf die Auftragstaxe (von 21.6 auf 16.6 Taxpunkte) und auf die 10 umsatzstärksten Analysen (u. a. Vitamin D, Vitamin B12, CRP, Ferritin, TSH; Kürzung um 10 bzw. 20 %) verteilt.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:18:47+00:00",
+     "seconds": 4.0,
+     "text": "Dieser Abschnitt stammt aus Kapitel 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2026. Er beschreibt den Entscheid des EDI zur Umsetzung der Empfehlung des Runden Tisches, der wegen des Verzichts auf «fees for service» der Laboratorien an Ärzte eine Senkung der Auftragstaxe (Position 4700.00) um CHF 10.- mit Einsparungen von rund CHF 85 Millionen jährlich vorgeschlagen hatte. Stattdessen wird die Einsparung hälftig auf die Auftragstaxe (von 21.6 auf 16.6 Taxpunkte) und auf die 10 umsatzstärksten Analysen (u. a. Vitamin D, Vitamin B12, CRP, Ferritin, TSH; Kürzung um 10 bzw. 20 %) verteilt.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 314,
+      "cache_write": 0,
+      "cache_read": 10219,
+      "output": 389
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p4/s2.4/3": {
+   "line": "Dieser Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2026, Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung». Er behandelt die Folge der Kürzung der Auftragstaxe (4700.00) um CHF 5.- (von 21.6 auf 16.6 TP) für die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20. Die anschliessende Nummernliste gehört inhaltlich zur Fussnote 1 aus Abschnitt 2.3 und nennt die konstitutionellen genetischen Positionen mittels Hochdurchsatz-Sequenzierung (HDS), bei denen die Referenzierung auf die aktualisierten «Bonnes Pratiques» der SGMG angepasst wird.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:18:51+00:00",
+     "seconds": 3.7,
+     "text": "Dieser Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2026, Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung». Er behandelt die Folge der Kürzung der Auftragstaxe (4700.00) um CHF 5.- (von 21.6 auf 16.6 TP) für die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20. Die anschliessende Nummernliste gehört inhaltlich zur Fussnote 1 aus Abschnitt 2.3 und nennt die konstitutionellen genetischen Positionen mittels Hochdurchsatz-Sequenzierung (HDS), bei denen die Referenzierung auf die aktualisierten «Bonnes Pratiques» der SGMG angepasst wird.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 449,
+      "cache_write": 0,
+      "cache_read": 10219,
+      "output": 348
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p4/s2.4/4": {
+   "line": "Fortsetzung der Fussnote 1 zu Abschnitt 2.3 des BAG-Kommentars zu den Änderungen der Analysenliste (KLV Anhang 3) per 1. Juli 2026: Teil der Liste der Positionsnummern (6234.56 bis 6268.56) konstitutioneller genetischer Analysen mittels Hochdurchsatz-Sequenzierung (HDS), bei denen die Referenzierung auf die aktualisierten «Bonnes Pratiques» der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) angepasst wird. Die Liste steht im Textfluss innerhalb von Abschnitt 2.4 (Tarifanpassung, Auftragstaxe), gehört inhaltlich aber zu Abschnitt 2.3.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:18:55+00:00",
+     "seconds": 3.4,
+     "text": "Fortsetzung der Fussnote 1 zu Abschnitt 2.3 des BAG-Kommentars zu den Änderungen der Analysenliste (KLV Anhang 3) per 1. Juli 2026: Teil der Liste der Positionsnummern (6234.56 bis 6268.56) konstitutioneller genetischer Analysen mittels Hochdurchsatz-Sequenzierung (HDS), bei denen die Referenzierung auf die aktualisierten «Bonnes Pratiques» der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) angepasst wird. Die Liste steht im Textfluss innerhalb von Abschnitt 2.4 (Tarifanpassung, Auftragstaxe), gehört inhaltlich aber zu Abschnitt 2.3.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 397,
+      "cache_write": 0,
+      "cache_read": 10219,
+      "output": 290
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p4/s2.4/5": {
+   "line": "Dieser Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (Anhang 3 KLV) per 1. Juli 2026. Er enthält den letzten Teil der Fussnote 1 zu Abschnitt 2.3, also der Liste der konstitutionellen genetischen Positionen mittels Hochdurchsatz-Sequenzierung (HDS), bei denen die Referenz auf die aktualisierten «Bonnes Pratiques» der SGMG angepasst wird. Zudem enthält er Fussnote 2 mit dem Weblink zum Runden Tisch Kostendämpfung aus Abschnitt 2.4 (Tarifanpassung, Kürzung der Auftragstaxe). Die Positionsnummern stehen im Textfluss zwar innerhalb von Abschnitt 2.4, gehören aber nicht zu den von der Tarifkürzung betroffenen Analysen.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:18:58+00:00",
+     "seconds": 3.7,
+     "text": "Dieser Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (Anhang 3 KLV) per 1. Juli 2026. Er enthält den letzten Teil der Fussnote 1 zu Abschnitt 2.3, also der Liste der konstitutionellen genetischen Positionen mittels Hochdurchsatz-Sequenzierung (HDS), bei denen die Referenz auf die aktualisierten «Bonnes Pratiques» der SGMG angepasst wird. Zudem enthält er Fussnote 2 mit dem Weblink zum Runden Tisch Kostendämpfung aus Abschnitt 2.4 (Tarifanpassung, Kürzung der Auftragstaxe). Die Positionsnummern stehen im Textfluss zwar innerhalb von Abschnitt 2.4, gehören aber nicht zu den von der Tarifkürzung betroffenen Analysen.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 386,
+      "cache_write": 0,
+      "cache_read": 10219,
+      "output": 336
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p5/s2.4/1": {
+   "line": "Der Abschnitt stammt aus Kapitel 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2026. Er listet die 10 umsatzstärksten Analysepositionen mit Positionsnummer und Tarifkürzung um 10 bzw. 20 % auf. Diese Kürzung soll rund CHF 42,5 Millionen pro Jahr einsparen und ergänzt die Senkung der Auftragstaxe um CHF 5.- (ebenfalls rund CHF 42,5 Millionen), im Zusammenhang mit dem Verzicht auf «fees for service» der Laboratorien an Ärzte und Ärztinnen.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:19:02+00:00",
+     "seconds": 3.7,
+     "text": "Der Abschnitt stammt aus Kapitel 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2026. Er listet die 10 umsatzstärksten Analysepositionen mit Positionsnummer und Tarifkürzung um 10 bzw. 20 % auf. Diese Kürzung soll rund CHF 42,5 Millionen pro Jahr einsparen und ergänzt die Senkung der Auftragstaxe um CHF 5.- (ebenfalls rund CHF 42,5 Millionen), im Zusammenhang mit dem Verzicht auf «fees for service» der Laboratorien an Ärzte und Ärztinnen.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 511,
+      "cache_write": 0,
+      "cache_read": 10219,
+      "output": 306
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p5/s2.4/2": {
+   "line": "Dieser Abschnitt stammt aus Kapitel 2.4 («Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung») des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 KLV) per 1. Juli 2026. Er begründet den Entscheid des EDI, den Tarif der Auftragstaxe (Position 4700.00) um CHF 5.- sowie die Tarife der 10 umsatzstärksten Analysepositionen (u. a. Vitamin D, Vitamin B12, CRP, Ferritin, TSH) um 10 bzw. 20 % zu kürzen, was Einsparungen von insgesamt rund CHF 85 Millionen pro Jahr bringen soll. Hintergrund sind der Verzicht auf «fees for service» der Laboratorien an Ärzte und Ärztinnen sowie Skaleneffekte durch Mengenausweitung, Automatisation und Zentralisierung.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:19:05+00:00",
+     "seconds": 3.7,
+     "text": "Dieser Abschnitt stammt aus Kapitel 2.4 («Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung») des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 KLV) per 1. Juli 2026. Er begründet den Entscheid des EDI, den Tarif der Auftragstaxe (Position 4700.00) um CHF 5.- sowie die Tarife der 10 umsatzstärksten Analysepositionen (u. a. Vitamin D, Vitamin B12, CRP, Ferritin, TSH) um 10 bzw. 20 % zu kürzen, was Einsparungen von insgesamt rund CHF 85 Millionen pro Jahr bringen soll. Hintergrund sind der Verzicht auf «fees for service» der Laboratorien an Ärzte und Ärztinnen sowie Skaleneffekte durch Mengenausweitung, Automatisation und Zentralisierung.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 497,
+      "cache_write": 0,
+      "cache_read": 10219,
+      "output": 360
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p5/s2.4/3": {
+   "line": "Dieser Abschnitt bildet den Schluss von Kapitel 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» im BAG-Kommentar zu den Änderungen der Analysenliste (KLV Anhang 3) per 1. Juli 2026. Er ordnet die beschlossene Kürzung der Auftragstaxe um CHF 5.- und der Tarife der 10 umsatzstärksten Analysepositionen um 10 bzw. 20 % (Einsparungen insgesamt rund CHF 85 Millionen jährlich) in den Kontext früherer Tarifsenkungen und der laufenden Tarifrevision transAL-2 ein und enthält die Fussnote zum Basisjahr 2019 für die Mengenausweitung der Laboranalysen.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:19:09+00:00",
+     "seconds": 3.3,
+     "text": "Dieser Abschnitt bildet den Schluss von Kapitel 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» im BAG-Kommentar zu den Änderungen der Analysenliste (KLV Anhang 3) per 1. Juli 2026. Er ordnet die beschlossene Kürzung der Auftragstaxe um CHF 5.- und der Tarife der 10 umsatzstärksten Analysepositionen um 10 bzw. 20 % (Einsparungen insgesamt rund CHF 85 Millionen jährlich) in den Kontext früherer Tarifsenkungen und der laufenden Tarifrevision transAL-2 ein und enthält die Fussnote zum Basisjahr 2019 für die Mengenausweitung der Laboranalysen.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 590,
+      "cache_write": 0,
+      "cache_read": 10219,
+      "output": 300
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p6/s2.5/1": {
+   "line": "Dieser Abschnitt leitet Kapitel 2.5 des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 KLV) per 1. Juli 2026 ein. Er behandelt die Tarifanpassung der Position 1368.00 «Neugeborenen-Screening», deren Tarif von 59.4 auf 64.4 Taxpunkte erhöht wird, um die in Abschnitt 2.4 beschriebene Senkung der Auftragstaxe (Position 4700.00) um 5 Taxpunkte auszugleichen und die Gesamtvergütung des einzigen Anbieters, des Neugeborenen-Screening Labors am Universitäts-Kinderspital Zürich, beizubehalten. Der Chunk enthält die Positionsbezeichnung mit den erfassten Krankheiten sowie Hintergrund und Nutzen des Screenings.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:19:12+00:00",
+     "seconds": 3.4,
+     "text": "Dieser Abschnitt leitet Kapitel 2.5 des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 KLV) per 1. Juli 2026 ein. Er behandelt die Tarifanpassung der Position 1368.00 «Neugeborenen-Screening», deren Tarif von 59.4 auf 64.4 Taxpunkte erhöht wird, um die in Abschnitt 2.4 beschriebene Senkung der Auftragstaxe (Position 4700.00) um 5 Taxpunkte auszugleichen und die Gesamtvergütung des einzigen Anbieters, des Neugeborenen-Screening Labors am Universitäts-Kinderspital Zürich, beizubehalten. Der Chunk enthält die Positionsbezeichnung mit den erfassten Krankheiten sowie Hintergrund und Nutzen des Screenings.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 494,
+      "cache_write": 0,
+      "cache_read": 10219,
+      "output": 320
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p6/s2.5/2": {
+   "line": "Dieser Abschnitt stammt aus Kapitel 2.5 des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 KLV) per 1. Juli 2026 und behandelt die Tarifanpassung der Position 1368.00 «Neugeborenen-Screening». Er beschreibt die Ausgangslage: den Antrag des Neugeborenen-Screening Labors am Universitäts-Kinderspital Zürich von 2024 und die bisherige Vergütung (59.4 TP plus Auftragstaxe 4700.00 von 21.6 TP, total CHF 81.-). Darauf basiert die Erhöhung der Position 1368.00 auf 64.4 TP, welche die Senkung der Auftragstaxe um 5 TP auf 16.6 TP (Abschnitt 2.4, Runder Tisch Kostendämpfung) ausgleicht, sodass die Gesamtvergütung unverändert bleibt.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:19:16+00:00",
+     "seconds": 3.7,
+     "text": "Dieser Abschnitt stammt aus Kapitel 2.5 des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 KLV) per 1. Juli 2026 und behandelt die Tarifanpassung der Position 1368.00 «Neugeborenen-Screening». Er beschreibt die Ausgangslage: den Antrag des Neugeborenen-Screening Labors am Universitäts-Kinderspital Zürich von 2024 und die bisherige Vergütung (59.4 TP plus Auftragstaxe 4700.00 von 21.6 TP, total CHF 81.-). Darauf basiert die Erhöhung der Position 1368.00 auf 64.4 TP, welche die Senkung der Auftragstaxe um 5 TP auf 16.6 TP (Abschnitt 2.4, Runder Tisch Kostendämpfung) ausgleicht, sodass die Gesamtvergütung unverändert bleibt.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 548,
+      "cache_write": 0,
+      "cache_read": 10219,
+      "output": 342
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p6/s2.5/3": {
+   "line": "Der Abschnitt stammt aus Kapitel 2.5 des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 KLV) per 1. Juli 2026 und behandelt die Tarifanpassung der Position 1368.00 «Neugeborenen-Screening». Er beschreibt den Antrag des Neugeborenen-Screening Labors am Universitäts-Kinderspital Zürich (einziger Anbieter in der Schweiz) auf Tariferhöhung als Reaktion auf die vom Runden Tisch Kostendämpfung empfohlene Senkung der Auftragstaxe (Position 4700.00) sowie dessen Beurteilung. Im Ergebnis wird der Tarif von 59.4 auf 64.4 TP erhöht, um die Reduktion der Auftragstaxe um 5 TP (von 21.6 auf 16.6 TP) auszugleichen.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:19:20+00:00",
+     "seconds": 3.7,
+     "text": "Der Abschnitt stammt aus Kapitel 2.5 des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 KLV) per 1. Juli 2026 und behandelt die Tarifanpassung der Position 1368.00 «Neugeborenen-Screening». Er beschreibt den Antrag des Neugeborenen-Screening Labors am Universitäts-Kinderspital Zürich (einziger Anbieter in der Schweiz) auf Tariferhöhung als Reaktion auf die vom Runden Tisch Kostendämpfung empfohlene Senkung der Auftragstaxe (Position 4700.00) sowie dessen Beurteilung. Im Ergebnis wird der Tarif von 59.4 auf 64.4 TP erhöht, um die Reduktion der Auftragstaxe um 5 TP (von 21.6 auf 16.6 TP) auszugleichen.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 583,
+      "cache_write": 0,
+      "cache_read": 10219,
+      "output": 327
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p6/s2.5/4": {
+   "line": "Der Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste per 1. Juli 2026, Kapitel 2.5 zur Tarifanpassung der Position 1368.00 «Neugeborenen-Screening». Er beschreibt Argumente des Neugeborenen-Screening Labors am Universitäts-Kinderspital Zürich für eine Tariferhöhung (administrativer Mehraufwand, sinkende Geburtenzahlen) sowie den EDI-Entscheid zur Senkung der Auftragstaxe (Position 4700.00). Dieser führt dazu, dass der Tarif der Position 1368.00 zum Ausgleich von 59.4 auf 64.4 Taxpunkte erhöht wird.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:19:23+00:00",
+     "seconds": 3.2,
+     "text": "Der Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste per 1. Juli 2026, Kapitel 2.5 zur Tarifanpassung der Position 1368.00 «Neugeborenen-Screening». Er beschreibt Argumente des Neugeborenen-Screening Labors am Universitäts-Kinderspital Zürich für eine Tariferhöhung (administrativer Mehraufwand, sinkende Geburtenzahlen) sowie den EDI-Entscheid zur Senkung der Auftragstaxe (Position 4700.00). Dieser führt dazu, dass der Tarif der Position 1368.00 zum Ausgleich von 59.4 auf 64.4 Taxpunkte erhöht wird.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 458,
+      "cache_write": 0,
+      "cache_read": 10219,
+      "output": 273
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p6/s2.5/5": {
+   "line": "Der Abschnitt stammt aus Kapitel 2.5 des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 KLV) per 1. Juli 2026 und behandelt die Tarifanpassung der Position 1368.00 «Neugeborenen-Screening». Er beschreibt den Entscheid des EDI, die Senkung der Auftragstaxe (Position 4700.00, siehe Abschnitt 2.4, Runder Tisch Kostendämpfung) um 5 TP durch eine gleich hohe Tariferhöhung für das Neugeborenen-Screening Labor am Universitäts-Kinderspital Zürich auszugleichen, sodass die Gesamtvergütung von CHF 81.- pro Analyse erhalten bleibt. Die Begründung folgt unmittelbar danach: einziger Anbieter in der Schweiz, keine «fees for service», keine Zentralisierungseffekte.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:19:26+00:00",
+     "seconds": 3.7,
+     "text": "Der Abschnitt stammt aus Kapitel 2.5 des BAG-Kommentars zu den Änderungen der Analysenliste (Anhang 3 KLV) per 1. Juli 2026 und behandelt die Tarifanpassung der Position 1368.00 «Neugeborenen-Screening». Er beschreibt den Entscheid des EDI, die Senkung der Auftragstaxe (Position 4700.00, siehe Abschnitt 2.4, Runder Tisch Kostendämpfung) um 5 TP durch eine gleich hohe Tariferhöhung für das Neugeborenen-Screening Labor am Universitäts-Kinderspital Zürich auszugleichen, sodass die Gesamtvergütung von CHF 81.- pro Analyse erhalten bleibt. Die Begründung folgt unmittelbar danach: einziger Anbieter in der Schweiz, keine «fees for service», keine Zentralisierungseffekte.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 460,
+      "cache_write": 0,
+      "cache_read": 10219,
+      "output": 336
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p7/s2.5/1": {
+   "line": "Dieser Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (Anhang 3 KLV) per 1. Juli 2026 und bildet den Schluss von Kapitel 2.5 zur Tarifanpassung der Position 1368.00 «Neugeborenen-Screening». Er begründet, weshalb die Argumente für die Senkung der Auftragstaxe (Position 4700.00, von 21.6 auf 16.6 TP) auf das Neugeborenen-Screening Labor am Universitäts-Kinderspital Zürich nicht zutreffen und der Tarif der Position 1368.00 deshalb zur Kompensation von 59.4 auf 64.4 TP erhöht wird, und nennt die Evaluationsfrist sowie die Neuberechnung im Rahmen von transAL-2.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:19:30+00:00",
+     "seconds": 3.3,
+     "text": "Dieser Abschnitt stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (Anhang 3 KLV) per 1. Juli 2026 und bildet den Schluss von Kapitel 2.5 zur Tarifanpassung der Position 1368.00 «Neugeborenen-Screening». Er begründet, weshalb die Argumente für die Senkung der Auftragstaxe (Position 4700.00, von 21.6 auf 16.6 TP) auf das Neugeborenen-Screening Labor am Universitäts-Kinderspital Zürich nicht zutreffen und der Tarif der Position 1368.00 deshalb zur Kompensation von 59.4 auf 64.4 TP erhöht wird, und nennt die Evaluationsfrist sowie die Neuberechnung im Rahmen von transAL-2.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 343,
+      "cache_write": 0,
+      "cache_read": 10219,
+      "output": 301
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p7/s2.6/1": {
+   "line": "Dieser Abschnitt 2.6 stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (AL, Anhang 3 der KLV), gültig ab 1. Juli 2026. Er ist der letzte Punkt des Kapitels 2 «Inhaltliche Änderungen» und behandelt die Revision des Handbuchs zur Analysenliste (Version 2.0) durch das EDI, das die Verrechnung und Kontrolle der AL-Positionen zulasten der OKP erläutert. Er folgt auf die Abschnitte zu Tarifanpassungen (Auftragstaxe, umsatzstärkste Analysen, Neugeborenen-Screening) und steht vor dem Kapitel zu abgelehnten Anträgen (GAAD).",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:19:33+00:00",
+     "seconds": 3.2,
+     "text": "Dieser Abschnitt 2.6 stammt aus dem BAG-Kommentar zu den Änderungen der Analysenliste (AL, Anhang 3 der KLV), gültig ab 1. Juli 2026. Er ist der letzte Punkt des Kapitels 2 «Inhaltliche Änderungen» und behandelt die Revision des Handbuchs zur Analysenliste (Version 2.0) durch das EDI, das die Verrechnung und Kontrolle der AL-Positionen zulasten der OKP erläutert. Er folgt auf die Abschnitte zu Tarifanpassungen (Auftragstaxe, umsatzstärkste Analysen, Neugeborenen-Screening) und steht vor dem Kapitel zu abgelehnten Anträgen (GAAD).",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 316,
+      "cache_write": 0,
+      "cache_read": 10219,
+      "output": 280
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p7/s3.1/1": {
+   "line": "Dieser Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2026, und leitet Kapitel 3 «Abgelehnte Anträge» ein. Er beschreibt Krankheitslast und medizinischen Bedarf beim hepatozellulären Karzinom (HCC) als Hintergrund zum Antrag auf Aufnahme des Risikobewertungsalgorithmus GAAD (Geschlecht, Alter, AFP, DCP) zur HCC-Früherkennung. Der Antrag auf Vergütung durch die OKP wurde abgelehnt, da Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit nicht erfüllt sind (Begründung in den nachfolgenden Abschnitten).",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:19:37+00:00",
+     "seconds": 3.3,
+     "text": "Dieser Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (Anhang 3 KLV), gültig ab 1. Juli 2026, und leitet Kapitel 3 «Abgelehnte Anträge» ein. Er beschreibt Krankheitslast und medizinischen Bedarf beim hepatozellulären Karzinom (HCC) als Hintergrund zum Antrag auf Aufnahme des Risikobewertungsalgorithmus GAAD (Geschlecht, Alter, AFP, DCP) zur HCC-Früherkennung. Der Antrag auf Vergütung durch die OKP wurde abgelehnt, da Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit nicht erfüllt sind (Begründung in den nachfolgenden Abschnitten).",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 507,
+      "cache_write": 0,
+      "cache_read": 10219,
+      "output": 308
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p7/s3.1/2": {
+   "line": "Dieser Abschnitt stammt aus Kapitel 3.1 «Abgelehnte Anträge» des BAG-Kommentars zu den Änderungen der Analysenliste (AL, Anhang 3 KLV) per 1. Juli 2026. Er beschreibt die aktuelle Früherkennung des hepatozellulären Karzinoms (HCC) in der Schweiz und die Funktionsweise des beantragten Risikoalgorithmus GAAD (gender, age, AFP, DCP), dessen Aufnahme in die AL zulasten der OKP mangels Erfüllung der Kriterien Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit abgelehnt wurde.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:19:40+00:00",
+     "seconds": 3.1,
+     "text": "Dieser Abschnitt stammt aus Kapitel 3.1 «Abgelehnte Anträge» des BAG-Kommentars zu den Änderungen der Analysenliste (AL, Anhang 3 KLV) per 1. Juli 2026. Er beschreibt die aktuelle Früherkennung des hepatozellulären Karzinoms (HCC) in der Schweiz und die Funktionsweise des beantragten Risikoalgorithmus GAAD (gender, age, AFP, DCP), dessen Aufnahme in die AL zulasten der OKP mangels Erfüllung der Kriterien Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit abgelehnt wurde.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 539,
+      "cache_write": 0,
+      "cache_read": 10219,
+      "output": 256
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p7/s3.1/3": {
+   "line": "Der Abschnitt stammt aus Kapitel 3.1 «Abgelehnte Anträge» des BAG-Kommentars zu den Änderungen der Analysenliste (KLV Anhang 3) per 1. Juli 2026. Er begründet, warum der Antrag auf Aufnahme von GAAD (gender, age, AFP, DCP), einem Biomarker-basierten Algorithmus zur Früherkennung des hepatozellulären Karzinoms (HCC), zulasten der OKP abgelehnt wurde, hier konkret wegen nicht erfüllter Kriterien der Wirksamkeit und Zweckmässigkeit.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:19:43+00:00",
+     "seconds": 3.1,
+     "text": "Der Abschnitt stammt aus Kapitel 3.1 «Abgelehnte Anträge» des BAG-Kommentars zu den Änderungen der Analysenliste (KLV Anhang 3) per 1. Juli 2026. Er begründet, warum der Antrag auf Aufnahme von GAAD (gender, age, AFP, DCP), einem Biomarker-basierten Algorithmus zur Früherkennung des hepatozellulären Karzinoms (HCC), zulasten der OKP abgelehnt wurde, hier konkret wegen nicht erfüllter Kriterien der Wirksamkeit und Zweckmässigkeit.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 529,
+      "cache_write": 0,
+      "cache_read": 10219,
+      "output": 229
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p8/s3.1/1": {
+   "line": "Dieser Abschnitt stammt aus Kapitel 3 «Abgelehnte Anträge», Ziffer 3.1, des BAG-Kommentars zu den Änderungen der Analysenliste (AL, Anhang 3 KLV) per 1. Juli 2026. Er bildet den Schluss der Begründung, weshalb der Antrag auf Aufnahme des Risikobewertungsalgorithmus GAAD (gender, age, AFP, DCP) zur Früherkennung des hepatozellulären Karzinoms (HCC) in die AL abgelehnt wurde: Ende der Ausführungen zur fehlenden Zweckmässigkeit (Herstellerabhängigkeit), fehlende Wirtschaftlichkeit und Gesamtfazit zur Nichtvergütung durch die OKP.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:19:46+00:00",
+     "seconds": 3.3,
+     "text": "Dieser Abschnitt stammt aus Kapitel 3 «Abgelehnte Anträge», Ziffer 3.1, des BAG-Kommentars zu den Änderungen der Analysenliste (AL, Anhang 3 KLV) per 1. Juli 2026. Er bildet den Schluss der Begründung, weshalb der Antrag auf Aufnahme des Risikobewertungsalgorithmus GAAD (gender, age, AFP, DCP) zur Früherkennung des hepatozellulären Karzinoms (HCC) in die AL abgelehnt wurde: Ende der Ausführungen zur fehlenden Zweckmässigkeit (Herstellerabhängigkeit), fehlende Wirtschaftlichkeit und Gesamtfazit zur Nichtvergütung durch die OKP.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 444,
+      "cache_write": 0,
+      "cache_read": 10219,
+      "output": 289
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p8/s4.1/1": {
+   "line": "Dieser Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (AL, Anhang 3 KLV), gültig ab 1. Juli 2026. Er eröffnet Kapitel 4 «Redaktionelle Anpassungen», nach den inhaltlichen Änderungen (Kapitel 2) und den abgelehnten Anträgen (Kapitel 3), und beschreibt rein formale Korrekturen ohne Tarif- oder Leistungsänderung: MedBG-Verweise, die Bezeichnung der immunhämatologischen Position 1653.00 sowie einen Textfehler in den Limitationen der Positionen 6500.50, 6500.51, 6500.53 und 6500.56.",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:19:50+00:00",
+     "seconds": 3.1,
+     "text": "Dieser Abschnitt stammt aus dem Kommentar des BAG zu den Änderungen der Analysenliste (AL, Anhang 3 KLV), gültig ab 1. Juli 2026. Er eröffnet Kapitel 4 «Redaktionelle Anpassungen», nach den inhaltlichen Änderungen (Kapitel 2) und den abgelehnten Anträgen (Kapitel 3), und beschreibt rein formale Korrekturen ohne Tarif- oder Leistungsänderung: MedBG-Verweise, die Bezeichnung der immunhämatologischen Position 1653.00 sowie einen Textfehler in den Limitationen der Positionen 6500.50, 6500.51, 6500.53 und 6500.56.",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 469,
+      "cache_write": 0,
+      "cache_read": 10219,
+      "output": 266
+     },
+     "problems": []
+    }
+   ]
+  },
+  "2026-07-01/p8/s4.2/1": {
+   "line": "Dieser Abschnitt stammt aus Kapitel 4 «Redaktionelle Anpassungen», dem letzten Kapitel des BAG-Kommentars zu den Änderungen der Analysenliste (AL, Anhang 3 KLV) per 1. Juli 2026. Er erläutert die formale Anpassung des Verweises in Artikel 28 Absatz 3 KLV und in der AL infolge der Aufhebung von Artikel 48 KVG durch die KVG-Änderung zu Kosten- und Qualitätszielen (Kostendämpfung).",
+   "foreign_numbers": [],
+   "attempts": [
+    {
+     "asked": "2026-12-28T22:19:53+00:00",
+     "seconds": 2.7,
+     "text": "Dieser Abschnitt stammt aus Kapitel 4 «Redaktionelle Anpassungen», dem letzten Kapitel des BAG-Kommentars zu den Änderungen der Analysenliste (AL, Anhang 3 KLV) per 1. Juli 2026. Er erläutert die formale Anpassung des Verweises in Artikel 28 Absatz 3 KLV und in der AL infolge der Aufhebung von Artikel 48 KVG durch die KVG-Änderung zu Kosten- und Qualitätszielen (Kostendämpfung).",
+     "stopped": "end_turn",
+     "finished": true,
+     "model": "claude-opus-5-6",
+     "tokens": {
+      "input": 304,
+      "cache_write": 0,
+      "cache_read": 10219,
+      "output": 201
+     },
+     "problems": []
+    }
+   ]
+  }
+ }
+}

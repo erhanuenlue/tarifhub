@@ -1,0 +1,27 @@
+{
+ "what": "arm T against arm H of rankings.json of 25 December 2026, form main, each stored query in its own edition",
+ "rankings_sha256": "5201df03d295121c15457be6c6f3d2a44659d43fdcce0217486c310dbfcae0dc",
+ "questions": 79,
+ "first_ten_equal": 79,
+ "all_equal": 79,
+ "different": [],
+ "environment": {
+  "python": "3.13.12",
+  "platform": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+  "packages": {
+   "sentence-transformers": "5.6.1",
+   "transformers": "5.25.1",
+   "tokenizers": "0.23.3",
+   "torch": "2.12.0",
+   "huggingface-hub": "2.8.0"
+  },
+  "model": {
+   "id": "intfloat/multilingual-e5-large",
+   "cache_revision": "3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3",
+   "device": "mps:0",
+   "max_seq_length": 512,
+   "passage_prefix": "passage: ",
+   "query_prefix": "query: "
+  }
+ }
+}

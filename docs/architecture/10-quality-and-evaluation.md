@@ -93,6 +93,7 @@ This table names each model step, where it runs and what it was evaluated on. Th
 | Judges of these answers | APIs of three providers | `openai/gpt-6.2-astra`, `gemini/gemini-4-carbon`, `openai/gpt-6-luna`, `typesafe/jev-1.14.0` | yes, against a person | 20 answers that the author rated, 20 answers with a planted error | [Frozen questions and model judges](#frozen-questions-and-model-judges) |
 | Reranker, orders the first 20 hits again | locally, in measurements only | `BAAI/bge-reranker-v2-m3` | yes; not adopted, by its rule | six development cases, 76 search questions | [Retrieval and cited answers](#retrieval-and-cited-answers) |
 | LoRA extractor | locally | adapters on `mlx-community/Qwen3-4B-Instruct-2507-4bit` | yes; not decidable | 17 development entries in 11 sentences, two data sets with three seeds each | [LoRA experiment](#lora-experiment) |
+| Writer of the context lines, experiment | Claude API; locally for a described comparison | `claude-opus-5-6`; `qwen3:4b-instruct-2507-q4_K_M` | yes, by what the search finds with the lines | 59 questions judged by the author | [Search with a context line](#search-with-a-context-line) |
 | Reading of scanned pages | locally | Docling with RapidOCR (PP-OCRv6 German) and TableFormer; PaddleOCR-VL-1.6 beside it | measured, not implemented | four development pages, each also as an image without its text | none here; [ADR-032](../adr/032-intake-parser-routing.md) |
 
 A figure always belongs to the model and the date in its row. The two days of the search decision asked different versions of the page and are no comparison of models. Models of the inherited base are not part of this evaluation: [chapter 2, "Inherited base"](02-constraints-and-boundary.md#inherited-base).
@@ -136,6 +137,7 @@ One row per evaluation, in the order of the sections below. Each row gives the r
 | The same statements judged twice | Does the author reach the same verdict a week later? | 32 statements of the sheet of 19 December | 23 of 32 the same, where the rule asked for 28; the second sheet showed more than the first | 26 December 2026 | [release gate](#release-gate-of-the-comparison-arm) |
 | Section reader of the import | Are the sentences it links as a reason the reason a person finds? | ten changes, 118 pairs of a sentence and a change, `qwen3:4b-instruct-2507-q4_K_M` | a poor result: 3 of the 8 sentences it shows as a reason confirmed, and 3 of the 10 reasons the author found shown | 24 December 2026 | [section reader](#section-reader-of-the-import) |
 | Reader, critic and a rewritten instruction (experiment beside the product) | Which sentences of a section give the reason for one change, and do a larger model, a critic and an instruction rewritten by a program help? | 30 changes in 19 sections of seven commentaries that no instruction was written, improved or chosen with; `qwen3:4b-instruct-2507-q4_K_M` and `claude-sonnet-5-6` | changes read error-free: large reader 23 of 30, small reader 7, small reader with critic 13; both differences shown by a rule frozen before; a program found no better instruction than the one by hand | 29 December 2026 | [reader and critic](#reader-critic-and-a-rewritten-instruction) |
+| Search with a context line (experiment beside the product) | Does a line that a model writes in front of each passage bring what an answer needs earlier, and more so than a heading set by code? | 59 questions judged by the author, asked across nine commentaries with 106 passages; `claude-opus-5-6`, multilingual-e5-large | fewer passages to read than with today's search in 25 questions, more in 7; than with the heading in 19, more in 10; both advantages shown by a rule frozen before; the product did not change | 29 December 2026 | [context line](#search-with-a-context-line) |
 | Local model of the local route | Does `qwen3.5:9b-q4_K_M` hold the four limits fixed before the first counted run? | 32 questions on the comparison arm and six on the product page, one tariff change | all four held: 1 of 32 questions without a valid answer, slowest of 40 warm runs 110.5 s without the second check and with no cold run; by the rule of 13 December it still misses condition 1 | 24 December 2026 | [local models](#local-models) |
 | Cost and time | What does a question cost, and how long does it take? | six prepared questions, 18 runs per row, product page | simple search, no model: median 0.313 s on the local route and 0.314 s on the Claude route; agent with `claude-opus-5-5`: median 7.155 s and USD 0.071980 a run | 21 December 2026 | [cost, tokens and latency](#cost-tokens-and-latency) |
 
@@ -1155,6 +1157,39 @@ Sentences and reasons are summed over the three passes; the third row contains t
 
 **Cost.** All paid requests of the experiment together, the discarded search included, come to USD 6.71.
 
+## Search with a context line
+
+A second experiment beside the product asked whether the search finds what an answer needs earlier when a model has written one line in front of each passage that says where it belongs. On 59 questions judged by the author, fewer passages had to be read than with today's search in 25 questions and more in 7. Against a heading that code sets for free, without a model, it was fewer in 19 and more in 10. By the rule fixed before the run both advantages are shown. The product's index did not change.
+
+**What it is.** A passage taken out of its document often does not say what it is about: "This application is rejected" names neither the test nor the year. In [`experiments/context-search`](../../experiments/context-search/README.md) a model reads a whole commentary once and writes one line per passage. The search reads line and passage; a reader is only ever shown the original. The method is Contextual Retrieval, published by Anthropic in September 2024. A page shows the same question searched twice, side by side, and opens as a file.
+
+**Data.** 106 passages of nine editions of the BAG commentary, from July 2022 to July 2026, searched together. Of 60 questions 59 count. A model proposed 45, of which the author took 34 unchanged, reworded 10 and struck 1; he wrote the other 15 in everyday words. For each he ticked the sentences an answer needs (entry 48 of the [ratings page](../evidence/human-ratings.md)).
+
+**Models.** `claude-opus-5-6` at effort medium wrote the lines. The passages, BM25, multilingual-e5-large and the fusion by rank are the product's.
+
+**Unit and measure.** The unit is one question. Counted is how many passages must be read, from the top, until everything needed is there; more than 30 counts as 30. The test is the exact two-sided Wilcoxon signed-rank test for pairs, and "shown" means p below 0.05. The [rule](../evidence/2026-12-29-context-search/rule.md) with the measure, the two comparisons and their order was on GitHub before the questions were in the repository, and the run was made once.
+
+| Comparison | Fewer passages with the line | Same | More | p | By the rule |
+|---|---:|---:|---:|---:|---|
+| line against today's search | 25 | 27 | 7 | 0.0002 | shown |
+| line against a heading set by code | 19 | 30 | 10 | 0.0320 | shown |
+
+| Search | Passages to read, mean | Median | Complete in the first 5 | Complete in the first 10 |
+|---|---:|---:|---:|---:|
+| today's search, over all nine commentaries | 8.64 | 4 | 35 of 59 | 40 of 59 |
+| with a heading set by code | 6.64 | 3 | 39 of 59 | 46 of 59 |
+| with the context line | 5.32 | 2 | 44 of 59 | 50 of 59 |
+
+**Today's search is not the product's page here.** The page asks within one edition, where 73 of 76 questions were complete in the first five passages ([The 76 search questions](#the-76-search-questions-25-december-2026)). Asking across nine commentaries is the harder task, and the page was not measured with the line.
+
+**Described only.** Further arms ran once, without a test: among them the two searches with the embedding model alone (4.80 passages in the mean with the heading, 4.76 with the line) and a counter-check in which every passage carries the line of another one (12.41). No conclusion is drawn from them ([described arms](../evidence/2026-12-29-context-search.md#described-only)).
+
+**What followed.** Nothing in the product changed. Another text in front of the passages would be a new index, and its measurements would have to be repeated first ([ADR-031](../adr/031-passage-index.md), note of 29 December 2026).
+
+**Limits.** One judge, who is also the author. A model proposed most of the questions, and their kinds were chosen where today's search leaves room, so the result holds for this mix and not for average use. A part of the gain can come from everyday words in the lines that the official text lacks. The value of the second comparison lies close to the threshold. Only the finding was measured, not an answer ([limits](../evidence/2026-12-29-context-search.md#limits)).
+
+**Cost.** The two sets of lines by Claude, one of them for a described comparison, come to USD 2.05, calculated from the tokens and list prices.
+
 ## Local models
 
 The question was whether a larger local model may take the place of the first one, Qwen3-4B. In the comparison of 13 and 14 December 2026 it did not, and Qwen3-4B stayed. On 24 December 2026 the local route changed to Qwen3.5-9B, because that model held four limits fixed before the first counted run. The older rule would still not have let it pass.
@@ -1464,10 +1499,13 @@ Here the author's verdict is the reference against which code counts what a sear
 | [35](../evidence/human-ratings.md#35-40-suchfragen-satz-a-24-dezember-2026) | 24 Dec | search questions and the sentences that answer them, set A | 40 questions with 70 evidence sentences | 28 drafts: 14 taken over, 14 made more precise; for 8 of the 28 the evidence sentences corrected | development |
 | [36](../evidence/human-ratings.md#36-39-suchfragen-satz-b-25-dezember-2026) | 25 Dec | search questions and the sentences that answer them, set B | 39 questions with 73 evidence sentences | 28 taken over, 11 reworded, 0 dropped; 36 answered in full, 3 not quite | development |
 | [47](../evidence/human-ratings.md#der-versuch-mit-leser-und-gegenleser) | 28 Dec | reasons in the commentary for changes of ten editions, as the reference for the experiment with reader and critic | 56 changes, 404 pairs of a sentence and a change | 93 reasons; at least one for 47 of 56 changes; 0 not decidable | development and, for 30 changes, measurement |
+| [48](../evidence/human-ratings.md#der-versuch-mit-der-kontextzeile) | 28 Dec | questions and the sentences that answer them, for the experiment with the context line | 60 questions on nine commentaries, 143 marked sentences | 45 proposals: 34 taken over, 10 reworded, 1 struck; 15 written by the author; 59 count | measurement |
 
 The author checked all 132 labels in use for the LoRA experiment, 28 on 20 December and 104 on 22 and 23 December 2026: 111 confirmed, 18 corrected, 3 discarded ([what the author judged](../evidence/2026-12-23-z3-dataset-v2.md#what-erhan-judged); entries 18 and 29). The corrections of the two entries do not compare: in entry 18 a wrongly cut evidence passage counted as a correction, in entry 29 he marked the passage himself. Interim report 1 (4.1) had promised a check of at least 20 percent.
 
 Entry 47 is the reference of the experiment under [Reader, critic and a rewritten instruction](#reader-critic-and-a-rewritten-instruction): the sheet showed each section as numbered sentences with the printed page beside it, and no answer of a model.
+
+Entry 48 is the reference of the experiment under [Search with a context line](#search-with-a-context-line). The author ticked the sentences before he saw any ranking for his questions.
 
 The search questions of entries 35 and 36 are not the frozen questions of entry 5. A model drafted 28 questions of set A and all 39 of set B, and the author checked the drafts. The other 12 are worded with AI. He marked the evidence sentences of all of them himself.
 
@@ -1620,6 +1658,7 @@ Evidence pages, by date (titles as on the pages, German where the page is German
 - [Zweite Beurteilung: eine Fachperson und der Autor im Vergleich](../evidence/2026-12-26-second-rating/README.md)
 - [27. Dezember 2026 · Nach «Fragen» steht das Ergebnis im Fenster](../evidence/2026-12-27-plain-console.md)
 - [Does an instruction inside a BAG passage steer the product's models?](../evidence/2026-12-27-planted-instructions.md)
+- [Search with a context line: does it find the right passage earlier?](../evidence/2026-12-29-context-search.md)
 - [Erhans Bewertungen, Prüfungen und Freigaben](../evidence/human-ratings.md), the inventory of every human rating
 
 Method pages: [Changes since the interim reports](../method/changes-since-interim-reports.md), [Research on the open problems](../method/research-on-open-problems.md).
