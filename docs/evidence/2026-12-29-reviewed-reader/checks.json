@@ -76,5 +76,14 @@
  "discarded_runs": 0,
  "pass_restarts": 0,
  "demo_exit": 1,
- "no_sheet_before_passes": true
+ "no_sheet_before_passes": true,
+ "earlier_reading": {
+  "changes": 10,
+  "shown": 8,
+  "confirmed": 3,
+  "judged_on": "2026-12-24"
+ },
+ "originals": "Matched the two 2026 editions and the temporary July 2025 workbook to the manifest checksums.",
+ "new_sections": 5,
+ "prepared_questions": 6
 }
