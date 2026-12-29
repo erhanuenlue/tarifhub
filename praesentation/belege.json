@@ -1401,16 +1401,25 @@
   {
    "id": "a7-3",
    "slide": "A7",
-   "text": "Auf der Seite für den Import bestätigte ich 3 von 8 Gründen, die das Modell zeigte. Von den 10 Gründen, die ich fand, zeigte es 3.",
+   "text": "Ein verwandter erster Versuch vom 24. Dezember war schwach: Auf der Seite für den Import bestätigte ich 3 von 8 Gründen, die das Modell zeigte. Von den 10 Gründen, die ich fand, zeigte es 3.",
    "sources": [
     {
      "path": "docs/evidence/2026-12-24-section-reader.md",
      "line": 44,
      "quote": "| «Grund (direkt)», main result | 8 | 3 of 8 | 10 | 3 of 10 |",
      "sha256": "5ef347b0cc886ee75c5a4dd31537bce53789b0e97dd19c6cfa271f6bb173e565"
+    },
+    {
+     "path": "docs/evidence/2026-12-24-section-reader.md",
+     "line": 12,
+     "quote": "| Judge | Erhan, alone, on 24 December 2026. The judgement is not blinded ([limits](#limits)) |",
+     "sha256": "5ef347b0cc886ee75c5a4dd31537bce53789b0e97dd19c6cfa271f6bb173e565"
     }
    ],
-   "reread_after": "freeze"
+   "reread_after": "freeze",
+   "derived": {
+    "24": "24 December 2026, the judge row of the section-reader page"
+   }
   },
   {
    "id": "a7-4",
@@ -1781,6 +1790,12 @@
      "line": 252,
      "quote": "A frozen record carries a SHA-256 hash over its content, and each change adds a version. A test in CI fails as soon as code on the path of a value can import a client for a language model.",
      "sha256": "3b599776d5974dee36faa2fc47c4d965e08f1a8b01ed28085c715ad1891e0b2c"
+    },
+    {
+     "path": "services/serving/tests/test_serving_boundary.py",
+     "line": 25,
+     "quote": "_FORBIDDEN = {\"anthropic\", \"openai\", \"cohere\", \"langchain\", \"llama_index\"}",
+     "sha256": "f469aa15657ced7ef454fd8aa1e3aa03f02014ffab7419e292d171e16833c914"
     }
    ],
    "reread_after": "phase 2"
@@ -3127,6 +3142,12 @@
      "line": 105,
      "quote": "Auftragstaxe. The console shows it as the reason why the tariff of Vitamin D (1006.00) falls.",
      "sha256": "5ef347b0cc886ee75c5a4dd31537bce53789b0e97dd19c6cfa271f6bb173e565"
+    },
+    {
+     "path": "docs/evidence/2026-12-24-section-reader.md",
+     "line": 12,
+     "quote": "| Judge | Erhan, alone, on 24 December 2026. The judgement is not blinded ([limits](#limits)) |",
+     "sha256": "5ef347b0cc886ee75c5a4dd31537bce53789b0e97dd19c6cfa271f6bb173e565"
     }
    ],
    "reread_after": "freeze"
@@ -4137,12 +4158,18 @@
   {
    "id": "s7-rechts",
    "slide": "7",
-   "text": "Rechts: 21. November",
+   "text": "Vier Fragen, je ein Lauf, 21. November.",
    "sources": [
     {
      "path": "docs/evidence/2026-11-21-phase3-E-comparison.md",
      "line": 6,
      "quote": "E1 to E6, executed on 2026-11-21 from 16:56:07",
+     "sha256": "c43a7030ed4177017125b4c46091f5a8515d971b353a7d020026a29d795db6ec"
+    },
+    {
+     "path": "docs/evidence/2026-11-21-phase3-E-comparison.md",
+     "line": 13,
+     "quote": "**Six cases, one run per case and condition, one reviewer.**",
      "sha256": "c43a7030ed4177017125b4c46091f5a8515d971b353a7d020026a29d795db6ec"
     }
    ],
@@ -4341,7 +4368,7 @@
   {
    "id": "s8-neu",
    "slide": "8",
-   "text": "astra, neuere Version nachgemessen am 28. Dezember 0.35 bis 0.36 0.83 0.69",
+   "text": "astra, neuere Version nachgemessen am 28. Dezember 0.35, 0.36, 0.36 0.83 0.69",
    "bar": {
     "values": [
      "0.3488",
@@ -4395,6 +4422,12 @@
      "line": 27,
      "quote": "\"kappa\": 0.3488372093023256,",
      "sha256": "afe027eb7587e4d08e9f5ddce7093204b1fc23faec9e817ef3ae2dd82bfdc45d"
+    },
+    {
+     "path": "docs/evidence/2026-12-28-judge-remeasure/README.md",
+     "line": 93,
+     "quote": "| gpt-6.3-astra, pass 3 | 13 of 20 | 0.36 |",
+     "sha256": "6a5bde3fd3f942065f03e11c44e7bd8b1162f7b23ae7da8c249f172990e2d77b"
     }
    ],
    "reread_after": "freeze"
@@ -5298,7 +5331,7 @@
   {
    "id": "a22-erweitert",
    "slide": "A2.2",
-   "text": "Erweiterter Agent, der zuerst aufschreibt, was noch fehlt (29. November): 18 von 19 Fällen gelöst",
+   "text": "Erweiterter Agent, der zuerst aufschreibt, was die Frage verlangt und was fehlt (29. November, ein Lauf): 18 von 19 Fällen gelöst",
    "sources": [
     {
      "path": "docs/evidence/2026-12-12-commentary-pilot-run-narratives.md",
@@ -5705,6 +5738,12 @@
      "line": 25,
      "quote": "| B2: K against U | 19 | 30 | 10 |",
      "sha256": "9751544fca6077be62220804dae625ce86737bbefa7e15ecbeecbf67ba0870f4"
+    },
+    {
+     "path": "docs/evidence/2026-12-29-context-search/rule.md",
+     "line": 48,
+     "quote": "More than 30 counts as 30.",
+     "sha256": "890ce4c46e118fe450b8a3457daef21cf2550b0bd08e504a85e637cb6248782b"
     }
    ],
    "reread_after": "freeze"
@@ -5776,6 +5815,18 @@
      "path": "docs/evidence/2026-12-21-search-ways/README.md",
      "line": 56,
      "quote": "- **H1 bestätigt.** Für jede Frage dient die erste lokale einfache Suche als Referenz. Alle 36 von 36 einfachen",
+     "sha256": "32adae374948f42c8253395a6f6a560dedd316fd2e718c409aa7547e92a105ff"
+    },
+    {
+     "path": "docs/evidence/2026-12-21-search-ways/README.md",
+     "line": 57,
+     "quote": "Antworten und 36 von 36 Agent-Antworten stimmen damit überein, einschliesslich der sechs Referenzen selbst.",
+     "sha256": "32adae374948f42c8253395a6f6a560dedd316fd2e718c409aa7547e92a105ff"
+    },
+    {
+     "path": "docs/evidence/2026-12-21-search-ways/README.md",
+     "line": 71,
+     "quote": "- **H4 beschreibt Aufwand und Zeit.** Auf beiden Routen dauerte die Antwort mit Agent im Median länger.",
      "sha256": "32adae374948f42c8253395a6f6a560dedd316fd2e718c409aa7547e92a105ff"
     }
    ],
@@ -6007,6 +6058,18 @@
      "line": 56,
      "quote": "- **H1 bestätigt.** Für jede Frage dient die erste lokale einfache Suche als Referenz. Alle 36 von 36 einfachen",
      "sha256": "32adae374948f42c8253395a6f6a560dedd316fd2e718c409aa7547e92a105ff"
+    },
+    {
+     "path": "docs/evidence/2026-12-21-search-ways/README.md",
+     "line": 57,
+     "quote": "Antworten und 36 von 36 Agent-Antworten stimmen damit überein, einschliesslich der sechs Referenzen selbst.",
+     "sha256": "32adae374948f42c8253395a6f6a560dedd316fd2e718c409aa7547e92a105ff"
+    },
+    {
+     "path": "docs/evidence/2026-12-21-search-ways/README.md",
+     "line": 71,
+     "quote": "- **H4 beschreibt Aufwand und Zeit.** Auf beiden Routen dauerte die Antwort mit Agent im Median länger.",
+     "sha256": "32adae374948f42c8253395a6f6a560dedd316fd2e718c409aa7547e92a105ff"
     }
    ],
    "reread_after": "freeze"
@@ -6120,6 +6183,12 @@
      "line": 5,
      "quote": "The author rated five of 20 further answers `nein` (wrong), and the judge gave none of these five a `nein` in any pass",
      "sha256": "6a5bde3fd3f942065f03e11c44e7bd8b1162f7b23ae7da8c249f172990e2d77b"
+    },
+    {
+     "path": "docs/evidence/2026-12-28-judge-remeasure/README.md",
+     "line": 93,
+     "quote": "| gpt-6.3-astra, pass 3 | 13 of 20 | 0.36 |",
+     "sha256": "6a5bde3fd3f942065f03e11c44e7bd8b1162f7b23ae7da8c249f172990e2d77b"
     }
    ],
    "reread_after": "freeze"
@@ -6128,7 +6197,8 @@
    "id": "f34-fehler",
    "slide": "F34",
    "derived": {
-    "20": "twenty planted errors"
+    "20": "twenty planted errors",
+    "6.3": "gpt-6.3-astra"
    },
    "sources": [
     {
@@ -6154,6 +6224,24 @@
      "line": 52,
      "quote": "| luna | 0 | 4 | 16 | 0 |",
      "sha256": "01eda7bff4e5a2973c56849ca2bf17a6a4561addb754a4120540ef15ae94a18a"
+    },
+    {
+     "path": "docs/evidence/2026-12-28-judge-remeasure/README.md",
+     "line": 50,
+     "quote": "| gpt-6.3-astra, pass 1 | 0 | 1 | 19 | 0 | 20 |",
+     "sha256": "6a5bde3fd3f942065f03e11c44e7bd8b1162f7b23ae7da8c249f172990e2d77b"
+    },
+    {
+     "path": "docs/evidence/2026-12-28-judge-remeasure/README.md",
+     "line": 51,
+     "quote": "| gpt-6.3-astra, pass 2 | 0 | 2 | 18 | 0 | 20 |",
+     "sha256": "6a5bde3fd3f942065f03e11c44e7bd8b1162f7b23ae7da8c249f172990e2d77b"
+    },
+    {
+     "path": "docs/evidence/2026-12-28-judge-remeasure/README.md",
+     "line": 52,
+     "quote": "| gpt-6.3-astra, pass 3 | 0 | 1 | 19 | 0 | 20 |",
+     "sha256": "6a5bde3fd3f942065f03e11c44e7bd8b1162f7b23ae7da8c249f172990e2d77b"
     }
    ],
    "reread_after": "freeze"
@@ -6182,6 +6270,12 @@
      "path": "docs/evidence/2026-12-26-second-rating/README.md",
      "line": 54,
      "quote": "| Frühere 20 | 14 von 20 | 0.45 | 14 von 20 | 0.40 | 6 | 0 |",
+     "sha256": "4cd5cbaab2226beed108130eae30b74e632b11367bebc66eec55ebd23bee6add"
+    },
+    {
+     "path": "docs/evidence/2026-12-26-second-rating/README.md",
+     "line": 99,
+     "quote": "Fünf dieser 20 Antworten beurteilten beide mit «nein». In der Referenz E1 gibt es kein «nein» des Autors.",
      "sha256": "4cd5cbaab2226beed108130eae30b74e632b11367bebc66eec55ebd23bee6add"
     }
    ],
@@ -6274,6 +6368,12 @@
      "line": 45,
      "quote": "- **For V2:** The mean gain is 0.275 in found entries",
      "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+    },
+    {
+     "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
+     "line": 242,
+     "quote": "> **besser:** in both measures every seed's difference is above 0 and the mean difference is at least 0.05, no V2 seed has fewer",
+     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
     }
    ],
    "reread_after": "freeze"
@@ -6320,6 +6420,24 @@
      "line": 18,
      "quote": "66 changes in 42 sections of eleven editions of the commentary",
      "sha256": "6061b966abec0ddab318fbc21526f48a684186afe81b2bdec24e17364bbb6fcb"
+    },
+    {
+     "path": "docs/evidence/2026-12-24-section-reader.md",
+     "line": 12,
+     "quote": "| Judge | Erhan, alone, on 24 December 2026. The judgement is not blinded ([limits](#limits)) |",
+     "sha256": "5ef347b0cc886ee75c5a4dd31537bce53789b0e97dd19c6cfa271f6bb173e565"
+    },
+    {
+     "path": "docs/evidence/2026-12-28-reason-review/rule.md",
+     "line": 22,
+     "quote": "the ten changes judged on 24 December 2026 among them",
+     "sha256": "6061b966abec0ddab318fbc21526f48a684186afe81b2bdec24e17364bbb6fcb"
+    },
+    {
+     "path": "docs/evidence/2026-12-24-section-reader.md",
+     "line": 177,
+     "quote": "**The four changes without a stated reason (A02, A03, A04, A08).**",
+     "sha256": "5ef347b0cc886ee75c5a4dd31537bce53789b0e97dd19c6cfa271f6bb173e565"
     }
    ],
    "reread_after": "freeze"
@@ -6490,6 +6608,12 @@
      "line": 55,
      "quote": "The product asks within one edition, where 73 of 76 questions were complete in the first five passages, and that case was not measured with the line.",
      "sha256": "3cad10d5ed7481f483ab0c9461a1bcc6dee1a155af36fbb22401ffe10e2f8e8c"
+    },
+    {
+     "path": "docs/evidence/2026-12-29-context-search/rule.md",
+     "line": 48,
+     "quote": "More than 30 counts as 30.",
+     "sha256": "890ce4c46e118fe450b8a3457daef21cf2550b0bd08e504a85e637cb6248782b"
     }
    ],
    "reread_after": "freeze"
@@ -6649,9 +6773,24 @@
      "line": 27,
      "quote": "| astra | reasoning | 0.90 | 0.69 |",
      "sha256": "01eda7bff4e5a2973c56849ca2bf17a6a4561addb754a4120540ef15ae94a18a"
+    },
+    {
+     "path": "docs/evidence/2026-12-26-second-rating/README.md",
+     "line": 111,
+     "quote": "| astra | 13 von 20 | 0.36 |",
+     "sha256": "4cd5cbaab2226beed108130eae30b74e632b11367bebc66eec55ebd23bee6add"
+    },
+    {
+     "path": "docs/evidence/2026-12-11-z4-primary-run.md",
+     "line": 3,
+     "quote": "judged by the same four judges on 11 December 2026",
+     "sha256": "01eda7bff4e5a2973c56849ca2bf17a6a4561addb754a4120540ef15ae94a18a"
     }
    ],
-   "reread_after": "freeze"
+   "reread_after": "freeze",
+   "derived": {
+    "6.2": "gpt-6.2-astra"
+   }
   },
   {
    "id": "f71",
@@ -6680,6 +6819,13 @@
      "line": 14,
      "quote": "On 19 December the author judged 71 statements the gate had let through, its second check included: 36 supported, 31 partly, 4 not, so 35 of 71 were not fully supported",
      "sha256": "7e3ef92ddef296610da3221a1613f7bb0752a506d77a92643c83f528013f184d"
+    },
+    {
+     "path": "docs/evidence/2026-12-20-agent-live/sheet-erhan.md",
+     "line": 596,
+     "end": 636,
+     "quote": "## A12\n…\nA12.09 (statement): Wegen der Kürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 TP pro Tag angepasst. / bestätigt (Prüfmodelle) / Kommentar S. 4\n…\nUrteil: [x] belegt · [ ] passt zur Frage · [ ] Hinweis unvollständig",
+     "sha256": "42339d627850ebb03609b9a0ba0092f2c4c1dd02942de56159e35423ce4ef181"
     }
    ],
    "reread_after": "freeze"
@@ -6706,6 +6852,12 @@
      "line": 188,
      "quote": "| Qwen3.5-9B | 11 to 15, median 13.5 | 129 of 210 | 153 of 210 | 177 of 210 |",
      "sha256": "1be175311dcc6b552a476c09a2fcf818c46b2315b37e3a7c510e6e4d5c8fb3a0"
+    },
+    {
+     "path": "docs/evidence/2026-12-21-search-ways/README.md",
+     "line": 50,
+     "quote": "Die 114 Satzvorkommen je Zeile ergeben sich aus 38 angezeigten Kommentarsätzen über sechs Fragen, dreimal",
+     "sha256": "32adae374948f42c8253395a6f6a560dedd316fd2e718c409aa7547e92a105ff"
     }
    ],
    "reread_after": "freeze"
@@ -6773,7 +6925,7 @@
   {
    "id": "a22-mehr",
    "slide": "A2.2",
-   "text": "mit Claude im Median 17.5 Stellen statt zehn. Mit gleich vielen findet die einfache Suche fast gleich viel oder mehr. Nachträglich gerechnet. Die gezeigte Antwort war in allen Läufen dieselbe. Zeit am 21. Dezember, Median je Frage: 0.3 s ohne Agent, 7.2 s mit Claude.",
+   "text": "mit Claude im Median 17.5 Stellen statt zehn. Mit gleich vielen findet die einfache Suche fast gleich viel oder mehr. Nachträglich gerechnet. Je Frage war die gezeigte Antwort in allen Läufen eines Tages dieselbe. Zeit am 21. Dezember, Median je Lauf: 0.3 s ohne Agent, 7.2 s mit Claude.",
    "derived": {
     "0.3": "0.314 s",
     "7.2": "7.155 s",
@@ -6803,6 +6955,24 @@
      "line": 182,
      "quote": "- **With the same number of passages the simple search finds more.** *Added on 29 December 2026, counted afterwards from the stored runs",
      "sha256": "1be175311dcc6b552a476c09a2fcf818c46b2315b37e3a7c510e6e4d5c8fb3a0"
+    },
+    {
+     "path": "docs/evidence/2026-12-21-search-ways/README.md",
+     "line": 56,
+     "quote": "- **H1 bestätigt.** Für jede Frage dient die erste lokale einfache Suche als Referenz. Alle 36 von 36 einfachen",
+     "sha256": "32adae374948f42c8253395a6f6a560dedd316fd2e718c409aa7547e92a105ff"
+    },
+    {
+     "path": "docs/evidence/2026-12-21-search-ways/README.md",
+     "line": 57,
+     "quote": "Antworten und 36 von 36 Agent-Antworten stimmen damit überein, einschliesslich der sechs Referenzen selbst.",
+     "sha256": "32adae374948f42c8253395a6f6a560dedd316fd2e718c409aa7547e92a105ff"
+    },
+    {
+     "path": "docs/evidence/2026-12-21-search-ways/README.md",
+     "line": 43,
+     "quote": "| Route und Suchweg | Läufe | Ganz gefundene Satzvorkommen | Nachsuchen bei vorhandener Lücke | Nachsuchen ohne Lücke | Browserzeit, Median je Lauf | USD gesamt |",
+     "sha256": "32adae374948f42c8253395a6f6a560dedd316fd2e718c409aa7547e92a105ff"
     }
    ],
    "reread_after": "freeze"
@@ -6814,7 +6984,7 @@
    "derived": {
     "24": "24 December",
     "21": "21 December",
-    "87": "87 of 114 with ten passages, search-ways line 46",
+    "87": "87 of 114: the local agent with a median of 13 passages, the simple search with ten found the same",
     "3": "Qwen3-4B",
     "4": "Qwen3-4B"
    },
@@ -6835,6 +7005,12 @@
      "path": "docs/evidence/2026-12-21-search-ways/README.md",
      "line": 126,
      "quote": "Das Modell `qwen3:4b-instruct-2507-q4_K_M` lief nativ mit Ollama 0.40.10.",
+     "sha256": "32adae374948f42c8253395a6f6a560dedd316fd2e718c409aa7547e92a105ff"
+    },
+    {
+     "path": "docs/evidence/2026-12-21-search-ways/README.md",
+     "line": 379,
+     "quote": "| Lokal, `qwen3:4b-instruct-2507-q4_K_M` | 11 bis 17, Median 13 | 87/114 | 87/114 | 99/114 | 114/114 |",
      "sha256": "32adae374948f42c8253395a6f6a560dedd316fd2e718c409aa7547e92a105ff"
     }
    ],
@@ -6863,6 +7039,59 @@
      "sha256": "1be175311dcc6b552a476c09a2fcf818c46b2315b37e3a7c510e6e4d5c8fb3a0"
     }
    ],
+   "reread_after": "freeze"
+  },
+  {
+   "id": "s7-gross-tag",
+   "slide": "7",
+   "text": "Am 29. November und 11. Dezember.",
+   "derived": {
+    "29": "2026-11-29"
+   },
+   "sources": [
+    {
+     "path": "docs/adr/027-coverage-decision.md",
+     "line": 35,
+     "quote": "which ran on 2026-11-29: 19 of 19 cases complete",
+     "sha256": "92a2cae13b608396bbab508681c7cab4d48cf20e09916f7d97f36127c5469812"
+    },
+    {
+     "path": "docs/evidence/2026-12-11-z4-primary-run.md",
+     "line": 3,
+     "quote": "judged by the same four judges on 11 December 2026",
+     "sha256": "01eda7bff4e5a2973c56849ca2bf17a6a4561addb754a4120540ef15ae94a18a"
+    }
+   ],
+   "reread_after": "freeze"
+  },
+  {
+   "id": "a8-kappung",
+   "slide": "A8",
+   "text": "Mehr als 30 zählt als 30.",
+   "sources": [
+    {
+     "path": "docs/evidence/2026-12-29-context-search/rule.md",
+     "line": 48,
+     "quote": "More than 30 counts as 30.",
+     "sha256": "890ce4c46e118fe450b8a3457daef21cf2550b0bd08e504a85e637cb6248782b"
+    }
+   ],
+   "reread_after": "freeze"
+  },
+  {
+   "id": "f61-tag",
+   "slide": "F61",
+   "sources": [
+    {
+     "path": "docs/evidence/2026-12-24-section-reader.md",
+     "line": 12,
+     "quote": "| Judge | Erhan, alone, on 24 December 2026. The judgement is not blinded ([limits](#limits)) |",
+     "sha256": "5ef347b0cc886ee75c5a4dd31537bce53789b0e97dd19c6cfa271f6bb173e565"
+    }
+   ],
+   "derived": {
+    "24": "24 December 2026"
+   },
    "reread_after": "freeze"
   }
  ]

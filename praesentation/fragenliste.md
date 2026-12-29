@@ -82,7 +82,7 @@ Quelle: [Auftrag an das Modell](../tools/commentary_rag/generation.py), [product
 
 ## F71 · Im gespeicherten Lauf kamen 12 von 15 Aussagen durch. Welche davon ist falsch?
 
-In diesem Lauf keine: Ich habe alle 12 am Original gelesen und jede als belegt beurteilt. Bei zwei davon habe ich nicht angekreuzt, dass sie zur Frage passen. Die 35 von 71 stammen aus anderen Antworten, beurteilt am 19. Dezember. Der gespeicherte Lauf zeigt, wie die Seite arbeitet, nicht, wie oft eine Prüfung etwas übersieht.
+In diesem Lauf keine: Ich habe alle 12 am Original gelesen und jede als belegt beurteilt. Bei zwei davon habe ich nicht angekreuzt, dass sie zur Frage passen. Die 35 von 71 stammen aus anderen Antworten: aus sechs Auswahlen, trotz aller Prüfungen, beurteilt am 19. Dezember. Der gespeicherte Lauf zeigt, wie die Seite arbeitet, nicht, wie oft eine Prüfung etwas übersieht.
 
 Quelle: [Bogen zu den Läufen vom 20. Dezember, Block A12](../docs/evidence/2026-12-20-agent-live/sheet-erhan.md), [Bewertungen, Einträge 14 und 15](../docs/evidence/human-ratings.md)
 
@@ -184,7 +184,7 @@ Quelle: [Suchfragen](../docs/evidence/2026-12-25-search-questions/README.md)
 
 ## F65 · Und bei schwierigeren Fragen?
 
-Dafür gab es einen eigenen Versuch, Contextual Retrieval. Eine einzelne Stelle sagt oft nicht, wovon sie handelt: Wird ein Antrag abgelehnt, fehlen in der Stelle vielleicht die Untersuchung und das Jahr. Darum liest ein Modell einmal den ganzen Kommentar und schreibt zu jeder Stelle eine Zeile dazu. Die Suche liest beides, als Beleg zählt nur das Original. Gezählt habe ich, wie viele Stellen man lesen muss, bis alles da ist, an 59 Fragen über neun Kommentare zusammen. Mit der Zeile stand das Nötige bei 25 Fragen früher da, bei 27 gleich und bei 7 später. Die Regel stand fest, bevor die Fragen ins Programm kamen, und nach ihr ist der Vorteil gezeigt. Auch gegen eine einfache Überschrift, die Code ohne Modell davorsetzt, dort aber knapp: 19 Fragen früher, 30 gleich, 10 später.
+Dafür gab es einen eigenen Versuch, Contextual Retrieval. Eine einzelne Stelle sagt oft nicht, wovon sie handelt: Wird ein Antrag abgelehnt, fehlen in der Stelle vielleicht die Untersuchung und das Jahr. Darum liest ein Modell einmal den ganzen Kommentar und schreibt zu jeder Stelle eine Zeile dazu. Die Suche liest beides, als Beleg zählt nur das Original. Gezählt habe ich, wie viele Stellen man lesen muss, bis alles da ist, an 59 Fragen über neun Kommentare zusammen. Mit der Zeile stand das Nötige bei 25 Fragen früher da, bei 27 gleich und bei 7 später. Die Regel stand fest, bevor die Fragen ins Programm kamen, und nach ihr ist der Vorteil gezeigt. Auch gegen eine einfache Überschrift, die Code ohne Modell davorsetzt, dort aber knapp: 19 Fragen früher, 30 gleich, 10 später. Mehr als 30 Stellen zählen dabei als 30.
 
 Die Grenzen: Die Arten von Fragen sind so gewählt, dass die heutige Suche Mühe damit hat. Das Ergebnis gilt für diese Mischung, nicht für den Alltag. Die meisten schlug ein Modell vor, 15 schrieb ich selbst. Beurteilt habe nur ich.
 
@@ -230,9 +230,11 @@ Quelle: [Läufe vom 20. Dezember](../docs/evidence/2026-12-20-agent-live/README.
 
 ## F26 · Hilft der Agent?
 
-Beim Finden manchmal, an der gezeigten Antwort ändert er nichts. An vier Fragen lagen dem Modell mit ihm alle 13 nötigen Belege vor, mit zehn festen Stellen elf. In zwei grösseren Messungen mit 19 und 20 Fragen war kein Vorteil zu sehen. Am 21. Dezember fand ein Agent mit Claude an sechs Fragen, je dreimal gefragt, 112 von 114 Sätzen, die einfache Suche 87. Er bekam aber mehr zu lesen. Mit gleich vielen Stellen findet die einfache Suche 109.
+Beim Finden manchmal, an der gezeigten Antwort ändert er nichts. An vier Fragen, je ein Lauf, lagen dem Modell mit ihm alle 13 nötigen Belege vor, mit zehn festen Stellen elf. In zwei grösseren Messungen mit 19 und 20 Fragen war kein Vorteil zu sehen.
 
-Wenn jemand nach der Erweiterung fragt: Das Modell musste zuerst aufschreiben, was die Frage verlangt und was davon noch fehlt. Am 29. November löste es so 18 von 19 Fällen, gleich viele wie ohne diesen Schritt und wie die einfache Suche. Ob es damit seltener unnötig sucht, hat der Lauf nicht geklärt. Darum ist die Erweiterung nicht im Produkt.
+Eine andere Messung, am 21. Dezember, mit einem Agenten, der nur sucht und mit zehn Stellen beginnt, nicht mit dem der Demo: Mit Claude fand er an sechs Fragen, je dreimal gefragt, 112 von 114 Sätzen, die einfache Suche 87. Er bekam aber mehr zu lesen. Mit gleich vielen Stellen findet die einfache Suche 109.
+
+Wenn jemand nach der Erweiterung fragt: Das Modell musste zuerst aufschreiben, was die Frage verlangt und was davon noch fehlt. Am 29. November löste es so in einem Lauf 18 von 19 Fällen, gleich viele wie ohne diesen Schritt und wie die einfache Suche mit zehn Stellen. Ob es damit seltener unnötig sucht, hat der Lauf nicht geklärt. Darum ist die Erweiterung nicht im Produkt.
 
 Wenn jemand sagt «Gleiche Antwort in 36 von 36 Läufen, das ist doch logisch»: Ja, so ist es gebaut, Code setzt die Antwort zusammen. Die Messung prüft, ob es im Betrieb auch stimmt.
 
@@ -312,13 +314,13 @@ Quelle: [Auswertung mit 20 Fragen](../docs/evidence/2026-12-11-z4-primary-run.md
 
 ## F70 · Auch ihr zwei Menschen liegt mit 0.45 unter 0.6. Was heisst das?
 
-Ja. Die Schwelle war dieselbe wie für die Modelle und stand vor der Ziehung fest, ebenso die Lesart: Bei diesen Antworten hängt das Urteil deutlich von der Person ab. 0.69 heisst, dass astra ähnlich urteilt wie der Autor, nicht, dass astra recht hat. Mit 20 weiteren Antworten sind es 32 von 40, Kappa 0.64, das ersetzt die erste Zahl nicht.
+Ja. Die Schwelle war dieselbe wie für die Modelle und stand vor der Ziehung fest, ebenso die Lesart: Bei diesen Antworten hängt das Urteil deutlich von der Person ab. 0.69 heisst, dass `gpt-6.2-astra` am 11. Dezember ähnlich urteilte wie der Autor, nicht, dass es recht hat. Gemessen an der Fachperson waren es 0.36. Mit 20 weiteren Antworten sind es 32 von 40, Kappa 0.64, das ersetzt die erste Zahl nicht.
 
 Quelle: [Zweite Beurteilung](../docs/evidence/2026-12-26-second-rating/README.md)
 
 ## F34 · Woher wisst ihr, ob ein Prüfmodell eine falsche Antwort durchlässt?
 
-Aus zwei Proben, und sie sagen nicht dasselbe. Die erste sind 20 Antworten, in die ich selbst je einen Fehler eingebaut hatte. Keines der vier Prüfmodelle sagte dazu «ja». astra sagte zweimal «teilweise», jev und luna je viermal. carbon gab nur bei 17 ein Urteil ab und nahm keine davon an. Die zweite sind fünf Antworten, die Claude geschrieben hatte und die ich mit «nein» beurteilte. astra nannte keine davon falsch: `gpt-6.2-astra` sagte zu allen fünf «ja», `gpt-6.3-astra` in drei Durchgängen zu vier, drei und drei, zu den übrigen «teilweise». Ein Prüfmodell kann also meine Grenzen einhalten und solche Antworten trotzdem durchlassen. Es sind nur fünf, nachträglich ausgezählt, und warum sie durchkamen, sagt die Zählung nicht. Die gültige Antwort baut Code, an ihr ändert kein Prüfmodell etwas.
+Aus zwei Proben, und sie sagen nicht dasselbe. Die erste sind 20 Antworten, in die ich selbst je einen Fehler eingebaut hatte. Keines der vier Prüfmodelle sagte dazu «ja». astra sagte zweimal «teilweise», jev und luna je viermal. carbon gab nur bei 17 ein Urteil ab und nahm keine davon an. Auch `gpt-6.3-astra` sagte zu keiner der 20 «ja», in keinem der drei Durchgänge. Die zweite sind fünf Antworten, die Claude geschrieben hatte und die ich mit «nein» beurteilte. astra nannte keine davon falsch: `gpt-6.2-astra` sagte zu allen fünf «ja», `gpt-6.3-astra` in drei Durchgängen zu vier, drei und drei, zu den übrigen «teilweise». Ein Prüfmodell kann also meine Grenzen einhalten und solche Antworten trotzdem durchlassen. Es sind nur fünf, nachträglich ausgezählt, und warum sie durchkamen, sagt die Zählung nicht. Die gültige Antwort baut Code, an ihr ändert kein Prüfmodell etwas.
 
 Wenn jemand nachfragt: Auch die Fachperson beurteilte alle fünf mit «nein». Für carbon, jev und luna sind diese fünf nicht ausgezählt.
 
@@ -438,7 +440,7 @@ Quelle: [lib/analyst.ts](../apps/tarifguard/lib/analyst.ts), [product_evidence.p
 
 ## F50 · Was zeigt das LoRA-Experiment, und warum ist es nicht entscheidbar?
 
-Ich wollte wissen, ob ein kleines Modell mit Nachtraining Änderungen besser aus dem Kommentar liest. Mit den Trainingsdaten, die ich von Hand korrigiert habe, fanden die drei Läufe 0, 7 und 10 von 17 Änderungen, mit den alten Daten 2, 0 und 1. Zwei gewannen also deutlich, einer verlor. Meine Regel stand vor dem Training fest und verlangt einen Gewinn bei allen dreien. Darum heisst das Ergebnis «nicht entscheidbar». Die Regel kannte drei Ausgänge. Für «nicht besser» hätte der Mittelwert nicht steigen dürfen, er stieg aber. Für «besser» hätten alle drei gewinnen müssen, und einer verlor. Nach den Läufen hat Codex die gespeicherten Antworten mit einem eigenen Skript nachgezählt und kam auf dieselben Zahlen und dasselbe Ergebnis.
+Ich wollte wissen, ob ein kleines Modell mit Nachtraining Änderungen besser aus dem Kommentar liest. Mit den Trainingsdaten, die ich von Hand korrigiert habe, fanden die drei Läufe 0, 7 und 10 von 17 Änderungen, mit den alten Daten 2, 0 und 1. Zwei gewannen also deutlich, einer verlor. Meine Regel stand vor dem Training fest und verlangt einen Gewinn bei allen dreien. Darum heisst das Ergebnis «nicht entscheidbar». Die Regel kannte drei Ausgänge. Für «nicht besser» hätte bei einem der zwei Masse der Mittelwert nicht steigen dürfen, beide stiegen aber. Für «besser» hätten unter anderem alle drei gewinnen müssen, und einer verlor. Nach den Läufen hat Codex die gespeicherten Antworten mit einem eigenen Skript nachgezählt und kam auf dieselben Zahlen und dasselbe Ergebnis.
 
 Quelle: [LoRA, V2](../docs/evidence/2026-12-23-z3-dataset-v2.md)
 
@@ -492,13 +494,13 @@ Quelle: [LoRA, V2](../docs/evidence/2026-12-23-z3-dataset-v2.md)
 
 ## F58 · Wie gut ordnet der Import die Gründe den Änderungen zu?
 
-Schwach. Ein lokales Modell verbindet beim Import Sätze des Kommentars mit den Änderungen. Bei zehn Änderungen habe ich 3 von 8 Sätzen bestätigt, die es als Grund zeigt. Von meinen 10 Gründen zeigt es 3. Beschreibungen trifft es besser, 7 von 9. Ein Beispiel ist Vitamin D: Als Grund stehen dort zwei Sätze, die von der Auftragstaxe handeln. Die gültige Antwort ist nicht betroffen, sie zeigt nur Sätze, die ich einzeln freigegeben habe. Die Seite für den Import, auf der Hauptseite unter «Neue Ausgabe importieren», sagt darum «Grund laut Modell» und nennt die 3 von 8. Die anderen fünf betreffen 13 Positionen. Dort steht jetzt unter dem Satz: «Vom Autor geprüft: nicht der Grund dieser Änderung». Die Grenze: ein Vergleich, ein Bewerter, nicht verblindet.
+Schwach. Ein lokales Modell verbindet beim Import Sätze des Kommentars mit den Änderungen. Bei zehn Änderungen habe ich am 24. Dezember 3 von 8 Sätzen bestätigt, die es als Grund zeigt. Von meinen 10 Gründen zeigt es 3. Beschreibungen trifft es besser, 7 von 9. Ein Beispiel ist Vitamin D: Als Grund stehen dort zwei Sätze, die von der Auftragstaxe handeln. Die gültige Antwort ist nicht betroffen, sie zeigt nur Sätze, die ich einzeln freigegeben habe. Die Seite für den Import, auf der Hauptseite unter «Neue Ausgabe importieren», sagt darum «Grund laut Modell» und nennt die 3 von 8. Die anderen fünf betreffen 13 Positionen. Dort steht jetzt unter dem Satz: «Vom Autor geprüft: nicht der Grund dieser Änderung». Die Grenze: ein Vergleich, ein Bewerter, nicht verblindet.
 
 Quelle: [Abschnittsleser](../docs/evidence/2026-12-24-section-reader.md), [Gründe mit Urteil](../docs/evidence/2026-12-29-reason-marks.md)
 
 ## F59 · Warum habt ihr den Leser danach nicht verbessert?
 
-Im Produkt liest weiter dasselbe kleine Modell. Am 24. Dezember gab es kein zweites Paar von Ausgaben, an dem sich zeigt, ob eine Verbesserung wirklich hilft oder nur zu diesen zehn Fällen passt. Darum habe ich danach mehr davon beurteilt, zusammen 66 Änderungen aus elf Ausgaben des Kommentars. In einem Versuch habe ich gemessen, was ein grösseres Modell und ein Gegenleser bringen, und geprüft, ob eine neue Anweisung hilft. Was herauskam, steht bei der Frage zu LangGraph. Was heute schon hilft, ist die Prüfung im Code: Bei vier Änderungen steht im Kommentar kein Grund. Das Modell nannte trotzdem einen, und der Code hielt ihn jedes Mal zurück.
+Im Produkt liest weiter dasselbe kleine Modell. Am 24. Dezember gab es kein zweites Paar von Ausgaben, an dem sich zeigt, ob eine Verbesserung wirklich hilft oder nur zu diesen zehn Fällen passt. Darum habe ich danach mehr davon beurteilt, zusammen 66 Änderungen aus elf Ausgaben des Kommentars. In einem Versuch habe ich gemessen, was ein grösseres Modell und ein Gegenleser bringen, und geprüft, ob eine neue Anweisung hilft. Was herauskam, steht bei der Frage zu LangGraph. Was heute schon hilft, ist die Prüfung im Code: Bei vier der zehn Änderungen vom 24. Dezember steht im Kommentar kein Grund. Das Modell nannte trotzdem einen, und der Code hielt ihn jedes Mal zurück.
 
 Quelle: [Abschnittsleser](../docs/evidence/2026-12-24-section-reader.md), [Versuch mit Leser und Gegenleser](../docs/evidence/2026-12-28-reason-review.md)
 
@@ -512,6 +514,6 @@ Quelle: [Zweite Runde](../docs/evidence/2026-12-25-second-round-fixes.md), [Absc
 
 ## F61 · Kann das Modell die Freigabe nicht gleich selbst übernehmen?
 
-Nein, und ich würde es auch nicht zuerst vorschlagen lassen. In einem verwandten Versuch für die Seite für den Import sollte das kleine lokale Modell bei zehn Änderungen den Grund im Kommentar finden. Von den 8 Gründen, die es zeigte, habe ich 3 bestätigt, und von meinen 10 Gründen zeigte es 3. Schlägt ein Modell zuerst vor, fällt vielleicht nie auf, was es weglässt. Im Versuch mit Leser und Gegenleser habe ich darum zuerst selbst gelesen, ohne die Vorschläge zu sehen. Nur so lässt sich zählen, was die zwei Agenten übersehen: In drei Durchgängen fehlten dem kleinen Modell allein 81 von 147 Gründen, mit Gegenleser 87, dem grossen allein 15. Darum würde zuerst der Mensch entscheiden. Danach lässt sich zählen, was das Modell richtig findet und was es übersieht.
+Nein, und ich würde es auch nicht zuerst vorschlagen lassen. In einem verwandten Versuch vom 24. Dezember für die Seite für den Import sollte das kleine lokale Modell bei zehn Änderungen den Grund im Kommentar finden. Von den 8 Gründen, die es zeigte, habe ich 3 bestätigt, und von meinen 10 Gründen zeigte es 3. Schlägt ein Modell zuerst vor, fällt vielleicht nie auf, was es weglässt. Im Versuch mit Leser und Gegenleser habe ich darum zuerst selbst gelesen, ohne die Vorschläge zu sehen. Nur so lässt sich zählen, was die zwei Agenten übersehen: In drei Durchgängen fehlten dem kleinen Modell allein 81 von 147 Gründen, mit Gegenleser 87, dem grossen allein 15. Darum würde zuerst der Mensch entscheiden. Danach lässt sich zählen, was das Modell richtig findet und was es übersieht.
 
 Quelle: [Abschnittsleser](../docs/evidence/2026-12-24-section-reader.md), [Versuch mit Leser und Gegenleser](../docs/evidence/2026-12-28-reason-review.md)
