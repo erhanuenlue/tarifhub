@@ -45,7 +45,7 @@ The API, the console and the local model run as native processes.
   pdftotext -v
   ```
 
-  The last line has to print `pdftotext version 26.02.0`. The `export` holds for one terminal: use that one for the API. On Linux replace `osx-arm64` by `linux-64`.
+  The last line has to print `pdftotext version 26.02.0`. The `export` holds for one terminal: use that one for the API. On Linux the file is `linux-64` (x86-64) or `linux-aarch64` (ARM, not tried) in place of `osx-arm64`.
 - The API calls `pdfinfo`, `pdftotext -bbox` and `pdftoppm` and does not check for
   them before it calls them. Without `pdftotext` a brief answers 409 "Brief verweigert" ("pdftotext not found: install
   poppler") and the test suite does not start; without `pdftoppm` a page image answers 503 "Darstellung nicht
@@ -68,7 +68,7 @@ The API, the console and the local model run as native processes.
   the stored runs, and the notebook in `notebooks/z6-change-analyst/`. The search model, the import of July and the answers
   of a model were not tried there. On Windows the API and the console were not tried: mock mode needs only Node.js (in
   PowerShell change into `apps/tarifguard` first), and the API needs WSL 2 with this folder inside its Linux file system.
-  The LoRA experiment needs a Mac with Apple silicon.
+  On a Mac the Python installs need Apple silicon (the locked PyTorch has no package for Intel), as the LoRA experiment does.
 
 ### Steps
 

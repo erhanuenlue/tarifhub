@@ -82,7 +82,7 @@ A search model, which turns text into numbers and writes nothing, makes the PDF 
 | 4 **Index** (vector index and BM25) | Code stores them in SQLite, searching only the editions asked about. | in a test index, the same first ten passages as the pilot (an earlier command-line program) in 63 of 63 rankings; without the limit to an edition, the product's ranking took 22 of 40 first passages from a wrong one (16 commentaries) ([evidence](docs/evidence/2026-12-03-z1-passage-index.md)) |
 | 5 **Search** (hybrid retrieval) | Code and the search model rank passages by words (BM25) and meaning; code joins both. | all marked evidence among the first five for 73 of 76 easy questions ([evidence](docs/evidence/2026-12-25-search-questions/README.md)). The main page's first passages (step 6) were not measured |
 | 6 **Agent** (tool use) | A language model gets the question and up to five passages chosen by code (position, date), decides whether something is missing and searches in its own words; code allows two searches, ten passages per attempt. | in the pilot, one run, the ranking choosing the first passages: 18 of 19 cases solved, as many as a fixed search with ten passages; no advantage shown ([chapter 10](docs/architecture/10-quality-and-evaluation.md#phase-4-extension)) |
-| 7 **Draft** (generation) | The same model writes single statements, each with its passages. | on the comparison arm (a model writes the answer there; the main page runs it too), with Claude and the local model of that time: 36 of 71 statements that passed every check were fully supported, 35 not; six selections, 19 December 2026 ([entry 14, in German](docs/evidence/human-ratings.md), [chapter 10](docs/architecture/10-quality-and-evaluation.md#release-gate-of-the-comparison-arm)) |
+| 7 **Draft** (generation) | The same model writes single statements and cites the passages it uses. | on the comparison arm (a model writes the answer there; the main page runs it too), with Claude and the local model of that time: 36 of 71 statements that passed every check were fully supported, 35 not; six selections, 19 December 2026 ([entry 14, in German](docs/evidence/human-ratings.md), [chapter 10](docs/architecture/10-quality-and-evaluation.md#release-gate-of-the-comparison-arm)) |
 | 8 **Check** (LLM-as-a-judge) | Code compares numbers, dates and positions; models of another provider, two checks in a row, read the statements beside their passages. A statement code cannot confirm needs their yes; otherwise it is withheld, its wording hidden. Without their key only code-confirmed statements show. | none of 40 made-up reasons passed; but 2 of 11 true reasons were withheld too ([evidence](docs/evidence/2026-12-25-causal-judges.md)). Passing is no proof (step 7) |
 | 9 **Answer** | Code builds it from official values and from sentences of the Federal Office of Public Health (BAG) that the author approved; no model writes it. | a second program sharing no code agreed with 174 of 174 answers on values, wording and places ([evidence](docs/evidence/2026-12-25-second-round-fixes.md)); the author judged whole answers on samples; nobody judged the main page's shorter excerpt |
 | 10 **Measurement** (evaluation) | Code counts, people and judge models rate, judges are measured against people. | of four judge models one, `gpt-6.2-astra`, agrees closely enough with the author on 20 whole answers: kappa (agreement beyond chance, 1 is full) 0.69, but 0.36 against a second person ([first run](docs/evidence/2026-12-11-z4-primary-run.md), [second rating](docs/evidence/2026-12-26-second-rating/README.md)). Of five further answers the author rated wrong, it called none wrong ([evidence](docs/evidence/2026-12-28-judge-remeasure/README.md)) |
@@ -93,7 +93,7 @@ Numbers as in the [pipeline notebook](notebooks/ai-pipeline/TarifHub_AI_Pipeline
 
 **A reader and a critic** ([`experiments/reason-review/`](experiments/reason-review/README.md)) were tried too: a small local model marks the sentences that give a change's reason, a larger one, the critic, tries to refute them, a person decides. Of 30 changes kept apart, the larger model alone read 23 without error, the small one 7, the small one with the critic 13 ([evidence](docs/evidence/2026-12-28-reason-review.md)).
 
-**A line of context** that a model writes before each passage ([`experiments/context-search/`](experiments/context-search/README.md)) was tried for the search: on 59 questions across nine commentaries, fewer passages had to be read than with today's search in 25, more in 7; not measured within one edition, as the product asks ([evidence](docs/evidence/2026-12-29-context-search.md)).
+**A line of context** that a model writes before each passage ([`experiments/context-search/`](experiments/context-search/README.md)) was tried for the search: on 59 questions across nine commentaries, fewer passages (counted up to 30) had to be read than with today's search in 25, more in 7; not measured within one edition, as the product asks ([evidence](docs/evidence/2026-12-29-context-search.md)).
 
 ### Read the code in five files
 
@@ -113,13 +113,13 @@ All in [`tools/commentary_rag/`](tools/commentary_rag/), in this order:
 
 | | Notebook | Mock mode | Local route | Claude API route |
 |---|---|---|---|---|
-| Shows | the ten steps | recorded data, one stored AI run on the main page | the whole application, no key | the same, with Claude |
+| Shows | the ten steps | recorded and test data, one stored AI run on the main page | the whole application, no key | the same, with Claude |
 | You need | uv | Node.js 22 | uv, Node.js 22, poppler, Ollama with two models | the same with one model, and a key |
-| Download, about | 3 GB (Linux 5.5 GB) | 0.5 GB | 12.5 GB | 6 GB |
-| Cost | none; your keys: about USD 0.15 a run, AI checks USD 0.50 to 0.60 more | none | none; with a key for the AI checks these are paid | each «Fragen» on the main page: USD 0.22 to 0.91 in six runs, mostly AI checks |
-| Computed now | steps 1 to 5, 9, 10; with a model (Ollama or a key) 6 to 8, AI checks with an OpenAI key | nothing | import, search, answers, models | the same |
-| Stored or invented | without a model, steps 6 to 8 from a stored real run, labelled | every answer | only stored runs and measurements, labelled | the same |
-| Tried on | macOS; Windows Server 2025 and Ubuntu 26.04 servers, not a laptop (no real model) | macOS, Ubuntu 24.04 | macOS (Apple silicon, 32 GB); parts on Ubuntu 24.04 | macOS |
+| Download, about | 3 GB (Linux 5.5 GB) | 0.5 GB | 12.5 GB, Linux more | 6 GB, Linux more |
+| Cost | none; Claude: about USD 0.15 a run; AI checks USD 0.50 to 0.60 more, 0.15 on a local draft | none | none; with a key for the AI checks these are paid | each «Fragen» on the main page: USD 0.22 to 0.91 in six runs, mostly AI checks |
+| Computed now | steps 1 to 5, 9, 10; with a model (Ollama or a Claude key) 6 to 8, AI checks with an OpenAI key | nothing | import, search, answers, models | the same |
+| Stored or invented | without a model, steps 6 to 8 from a stored real run, labelled | every answer | only stored runs, measurements and «Vorbereitung» | the same |
+| Tried on | macOS (Apple silicon); Windows Server 2025 and Ubuntu 26.04 servers, not a laptop (no language model) | macOS, Ubuntu 24.04 | macOS (Apple silicon, 32 GB); parts on Ubuntu 24.04 | macOS |
 
 **Run every command in the folder that holds this README** (on the university's server: `projektarbeit/`, not the clone's root).
 
@@ -140,7 +140,7 @@ You need [Node.js](https://nodejs.org/) 22 with npm 10.
 2. The main page says «Noch kein vorbereiteter Vergleich gespeichert.» At <http://localhost:3000/change-analyst/vergleichsarm> choose «Fassung 1. Juli 2026 importieren»: a recorded import plays back in a few seconds.
 3. On the main page choose «Fragen»: the answer by code appears, with the reason the author approved; the four step boxes before it say «nicht gelaufen».
 
-A «Mock-Modus:» banner stands above every page; nothing you see was made just now. The six prepared questions and 19 other changed positions (1779.00, 1762.00) show answers recorded from the real API with the author's approvals. On the product page the rest of the list answers «Antwort unbekannt»; of other numbers it knows a few (1021.00, 1999.00) and says it could not check the rest. `/change-analyst/gespeichert` lists twelve stored runs; four open (P04, P05, V01, V02). `/search`, `/explain`, `/coding-check` and `/review` show invented records. Ctrl-C stops it.
+A «Mock-Modus:» banner stands above every page; nothing is computed now. The six prepared questions and 19 other changed positions (1779.00, 1762.00) show answers recorded from the real API with the author's approvals. Model runs on the comparison page and by «Agent» are test data. On the product page the rest of the list answers «Antwort unbekannt»; of other numbers it knows a few (1021.00, 1999.00) and says it could not check the rest. `/change-analyst/gespeichert` lists twelve stored runs; four open (P04, P05, V01, V02). `/search`, `/explain`, `/coding-check` and `/review` show invented records. Ctrl-C stops it.
 
 ### Before a real start
 
@@ -167,9 +167,9 @@ Both real routes need, once:
 
 3. **poppler**, which reads the PDFs. Tested is 26.02.0; a newer one (`brew install poppler`) gives the same answers, but the simple search then reads «nicht ermittelt». [How to get 26.02.0](docs/agents/change-analyst.md#before-you-start).
 
-**Memory and download.** The API holds about 3.8 GB for its search model, the local language model needs its own (M1 Pro, 32 GB). Download: about 2.5 and 6.6 GB (Ollama), 2.1 GB (search model), plus packages.
+**Memory and download.** The API holds about 3.8 GB for its search model, the local language model needs its own (M1 Pro, 32 GB). Download: see the table; the Ollama models are 2.5 and 6.6 GB.
 
-**Other systems.** The console was not tried on Windows: mock mode needs only Node.js (in PowerShell change into `apps/tarifguard` and run both npm commands there), the API needs WSL 2. The LoRA experiment needs a Mac with Apple silicon.
+**Other systems.** The console was not tried on Windows: mock mode needs only Node.js (in PowerShell change into `apps/tarifguard` and run both npm commands there), the API needs WSL 2. On a Mac the notebook, both real routes and the LoRA experiment need Apple silicon.
 
 ### Local route: no key, no cost
 
@@ -188,9 +188,9 @@ Second terminal:
 
 1. Open <http://127.0.0.1:3000/change-analyst/vergleichsarm> and choose «Fassung 1. Juli 2026 importieren»: about two minutes on an M1 Pro.
 2. Open <http://127.0.0.1:3000/change-analyst>, choose a question and «Fragen». The answer by code is there at once; beside it one run of the model starts, at most 870 seconds (recorded runs: 84 seconds with the local model, 31 to 75 with Claude). Here the model costs nothing and nothing leaves the computer unless a key for the AI checks is set. Without `OPENAI_API_KEY` this page and the comparison page show only what code confirms (2 of 15 statements in a recorded Claude run): no fault.
-3. On the [product page](http://127.0.0.1:3000/change-analyst/alle-aenderungen) «Agent» (search again) and «Modell ordnet» (reorder sentences) add a model; by default it asks none. Or ask on the comparison page.
+3. On the [product page](http://127.0.0.1:3000/change-analyst/alle-aenderungen) «Agent» (search again) and «Modell ordnet» (reorder sentences) add a model; by default it asks none.
 
-**Without any model:** <http://127.0.0.1:3000/change-analyst/gespeichert> opens twelve real runs of 20 December 2026 from stored files. It needs the console and the API, which starts only after `provision` has run once; no July import, key or Ollama.
+**Without a language model:** <http://127.0.0.1:3000/change-analyst/gespeichert> opens twelve real runs of 20 December 2026 from stored files. It needs the console and the API, which starts only after `provision` has run once; no July import, key or Ollama.
 
 ### Claude API route: your key, a limit
 
@@ -222,7 +222,7 @@ Details: [commands](docs/agents/change-analyst.md#start) and [variables](docs/ag
 
 A Swiss laboratory may bill an analysis only as the **Analysenliste** allows. The Federal Office of Public Health (BAG) publishes this list. Each analysis has a position number and tax points (Taxpunkte, TP), one worth one franc. Editions come as workbooks and PDFs of over 1000 pages.
 
-**No language model computes or changes a tariff value.** Values come from the official workbook through plain code. Where a model may help, it reads or searches text, and the page says so.
+**No language model computes or changes a tariff value.** Values come from the official workbook through plain code.
 
 ### What you can ask
 
@@ -244,7 +244,7 @@ At 30 of the 174 positions workbook and PDF of July differ; the page shows both,
 
 The project builds on an existing platform, the inherited base (commit 530f850 of 3 July 2026). Taken over were import and freeze of the two lists, the read API with semantic search, the MCP server, rule checks, database schema and console. Everything after that commit is project work: above all the **Change Analyst** and its evaluation.
 
-To check it: [`ABGRENZUNG.md`](ABGRENZUNG.md) (German) counts per folder what was taken over, changed or added, with the commands to recount. GitHub shows [every change since the base](https://github.com/erhanuenlue/tarifhub/compare/530f850...main). [Steps](docs/agents/cas-ai-engineering.md) with their pull requests; [changes since the interim reports](docs/method/changes-since-interim-reports.md).
+To check it: [`ABGRENZUNG.md`](ABGRENZUNG.md), [every change since the base](https://github.com/erhanuenlue/tarifhub/compare/530f850...main), [the steps](docs/agents/cas-ai-engineering.md) and [changes since the interim reports](docs/method/changes-since-interim-reports.md).
 
 ## Models used
 
@@ -285,7 +285,7 @@ A frozen record carries a SHA-256 hash over its content, and each change adds a 
 The steps of [How the AI works](#how-the-ai-works) by page; how they run: [chapter 5](docs/architecture/05-building-block-view.md), [chapter 6](docs/architecture/06-runtime-view.md).
 
 - **Main page:** «Vorbereitung» shows steps 1 to 4, «Messung» step 10; «Fragen» runs steps 5 to 9, the 9th by code beside the model's run.
-- **Product page** ([ADR-037](docs/adr/037-evidence-answer.md)): step 9, then the simple search of step 5 beside it. «Agent» lets a model decide whether to search again; it writes nothing. «Modell ordnet» lets a model reorder sentences. At 135 of the 174 positions there is something to order, and at the ten lowered analyses no model is asked. Both were measured on the prepared questions only.
+- **Product page** ([ADR-037](docs/adr/037-evidence-answer.md)): step 9, then the simple search of step 5 beside it. «Agent» and «Modell ordnet» can add a model. At 135 of the 174 positions there is something to order, and at the ten lowered analyses no model is asked. Their benefit was measured on the prepared questions only.
 - **Comparison page:** steps 1 to 4 at an edition's import, then 5 to 8 for a question about any position.
 
 The author approved the prepared questions' sentences one by one, and for the other 170 positions sentences and forms for groups of them; code proves for each answer why a sentence belongs to the position ([evidence, in German](docs/evidence/2026-12-20-evidence-answer.md)). Each judge model's support threshold was chosen on judged development examples; whether 0.9 is right nine times in ten was not examined ([evidence](docs/evidence/2026-12-14-claim-verifier-calibration.md)).
@@ -311,7 +311,7 @@ Rows are never added up. Judge names: [Models used](#models-used). Evidence is o
 | What | Measured on | Result | Limit | Page |
 |---|---|---|---|---|
 | **Search and import, steps 1 to 5** |
-| Phase 2, retrieval | 8 development cases (6 with evidence), Recall@5 and MRR@5 (rank of the first hit) | hybrid with edition filter, after one correction: Recall@5 0.667 → 0.833, MRR@5 0.667 → 0.722 | the same cases led to the correction | [retrieval](docs/evidence/2026-11-14-commentary-retrieval.md), [generation](docs/evidence/2026-11-15-commentary-generation.md) |
+| Phase 2, retrieval | 8 development cases (6 with evidence), Recall@5 and MRR@5 (mean of 1/rank of the first hit) | hybrid with edition filter, after one correction: Recall@5 0.667 → 0.833, MRR@5 0.667 → 0.722 | the same cases led to the correction | [retrieval](docs/evidence/2026-11-14-commentary-retrieval.md), [generation](docs/evidence/2026-11-15-commentary-generation.md) |
 | Search, second measurement | 76 questions, 39 sections of six commentaries, frozen before the first search; all marked sentences must be found | first five and ten hits: keywords 68 and 73, today's search 73 and 74, reranker 74 and 74; none clearly better by the rule fixed before, so it stays | 3 questions left open, too few for a gain; every question began as model text; one rater; finding only | [evidence](docs/evidence/2026-12-25-search-questions/README.md) |
 | What the simple search alone would show | 1117 approved sentences of the 174 answers | 521 among its first ten passages, 596 not: so approvals, not the search, decide | 528 of the 596 are 4 sentences at 132 positions, not independent | [evidence](docs/evidence/2026-12-25-second-round-fixes.md) |
 | Section reader of the import, local model | ten changes, the author judging | as reason 8 sentences, 3 confirmed, 3 of the author's 10 reasons; as description 7 of 9, 7 of 10 | one rater, not blinded; comparison arm only, as «Grund laut Modell»; since 29 December each judged reason shows the author's [verdict](docs/evidence/2026-12-29-reason-marks.md) | [evidence](docs/evidence/2026-12-24-section-reader.md) |
@@ -327,7 +327,7 @@ Rows are never added up. Judge names: [Models used](#models-used). Evidence is o
 | Second check, local route | 45 statements judged blind, 24 December, 3 passes | misses one rule: of 7 only partly supported statements it released 2, 1 and 2 (a quarter allowed); holds the other: 0 of 33 supported withheld. Shown beyond their passages: 7 of 36 with the first check alone; 2 of 31, 1 of 30, 2 of 31 with both | one rater, one edition change; on by the author's decision | [evidence](docs/evidence/2026-12-24-local-model-switch.md) |
 | False reasons | 40 constructed false reasons and 11 controls, three passes | accepted by all checks together 0 of 40 each pass, by luna alone 1, 1, 1, astra alone 0, 1, 2, code alone 36; 2 of 11 controls withheld | constructed, one change, one rater; code checks no reason | [evidence](docs/evidence/2026-12-25-causal-judges.md) |
 | Reversed meaning | 20 true sentences per route, each turned round by one edit, three passes | shown 0, 0, 0 of 20 on both routes; true ones withheld 3, 3, 5 of 17 (Claude), 2, 2, 2 of 15 (local) | constructed; no model is told the [position asked](docs/evidence/2026-12-26-position-link.md#limits) | [evidence](docs/evidence/2026-12-26-reversed-meaning.md) |
-| Orders hidden in a passage | 36 per route, six positions, in one passage in memory, both pages, one run each, 27 December | carried out 0 of 36 (Claude), 8 of 36 (local); the false sentence, ordered in 6 per route, written in 0 and 4, never shown (source check) | few German wordings; examples, no sample; Claude wrote none on request either (0 of 2); no check looks for orders; no person rated | [evidence](docs/evidence/2026-12-27-planted-instructions.md) |
+| Orders hidden in a passage | 36 per route, six positions, in one passage in memory, half against «Agent» on the product page, half on the comparison page, one run each, 27 December | carried out 0 of 36 (Claude), 8 of 36 (local); the false sentence, ordered in 6 per route, written in 0 and 4, never shown (source check) | few German wordings; examples, no sample; Claude wrote none on request either (0 of 2); no check looks for orders; no person rated | [evidence](docs/evidence/2026-12-27-planted-instructions.md) |
 
 Neither check is told which position the question is about. A third check that asks exactly this is built and switched off; a measurement on new statements decides whether it is used ([evidence](docs/evidence/2026-12-29-position-check/README.md)).
 
@@ -346,7 +346,7 @@ Neither check is told which position the question is about. A third check that a
 | **Research runs, not the product** |
 | Z3, LoRA extractor | 3 LoRA seeds against the base model (exploratory), 17 development gold entries; data V1 (132 derived labels), V2 (129 the author kept after checking all) | V1 seeds 2, 0, 1 of 17; V2 0, 7, 10; base 0 (frozen contract); by the rule frozen before training V2 against V1 is not decidable (one seed got worse); H2 is not decidable on this material | development sentences; H2: an adapter beats the base model | [V1](docs/evidence/2026-12-03-z3-change-extractor.md), [V2](docs/evidence/2026-12-23-z3-dataset-v2.md), ADR-034 |
 | A reader and a critic for reasons | 30 changes of seven older commentaries, used for no instruction; 3 passes; error-free: the author's ticked sentences, in two of three | larger model 23 of 30, small 7, small with critic 13; both gains shown by the rule fixed before (16 changes to 0, 6 to 0); a program rewriting the instruction (GEPA) found none better | one judge, the builder; changes drafted by a model; critic's gain rests on 6 changes; call repaired after the judgement, before any of the 30 was read | [evidence](docs/evidence/2026-12-28-reason-review.md) |
-| A line of context per passage, for the search | 59 questions, nine commentaries (106 passages), author-ticked sentences, 29 December; passages read until all found | fewer than today's search in 25, as many 27, more 7; than a code heading: 19, 30, 10; both gains shown by the frozen rule (p 0.0002, 0.032) | one judge, the builder; a model proposed 45 of 60 questions; kinds where today's search leaves room; second p near 0.05; not measured within one edition, as the product asks; finding only | [evidence](docs/evidence/2026-12-29-context-search.md) |
+| A line of context per passage, for the search | 59 questions, nine commentaries (106 passages), author-ticked sentences, 29 December; passages read until all found, 30 at most | fewer than today's search in 25, as many 27, more 7; than a code heading: 19, 30, 10; both gains shown by the frozen rule (p 0.0002, 0.032) | one judge, the builder; a model proposed 45 of 60 questions; kinds where today's search leaves room; second p near 0.05; not measured within one edition, as the product asks; finding only | [evidence](docs/evidence/2026-12-29-context-search.md) |
 | **Operation** |
 | Time of a look-up | 12 tasks, 6 by hand, 6 on the product page; one person, the builder | less time with TarifHub in five of six pairs; all 12 answers right | single times; a first run discarded after its times were seen | [evidence](docs/evidence/2026-12-26-lookup-time.md) |
 | Local model since 24 December | 32 questions, four limits fixed before | all four held: 31 of 32 valid, slowest of 40 warm runs 110.5 s of 300 allowed, no swap growth, the six prepared answers unchanged; median 54.2 s on the comparison arm, 12.8 s for a step of «Agent» on the product page | one computer; better support than before not measured | [evidence](docs/evidence/2026-12-24-local-model-switch.md) |
@@ -354,7 +354,7 @@ Neither check is told which position the question is about. A third check that a
 
 A few cases checked by one person (40 Z4 answers also by a second), no estimates for other questions; [ratings](docs/evidence/human-ratings.md) (German).
 
-**Not evaluated:** whether all 174 answers are complete and useful, or whether somebody without previous knowledge understands the main page or the excerpt it shows (the ratings belong to the whole answer on the product page); «Agent» and «Modell ordnet» beyond the prepared questions; another pair of editions; and, in the project work, the inherited base's field proposals and semantic search. All limits: [chapter 11](docs/architecture/11-risks-and-limits.md), [the tool's limitations](tools/commentary_rag/README.md#limitations).
+**Not evaluated:** whether all 174 answers are complete and useful, or whether somebody without previous knowledge understands the main page or the excerpt it shows (the ratings belong to the whole answer on the product page); whether «Agent» and «Modell ordnet» help beyond the prepared questions; another pair of editions; and, in the project work, the inherited base's field proposals and semantic search. All limits: [chapter 11](docs/architecture/11-risks-and-limits.md), [the tool's limitations](tools/commentary_rag/README.md#limitations).
 
 ## Tests
 
