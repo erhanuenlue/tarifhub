@@ -131,7 +131,8 @@ def test_the_request_to_the_local_model_carries_the_values_of_the_product(tmp_pa
     assert sent["format"] == generation.ANSWER_SCHEMA and sent["stream"] is False
     assert [m["role"] for m in sent["messages"]] == ["system", "user"]
     assert sent["messages"][0]["content"] == generation.SYSTEM_PROMPT
-    assert "tools" not in sent and provider.timeouts[1]["read"] == 900.0
+    # since 29 December the limit holds for the whole call: what is left of its 900 seconds
+    assert "tools" not in sent and provider.timeouts[1]["read"] == pytest.approx(900, abs=2)
     assert count == {**sent, "options": {**sent["options"], "num_predict": 1}}
 
 

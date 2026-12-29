@@ -1239,8 +1239,9 @@ class Bench:
                                  limit_usd=JUDGE_POT_USD, folder=self.folder / "books")  # fmt: skip
 
     def units(self, path: Path) -> dict[str, tuple]:
-        """What a pass asks, one call each."""
+        """What a pass asks, one call each, and the packet's digest these calls are made under."""
 
+        self.checked = rj.zp.sha256_file(path)
         return units_of(path, self.told, typed=self.typed)
 
     def ask(self, path: Path, unit: str, given: tuple, repeat: int) -> dict:
@@ -1249,7 +1250,8 @@ class Bench:
         if not self.typed:
             with told(self.told):
                 return rj._ask(self.wire, self.judge, path, unit, books=self.books,
-                               folder=self.folder, repeat=repeat, digest=given[1])  # fmt: skip
+                               folder=self.folder, repeat=repeat, digest=given[1],
+                               checked=self.checked)  # fmt: skip
         return self._typed(unit, given, repeat)
 
     def _typed(self, unit: str, given: tuple, repeat: int) -> dict:
