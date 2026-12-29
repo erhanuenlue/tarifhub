@@ -285,7 +285,9 @@ scripts/analyst python docs/evidence/2026-12-24-local-model-switch/recount.py
 ```
 
 The measurement itself, in order. `measure.py run` and `second_passes.py run` call paid checks. `freeze.py check` ran before every counted run; it also
-compares the product folders, so it refuses every later commit that touches one of them, such as this page's change to a README:
+compares the product folders, so it refuses every later commit that touches one of them, such as this page's change to a README. `product-page.cjs` and
+`open-page.cjs` are frozen and open `/change-analyst`, where the product page stood on that commit. Since 28 December 2026 it stands at `/change-analyst/alle-aenderungen`;
+both open it there when the address they are given ends with that path and the sign `#`:
 
 ```bash
 S=docs/evidence/2026-12-24-local-model-switch/scripts

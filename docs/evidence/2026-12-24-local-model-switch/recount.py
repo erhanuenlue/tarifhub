@@ -24,7 +24,7 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 PAGE = HERE.parent / "2026-12-24-local-model-switch.md"
 NAMED = {  # every other place that names rule 4, and how often: it says the counts and which statements the rule reads
-    "README.md": 1, "docs/agents/change-analyst.md": 1, "docs/adr/030-change-analyst-api.md": 1, "docs/adr/033-local-models.md": 1,
+    "docs/agents/change-analyst.md": 1, "docs/adr/030-change-analyst-api.md": 1, "docs/adr/033-local-models.md": 1,
     "docs/method/changes-since-interim-reports.md": 2, "docs/evidence/2026-12-17-judge-v2-evaluation.md": 1,
 }  # fmt: skip
 sys.path.insert(0, str(HERE / "scripts"))
@@ -288,13 +288,14 @@ def beside() -> tuple[dict, list[float]]:
 def elsewhere(n: dict) -> list[str]:
     """The places outside the page that must say more than a bare count."""
     root, out = HERE.parents[2], []
-    flat = {f: " ".join((root / f).read_text(encoding="utf-8").replace("\n> ", " ").split()) for f in NAMED}
+    flat = {f: " ".join((root / f).read_text(encoding="utf-8").replace("\n> ", " ").split()) for f in (*NAMED, "README.md")}
     out += [f"{f} does not say «{rule_4(n)}» {times} time(s)" for f, times in NAMED.items() if flat[f].count(rule_4(n)) != times]
     _, answered = beside()
     answers = f"its {len(answered)} answers on the comparison page took a median of {s(median(answered))} s and at most {s(max(answered))} s with the source check and without V1b"
     drawn = "every judged statement was drawn from the larger one's runs"
     first = "rules 4 and 5 of the second check V1b could be read on the local route for the first time"
-    for file, words in (("docs/agents/change-analyst.md", answers), ("docs/adr/033-local-models.md", drawn), ("docs/adr/030-change-analyst-api.md", first)):
+    counts = rule_4(n).partition(" of the ")[0].removeprefix("it ")  # the README says it in words of its own since 27 December 2026
+    for file, words in (("docs/agents/change-analyst.md", answers), ("docs/adr/033-local-models.md", drawn), ("docs/adr/030-change-analyst-api.md", first), ("README.md", counts)):
         if words not in flat[file]:
             out.append(f"{file} does not say «{words}»")
     if "In R3 every journey opened a second browser" not in " ".join(PAGE.read_text(encoding="utf-8").split()):

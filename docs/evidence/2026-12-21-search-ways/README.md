@@ -402,6 +402,11 @@ python3 docs/evidence/2026-12-21-search-ways/scripts/equal_amount.py
 python3 -m unittest discover -s docs/evidence/2026-12-21-search-ways/scripts -v
 ```
 
+Die Skripte in `scripts/live/` zeigen, wie die 72 Läufe entstanden, und nehmen keinen weiteren an. Sie öffnen
+`/change-analyst`, wo die Produktseite am Tag der Messung lag. Seit dem 28. Dezember 2026 liegt sie unter
+`/change-analyst/alle-aenderungen`. Der Treiber `product-page.cjs` öffnet sie dort, wenn seine erste Angabe mit
+diesem Pfad und dem Zeichen `#` endet.
+
 | Datei | Was sie belegt |
 |---|---|
 | [manifest.json](manifest.json) | Messplan mit Fragen, Reihenfolge, Hypothesen, Regeln, Modellversionen, Ports und Prüfsummen |

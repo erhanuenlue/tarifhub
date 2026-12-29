@@ -113,10 +113,14 @@ scripts/analyst python -m pytest tools/commentary_rag/test_second_round.py -q
 `oracle.py` and `ask_all.py` of the earlier folder check the state of `594ae168` and are run there. The comparison with that state needs both recordings of it, and the page text of a built console:
 
 ```bash
-(cd apps/tarifguard && node ../../$S/scripts/page_text.mjs http://127.0.0.1:3000 ../../.scratch/page.json)
+(cd apps/tarifguard && node ../../$S/scripts/page_text.mjs "http://127.0.0.1:3000/change-analyst/alle-aenderungen#" ../../.scratch/page.json)
 python3 $N/scripts/display.py .scratch/before/answers.json .scratch/before/page.json .scratch/answers.json .scratch/page.json --write $N/display.json
-(cd apps/tarifguard && node ../../$N/scripts/look.mjs http://127.0.0.1:3000 ../../.scratch/shots 1440)
+(cd apps/tarifguard && node ../../$N/scripts/look.mjs "http://127.0.0.1:3000/change-analyst/alle-aenderungen#" ../../.scratch/shots 1440)
 ```
+
+*Since 28 December 2026* the product page stands at `/change-analyst/alle-aenderungen`, and `/change-analyst` is the main page. `page_text.mjs` and
+`look.mjs` are unchanged: they write `/change-analyst` behind the address they are given. With the sign `#` at the end of the address the browser opens the
+product page and leaves the rest aside. For a console of a commit before that day the address is `http://127.0.0.1:3000`.
 
 ## Addendum of 27 December 2026: how many different sentences the answers show
 

@@ -174,6 +174,8 @@ or the comparisons. It gives counts only. [`afterwards.py`](2026-12-28-reason-re
   elsewhere for none of the 30 changes, so no change stands apart.
 - **Partial reasons:** 4 changes (c015, c018, c028, c033). The small reader alone was error-free in 0 of 4 and showed 21 sentences the author had not ticked; the large reader in 3 of 4 with 0 sentences; the small reader with the critic in 2 of 4 with 0 sentences. The remark says that the ticked sentences explain only part of the change.
 - **Earlier history:** 2 changes, each with one such sentence (c005 with S2, c031 with S1). The small reader alone showed the sentence in 3 of 3 passes for both changes; the large reader and the small reader with the critic in 0 of 3 for both. The remark calls a sentence that was not ticked earlier history. Counted are the passes that showed this sentence.
+- **Where the critic's six changes lie** (counted on 29 December 2026, after the results were known, unlike the rest of this section): in four of them the author had ticked no sentence (c020, c025, c026, c035), in two exactly one (c015, c018). In the four, the small reader alone showed a reason in every pass; with the critic it showed none in any pass.
+  An arm that never shows a sentence would read 4 of the 30 changes error-free.
 
 Which sentences were wrongly shown stands per change in [`afterwards.json`](2026-12-28-reason-review/afterwards.json).
 
@@ -217,8 +219,7 @@ The cases come from eleven editions of the BAG commentary, 1 February 2021 to 1 
 ## Limits
 
 - **One judge.** The author judged alone and has read most of these commentaries for other questions. He builds the system.
-- **How the judging went is known only in part.** His export holds one time per change, and all 56 lie between 21:07 and 21:17 on 28 December 2026. Whether the sheet
-  records the first mark, the last one or a confirmation is not known here. The answers were taken as they were exported.
+- **The times in the export.** It holds one time per change: the last time the sheet saved it. Every save overwrites the time before, so it says neither when a change was first judged nor how long that took.
 - **The judge saw more.** He also saw the printed page. The readers get the numbered sentences only.
 - **The changes were drafted by a model** from the commentaries and checked against the PDFs. In the product they come from the official list.
 - **30 changes find only a large effect.** The answer to A2 rests on six changes, all in one direction. One change the other way would have left it not shown.

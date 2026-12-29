@@ -20,7 +20,8 @@ for name in ("TARIFHUB_ANTHROPIC_KEY", "ANTHROPIC_API_KEY", "OPENAI_API_KEY", "T
     env.pop(name, None)  # the browser driver needs no key
 if cell["path"] == "produkt":
     selection = "pair-a" if cell["pair"] == "A" else "pair-b"
-    args = ["node", f"{HERE}/product-page.cjs", base, out, selection, cell["search_way"], cell["order_way"], tag]
+    page = base + "/change-analyst/alle-aenderungen#"  # the page moved on 28 December 2026; the driver writes the old path behind it
+    args = ["node", f"{HERE}/product-page.cjs", page, out, selection, cell["search_way"], cell["order_way"], tag]
 else:
     args = ["node", f"{HERE}/comparison-page.cjs", base, out, f"{S}/live/{cell['route']}/runs", tag, *manifest["pairs"][cell["pair"]]]
 r = subprocess.run(args, env=env, capture_output=True, text=True, timeout=3000)
