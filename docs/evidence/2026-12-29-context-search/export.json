@@ -1,0 +1,944 @@
+{
+ "schema": "context-search-answers/1",
+ "sheet": "suchfragen-93e80f33641a",
+ "texts_sha256": "1a604b0a90d3675f7d06007df67e387cdc2e48ae7caa94c81307927c2149bfed",
+ "judge": "Erhan",
+ "exported": "2026-12-29T07:33:38.430Z",
+ "kontrolle": {
+  "fragen": 60,
+  "fertig": 60,
+  "gestrichen": 1,
+  "kreuze": 143,
+  "zeichen": 6916
+ },
+ "tasks": {
+  "f34": {
+   "art": "verlauf",
+   "vorschlag": "Welche Analysen wurden zuerst nur befristet vergütet und blieben danach, ab 2023 oder 2024, auf der Liste?",
+   "frage": "Welche Analysen wurden zuerst nur befristet vergütet und blieben danach, ab 2023 oder 2024, auf der Liste?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2023-07-01/2.2/S1",
+     "2023-07-01/2.2/S10",
+     "2024-07-01/2.1/S7",
+     "2024-07-01/2.1/S9"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:39:21.189Z"
+  },
+  "f25": {
+   "art": "zeit",
+   "vorschlag": "Welche Position hiess im Inhaltsverzeichnis der Analysenliste anders als im Text, bis das im Juli 2026 bereinigt wurde?",
+   "frage": "Welche Position hiess im Inhaltsverzeichnis der Analysenliste anders als im Text, bis das im Juli 2026 bereinigt wurde?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2026-07-01/4.1/S3"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:39:33.600Z"
+  },
+  "l05": {
+   "art": "alltag",
+   "vorschlag": null,
+   "frage": "Gibt es beim Test auf schwere Immunschwäche bei Neugeborenen oft Fehlalarm, und wie schnell wird ein auffälliges Ergebnis überprüft?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2024-07-01/2.1/S4"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:39:41.971Z"
+  },
+  "f11": {
+   "art": "abgelehnt",
+   "vorschlag": "Mit welchem Argument verlangte man 2024 einen höheren Tarif für das Neugeborenen-Screening, bevor das EDI dies ablehnte?",
+   "frage": "Mit welchem Argument verlangte man 2024 einen höheren Tarif für das Neugeborenen-Screening, bevor das EDI dies ablehnte?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2024-07-01/3.2/S5"
+    ],
+    [
+     "2025-07-01/2.1/S4"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:39:59.304Z"
+  },
+  "f36": {
+   "art": "verlauf",
+   "vorschlag": "Ist beim Neugeborenen-Screening inzwischen alles unbefristet geregelt, oder läuft irgendwo noch eine Frist?",
+   "frage": "Was ist beim Neugeborenen-Screening schon unbefristet, und bis wann werden die Kostenübernahme und der Tarif noch überprüft?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2024-07-01/2.1/S9",
+     "2025-07-01/2.1/S10",
+     "2026-07-01/2.5/S21"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:40:08.025Z"
+  },
+  "l12": {
+   "art": "alltag",
+   "vorschlag": null,
+   "frage": "Ich bin im ersten Drittel der Schwangerschaft und habe keine Beschwerden. Zahlt die Grundversicherung trotzdem den Frühtest auf Präeklampsie?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2026-07-01/2.1/S5",
+     "2026-07-01/2.1/S7"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:40:15.728Z"
+  },
+  "f14": {
+   "art": "zeit",
+   "vorschlag": "Bis wann war die Position 3188.00 nach der Anpassung im Juli 2023 befristet?",
+   "frage": "Bis wann war die Position 3188.00 nach der Anpassung im Juli 2023 befristet?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2023-07-01/2.3/S6"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:40:22.159Z"
+  },
+  "f01": {
+   "art": "abgelehnt",
+   "vorschlag": "Ich hatte Kontakt mit jemandem, der Affenpocken hat, fühle mich aber gesund. Zahlt die Kasse einen Test?",
+   "frage": "Ich hatte Kontakt mit jemandem, der Affenpocken hat, fühle mich aber gesund. Zahlt die Kasse einen Test?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2023-03-01/2.1/S10"
+    ],
+    [
+     "2023-03-01/2.1/S9"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:40:33.640Z"
+  },
+  "f40": {
+   "art": "verlauf",
+   "vorschlag": "Bei welchen Analysen wurde 2023 und 2026 festgelegt, dass man sie nicht zusammen verrechnen darf?",
+   "frage": "Welche Analysen darf man laut den Änderungen von 2023 und 2026 nicht zusammen mit der molekularen HLA-Typisierung beziehungsweise dem PlGF-Frühtest verrechnen?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2023-07-01/2.2/S7",
+     "2023-07-01/2.2/S8",
+     "2026-07-01/2.1/S10",
+     "2026-07-01/2.1/S11"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:40:43.013Z"
+  },
+  "l10": {
+   "art": "alltag",
+   "vorschlag": null,
+   "frage": "Meine Hausärztin will den Procalcitoninwert messen. Zahlt die Kasse das direkt in der Praxis oder muss die Probe dafür ins externe Labor?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2025-07-01/3.1/S12",
+     "2025-07-01/3.1/S13"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:40:50.826Z"
+  },
+  "f22": {
+   "art": "zeit",
+   "vorschlag": "Woran merkte man bei den meisten Babys, dass sie spinale Muskelatrophie haben, bevor im Juli 2024 der Test nach der Geburt dazukam?",
+   "frage": "Woran merkte man bei den meisten Babys, dass sie spinale Muskelatrophie haben, bevor im Juli 2024 der Test nach der Geburt dazukam?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2024-07-01/2.2/S6"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:40:57.777Z"
+  },
+  "f44": {
+   "art": "verlauf",
+   "vorschlag": "Warum zahlt die Grundversicherung den Stuhltest zur Vorsorge gegen Darmkrebs, einen Vitamin-D-Test zur Vorsorge aber nicht?",
+   "frage": "Warum zahlt die Grundversicherung den Stuhltest zur Vorsorge gegen Darmkrebs, einen Vitamin-D-Test zur Vorsorge aber nicht?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2022-07-01/2.7/S1",
+     "2022-07-01/2.7/S6",
+     "2026-01-01/2.1/S4",
+     "2026-01-01/2.1/S5",
+     "2026-01-01/2.1/S6"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:41:05.407Z"
+  },
+  "f12": {
+   "art": "abgelehnt",
+   "vorschlag": "Unter welchen Bedingungen konnte eine Arztpraxis 2024 Troponin noch mit der herkömmlichen Methode verrechnen?",
+   "frage": "Unter welchen Bedingungen konnte eine Arztpraxis 2024 Troponin noch mit der herkömmlichen Methode verrechnen?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2023-11-01/2.1/S17",
+     "2023-11-01/2.1/S20"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:41:12.155Z"
+  },
+  "f18": {
+   "art": "zeit",
+   "vorschlag": "Wie stark sind die Geburten zwischen 2019 und 2024 zurückgegangen, und was heisst das für die Kosten des Neugeborenen-Screenings?",
+   "frage": "Wie stark sind die Geburten zwischen 2019 und 2024 zurückgegangen, und was heisst das für die Kosten des Neugeborenen-Screenings?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2026-07-01/2.5/S14",
+     "2026-07-01/2.5/S15"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:41:18.198Z"
+  },
+  "l07": {
+   "art": "alltag",
+   "vorschlag": null,
+   "frage": "Zahlt die Kasse den BRCA-Gentest nur bei Verdacht auf Krebs in der Familie oder auch, wenn es um die Wahl eines Medikaments geht?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2024-07-01/2.4/S10",
+     "2024-07-01/2.4/S11"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:41:26.270Z"
+  },
+  "f29": {
+   "art": "verlauf",
+   "vorschlag": "Was wollte man mit der Tarifsenkung vom August 2022 erreichen, und wie viel sparten die Massnahmen bei den Labortarifen im Jahr 2023 zusammen?",
+   "frage": "Was wollte man mit der Tarifsenkung vom August 2022 erreichen, und wie viel sparten die Massnahmen bei den Labortarifen im Jahr 2023 zusammen?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2022-08-01/2.1/S7",
+     "2022-08-01/2.1/S8",
+     "2026-07-01/2.4/S13"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:41:33.615Z"
+  },
+  "f03": {
+   "art": "abgelehnt",
+   "vorschlag": "Der Antrag für Ferritin in der Arztpraxis ist gescheitert. War denn belegt, dass Praxisgeräte so gut messen wie ein grosses Labor?",
+   "frage": "Der Antrag für Ferritin in der Arztpraxis ist gescheitert. War denn belegt, dass Praxisgeräte so gut messen wie ein grosses Labor?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2024-07-01/3.1/S18"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:41:41.244Z"
+  },
+  "l03": {
+   "art": "alltag",
+   "vorschlag": null,
+   "frage": "Wurden im August 2022 auch die meisten Tests beim Hausarzt günstiger oder gab es da eine Ausnahme?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2022-08-01/2.1/S8",
+     "2022-08-01/2.1/S10"
+    ],
+    [
+     "2022-08-01/2.1/S9",
+     "2022-08-01/2.1/S10"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:41:58.274Z"
+  },
+  "f13": {
+   "art": "zeit",
+   "vorschlag": "In welchen Fällen durfte man die Genotypisierung des Coronavirus vor der Anpassung im Juli 2023 verrechnen?",
+   "frage": "In welchen Fällen durfte man die Genotypisierung des Coronavirus vor der Anpassung im Juli 2023 verrechnen?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2023-07-01/2.3/S2"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:42:05.129Z"
+  },
+  "f32": {
+   "art": "verlauf",
+   "vorschlag": "Wie wurden die bezahlten Gentests rund um erblichen Brustkrebs 2022 und 2024 erweitert?",
+   "frage": "Wie wurden die bezahlten Gentests rund um erblichen Brustkrebs 2022 und 2024 erweitert?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2022-07-01/2.4/S4",
+     "2024-07-01/2.4/S10",
+     "2024-07-01/2.4/S11"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:42:12.212Z"
+  },
+  "f28": {
+   "art": "verlauf",
+   "vorschlag": "Ab wann rechnete man 2022 frühestens mit dem ganz neuen Labortarif, und gilt er Mitte 2026 schon?",
+   "frage": "Ab wann rechnete man 2022 frühestens mit dem ganz neuen Labortarif, und gilt er Mitte 2026 schon?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2022-08-01/2.1/S6",
+     "2026-07-01/2.4/S15",
+     "2026-07-01/2.4/S16"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:42:19.087Z"
+  },
+  "l06": {
+   "art": "alltag",
+   "vorschlag": null,
+   "frage": "Wieso muss man die jungen roten Blutkörperchen manchmal noch von Hand zählen, wenn das doch ein Gerät machen kann?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2024-07-01/2.3/S6"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:42:27.200Z"
+  },
+  "f20": {
+   "art": "zeit",
+   "vorschlag": "Wie viele Taxpunkte gab es für Procalcitonin, bevor die Labortarife im August 2022 gesenkt wurden?",
+   "frage": "Wie viele Taxpunkte gab es für Procalcitonin, bevor die Labortarife im August 2022 gesenkt wurden?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2026-01-01/2.2/S2"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:42:33.531Z"
+  },
+  "f07": {
+   "art": "abgelehnt",
+   "vorschlag": "Können wir als Labor die Berechnung des Präeklampsie-Risikos separat verrechnen?",
+   "frage": "Können wir als Labor die Berechnung des Präeklampsie-Risikos der Grundversicherung separat über die Analysenliste verrechnen?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2026-07-01/2.1/S13"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:42:41.543Z"
+  },
+  "f41": {
+   "art": "verlauf",
+   "vorschlag": "Welche Referenzdokumente wurden erneuert und führten 2022 und 2026 zu Änderungen an der Analysenliste?",
+   "frage": "Welche Referenzdokumente wurden erneuert und führten 2022 und 2026 zu Änderungen an der Analysenliste?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2022-07-01/2.4/S1",
+     "2022-07-01/2.4/S4",
+     "2026-07-01/2.2/S1",
+     "2026-07-01/2.3/S1",
+     "2026-07-01/2.3/S8"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:42:49.284Z"
+  },
+  "f15": {
+   "art": "zeit",
+   "vorschlag": "Warum kam die molekulare HLA-Typisierung 6605.64 im Jahr 2021 zuerst nur auf Zeit in die Analysenliste?",
+   "frage": "Warum kam die molekulare HLA-Typisierung 6605.64 im Jahr 2021 zuerst nur auf Zeit in die Analysenliste?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2023-07-01/2.2/S1"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:42:55.395Z"
+  },
+  "l14": {
+   "art": "alltag",
+   "vorschlag": null,
+   "frage": "Um wie viel sollte die Grundgebühr fürs Labor ursprünglich sinken, und wie hat man die Kürzung dann tatsächlich aufgeteilt?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2026-07-01/2.4/S3",
+     "2026-07-01/2.4/S5"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:43:05.928Z"
+  },
+  "f02": {
+   "art": "abgelehnt",
+   "vorschlag": "Wenn wir Ferritin gleich in der Praxis messen, sparen wir uns den späteren Anruf beim Patienten. Warum hat dieses Argument 2024 nicht gereicht?",
+   "frage": "Wenn wir Ferritin gleich in der Praxis messen, sparen wir uns den späteren Anruf beim Patienten. Warum hat dieses Argument 2024 nicht gereicht?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2024-07-01/3.1/S27",
+     "2024-07-01/3.1/S28",
+     "2024-07-01/3.1/S29"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:43:13.849Z"
+  },
+  "f39": {
+   "art": "verlauf",
+   "vorschlag": "Welche Arten von Labors bekamen 2022 und 2024 zusätzliche Analysen, die sie neu verrechnen dürfen?",
+   "frage": "Welche Arten von Labors bekamen 2022 und 2024 zusätzliche Analysen, die sie neu verrechnen dürfen?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2022-07-01/2.5/S1",
+     "2024-07-01/2.3/S7"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:43:20.821Z"
+  },
+  "l08": {
+   "art": "alltag",
+   "vorschlag": null,
+   "frage": "Warum konnte das Labor für den Test bei Neugeborenen die fehlenden Einnahmen nicht einfach mit anderen Tests oder mehr Aufträgen ausgleichen?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2025-07-01/2.1/S7",
+     "2025-07-01/2.1/S9"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:43:29.850Z"
+  },
+  "f16": {
+   "art": "zeit",
+   "vorschlag": "Zahlen Labors den Arztpraxen ab Juli 2026 noch Geld dafür, dass sie ihnen Proben schicken?",
+   "frage": "Was wurde für die Zeit ab Juli 2026 zu Zahlungen von Laboren an Arztpraxen für eingeschickte Proben vereinbart?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2026-07-01/2.4/S1"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:43:39.783Z"
+  },
+  "f35": {
+   "art": "verlauf",
+   "vorschlag": "Kann die PCR die Kultur ersetzen? Gilt für Bakterien dasselbe wie für Hautpilze?",
+   "frage": "Kann die PCR die Kultur ersetzen? Gilt für Bakterien dasselbe wie für Hautpilze?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2023-07-01/2.1/S9",
+     "2026-01-01/2.3/S10",
+     "2026-01-01/2.3/S11"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:43:47.564Z"
+  },
+  "f05": {
+   "art": "abgelehnt",
+   "vorschlag": "Was sagen Leitlinien und Fachgesellschaften zum Leberkrebs-Test GAAD, den die Kasse nicht bezahlt?",
+   "frage": "Was sagen Leitlinien und Fachgesellschaften zum Leberkrebs-Test GAAD, den die Kasse nicht bezahlt?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2026-07-01/3.1/S16",
+     "2026-07-01/3.1/S17"
+    ],
+    [
+     "2026-07-01/3.1/S20"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:43:58.305Z"
+  },
+  "f17": {
+   "art": "zeit",
+   "vorschlag": "Weshalb gleicht man dem Labor für das Neugeborenen-Screening ab Juli 2026 die tiefere Auftragstaxe aus, anderen Labors aber nicht?",
+   "frage": "Weshalb treffen die Gründe für die Senkung der Auftragstaxe ab Juli 2026 beim Labor für das Neugeborenen-Screening nicht zu?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2026-07-01/2.5/S18",
+     "2026-07-01/2.5/S19",
+     "2026-07-01/2.5/S20"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:44:07.006Z"
+  },
+  "l15": {
+   "art": "alltag",
+   "vorschlag": null,
+   "frage": "Warum gibt es beim Test für Neugeborene so viele Rückfragen zu den Namen der Babys, und wieso bekommen die Eltern oft eine Rechnung auf Papier?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2026-07-01/2.5/S12",
+     "2026-07-01/2.5/S13"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:44:15.829Z"
+  },
+  "f42": {
+   "art": "verlauf",
+   "vorschlag": "Was wurde im Juli 2022 bei den Enzymtests und im Januar 2026 bei den Gentests auf seltene Krankheiten angepasst?",
+   "frage": "Was wurde im Juli 2022 bei den Enzymtests und im Januar 2026 bei den Gentests auf seltene Krankheiten angepasst?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2022-07-01/2.6/S1",
+     "2026-01-01/3.1/S2",
+     "2026-01-01/3.1/S4"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:44:22.638Z"
+  },
+  "f04": {
+   "art": "abgelehnt",
+   "vorschlag": "Woher kam der Antrag, Procalcitonin auch in der Arztpraxis zu bezahlen, der 2025 abgelehnt wurde?",
+   "frage": "In welchem Rahmen wurde beantragt, dass die Grundversicherung die Procalcitonin-Messung auch in der Arztpraxis bezahlt?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2025-07-01/3.1/S14"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:44:31.132Z"
+  },
+  "f23": {
+   "art": "zeit",
+   "vorschlag": "Wie viele PARP-Hemmer gegen Krebs zahlte die Grundversicherung im Sommer 2024?",
+   "frage": "Wie viele PARP-Hemmer gegen Krebs zahlte die Grundversicherung im Sommer 2024?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2024-07-01/2.4/S9"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:44:37.943Z"
+  },
+  "l09": {
+   "art": "alltag",
+   "vorschlag": null,
+   "frage": "Hat sich beim Procalcitonin-Test der Grenzwert geändert oder wurde nur klargestellt, worauf sich die Zahl bezieht?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2025-07-01/2.2/S3"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:44:46.668Z"
+  },
+  "f43": {
+   "art": "verlauf",
+   "vorschlag": "Welche Korrekturen gab es im Juli 2024 und im Juli 2026 an der deutschen Analysenliste?",
+   "frage": "Welche Korrekturen gab es im Juli 2024 und im Juli 2026 an der deutschen Analysenliste?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2024-07-01/4.1/S1",
+     "2024-07-01/4.1/S2",
+     "2026-07-01/4.1/S2",
+     "2026-07-01/4.1/S3",
+     "2026-07-01/4.1/S4",
+     "2026-07-01/4.1/S5",
+     "2026-07-01/4.1/S6"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:44:55.276Z"
+  },
+  "f45": {
+   "art": "verlauf",
+   "vorschlag": "Bei welchen abgelehnten Anträgen war es ein Problem, dass nur ein einziger Hersteller infrage kam?",
+   "frage": "Bei welchen abgelehnten Anträgen war es ein Problem, dass nur ein einziger Hersteller infrage kam?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2024-07-01/3.1/S12",
+     "2024-07-01/3.1/S20",
+     "2024-07-01/3.1/S21",
+     "2026-07-01/3.1/S19",
+     "2026-07-01/3.1/S22"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:45:05.128Z"
+  },
+  "f19": {
+   "art": "zeit",
+   "vorschlag": "Weshalb wurde der Tarif für das Neugeborenen-Screening im Juli 2025 doch angehoben, nachdem das EDI ein Jahr vorher Nein gesagt hatte?",
+   "frage": "Weshalb wurde der Tarif für das Neugeborenen-Screening im Juli 2025 doch angehoben, nachdem das EDI ein Jahr vorher Nein gesagt hatte?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2025-07-01/2.1/S5",
+     "2025-07-01/2.1/S6",
+     "2025-07-01/2.1/S7",
+     "2025-07-01/2.1/S8",
+     "2025-07-01/2.1/S9"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:45:17.670Z"
+  },
+  "l01": {
+   "art": "alltag",
+   "vorschlag": null,
+   "frage": "Muss ich für den ersten Test auf Metanephrine Blut abgeben oder geht das auch mit einer Urinprobe?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2022-07-01/2.3/S5"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:45:25.369Z"
+  },
+  "f09": {
+   "art": "abgelehnt",
+   "vorschlag": "Weshalb wird der Vitamin-D-Test nur noch bei bestimmten Krankheiten bezahlt und nicht mehr generell?",
+   "frage": "Warum wurde die Kostenübernahme beim Vitamin-D-Test überprüft, und worauf stützte man die Auswahl der anerkannten medizinischen Gründe?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2022-07-01/2.7/S2",
+     "2022-07-01/2.7/S3",
+     "2022-07-01/2.7/S4"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:45:34.641Z"
+  },
+  "f37": {
+   "art": "verlauf",
+   "vorschlag": "Für welche Analysen verlangte die Analysenliste zwischen 2022 und 2025 besonders empfindliche Messmethoden?",
+   "frage": "Für welche Analysen verlangte die Analysenliste zwischen 2022 und 2025 besonders empfindliche Messmethoden?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2022-07-01/2.3/S6",
+     "2022-07-01/2.3/S7",
+     "2023-11-01/2.1/S9",
+     "2023-11-01/2.1/S17",
+     "2025-07-01/2.2/S3"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:45:43.757Z"
+  },
+  "l04": {
+   "art": "alltag",
+   "vorschlag": null,
+   "frage": "Warum wollten die Ärzte mehr Zeit für die Umstellung auf den empfindlicheren Troponin-Test, und was sagten die Anbieter zur Lieferbarkeit?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2023-11-01/2.1/S11",
+     "2023-11-01/2.1/S13",
+     "2023-11-01/2.1/S14"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:45:51.999Z"
+  },
+  "f24": {
+   "art": "zeit",
+   "vorschlag": "Was ändert sich ab Juli 2026 beim Datenschutz, wenn wir Erbgut im Hochdurchsatz sequenzieren?",
+   "frage": "Was ändert sich ab Juli 2026 beim Datenschutz, wenn wir Erbgut im Hochdurchsatz sequenzieren?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2026-07-01/2.3/S6",
+     "2026-07-01/2.3/S7"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:45:59.367Z"
+  },
+  "f06": {
+   "art": "abgelehnt",
+   "vorschlag": "Wird der abgelehnte Test GAAD in der Schweiz trotzdem schon irgendwo angeboten?",
+   "frage": "Wird der abgelehnte Test GAAD in der Schweiz trotzdem schon irgendwo angeboten?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2026-07-01/3.1/S15"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:46:06.752Z"
+  },
+  "f33": {
+   "art": "verlauf",
+   "vorschlag": "Krebsfrüherkennung 2026: Was wurde ausgeweitet, und was wurde nicht aufgenommen?",
+   "frage": "Wann wurde das Höchstalter für die Darmkrebsvorsorge angehoben und auf wie viele Jahre? Was änderte sich 2026 beim Stuhltest in der Analysenliste und welcher Test zur Leberkrebsfrüherkennung wurde abgelehnt?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2026-01-01/2.1/S2",
+     "2026-01-01/2.1/S3",
+     "2026-01-01/2.1/S4",
+     "2026-01-01/2.1/S6",
+     "2026-01-01/2.1/S7",
+     "2026-07-01/3.1/S22"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:46:33.283Z"
+  },
+  "l11": {
+   "art": "alltag",
+   "vorschlag": null,
+   "frage": "Wie oft kann ich zur Darmkrebsvorsorge eine Stuhlprobe abgeben, und kann auch die Hausarztpraxis den Test mit der Kasse abrechnen?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2026-01-01/2.1/S4",
+     "2026-01-01/2.1/S5"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:46:42.773Z"
+  },
+  "f27": {
+   "art": "zeit",
+   "vorschlag": "Wie viele Menschen in der Schweiz hatten 2022 eine Demenz?",
+   "frage": "Wie viele Menschen in der Schweiz hatten 2022 eine Demenz?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2022-07-01/2.2/S1"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:46:49.626Z"
+  },
+  "f30": {
+   "art": "verlauf",
+   "vorschlag": "Um wie viel wurde der Tarif für Vitamin B12 2022 und dann nochmals 2026 gesenkt?",
+   "frage": "Wie hoch war die allgemeine Tarifsenkung 2022, welche Analysen waren ausgenommen und um wie viel wurde der Tarif für Vitamin B12 im Juli 2026 gesenkt?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2022-08-01/2.1/S8",
+     "2026-07-01/2.4/S7"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:46:58.777Z"
+  },
+  "f08": {
+   "art": "abgelehnt",
+   "vorschlag": "Meine Mutter ist 72 und ohne klaren Grund gestürzt. Zahlt die Kasse bei ihr einen Vitamin-D-Test?",
+   "frage": "Meine Mutter ist 72 und ohne klaren Grund gestürzt. Zahlt die Kasse bei ihr einen Vitamin-D-Test?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2022-07-01/2.7/S4"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:47:06.448Z"
+  },
+  "l13": {
+   "art": "alltag",
+   "vorschlag": null,
+   "frage": "Seit wann gelten die neuen Empfehlungen für Bluttests vor einer Transfusion, und ab wann verweist die Analysenliste darauf?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2026-07-01/2.2/S1",
+     "2026-07-01/2.2/S2"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:47:14.559Z"
+  },
+  "f26": {
+   "art": "zeit",
+   "vorschlag": "Gab es vor Juli 2026 schon ein Handbuch zur Analysenliste, und wozu dient es?",
+   "frage": "Gab es vor Juli 2026 schon ein Handbuch zur Analysenliste, und wozu dient es?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2026-07-01/2.6/S1"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:47:21.641Z"
+  },
+  "f31": {
+   "art": "verlauf",
+   "vorschlag": "Wie hat sich die Auftragstaxe für Labors zwischen 2022 und 2026 verändert?",
+   "frage": "Wie hat sich die Auftragstaxe für Labors zwischen 2022 und 2026 verändert?",
+   "gestrichen": true,
+   "auswahl": [],
+   "fertig": true,
+   "bemerkung": "Der Kommentar vom August 2022 nennt die allgemeine Senkung und die Ausnahme für schnelle Analysen, aber keinen Ausgangstarif für die Auftragstaxe. Belegt ist der Schritt von 21,6 auf 16,6 Taxpunkte im Juli 2026. Der Verlauf seit 2022 bleibt offen.",
+   "zeit": "2026-12-28T20:47:50.976Z"
+  },
+  "f10": {
+   "art": "abgelehnt",
+   "vorschlag": "Unser Kind hatte einen Pilz auf der Kopfhaut. Wird nach der Behandlung ein Labortest bezahlt, der zeigt, ob er weg ist?",
+   "frage": "Unser Kind hatte einen Pilz auf der Kopfhaut. Wird nach der Behandlung ein Labortest bezahlt, der zeigt, ob er weg ist?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2026-01-01/2.3/S12"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:47:58.609Z"
+  },
+  "l02": {
+   "art": "alltag",
+   "vorschlag": null,
+   "frage": "Warum wurde der Ersttrimester-Test bei den Laboren für klinische Immunologie aus der Liste gestrichen?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2022-07-01/2.5/S3"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:48:06.332Z"
+  },
+  "f21": {
+   "art": "zeit",
+   "vorschlag": "Seit wann braucht eine Laborleitung einen Masterabschluss?",
+   "frage": "Für welche Laborleitungen gilt die Ausbildungsvorgabe, wann wurde der Masterabschluss im Weiterbildungsreglement präzisiert und wann trat die Anpassung der KLV in Kraft?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2026-01-01/3.2/S1",
+     "2026-01-01/3.2/S4",
+     "2026-01-01/3.2/S5",
+     "2026-01-01/3.2/S6"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:48:17.345Z"
+  },
+  "f38": {
+   "art": "verlauf",
+   "vorschlag": "Welche Verweise auf Gesetze und Verordnungen wurden in der Analysenliste 2022 und 2026 berichtigt oder nachgeführt?",
+   "frage": "Welche Verweise auf Gesetze und Verordnungen wurden in der Analysenliste 2022 und 2026 berichtigt oder nachgeführt?",
+   "gestrichen": false,
+   "auswahl": [
+    [
+     "2022-07-01/3.3/S1",
+     "2026-01-01/3.1/S2",
+     "2026-07-01/4.1/S2",
+     "2026-07-01/4.2/S2",
+     "2026-07-01/4.2/S3"
+    ]
+   ],
+   "fertig": true,
+   "bemerkung": "",
+   "zeit": "2026-12-28T20:48:52.936Z"
+  }
+ }
+}
