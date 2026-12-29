@@ -39,7 +39,7 @@ const words = (text) => text.normalize("NFC").match(/\d+(?:[.,]\d+)*|\p{L}+/gu) 
 const FILLERS = new Set(
   ("aber alle als also am an auch auf aus bei beim bin bis da damit dann darf das dass dem den denn der des die dies diese dieser dieses doch dort du durch ein eine einem einen einer " +
     "eines er es etwas für gegen gibt hat hatte habe haben hier ich ihr im in ins ist ja jetzt kann kein keine können man mehr mein meine meinem meinen meiner mich mir mit muss nach nicht noch " +
-    "nur ob oder ohne schon sein seine sich sie sind so über um und uns unter vom von vor war warum was weil welche welcher wenn wer werden wie wieder wird wo wurde wurden zu zum zur zwischen").split(" "),
+    "nur ob oder ohne schon sein seine sich sie sind so über um und uns unter vom von vor war warum was weil welche welchem welchen welcher welches wenn wer werden wie wieder wird wo wurde wurden zu zum zur zwischen").split(" "),
 );
 /** The words of a question that stand in the line and not in the passage: the ones the line adds to the word search. */
 function added(question, passage) {
