@@ -101,6 +101,10 @@ def grants(second: dict | None = None) -> dict:
 
 
 GRANTS = grants()
+WITHOUT_SECOND = copy.deepcopy(FIRST)
+for entry in WITHOUT_SECOND["rows"]:
+    if entry["row_id"] in ("Z26", "Z28"):
+        entry["status"] = "undecided"
 
 
 def answer(*positions: str, approvals: dict | None = None, inputs: dict = INPUTS) -> ea.EvidenceAnswer:
@@ -242,12 +246,12 @@ VOIDS = {
 def test_a_second_file_that_touches_the_four_beyond_the_two_rows_grants_nothing(name) -> None:
     second = spoiled(VOIDS[name])
     assert ea.second_problem(FIRST, second)
-    assert ea.merged(FIRST, second) == FIRST
+    assert ea.merged(FIRST, second) == WITHOUT_SECOND
     assert ids(block("6203.56", approvals=ea.merged(FIRST, second))) == []
 
 
-def test_the_first_file_alone_stays_the_first_file() -> None:
-    assert ea.merged(FIRST, None) == FIRST
+def test_only_the_two_withdrawn_reasons_are_undecided_without_the_second_file() -> None:
+    assert ea.merged(FIRST, None) == WITHOUT_SECOND
     kept = [r for r in GRANTS["rows"] if r["row_id"].startswith("Z")]
     assert kept == [r for r in FIRST["rows"] if r["row_id"] not in ("Z26", "Z28")]
     # each of the two stands where the row it replaces stood
@@ -945,10 +949,19 @@ def test_a_file_named_in_the_environment_replaces_both(api, monkeypatch, tmp_pat
     assert roles == ["grund", "inkrafttreten"]
 
 
-def test_a_second_file_that_cannot_be_read_leaves_the_first(api, monkeypatch, tmp_path) -> None:
-    monkeypatch.setattr(analyst_api, "_EVIDENCE_APPROVALS_CHANGED", tmp_path / "none.json")
-    roles = [e["role"] for e in ask(api, "1012.00")["positions"][0]["elements"] if e["kind"] == "commentary"]
-    assert roles == ["grund", "inkrafttreten"]
+@pytest.mark.parametrize("positions", [("1012.00",), ("1745.00",), ("1012.00", "1745.00")])
+@pytest.mark.parametrize("changed", [False, True], ids=["missing", "changed"])
+def test_a_second_file_that_cannot_be_read_keeps_only_the_other_approvals(api, monkeypatch, tmp_path, positions, changed) -> None:
+    path = tmp_path / "second.json"
+    if changed:
+        path.write_bytes(evidence_fixtures.CHANGED_APPROVALS.read_bytes() + b"\n")
+    monkeypatch.setattr(analyst_api, "_EVIDENCE_APPROVALS_CHANGED", path)
+    blocks = ask(api, *positions)["positions"]
+    assert len(blocks) == len(positions)
+    for shown in blocks:
+        assert [e["role"] for e in shown["elements"] if e["kind"] == "commentary"] == ["inkrafttreten"]
+        assert shown["check"]["state"] == "incomplete"
+        assert shown["check"]["counts"]["undecided"] == 1
 
 
 def test_the_list_of_questions_comes_from_the_stored_comparison(api) -> None:

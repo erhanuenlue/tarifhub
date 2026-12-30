@@ -167,7 +167,7 @@ def test_a_file_that_goes_beyond_the_rules_grants_nothing(name, spoil) -> None:
     body = copy.deepcopy(SECOND)
     spoil(body)
     assert ea.second_problem(FIRST, body), name
-    assert ea.merged(FIRST, body) == FIRST
+    assert ea.merged(FIRST, body) == recorded_all.WITHOUT_SECOND
 
 
 # --- the statements at the top ----------------------------------------------------------------------------

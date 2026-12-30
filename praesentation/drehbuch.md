@@ -166,7 +166,7 @@ Wurde nichts zurückgehalten, fällt der letzte Satz weg.
 
 **Zeigen:** oben die Regel, dann die Reihen von Modell 2 und 3, links vor und rechts nach der Korrektur, dann die leere Reihe von Modell 1, zuletzt unten den Satz zum Produkt.
 
-> Ein getrenntes Experiment, neben dem Produkt: Ein kleines Modell bekam ein Nachtraining, LoRA genannt, damit es Änderungen aus dem Kommentar herausliest. Hilft es, wenn ich die Trainingsdaten von Hand korrigiere und neu trainiere? Zwei von drei Modellen fanden danach deutlich mehr, eines fand gar keine mehr. Meine vorher festgelegte Regel verlangt einen Gewinn bei allen dreien, darum ist das Ergebnis nicht entscheidbar. Das Produkt verwendet kein nachtrainiertes Modell.
+> Ein getrenntes Experiment, neben dem Produkt: Ein kleines Modell bekam ein Nachtraining, LoRA genannt, damit es Änderungen aus dem Kommentar herausliest. Hilft es, wenn ich die Trainingsdaten von Hand korrigiere und neu trainiere? Zwei von drei Modellen nannten danach deutlich mehr betroffene Positionen, eines keine mehr. Meine vorher festgelegte Regel verlangt einen Gewinn bei allen dreien, darum ist das Ergebnis nicht entscheidbar. Das Produkt verwendet kein nachtrainiertes Modell.
 
 ## Folie 11 · 10:40 bis 11:35 · Was schwierig war, was bleibt
 

@@ -1303,9 +1303,17 @@ def second_problem(first: Mapping, second: object) -> str | None:
 
 def merged(first: Mapping, second: object) -> Mapping:
     """The approvals of both files: the first's rows, the two the second replaces in their place, then the
-    second's own. A second file with a problem (``second_problem``) grants nothing at all."""
+    second's own. Without a valid second file the withdrawn reasons stay undecided."""
     if second is None or second_problem(first, second) is not None:
-        return first
+        return {
+            **first,
+            "rows": [
+                {**r, "status": "undecided"}
+                if r.get("row_id") in REPLACEABLE and r.get("role") == "grund" and r.get("status") == "approved"
+                else r
+                for r in first["rows"]
+            ],
+        }
     instead = {r["replaces"]: r for r in second["rows"] if "replaces" in r}
     return {
         **first,

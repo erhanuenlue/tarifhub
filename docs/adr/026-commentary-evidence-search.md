@@ -61,6 +61,8 @@ Until 2026-12-19 the status read: Proposed, evaluated once. The bounds, the book
 
 *2026-12-29, note to the update of 27 December 2026: in that comparison the agent also read more passages than the simple search. Given as many as the agent in each run, the simple search closes 22 of the 27 gaps on the Claude API route, counted afterwards from the stored runs ([addendum, in German](../evidence/2026-12-21-search-ways/README.md)). The decision rests on the unchanged answer and stays.*
 
+*2026-12-30, note to the first note of 29 December: with the changes of one section counted as one, the advantage of the larger reader holds and that of the critic is not shown (4 sections to 0, p 0.125; [recounted afterwards](../evidence/2026-12-29-logic-check.md#recounted-afterwards-nachträglich)). The decision does not rest on it and stays.*
+
 <!-- page-navigation-end:start -->
 
 Previous: [ADR-025: Retrieve BAG commentary passages and generate cited explanations in `tools/`, outside the tariff services](025-commentary-retrieval.md) · [Contents](../index.md) · [Decision register](README.md) · Next: [ADR-027: Make the evidence-seeking agent's coverage decision explicit (Phase 4, condition D)](027-coverage-decision.md)
