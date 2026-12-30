@@ -2484,6 +2484,7 @@ def _agent_run(
             off_reason=unjudged,
             second=second,
             third=third,
+            last=answer_gate.PRODUCT,
         )
         full = gated.protocol["verification"]
         again = gated.protocol["second_check"]

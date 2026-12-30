@@ -26,7 +26,7 @@ import analyst_api
 import answer_gate
 import decision_export
 import second_check
-from test_analyst_api import CitingOllama, _local
+from test_analyst_api import CitingOllama, ThinkingClaude, _claude, _local
 from test_analyst_api import api  # noqa: F401 - the shared API fixture
 from test_answer_gate import Judge
 from test_change_brief import JAN, JUL, D1_QUESTION, recorded_run
@@ -59,7 +59,7 @@ class WordyOllama(CitingOllama):
         first = re.search(r'<passage id="([^"]+)"', body["messages"][1]["content"]).group(1)
         answer = {
             "status": "answered",
-            "claims": [{"text": text, "citations": [first]} for text in CLAIMS],
+            "claims": [{"text": text.format(first=first), "citations": [first]} for text in CLAIMS],
             "missing_evidence": GAPS,
         }
         return httpx.Response(
@@ -130,6 +130,67 @@ def test_no_wording_of_a_refused_statement_is_anywhere_in_the_response(
         False, True, False, False, True, False, False,
     ]  # fmt: skip
     assert record["shown"] == {"answer": run["answer"], "verification": run["verification"]}
+
+
+CUT = "Am Labortag wird bei 1368.00 allerhand Glitzerndes verrechnet (<passage id="
+NUMBERED = "Bei 1368.00 verweist das Regelwerk auf die Passage mit der ID {first}."
+
+
+def _written_by_claude(texts):
+    """The scripted Claude, whose answer holds ``texts`` in place of its own statement."""
+    scripted = ThinkingClaude(exhausted=set())
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        response = scripted(request)
+        body = response.json()
+        if body.get("stop_reason") != "end_turn":
+            return response
+        answer = json.loads(body["content"][1]["text"])
+        (one,) = answer["claims"]
+        first = one["citations"][0]
+        answer["claims"] = [{"text": t.format(first=first), "citations": [first]} for t in texts]
+        body["content"][1]["text"] = json.dumps(answer)
+        return httpx.Response(200, json=body)
+
+    return handler
+
+
+def _scripted_run(api, monkeypatch, route, texts, body=BODY):  # noqa: F811
+    if route == "local":
+        monkeypatch.setattr(sys.modules[__name__], "CLAIMS", texts)
+        run, text = _ask(api, monkeypatch, both(), body=body)
+    else:
+        monkeypatch.setenv(second_check.SWITCH, "baseline")
+        monkeypatch.setattr(analyst_api.claim_verifier, "configured", lambda environ: (both(), None))
+        _claude(monkeypatch, _written_by_claude(texts))
+        run = api.post("/api/v1/agent-runs", json=body).json()
+        text = json.dumps(run, ensure_ascii=False)
+    return run, text
+
+
+@pytest.mark.parametrize("route", ["local", "claude"])
+def test_a_reference_to_a_broken_sentence_is_absent_on_either_route(api, monkeypatch, route):  # noqa: F811
+    cut = "Der Kommentar sagt, dass die Vergütung ..."
+    reference = "Mit dieser Reduktion sinken die Kosten."
+    run, text = _scripted_run(api, monkeypatch, route, [SUPPORTED, cut, reference])
+
+    assert [c["text"] for c in run["answer"]["claims"]] == [SUPPORTED]
+    assert [item["cause"] for item in run["verification"]["not_released"]] == ["broken_text", "unclear_subject"]
+    assert cut not in text and reference not in text
+
+
+@pytest.mark.parametrize("route", ["local", "claude"])
+def test_a_broken_text_reaches_no_reader_on_either_route(api, monkeypatch, route):  # noqa: F811
+    """Every judge confirms the three statements; the model broke one off inside a mark of the prompt
+    and put a passage number into another (Erhan's judgements of 29 December 2026)."""
+    run, text = _scripted_run(api, monkeypatch, route, [SUPPORTED, CUT, NUMBERED])
+
+    assert [c["text"] for c in run["answer"]["claims"]] == [SUPPORTED]
+    assert [(n["name"], n["cause"]) for n in run["verification"]["not_released"]] == [
+        ("Aussage 2", "broken_text"),
+        ("Aussage 3", "broken_text"),
+    ]
+    assert "<passage" not in text and "Glitzerndes" not in text and "Regelwerk" not in text
 
 
 def test_the_reason_a_reader_sees_is_the_one_the_record_and_the_export_keep(

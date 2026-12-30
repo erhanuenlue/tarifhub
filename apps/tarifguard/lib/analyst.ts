@@ -845,9 +845,14 @@ export const CODE_CHECKS = [
   "ob eine genannte Passage die Zahlen der Aussage enthält",
   "ob ein Taxpunkt-Schritt (von A auf B) der gewählten Position dem Brief entspricht",
   "ob sie eine Änderung verneint, die der Brief belegt",
+  "ob ihr Text vollständig ist und keine technischen Zeichen enthält",
 ];
-export const CODE_CHECKS_TEXT =
-  "Der Code prüft bei jeder Aussage, " + CODE_CHECKS.join("; ") + ". Alles Weitere entscheiden die Prüfmodelle.";
+/** A stored run predates the check of the text and lists only the checks in use at the time. */
+const CHECKS_OF_A_STORED_RUN = 6;
+export function codeChecksText(replay = false): string {
+  const checks = replay ? CODE_CHECKS.slice(0, CHECKS_OF_A_STORED_RUN) : CODE_CHECKS;
+  return "Der Code prüft bei jeder Aussage, " + checks.join("; ") + ". Alles Weitere entscheiden die Prüfmodelle.";
+}
 
 /** The headline of the checks: only when something was released, never a green sentence over an
  * empty answer. It says what holds of every shown statement, no more (#207): the code may confirm one

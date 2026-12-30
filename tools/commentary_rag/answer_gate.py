@@ -20,8 +20,12 @@ switches it on. Where both withhold a statement, the reader sees the second chec
 in behind everything the gate withholds without it, the attribution included, so nothing comes back
 because of it; then the attribution reads once more what is still shown.
 
-Last, over what is left and in the order a reader sees it, the attribution (``attribution``, issue
+First among the checks on the remaining statements comes attribution (``attribution``, issue
 #192): an explanation stands only beside the position its section is about. It runs in every mode.
+
+Both product routes also name the check of the text (``statement_text``). It withholds a broken
+statement and references to it. A statement confirmed against the brief is exempt. A replay of
+recorded decisions uses ``RECORDED``, which keeps the attribution alone.
 
 The gate fails closed: with the source check off, failed or not run, only what the code confirmed
 is released, and the result says so; the same holds for an enforced second check.
@@ -42,7 +46,7 @@ from __future__ import annotations
 
 import os
 import re
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 
@@ -54,6 +58,7 @@ import number_guard as reading  # the words of a reason: never swapped for anoth
 import position_check
 import product_evidence
 import second_check
+import statement_text
 
 VERSION = "answer-gate/7"  # 7: the edition a confirmed statement names (F07)
 
@@ -148,6 +153,22 @@ KINDS = {
 }
 GUARD_CAUSES = ("place_not_cited", "number_not_in_citation", "not_in_named_passage")
 SHOWN_NUMBERS = 3  # numbers a reason names; more are counted
+
+# The checks over what is still shown, in the order a reader sees it. Each takes (claims, rows, positions,
+# records) and gives what it withholds, by index.
+LastCheck = Callable[..., Mapping[int, attribution.Held]]
+
+
+def _by_section(*read) -> Mapping[int, attribution.Held]:
+    """The attribution, looked up when it runs: a replay of what ran before it sets it aside."""
+    return attribution.withheld(*read)
+
+
+RECORDED: tuple[LastCheck, ...] = (_by_section,)
+# Preserve every veto of RECORDED first. Removing a broken subject can otherwise make a
+# following statement appear to refer to the asked position instead.
+PRODUCT: tuple[LastCheck, ...] = (*RECORDED, statement_text.withheld)
+_HELD_REASONS = REASONS | statement_text.REASONS
 
 
 @dataclass(frozen=True)
@@ -332,11 +353,13 @@ def gate(  # noqa: PLR0913 - one answer and everything it is checked against, by
     judges: Sequence[claim_verifier.Judge] = (),
     off_reason: str | None = None,
     policy: str = "strict",
+    last: Sequence[LastCheck] = RECORDED,
 ) -> Gated:
     """Run every check on ``answer`` and release only its confirmed claims. ``anchors`` are the
     positions' places in the official documents, ``editions`` the ones the question is about, and
     ``second`` is the second check in its mode (``second_check.BASELINE``: none), ``third`` the one on
-    the asked position: off unless the caller names it."""
+    the asked position: off unless the caller names it. ``last`` are the checks over what is still
+    shown: the product's routes name ``PRODUCT``."""
     claims = list((answer or {}).get("claims") or [])
     read = [
         brief_confirmation.confirm(
@@ -444,9 +467,9 @@ def gate(  # noqa: PLR0913 - one answer and everything it is checked against, by
         for n in range(len((answer or {}).get("missing_evidence") or []))
     ]
     again, tied = _both(second, third, answer, [*rows, *gaps], passages, positions, records)
-    rows = _in_place(claims, [_after(row, again) for row in rows], positions, records)
+    rows = _in_place(claims, [_after(row, again) for row in rows], positions, records, last)
     if tied.withheld:  # behind the gate without it: what that one withholds stays withheld
-        rows = _in_place(claims, [_tied(row, tied) for row in rows], positions, records)
+        rows = _in_place(claims, [_tied(row, tied) for row in rows], positions, records, last)
     rows = [
         row | dict(zip(("reason", "basis"), _worded(row, claims, rows, checked, positions, records, guards), strict=True))
         for row in rows
@@ -519,12 +542,22 @@ def _after(row: dict, again: second_check.Outcome) -> dict:
 
 
 def _in_place(
-    claims: Sequence[Mapping], rows: Sequence[dict], positions: Sequence[Mapping], records: Mapping[str, Mapping]
+    claims: Sequence[Mapping],
+    rows: Sequence[dict],
+    positions: Sequence[Mapping],
+    records: Mapping[str, Mapping],
+    last: Sequence[LastCheck],
 ) -> list[dict]:
-    """The rows with the attribution's decision over what is still shown. It only withholds; a row withheld before keeps
-    its cause."""
-    foreign = attribution.withheld(claims, rows, positions, records)
-    return [_attributed(row, foreign.get(row["index"]) if row["released"] else None) for row in rows]
+    """The rows with the decisions of the ``last`` checks over what is still shown, until none withholds anything more: a
+    statement withheld changes what the ones after it refer to. They only withhold; a row withheld before keeps its
+    cause."""
+    while True:
+        shown = sum(row["released"] for row in rows)
+        for check in last:
+            held = check(claims, rows, positions, records)
+            rows = [_attributed(row, held.get(row["index"]) if row["released"] else None) for row in rows]
+        if shown == sum(row["released"] for row in rows):
+            return rows
 
 
 def _attributed(row: dict, held: attribution.Held | None) -> dict:
@@ -537,7 +570,7 @@ def _attributed(row: dict, held: attribution.Held | None) -> dict:
         "released": False,
         "confirmed_by": None,
         "cause": held.cause,
-        "reason": REASONS[held.cause],
+        "reason": _HELD_REASONS[held.cause],
         "attribution": {
             "released_before": row["confirmed_by"],
             "subject": list(held.subject),

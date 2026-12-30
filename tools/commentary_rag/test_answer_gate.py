@@ -17,6 +17,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import answer_gate
 import claim_verifier as cv
+import decision_export
+import passage_replay
 import product_evidence as pe
 import second_check
 from test_brief_confirmation import ANCHORS, JAN, JUL, RUN2_CLAIM_1, SCREENING, TAXE, _check
@@ -62,7 +64,9 @@ def claim(text: str, *citations: str) -> dict:
     return {"text": text, "citations": list(citations)}
 
 
-def gate(claims, missing=(), by=None, positions=(TAXE, SCREENING), off=None):
+def gate(  # noqa: PLR0913 - one answer and what a test changes about it
+    claims, missing=(), by=None, positions=(TAXE, SCREENING), off=None, last=answer_gate.RECORDED
+):
     """The gate without its second check, which test_second_check.py holds."""
     return answer_gate.gate(
         {"status": "answered", "claims": list(claims), "missing_evidence": list(missing)},
@@ -76,6 +80,7 @@ def gate(claims, missing=(), by=None, positions=(TAXE, SCREENING), off=None):
         judges=judges() if by is None else by,
         off_reason=off,
         second=second_check.BASELINE,
+        last=last,
     )
 
 
@@ -596,15 +601,66 @@ VIOLATIONS = {  # each part of the console's sentence, with a claim every judge 
         claim("Die Passagen belegen keine Änderung der Position 4700.00.", S25_5),
         "brief_unconfirmed",
     ),
+    "ob ihr Text vollständig ist und keine technischen Zeichen enthält": (
+        claim(f"{SAVES.rstrip('.')} (<passage id=", S24_3),
+        "broken_text",
+    ),
 }
 
 
-@pytest.mark.parametrize(("statement", "cause"), VIOLATIONS.values(), ids=VIOLATIONS)
-def test_each_check_the_console_names_stops_a_violation_the_judges_let_through(statement, cause):
-    assert refused(gate([statement]))["Aussage 1"][1] == cause
+@pytest.mark.parametrize("violation", VIOLATIONS.values(), ids=VIOLATIONS)
+def test_each_check_the_console_names_stops_a_violation_the_judges_let_through(violation):
+    statement, cause, positions = (*violation, (TAXE, SCREENING))[:3]
+
+    gated = gate([statement], positions=positions, last=answer_gate.PRODUCT)
+
+    assert refused(gated)["Aussage 1"][1] == cause
 
 
 def test_the_console_names_exactly_the_checks_tested_here():
     source = CONSOLE.read_text(encoding="utf-8").split("CODE_CHECKS = [")[1].split("];")[0]
 
     assert [json.loads(line.strip(" ,")) for line in source.strip().splitlines()] == [*VIOLATIONS]
+
+
+def test_removing_a_broken_subject_cannot_undo_a_section_veto(monkeypatch):
+    monkeypatch.setattr(sys.modules[__name__], "RECORDS", passage_replay.inputs()["after"])
+    claims = [
+        claim("Für die Auftragstaxe gilt nun (<passage id=", S24_3),
+        claim("Die gesamte Vergütung bleibt gleich.", S25_5),
+    ]
+    before = gate(claims, positions=[SCREENING])
+    assert refused(before) == {"Aussage 2": ("withheld", "foreign_section")}
+    product = gate(claims, positions=[SCREENING], last=answer_gate.PRODUCT)
+    assert refused(product) == {**refused(before), "Aussage 1": ("withheld", "broken_text")}
+
+
+def _july_product(position, claims, last=answer_gate.PRODUCT):
+    return answer_gate.gate(
+        {"status": "answered", "claims": claims, "missing_evidence": []},
+        positions=[position], records=passage_replay.inputs()["after"],
+        supplied=[pid for c in claims for pid in c["citations"]], excerpts={}, anchors=ANCHORS,
+        editions=[JUL], earlier=JAN, judges=judges(), second=second_check.BASELINE, last=last,
+    )
+
+
+def test_a_reference_cannot_move_to_a_different_position_after_a_broken_statement():
+    position = {"bag_code": "1006.00", "designation": "Vitamin D"}
+    pid = f"{JUL}/p4/s2.4/1"
+    claims = [
+        claim("Der Tarif der Position 1006.00 sinkt um 20 %.", f"{JUL}/p5/s2.4/1"),
+        claim("Die Auftragstaxe wird (<passage id=", pid),
+        claim("Mit dieser Reduktion soll sichergestellt werden, dass der Verzicht auf «fees for service» nicht "
+              "zu höheren Entschädigungen der Laboratorien führt.", pid),
+        claim("Für die Auftragstaxe empfahl der Runde Tisch eine Kürzung.", pid),
+    ]
+    assert len(released(_july_product(position, claims, answer_gate.RECORDED))) == 4
+    product = _july_product(position, claims)
+    assert refused(product)["Aussage 3"] == ("withheld", "unclear_subject")
+    assert list(released(product)) == ["Aussage 1", "Aussage 4"]
+
+
+def test_broken_text_exports_under_its_own_name():
+    gated = _july_product(TAXE, [claim("Die Auftragstaxe wird (<passage id=", f"{JUL}/p4/s2.4/1")])
+    rows = list(decision_export.rows(gated, ["4700.00"], passage_replay.inputs()["after"]))
+    assert [r["group"] for r in rows] == ["broken_text"]

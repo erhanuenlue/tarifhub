@@ -1,6 +1,6 @@
 import { fireEvent, screen, within } from "@testing-library/react";
 
-import { CODE_CHECKS_TEXT, MARK_MEANING, markMeaning, officialLine, type PositionBrief } from "@/lib/analyst";
+import { MARK_MEANING, codeChecksText, markMeaning, officialLine, type PositionBrief } from "@/lib/analyst";
 
 import { answered, fixture, POSITIONS, texts } from "./_panel";
 
@@ -214,7 +214,12 @@ describe("the gated answer", () => {
     await answered(GATE.run_2);
     expect(texts("agent-headline")).toEqual(["Jede übernommene Aussage ist bestätigt; bei jeder steht, von wem."]);
     // each part has a test that shows the check stop a violation: tools/commentary_rag/test_answer_gate.py
-    expect(texts("agent-code-checks")).toEqual([CODE_CHECKS_TEXT]);
+    expect(texts("agent-code-checks")).toEqual([codeChecksText()]);
+  });
+
+  it("names for a stored run only the checks it went through", async () => {
+    await answered({ ...GATE.run_2, replay: true });
+    expect(texts("agent-code-checks")).toEqual([codeChecksText(true)]);
   });
 
   it("names the database the passage index really lives in", async () => {

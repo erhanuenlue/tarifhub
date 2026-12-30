@@ -415,7 +415,7 @@ with «ja» and at least one quoted tie, every quoted tie found in the passage i
 
 ### The attribution (both routes, every mode)
 
-Last in the gate, after the second check and over what every other check left, `attribution.py` (#192) reads the shown
+After the second check, over what every other check left, `attribution.py` (#192) reads the shown
 statements in the order a reader sees them. Each judge reads one statement alone, so a sentence of the commentary that is
 literally in its passage can still stand beside the wrong position («Die Begründung dafür ist, ...» right after the cut of
 4700.00, from the section on 1368.00). It can only withhold; what it withholds lends no position to the statements after it.
@@ -457,6 +457,17 @@ amount of a position's form («1368.00 Schweizer Franken», «CHF 1368.00», «1
 statement stays, and behind a veto of `answer-gate/5` nothing more goes. The run record keeps which reading
 withheld it (`diagnosis`: `answer-gate/5`, `corrected` or `context`, and the round).
 
+### The check of the text (both routes)
+
+On both product routes, `answer_gate.PRODUCT` preserves the attribution vetoes first. Then `statement_text.py`
+withholds a statement that ends mid-sentence, leaves a quotation or bracket open or contains a mark of the prompt
+such as `<passage id=` (`broken_text`). After removing a statement it follows references in the first sentence
+of each following statement until the chain ends (`unclear_subject`). A reference such as «Mit dieser Reduktion»
+can occur inside the sentence. The check skips statements confirmed against the brief and never rewrites text.
+
+Attribution and the check of the text repeat until nothing more disappears. Replays keep `answer_gate.RECORDED`,
+the attribution alone, as the default. See [the check of the text](../evidence/2026-12-29-text-and-amounts.md).
+
 ### Causes and reasons (`answer-gate/6`)
 
 Each withheld statement keeps four things apart: the kind the check found (`kind`), the cause the gate decided (`cause`),
@@ -469,6 +480,7 @@ decides a release.
 | Code, numbers | `number_not_in_citation`, `not_in_named_passage` | «Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: ...», or the literal absence where it is established («Die Zahl 52,5 steht in keiner der zitierten Passagen») |
 | Code, place | `uncited`, `citation_unrelated`, `place_not_cited`, `no_checked_place` | what the code could not confirm of the citation or the place |
 | Code, attribution | `foreign_reason`, `foreign_section`, `unclear_reason`, `unclear_subject` | the section's owner where the corrected reading reads the same subject and the section is not about it, else «Die Prüfung konnte die Begründung keiner Position sicher zuordnen» (of a statement that explains nothing: «... die Aussage ...») |
+| Code, the check of the text | `broken_text`, `unclear_subject` | «Der Text der Aussage ist abgebrochen oder enthält technische Zeichen» or the neutral reason for an unclear subject |
 | Judges | `says_nothing`, `judges_disagree`, `source_contradicts`, `code_judge_disagree` | a judgment: «Kein Prüfmodell hat ...», «Nicht alle Prüfmodelle haben ...», «Mindestens ein Prüfmodell bewertet ...» |
 | Second judge | `judge_partly`, `judge_unsupported`, `judge_quote_invalid`, `judge_no_verdict` | «Das zweite Prüfmodell bewertet ...», or that the second check gave no usable result; its notice says of a quote that did not hold only that the check of the quotes was not fully successful |
 | Nobody | `not_judged`, `call_failed`, `no_judge_answered` | that no judge gave a usable verdict («Die Quellenprüfung lieferte kein verwertbares Urteil» where every call failed or was refused) |

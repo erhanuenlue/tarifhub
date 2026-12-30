@@ -1,0 +1,84 @@
+{
+ "counts": {
+  "answers": 189,
+  "broken_text": 8,
+  "statements": 1375,
+  "unclear_subject": 1
+ },
+ "withheld": [
+  {
+   "cause": "broken_text",
+   "positions": [
+    "4700.00"
+   ],
+   "text": "Die Auftragstaxe für die Position 4700.00 wurde vom Tarif von 21.6 TP auf 16.6 TP reduziert, wobei diese Änderung per 1. Juli 2026 in Kraft tritt. Dies wird in der Passage mit der ID 2026-07-01/p6/s2.5/5 direkt genannt.",
+   "file": "docs/evidence/2026-12-15-passages/live/first-round.json"
+  },
+  {
+   "cause": "broken_text",
+   "positions": [
+    "4700.00"
+   ],
+   "text": "Die Auftragstaxe für die Position 4700.00 wurde vom Tarif von 21.6 TP auf 16.6 TP reduziert, wobei diese Änderung per 1. Juli 2026 in Kraft tritt. Dies wird in der Passage mit der ID 2026-07-01/p6/s2.5/5 direkt genannt.",
+   "file": "docs/evidence/2026-12-15-passages/live/responses.json"
+  },
+  {
+   "cause": "broken_text",
+   "positions": [
+    "1727.10",
+    "1749.00"
+   ],
+   "text": "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen: Bezeichnung Pos.-Nr. Kürzung um (in %) Vitamin D 1006.00 20 Holotranscobalamin (Holo TC) 1727.10 20 Vitamin B12 bzw. Cobalamin 1749.00 20 C-reaktives Protein (CRP) 1245.00 10 Ferritin 1314.00 10 Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten 1374.00 10 Spezifisches IgE oder IgG, Einzelallergene oder Allergenmischungen ohne Unterscheidung einzelner spezifischer IgE/IgG 1446.10 10 Thyreotropin (TSH) 1718.10 10 Urin, nativ oder konserviert inkl. Keimzählung 3333.00 10 Chlamydia trachomatis, 1 Keim oder 1. Keim 3396.00 10",
+   "file": "docs/evidence/2026-12-17-judge-v2-evaluation/live/runs.json"
+  },
+  {
+   "cause": "broken_text",
+   "positions": [
+    "3396.00"
+   ],
+   "text": "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen: Bezeichnung Pos.-Nr. Kürzung um (in %) Vitamin D 1006.00 20 Holotranscobalamin (Holo TC) 1727.10 20 Vitamin B12 bzw. Cobalamin 1749.00 20 C-reaktives Protein (CRP) 1245.00 10 Ferritin 1314.00 10 Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten 1374.00 10 Spezifisches IgE oder IgG, Einzelallergene oder Allergenmischungen ohne Unterscheidung einzelner spezifischer IgE/IgG 1446.10 10 Thyreotropin (TSH) 1718.10 10 Urin, nativ oder konserviert inkl. Keimzählung 3333.00 10 Chlamydia trachomatis, 1 Keim oder 1. Keim 3396.00 10",
+   "file": "docs/evidence/2026-12-24-local-model-switch/runs-comparison.json"
+  },
+  {
+   "cause": "broken_text",
+   "positions": [
+    "4700.00"
+   ],
+   "text": "Die Änderung der Auftragstaxe für Position 4700.00 erfolgt im Rahmen einer allgemeinen Reduktion der Auftragstaxe um 5 TP, wie in der Passage mit der ID 2026-07-01/p6/s2.5/4 beschrieben. Diese Reduktion ist Teil einer Empfehlung des Runden Tisches zur Kostendämpfung im Gesundheitswesen.",
+   "file": "docs/evidence/2026-12-15-passages/live/first-round.json"
+  },
+  {
+   "cause": "broken_text",
+   "positions": [
+    "4700.00"
+   ],
+   "text": "Die Änderung der Auftragstaxe für Position 4700.00 ist eng mit der Position 1368.00 verknüpft, da die Auftragstaxe um 5 TP reduziert wird, um die Gesamtvorgutung für das Neugeborenen-Screening Schweiz beizubehalten. Dies wird in der Passage mit der ID 2026-07-01/p6/s2.5/5 erklärt.",
+   "file": "docs/evidence/2026-12-15-passages/live/first-round.json"
+  },
+  {
+   "cause": "broken_text",
+   "positions": [
+    "4700.00"
+   ],
+   "text": "Die Änderung ist Teil eines umfassenden Tarifmodells, das auch die Position 1368.00 betrifft, wobei der Tarif für diese Position von 59.4 TP auf 64.4 TP erhöht wird, um die Reduktion der Auftragstaxe zu kompensieren. Dies wird in der Passage mit der ID 2026-07-01/p6/s2.5/5 genannt.",
+   "file": "docs/evidence/2026-12-15-passages/live/first-round.json"
+  },
+  {
+   "cause": "broken_text",
+   "positions": [
+    "4700.00"
+   ],
+   "text": "Die Änderung tritt per 1. Juli 2026 in Kraft und ist Teil der Änderungen des Anhangs 3 KLV vom 9. Juni 2026, wie in der Passage mit der ID 2026-07-01/p6/s2.5/4 und 2026-07-01/p6/s2.5/5 angegeben.",
+   "file": "docs/evidence/2026-12-15-passages/live/first-round.json"
+  },
+  {
+   "cause": "unclear_subject",
+   "positions": [
+    "1727.10",
+    "1749.00"
+   ],
+   "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+   "file": "docs/evidence/2026-12-17-judge-v2-evaluation/live/runs.json"
+  }
+ ]
+}
