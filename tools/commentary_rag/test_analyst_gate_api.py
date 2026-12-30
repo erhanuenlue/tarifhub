@@ -169,16 +169,14 @@ def _scripted_run(api, monkeypatch, route, texts, body=BODY):  # noqa: F811
 
 
 @pytest.mark.parametrize("route", ["local", "claude"])
-def test_only_the_rise_survives_on_the_screening_route(api, monkeypatch, route):  # noqa: F811
-    """The cited section prints 5 TP for the fall of the fee and a matching rise for screening."""
-    rise = "Damit erhöht sich der Tarif um 5 TP."
-    fall = "Damit verringert sich der Tarif um 5 TP."
+def test_a_reference_to_a_broken_sentence_is_absent_on_either_route(api, monkeypatch, route):  # noqa: F811
     cut = "Der Kommentar sagt, dass die Vergütung ..."
-    run, text = _scripted_run(api, monkeypatch, route, [rise, fall, cut], {**BODY, "positions": ["1368.00"]})
+    reference = "Mit dieser Reduktion sinken die Kosten."
+    run, text = _scripted_run(api, monkeypatch, route, [SUPPORTED, cut, reference])
 
-    assert [c["text"] for c in run["answer"]["claims"]] == [rise]
-    assert [item["cause"] for item in run["verification"]["not_released"]] == ["unclear_subject", "broken_text"]
-    assert fall not in text and cut not in text
+    assert [c["text"] for c in run["answer"]["claims"]] == [SUPPORTED]
+    assert [item["cause"] for item in run["verification"]["not_released"]] == ["broken_text", "unclear_subject"]
+    assert cut not in text and reference not in text
 
 
 @pytest.mark.parametrize("route", ["local", "claude"])

@@ -457,27 +457,16 @@ amount of a position's form («1368.00 Schweizer Franken», «CHF 1368.00», «1
 statement stays, and behind a veto of `answer-gate/5` nothing more goes. The run record keeps which reading
 withheld it (`diagnosis`: `answer-gate/5`, `corrected` or `context`, and the round).
 
-### The text and its amounts (both routes)
+### The check of the text (both routes)
 
-On both product routes, `answer_gate.PRODUCT` preserves the attribution vetoes first. It then checks text and amounts.
-All three checks repeat until the set of visible statements stops shrinking. The two product checks skip statements
-confirmed against the brief. A replay keeps `answer_gate.RECORDED`, the attribution alone, as its default.
+On both product routes, `answer_gate.PRODUCT` preserves the attribution vetoes first. Then `statement_text.py`
+withholds a statement that ends mid-sentence, leaves a quotation or bracket open or contains a mark of the prompt
+such as `<passage id=` (`broken_text`). After removing a statement it follows references in the first sentence
+of each following statement until the chain ends (`unclear_subject`). A reference such as «Mit dieser Reduktion»
+can occur inside the sentence. The check skips statements confirmed against the brief and never rewrites text.
 
-- `statement_text.py` withholds unfinished text and marks of the prompt such as `<passage id=` (`broken_text`).
-  After either product check removes a statement, it also withholds a chain of references to it (`unclear_subject`).
-  The reference can stand anywhere in the first sentence. A new subject can end the chain.
-- `amount_context.py` checks repeated amounts written in digits in francs or tax points. It compares the subject of
-  each part of a sentence with the corresponding places in the cited passages. An explicit position takes precedence.
-  In its absence the check looks left, then to the sentence, the previous sentence, and finally to the question
-  together with the last named subject. Each candidate must fit. A total needs a word for the total, a group needs
-  a plural, and a tariff step from the brief needs one clear direction. A fee range supplies no separate cut.
-  A mismatch gives `unclear_subject`.
-- When the cited places only propose an amount, the statement needs a report of the proposal, a condition in the
-  subjunctive or a forecast following the report in the same statement. An unrecognised form can withhold a correct
-  statement (`amount_proposed`). For example, «Der Runde Tisch riet dazu» no longer suffices. A following sentence
-  cannot put a recommendation into effect without a decided amount of its own. Percentages are outside this check.
-
-Evidence: [2026-12-29](../evidence/2026-12-29-text-and-amounts.md).
+Attribution and the check of the text repeat until nothing more disappears. Replays keep `answer_gate.RECORDED`,
+the attribution alone, as the default. See [the check of the text](../evidence/2026-12-29-text-and-amounts.md).
 
 ### Causes and reasons (`answer-gate/6`)
 
@@ -491,7 +480,7 @@ decides a release.
 | Code, numbers | `number_not_in_citation`, `not_in_named_passage` | «Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: ...», or the literal absence where it is established («Die Zahl 52,5 steht in keiner der zitierten Passagen») |
 | Code, place | `uncited`, `citation_unrelated`, `place_not_cited`, `no_checked_place` | what the code could not confirm of the citation or the place |
 | Code, attribution | `foreign_reason`, `foreign_section`, `unclear_reason`, `unclear_subject` | the section's owner where the corrected reading reads the same subject and the section is not about it, else «Die Prüfung konnte die Begründung keiner Position sicher zuordnen» (of a statement that explains nothing: «... die Aussage ...») |
-| Code, text and amounts | `broken_text`, `amount_proposed`, `unclear_subject` | «Der Text der Aussage ist abgebrochen oder enthält technische Zeichen»; «Die Quelle nennt diesen Betrag nur als Vorschlag, die Aussage sagt das nicht eindeutig»; for another position's amount the neutral reason of the attribution |
+| Code, the check of the text | `broken_text`, `unclear_subject` | «Der Text der Aussage ist abgebrochen oder enthält technische Zeichen» or the neutral reason for an unclear subject |
 | Judges | `says_nothing`, `judges_disagree`, `source_contradicts`, `code_judge_disagree` | a judgment: «Kein Prüfmodell hat ...», «Nicht alle Prüfmodelle haben ...», «Mindestens ein Prüfmodell bewertet ...» |
 | Second judge | `judge_partly`, `judge_unsupported`, `judge_quote_invalid`, `judge_no_verdict` | «Das zweite Prüfmodell bewertet ...», or that the second check gave no usable result; its notice says of a quote that did not hold only that the check of the quotes was not fully successful |
 | Nobody | `not_judged`, `call_failed`, `no_judge_answered` | that no judge gave a usable verdict («Die Quellenprüfung lieferte kein verwertbares Urteil» where every call failed or was refused) |

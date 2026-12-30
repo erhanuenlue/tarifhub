@@ -3,7 +3,7 @@
 The model reads its passages inside marks (``<passage id="2026-07-01/p4/s2.4/2" ...>``) and now and
 then copies one into its text, or stops in the middle of a sentence. No source check looks at that:
 the words that are there stand in the passage. ``broken`` says why such a text is not shown. It never
-changes a text. When a product check removes a statement, references to it go too.
+changes a text. References to a broken statement go too.
 """
 
 from __future__ import annotations
@@ -62,11 +62,9 @@ def withheld(
     rows: Sequence[Mapping],
     positions: Sequence[Mapping],
     records: Mapping[str, Mapping],
-    *,
-    after: str = RULE,
 ) -> dict[int, attribution.Held]:
-    """Follow a chain across statements until a fresh start. Only product vetoes start it.
-    A brief confirmation always stands. The next pass also sees later checks' vetoes."""
+    """Follow a chain across statements until a fresh start. Only broken text starts it.
+    A brief confirmation always stands. A later pass can see new neighbours after attribution."""
     out = {}
     known = attribution.names(records)
     hidden = False
@@ -74,7 +72,7 @@ def withheld(
         if row["where"] != "claims":
             continue
         if not row["released"]:
-            hidden |= (row.get("diagnosis") or {}).get("rule") in (RULE, after)
+            hidden |= (row.get("diagnosis") or {}).get("rule") == RULE
             continue
         index = row["index"]
         text = claims[index]["text"]

@@ -23,11 +23,9 @@ because of it; then the attribution reads once more what is still shown.
 First among the checks on the remaining statements comes attribution (``attribution``, issue
 #192): an explanation stands only beside the position its section is about. It runs in every mode.
 
-The product's routes name two more checks that go with it (``PRODUCT``): a statement is shown only when
-its text is whole, not broken off and without a mark of the prompt in it (``statement_text``), and when
-the source says of an amount in it what the answer says, whose it is and whether it was decided or only
-proposed (``amount_context``). Both only withhold and neither changes a text. A replay of recorded
-decisions names none of the two (``RECORDED``): those were taken without them.
+Both product routes also name the check of the text (``statement_text``). It withholds a broken
+statement and references to it. A statement confirmed against the brief is exempt. A replay of
+recorded decisions uses ``RECORDED``, which keeps the attribution alone.
 
 The gate fails closed: with the source check off, failed or not run, only what the code confirmed
 is released, and the result says so; the same holds for an enforced second check.
@@ -51,9 +49,7 @@ import re
 from collections.abc import Callable, Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
-from functools import partial
 
-import amount_context
 import attribution
 import brief_confirmation
 import claim_verifier
@@ -171,12 +167,8 @@ def _by_section(*read) -> Mapping[int, attribution.Held]:
 RECORDED: tuple[LastCheck, ...] = (_by_section,)
 # Preserve every veto of RECORDED first. Removing a broken subject can otherwise make a
 # following statement appear to refer to the asked position instead.
-PRODUCT_ONLY: tuple[LastCheck, ...] = (
-    partial(statement_text.withheld, after=amount_context.RULE),
-    amount_context.withheld,
-)
-PRODUCT: tuple[LastCheck, ...] = (*RECORDED, *PRODUCT_ONLY)
-_HELD_REASONS = REASONS | statement_text.REASONS | amount_context.REASONS
+PRODUCT: tuple[LastCheck, ...] = (*RECORDED, statement_text.withheld)
+_HELD_REASONS = REASONS | statement_text.REASONS
 
 
 @dataclass(frozen=True)

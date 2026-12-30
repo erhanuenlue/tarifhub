@@ -846,10 +846,8 @@ export const CODE_CHECKS = [
   "ob ein Taxpunkt-Schritt (von A auf B) der gewählten Position dem Brief entspricht",
   "ob sie eine Änderung verneint, die der Brief belegt",
   "ob ihr Text vollständig ist und keine technischen Zeichen enthält",
-  "ob die Quelle einen Betrag einer anderen Position zuordnet",
-  "ob die Quelle einen Betrag nur als Vorschlag nennt",
 ];
-/** The last three came on 29 December 2026: a stored run was answered without them, so it does not name them. */
+/** A stored run predates the check of the text and lists only the checks in use at the time. */
 const CHECKS_OF_A_STORED_RUN = 6;
 export function codeChecksText(replay = false): string {
   const checks = replay ? CODE_CHECKS.slice(0, CHECKS_OF_A_STORED_RUN) : CODE_CHECKS;

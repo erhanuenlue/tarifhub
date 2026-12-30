@@ -1671,13 +1671,13 @@
      "path": "ABGRENZUNG.md",
      "line": 9,
      "quote": "- **Übernommene Basis:** der Commit `530f8501a288f8e99cb7480ace326d42bef9a9c8` vom 3. Juli 2026. Was die Kopie",
-     "sha256": "2aa7f84617c99315b6aa38c1566a95d3f63222d9f4035da09863aba813bef0c9"
+     "sha256": "e8f4474b4c481d89d9ed1ef75094627ce16791d7ed0d48a6019e63365195e0d1"
     },
     {
      "path": "ABGRENZUNG.md",
      "line": 3,
      "quote": "Diese Datei trennt die **übernommene Basis (Commit 530f850)** von der **Projektarbeit**.",
-     "sha256": "2aa7f84617c99315b6aa38c1566a95d3f63222d9f4035da09863aba813bef0c9"
+     "sha256": "e8f4474b4c481d89d9ed1ef75094627ce16791d7ed0d48a6019e63365195e0d1"
     }
    ],
    "reread_after": "phase 2"
@@ -1691,7 +1691,7 @@
      "path": "ABGRENZUNG.md",
      "line": 11,
      "quote": "- **Projektarbeit:** die Commits im Bereich `530f850..main`, also alles, was danach hinzukam oder geändert wurde.",
-     "sha256": "2aa7f84617c99315b6aa38c1566a95d3f63222d9f4035da09863aba813bef0c9"
+     "sha256": "e8f4474b4c481d89d9ed1ef75094627ce16791d7ed0d48a6019e63365195e0d1"
     }
    ],
    "reread_after": "phase 2"
@@ -1705,7 +1705,7 @@
      "path": "ABGRENZUNG.md",
      "line": 11,
      "quote": "- **Projektarbeit:** die Commits im Bereich `530f850..main`, also alles, was danach hinzukam oder geändert wurde.",
-     "sha256": "2aa7f84617c99315b6aa38c1566a95d3f63222d9f4035da09863aba813bef0c9"
+     "sha256": "e8f4474b4c481d89d9ed1ef75094627ce16791d7ed0d48a6019e63365195e0d1"
     }
    ],
    "reread_after": "phase 2"
@@ -1719,7 +1719,7 @@
      "path": "ABGRENZUNG.md",
      "line": 132,
      "quote": "git diff --shortstat --no-renames --diff-filter=AM 530f850..main -- services/mcp",
-     "sha256": "2aa7f84617c99315b6aa38c1566a95d3f63222d9f4035da09863aba813bef0c9"
+     "sha256": "e8f4474b4c481d89d9ed1ef75094627ce16791d7ed0d48a6019e63365195e0d1"
     }
    ],
    "reread_after": "phase 2"
@@ -2110,13 +2110,13 @@
      "path": "ABGRENZUNG.md",
      "line": 9,
      "quote": "- **Übernommene Basis:** der Commit `530f8501a288f8e99cb7480ace326d42bef9a9c8` vom 3. Juli 2026. Was die Kopie",
-     "sha256": "2aa7f84617c99315b6aa38c1566a95d3f63222d9f4035da09863aba813bef0c9"
+     "sha256": "e8f4474b4c481d89d9ed1ef75094627ce16791d7ed0d48a6019e63365195e0d1"
     },
     {
      "path": "ABGRENZUNG.md",
      "line": 11,
      "quote": "- **Projektarbeit:** die Commits im Bereich `530f850..main`, also alles, was danach hinzukam oder geändert wurde.",
-     "sha256": "2aa7f84617c99315b6aa38c1566a95d3f63222d9f4035da09863aba813bef0c9"
+     "sha256": "e8f4474b4c481d89d9ed1ef75094627ce16791d7ed0d48a6019e63365195e0d1"
     }
    ],
    "derived": {
@@ -2202,7 +2202,7 @@
      "path": "docs/architecture/10-quality-and-evaluation.md",
      "line": 17,
      "quote": "The answers of the product page were judged on the page that now stands at `/change-analyst/alle-aenderungen`. The excerpt on the main page has not been judged.",
-     "sha256": "3b58c7ecd43ae877f4c2c28b426f1d1c530f935c8b37cbf4d84d44ce19e71973"
+     "sha256": "14c72a923500ef31d0683cc183dee0d48342b45286a3d09f5e416ca796cdd581"
     }
    ],
    "reread_after": "freeze"
@@ -3382,7 +3382,7 @@
      "path": "apps/tarifguard/lib/analyst.ts",
      "line": 758,
      "quote": "/** The model's hints at missing evidence: counted, never shown (no check reads them as facts). */",
-     "sha256": "624a82cc390f7e6493e1ca37d03d102a1389a3b3e0fac79648c287ab92eeee5d"
+     "sha256": "a459f8ed6afb23a6d61e949d340fd72a3f1fa6f4895da8ecdf70d517674bf041"
     },
     {
      "path": "tools/commentary_rag/product_evidence.py",
@@ -4981,7 +4981,7 @@
      "path": "docs/architecture/06-runtime-view.md",
      "line": 35,
      "quote": "The release gate reads every statement. Code compares numbers, dates and positions, and judge models read the statement beside its passages.",
-     "sha256": "d029a5e79d5788e83c98ea27399081904697a029b3c5d4ff126187281c937daa"
+     "sha256": "3d566f607f145bafbf4d6e58396d01c971811f8380afd9a35568626fd7279047"
     }
    ],
    "reread_after": "freeze"
@@ -7628,7 +7628,7 @@
      "path": "docs/architecture/10-quality-and-evaluation.md",
      "line": 1045,
      "quote": "| Entry 14, judged on 19 December 2026 | six selections of positions | both routes;",
-     "sha256": "3b58c7ecd43ae877f4c2c28b426f1d1c530f935c8b37cbf4d84d44ce19e71973"
+     "sha256": "14c72a923500ef31d0683cc183dee0d48342b45286a3d09f5e416ca796cdd581"
     }
    ],
    "reread_after": "freeze"
@@ -7802,7 +7802,7 @@
      "path": "docs/architecture/10-quality-and-evaluation.md",
      "line": 942,
      "quote": "The answers held more approved sentences than on 21 December",
-     "sha256": "3b58c7ecd43ae877f4c2c28b426f1d1c530f935c8b37cbf4d84d44ce19e71973"
+     "sha256": "14c72a923500ef31d0683cc183dee0d48342b45286a3d09f5e416ca796cdd581"
     },
     {
      "path": "docs/evidence/2026-12-21-search-ways/README.md",
@@ -7862,7 +7862,7 @@
      "path": "docs/architecture/10-quality-and-evaluation.md",
      "line": 132,
      "quote": "by astra's verdicts B 19, A 18, C 16 `ja` of 20; no difference shown | 9 and 10 December 2026",
-     "sha256": "3b58c7ecd43ae877f4c2c28b426f1d1c530f935c8b37cbf4d84d44ce19e71973"
+     "sha256": "14c72a923500ef31d0683cc183dee0d48342b45286a3d09f5e416ca796cdd581"
     }
    ],
    "reread_after": "freeze"
