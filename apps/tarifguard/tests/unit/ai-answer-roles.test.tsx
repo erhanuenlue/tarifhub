@@ -139,3 +139,24 @@ it("does not pull in unrelated history just because it repeats the headline's da
   asRole(cards(a, 1)[1], "vorgeschichte");
   expect(excerpt(a).sentences.map((c) => c.role)).toEqual(["beschreibung", "inkrafttreten"]);
 });
+
+it.each(["1374.00", "1474.10"])("distinguishes separate targets on the same page for %s", (id) => {
+  const a: EvidenceAnswer = JSON.parse(readFileSync(`tests/fixtures/evidence/changed-${id}.json`, "utf8"))[0];
+  const card = cards(a).find((c) => c.sources.length === 2)!;
+  const open = show(a);
+  const row = screen.getAllByTestId("answer-sentence").find((r) => r.textContent?.startsWith(card.text))!;
+  const buttons = [...row.querySelectorAll("button")];
+  expect(new Set(buttons.map((b) => b.textContent)).size).toBe(2);
+  buttons.forEach((button) => fireEvent.click(button));
+  expect(open.mock.calls).toEqual(card.sources.map((source) => [source]));
+});
+
+it("marks the footnote separately without changing the approved quotation", () => {
+  const a: EvidenceAnswer = JSON.parse(readFileSync("tests/fixtures/evidence/changed-1374.00.json", "utf8"))[0];
+  const card = cards(a).find((c) => c.segments.some((s) => s.passage_id.endsWith("/fn3")))!;
+  show(a);
+  const note = screen.getByRole("doc-footnote");
+  expect(note.textContent).toBe(card.sources[1].find[0]);
+  expect(note.closest('[data-testid="answer-sentence-text"]')?.textContent).toBe(card.text);
+  expect(note.closest('[data-testid="answer-sentence"]')?.querySelectorAll("button")[1].textContent).toContain("[3]");
+});

@@ -1,6 +1,6 @@
 # The short answer on the main page says why
 
-**On `/change-analyst` the step «Antwort» showed the date of entry into force where the approved commentary gives a reason. Where the headline does not already rest on a reason, it now shows every approved reason of the position, or what the commentary describes where it names no reason, verbatim and with its page.**
+**On `/change-analyst` the step «Antwort» now shows the approved reasons or description where it used to show just the date of entry into force. A headline based on a reason, description or link between positions keeps its original page cut-out.**
 
 | | |
 |---|---|
@@ -18,7 +18,7 @@
 5. The excerpt keeps every selected sentence whole and never picks one reason from several. Two approvals share one quotation only when role, wording and the exact places of all its parts agree. The same words elsewhere keep their own page links. For a pair, the heading names the position if a quotation applies to only one of the two.
 6. Without an approved explanation the short answer says so in the words of the answer.
 
-The headings are those of the whole answer. These sentences take the place of the cut-out page, and the link behind each opens the page of the BAG with the sentence marked.
+The headings come from the whole answer. Each quoted part opens its marked place on the page of the BAG. If two parts are on the same page, the links distinguish the markers by part or footnote number.
 
 | Question | Before | Now |
 |---|---|---|
@@ -40,9 +40,31 @@ The main page offers six prepared questions. [all_answers.py](2026-12-30-short-a
 
 ## Limits
 
-- The answer to 4700.00 is long: four reasons and two sentences of history with 2262 characters. At 1280 x 720 it is the only one of the six that has to be scrolled. Its first reasons stand in the window without scrolling.
-- Some approved sentences of other positions belong together with an official text, a table or a line that names the column. None of the six has one, and a test fails if that changes. The short answer would have to show those parts before the main page may offer such a position.
+- The answer to 4700.00 is long: four reasons and two sentences of history with 2262 characters. At 1280 x 720 it is the only one of the six that has to be scrolled. The first reason fits in the window without scrolling.
+- For 4700.00 with 1368.00 the headline explains the link between the positions. The four reasons for the cut to 4700.00 remain in the whole answer. For 1368.00 alone the headline explains the increase, and the other two reasons remain in the whole answer.
+- Some other positions need an official text, table, note or column heading alongside a quotation. The main page would have to show those parts before offering such a position. A test checks every commentary card in the six recorded answers, including the pair cards and those outside the excerpt, for those dependencies and attached footnotes.
 - The checks cover selection and attribution. They do not measure whether readers find the answers complete or useful.
+
+## How to repeat the comparison
+
+From the repository root, build the file and print each excerpt beside its whole answer. The first nine have descriptions only. The other ten cover the different combinations of commentary sections and numbers of parts in a reason. Compare each quotation with its role, positions and source pages. For a headline with a page cut-out, compare its approvals with the commentary cards.
+
+```bash
+scripts/analyst python docs/evidence/2026-12-30-short-answer-reasons/all_answers.py /tmp/all-answers.json
+node --experimental-strip-types --input-type=module <<'JS'
+import { readFileSync } from "node:fs";
+import { excerptOf } from "./apps/tarifguard/lib/ai-answer.ts";
+const answers = JSON.parse(readFileSync("/tmp/all-answers.json", "utf8"));
+const sample = [
+  "1012.00", "1013.00", "1281.10", "1288.00", "1474.10", "1653.00", "1744.00", "1745.00", "1777.00",
+  "1006.00", "1245.00", "1779.00", "4707.10", "6107.35", "6203.56", "6206.56", "6237.56", "4700.00", "1368.00",
+];
+for (const id of sample) {
+  const answer = answers[id];
+  console.log(JSON.stringify({ id, excerpt: excerptOf(answer, answer.question.positions), answer }, null, 2));
+}
+JS
+```
 
 ## Commands
 

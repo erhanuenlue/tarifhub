@@ -98,16 +98,7 @@ function Sentences({ cards, asked, onOpen }: { cards: CommentaryCard[]; asked: s
         {said.map((c) => (
           <div key={c.approval} data-testid="answer-sentence" data-role={c.role} data-position={c.positions.join(" ")}>
             <p className="whitespace-pre-line">
-              {/* each point of a list on its own line, as the page prints it */}
-              <span data-testid="answer-sentence-text">{c.text.replaceAll(" • ", "\n• ")}</span>
-              {commentaryPlaces(c.sources).map((source) => (
-                <Fragment key={source.page}>
-                  {" "}
-                  <button type="button" className={LINK + " whitespace-nowrap text-[15px] !text-blue"} onClick={() => onOpen(source)} data-testid="answer-place">
-                    Kommentar des BAG, Seite {source.page}
-                  </button>
-                </Fragment>
-              ))}
+              <Quotation card={c} onOpen={onOpen} />
             </p>
             {isList(c.text) ? <p className="text-[15px] leading-[22px]">{LIST_NOTE}</p> : null}
           </div>
@@ -115,6 +106,48 @@ function Sentences({ cards, asked, onOpen }: { cards: CommentaryCard[]; asked: s
       </div>
     </section>
   ));
+}
+
+/** Each segment has its own marker, even when two are on the same page. The search terms can differ from
+ * the printed words. Separate a footnote only at an exact match inside the approved text. */
+function Quotation({ card, onOpen }: { card: CommentaryCard; onOpen: (source: SourceRef) => void }) {
+  const places = commentaryPlaces(card.sources);
+  const notes = card.segments.map((s) => /\/fn(\d+)$/.exec(s.passage_id)?.[1]);
+  const points = (text: string) => text.replaceAll(" • ", "\n• ");
+  const parts = [];
+  let start = 0;
+  for (const [i, number] of notes.entries()) {
+    if (!number) continue;
+    const words = places[i]?.find.join(" ");
+    if (!words) continue;
+    const at = card.text.indexOf(words, start);
+    if (at < 0) continue;
+    parts.push(points(card.text.slice(start, at)));
+    parts.push(
+      <span key={i} role="doc-footnote" data-marker={`[${number}] `} className="block text-[15px] before:content-[attr(data-marker)]">
+        {points(words)}
+      </span>,
+    );
+    start = at + words.length;
+  }
+  return (
+    <>
+      <span data-testid="answer-sentence-text">{parts}{points(card.text.slice(start))}</span>
+      {places.map((source, i) => {
+        const samePage = places.filter((s) => s.page === source.page);
+        const number = notes[i];
+        const suffix = number ? ` [${number}]` : samePage.length > 1 ? ` (${samePage.indexOf(source) + 1}/${samePage.length})` : "";
+        return (
+          <Fragment key={i}>
+            {" "}
+            <button type="button" className={LINK + " whitespace-nowrap text-[15px] !text-blue"} onClick={() => onOpen(source)} data-testid="answer-place">
+              Kommentar des BAG, Seite {source.page}{suffix}
+            </button>
+          </Fragment>
+        );
+      })}
+    </>
+  );
 }
 
 /** Version and record hash of the frozen records a value comes from, the earlier edition first. */

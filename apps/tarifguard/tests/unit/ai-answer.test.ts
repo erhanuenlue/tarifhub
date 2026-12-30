@@ -3,7 +3,7 @@ import path from "node:path";
 
 import { cropOf, lineBands } from "@/components/ai/AnswerStage";
 import { excerptOf } from "@/lib/ai-answer";
-import { type CommentaryCard, type EvidenceAnswer, parseEvidenceAnswer, SELECTIONS } from "@/lib/evidence";
+import { type CommentaryCard, type EvidenceAnswer, footnoteWords, parseEvidenceAnswer, SELECTIONS } from "@/lib/evidence";
 
 const recorded = (name: string) => parseEvidenceAnswer(JSON.parse(readFileSync(path.join(__dirname, "../fixtures/evidence", name + ".json"), "utf8"))[0])!;
 const excerpt = (variant: string, id: string) => excerptOf(recorded(`${variant}-${id}`), SELECTIONS.find((s) => s.id === id)!.positions);
@@ -108,8 +108,16 @@ describe("the excerpt of the answer", () => {
   });
 
   it("has a sentence for the page in every one of the six, and none that was approved only together with something else", () => {
-    for (const s of SELECTIONS)
-      for (const c of excerpt("real", s.id).sentences) for (const together of ["about", "form", "list_text", "note", "table"]) expect(c, s.id).not.toHaveProperty(together);
+    for (const s of SELECTIONS) {
+      const answer = recorded("real-" + s.id);
+      const e = excerptOf(answer, s.positions);
+      expect(e.proof || e.sentences.length, s.id).toBeTruthy();
+      const joint = (answer.pair?.elements ?? []).filter((c): c is CommentaryCard => c.kind === "commentary");
+      for (const c of [...cardsOf(answer), ...joint]) {
+        for (const together of ["about", "form", "list_text", "note", "table"]) expect(c, s.id).not.toHaveProperty(together);
+        expect(footnoteWords(c.segments).some(Boolean), s.id).toBe(false);
+      }
+    }
   });
 
   it("holds the records of values its sentences name and no card shows", () => {
