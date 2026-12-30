@@ -10,7 +10,7 @@ Die Uhr startet mit Folie 1. Zwischen den zwei Blicken nicht rechnen, einfach we
 
 | Uhr | Geplant | Bist du dann noch nicht so weit |
 |---|---|---|
-| 6:30, Folie 6 | 6:15 | Auf Folie 7 nach «Die Fragen waren aber leicht.» direkt weiter mit «Und der Agent?». Der Versuch steht im Bild und auf A8. Das spart rund 17 Sekunden |
+| 6:30, Folie 6 | 6:15 | Auf Folie 7 nach «Die Fragen waren aber leicht.» direkt weiter mit «Und der Agent?». Der Versuch steht im Bild und auf A8. Das spart rund 16 Sekunden |
 | 10:20, Folie 10 | 10:05 | Folie 10 nur zeigen und einen Satz sagen: «Ein getrenntes Experiment, ein Nachtraining für ein kleines Modell: Nach meiner vorher festgelegten Regel ist es nicht entscheidbar, und das Produkt verwendet es nicht.» Dann weiter. Das spart rund 20 Sekunden |
 
 Nie gekürzt werden die Demo, der Code auf Folie 6, die Folien 8 und 9 und die Grenzen auf Folie 11.
@@ -22,7 +22,7 @@ Das gehört nicht zu den 11:45.
 ### Am Abend davor
 
 1. Starte den Mac neu.
-2. Ist die Demo auf diesem Mac schon eingerichtet, starte sie wie gewohnt und mach bei 5 weiter. Sonst starte die API für den Weg mit Claude, im Ordner des Repositorys:
+2. Ist die Demo auf diesem Mac schon eingerichtet, starte sie wie gewohnt und mach bei 5 weiter. Neben «Fragen» muss «Claude, in der Cloud» stehen. Sonst starte die API für den Weg mit Claude, im Ordner des Repositorys:
 
    ```bash
    TARIFHUB_ANALYST_BOOKS="$(mktemp -d)" TARIFHUB_ANALYST_PROVIDER=claude TARIFHUB_ANALYST_LIMIT_USD=25 scripts/analyst --env-file .env start
@@ -50,7 +50,7 @@ Das gehört nicht zu den 11:45.
 ### Aufwärmen
 
 1. Warte, bis im Terminal der API «search model loaded» steht. Am 26. Dezember 2026 dauerte das etwa 11 s, beim allerersten Start 34 s. Steht dort «search model not loaded at start», stell die Frage im nächsten Schritt trotzdem: Sie lädt das Modell.
-2. Öffne <http://127.0.0.1:3000/change-analyst>, klicke «Fragen» und schau auf die Kachel «Prüfung», solange sie arbeitet, wie unten beschrieben. Ein Klick fragt Claude und die Prüfmodelle und kostet Geld, bei dieser Frage etwa USD 0.60 bis 0.80. Was ein Lauf gekostet hat, steht danach unten auf der Seite. Ohne Klick zeigt die Seite nicht, ob Schlüssel und Anbieter antworten.
+2. Öffne <http://127.0.0.1:3000/change-analyst>, klicke «Fragen» und schau auf die Kachel «Prüfung», solange sie arbeitet, wie unten beschrieben. Ein Klick fragt Claude und die Prüfmodelle und kostet Geld: Drei Läufe zu dieser Frage kosteten USD 0.65 bis 0.91. Was dein Lauf gekostet hat, steht danach unten auf der Seite. Ohne Klick zeigt die Seite nicht, ob Schlüssel und Anbieter antworten.
 3. Kommt ein Fehler, starte die API noch einmal und beginne bei 1.
 4. Lade die Seite neu. Danach API und Konsole nicht mehr neu starten.
 
@@ -146,19 +146,19 @@ Wurde nichts zurückgehalten, fällt der letzte Satz weg.
 
 **Zeigen:** links die Punkte, dann die drei offenen, dann «Die Fragen waren leicht», dann rechts die drei Reihen von oben nach unten, zuletzt unten rechts «kein Vorteil gezeigt».
 
-> Funktioniert das auch? Was die Suche nicht findet, kann kein Modell belegen. Zu 76 Fragen habe ich vorher die Belegsätze markiert. Bei 73 standen alle unter den ersten fünf Treffern. Die Fragen waren aber leicht. Für schwierigere, über neun Kommentare, gibt es einen Versuch neben dem Produkt: Ein Modell schreibt zu jeder Stelle, wovon sie handelt. Das half der Suche bei 25 von 59 Fragen, bei 7 schadete es. Und der Agent? Vier andere Fragen brauchten zusammen 13 Belege. Mit zehn festen Stellen lagen dem Modell elf vor, mit dem Agenten alle 13, bei höchstens gleich vielen Stellen. Zwei grössere Messungen, mit 19 und 20 Fragen, zeigten aber keinen Vorteil. Bei den 19 auch nicht mit einem erweiterten Agenten, der zuerst aufschreibt, was die Frage verlangt und was fehlt. An der Antwort, die Code baut, änderte ein Agent, der nur sucht, in 36 von 36 Läufen nichts, er war langsamer. Darum ist bei den 174 Änderungen die einfache Suche voreingestellt.
+> Funktioniert das auch? Was die Suche nicht findet, kann kein Modell belegen. Zu 76 Fragen habe ich vorher die Belegsätze markiert. Bei 73 standen alle unter den ersten fünf Treffern. Die Fragen waren aber leicht. Für schwierigere, über neun Kommentare, gibt es einen Versuch neben dem Produkt: Ein Modell schreibt zu jeder Stelle, wovon sie handelt. Das half bei 25 von 59 Fragen, bei 7 schadete es. Und der Agent? Vier andere Fragen brauchten zusammen 13 Belege. Zehn feste Stellen brachten elf davon, der Agent mit höchstens zehn alle 13. Zwei grössere Messungen, mit 19 und 20 Fragen, zeigten aber keinen Vorteil. Bei den 19 auch nicht mit einem erweiterten Agenten, der zuerst aufschreibt, was die Frage verlangt. An der Antwort, die Code baut, änderte ein Agent, der nur sucht, in 36 von 36 Läufen nichts, er war langsamer. Darum ist bei den 174 Änderungen die einfache Suche voreingestellt.
 
 ## Folie 8 · 8:10 bis 9:15 · Die Prüfmodelle
 
-**Zeigen:** links die vier Zeilen und die Linie «verlangt: 0.6», dann den Punkt von astra rechts der Linie, dann unten den fetten Satz zu den fünf falschen, dann die Zeile der neueren Version, dann rechts die 14 von 20, zuletzt die offenen Punkte links der Linie.
+**Zeigen:** links die vier Zeilen und die Linie «verlangt: 0.6», dann den Punkt von astra rechts der Linie, dann die offenen Punkte links der Linie, bei «fünf andere falsche» die Zeile unter der langen Linie, ab «Darum beurteilte ich» rechts die drei Gruppen von oben nach unten.
 
-> Kann ein Modell ganze Antworten prüfen? Claude hatte 20 Fragen je dreimal beantwortet, noch ohne Prüfung danach. 40 davon beurteilte ich: 29 waren richtig und belegt, 6 hatten Lücken, 5 waren falsch oder irreführend. An den ersten 20 habe ich vier Prüfmodelle gemessen. Nur eines urteilte ähnlich genug wie ich. Die fünf falschen waren nicht darunter, und ihnen allen gab es ein «ja». Auch seine neuere Version nannte keine davon falsch. Es sind nur fünf Antworten, aber ein Prüfmodell allein reicht nicht. Eine Fachperson mit Tariferfahrung hat die ersten 20 blind beurteilt, bei 14 gleich wie ich, sonst strenger. Gemessen an ihr genügt keine der beiden Versionen. 20 Fragen sind wenig, es sind Fallstudien. Geplant waren 30, aber nur fünf Themen hatte noch kein aufgezeichneter Lauf gesehen.
+> Kann ein Modell ganze Antworten prüfen? An 20 Antworten von Claude habe ich vier Prüfmodelle gemessen. Nur eines urteilte ähnlich genug wie ich. Eine Fachperson mit Tariferfahrung urteilte blind, bei 14 gleich wie ich, sonst strenger. Gemessen an ihr genügt auch dieses nicht. Falsche waren keine darunter, und fünf andere falsche erkannte es nicht. Darum beurteilte ich neue Antworten, bis 20 falsche oder irreführende da waren. Die neuere Version erkannte in drei Durchgängen 14, 12 und 12 davon nicht, erlaubt waren vier. Das ist klar zu viel: Ein Prüfmodell allein genügt nicht. Auch im Ganzen wich sie zu stark von mir ab. Im Produkt prüft sie einzelne Aussagen, eine andere Aufgabe. 20 Fragen sind wenig, geplant waren 30. Nur fünf Themen hatte noch kein aufgezeichneter Lauf gesehen.
 
 ## Folie 9 · 9:15 bis 10:05 · Was beim Nutzer ankommt
 
 **Zeigen:** links die 35 und die zwei Gruppen von Kästchen, dann rechts die Runden von oben nach unten.
 
-> Was kommt beim Nutzer an? Hier ist die Zahl von vorhin. Früher galt der Entwurf als Antwort. Von 71 Aussagen aus sechs Auswahlen waren 35 nicht voll belegt, trotz aller Prüfungen. Meist blieb der Bezug zur gefragten Position offen. Heute baut Code die Antwort. Eine Stichprobe ganzer Antworten beurteilte ich am Original, in drei Runden: korrekt, vollständig, brauchbar? In der ersten hatte ich an acht von 20 etwas auszusetzen, eine war irreführend. In der zweiten fehlten bei zehn Antworten zwei Sätze. Nach der Korrektur fand ich dort keine Lücke mehr. Die Auswahl war bewusst, über alle 174 sagt sie nichts.
+> Was kommt beim Nutzer an? Früher schrieb das Modell die Antwort, gezeigt wurde nur, was alle Prüfungen bestand. Trotzdem waren 35 von 71 Aussagen nicht voll belegt, die Zahl von vorhin. Meist blieb der Bezug zur gefragten Position offen. Heute baut Code die Antwort. Bewusst ausgewählte Antworten beurteilte ich am Original, in drei Runden: korrekt, vollständig, brauchbar? In der ersten hatte ich an acht von 20 etwas auszusetzen, eine war irreführend. In der zweiten fehlten bei zehn Antworten zwei Sätze. Nach der Korrektur fand ich dort keine Lücke mehr. Über alle 174 sagt das nichts.
 
 ## Folie 10 · 10:05 bis 10:40 · LoRA
 
@@ -172,7 +172,7 @@ Wurde nichts zurückgehalten, fällt der letzte Satz weg.
 
 **Zeigen:** die vier Spalten von links nach rechts: «Schwierig» beim ersten Satz, «Gelernt» bei «zuerst die Eingabe», «Grenze» bei «Das Urteil hängt von der Person ab», «Versuch» bei «In einem Versuch neben dem Produkt».
 
-> Kann KI amtliche PDFs erklären, ohne etwas zu erfinden? Allein nicht: Modelle schrieben mehr, als belegt war, und auch Prüfer muss man prüfen. Darum baut Code die Antwort, aus amtlichen Werten und freigegebenen Sätzen. Gelernt habe ich: zuerst die Eingabe ansehen, dann das Modell wechseln. Und amtliche Dateien können voneinander abweichen. Die Grenzen: Das Urteil hängt von der Person ab, und nicht jede der 174 Antworten hat jemand beurteilt. In einem Versuch neben dem Produkt lesen zwei Agenten: Ein kleines Modell sucht im Kommentar den Grund einer Änderung, ein grosses streicht, was nicht passt. Bei vier von 30 fand ich keinen. Das kleine nannte trotzdem einen, das grosse strich ihn.
+> Kann KI amtliche PDFs erklären, ohne etwas zu erfinden? Allein nicht: Modelle schrieben mehr, als belegt war, und auch Prüfer muss man prüfen. Darum baut Code die Antwort. Gelernt habe ich: zuerst die Eingabe ansehen, dann das Modell wechseln. Und amtliche Dateien können voneinander abweichen. Die Grenzen: Das Urteil hängt von der Person ab, und nicht jede der 174 Antworten hat jemand beurteilt. In einem Versuch neben dem Produkt lesen zwei Agenten: Ein kleines Modell sucht den Grund einer Änderung, ein grosses streicht, was nicht passt. Bei vier von 30 fand ich keinen. Das kleine nannte trotzdem einen, das grosse strich ihn.
 
 ## Folie 12 · 11:35 bis 11:45 · Hilfsmittel, Quellen, Fragen
 
@@ -193,7 +193,7 @@ Vor dem Vortrag zwei Tabs mit der Demo öffnen. Im ersten steht die Frage da, «
 | Fehlermeldung, kein Netz, kein Anbieter | auch zum zweiten Tab, dazu: «Dieser Lauf ist gespeichert, vom 20. Dezember.» Die Kachel «Antwort» braucht kein Modell |
 | Das Modell hat keine Aussage durch die Prüfung gebracht | «Diesmal ist nichts durchgekommen. Lieber keine Aussage als eine falsche.» Dann weiter zu «Antwort» |
 | Es sind mehr als 20 Aussagen, darum keine Linien | Eine Aussage anklicken: «Zu jeder Aussage nennt es die Stelle.» Die Seite lässt sich nach unten schieben |
-| Unter «Prüfung» steht ein Hinweis statt 35 von 71 | Bei Schritt 5 statt «Die Zahl dazu stand eben auf der Seite, ich komme darauf zurück» sagen: «Wie oft, zeige ich gleich.» Bei Folie 9 fällt «Hier ist die Zahl von vorhin» weg |
+| Unter «Prüfung» steht ein Hinweis statt 35 von 71 | Bei Schritt 5 statt «Die Zahl dazu stand eben auf der Seite, ich komme darauf zurück» sagen: «Wie oft, zeige ich gleich.» Bei Folie 9 fällt «die Zahl von vorhin» weg |
 | Die Seite geht gar nicht auf | Folien A1.1 bis A1.3 |
 | Etwas ausserhalb des Change Analyst wird verlangt | «Das gehört nicht zu dieser Projektarbeit.» Einzelheiten auf A6 |
 | Jemand will die Versuche sehen | A8. Die Seiten der zwei Versuche öffnen als Datei, ohne Modell und ohne Schlüssel: `experiments/reason-review/page/index.html` und `experiments/context-search/page/index.html` |

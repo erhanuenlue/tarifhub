@@ -161,13 +161,14 @@ function DraftStage() {
 }
 
 function CheckStage() {
-  const { answers, least, judges, specialist, remeasured, missed, claude, statements, alone } = M.check;
+  const { answers, least, judges, specialist, remeasured, fresh, claude, statements, alone } = M.check;
   const [good, gaps, wrong] = claude.author;
   const [good2, gaps2, wrong2] = claude.specialist;
+  const later = (remeasured.day === fresh.day ? "" : `${Number(remeasured.day.slice(8))}. und `) + longDate(fresh.day); // of one month, the source checks it
   return (
     <>
       <StageHead
-        who={`${capital(inWords(judges.length))} Prüfmodelle beurteilen ${answers} ganze Antworten, Massstab ist das Urteil des Autors, 11. Dezember 2026. Nachgemessen: ${longDate(remeasured.day).replaceAll(" ", "\u00a0")}`}
+        who={`${capital(inWords(judges.length))} Prüfmodelle beurteilen ${answers} ganze Antworten, Massstab ist das Urteil des Autors, 11. Dezember 2026. Nachgemessen: ${later.replaceAll(" ", "\u00a0")}`}
         title="Nur eines von vier Prüfmodellen urteilt ähnlich genug wie der Autor"
       />
       <p className="mt-1.5 text-base leading-6 text-navy">
@@ -188,7 +189,7 @@ function CheckStage() {
         notes={[
           <>
             <B>Grenze:</B> 1 heisst gleiches Urteil, 0 Zufall. Verlangt: {least} (blaue Linie). Gegen eine Fachperson kommt {specialist.model} nur auf {specialist.kappa}. {capital(inWords(remeasured.kappas.length))}mal nachgemessen, als die{" "}
-            {inWords(judges.length)} Werte bekannt waren: {remeasured.kappas.map((k) => k.toFixed(2)).join(", ")}. <B>Die {missed.answers} falschen Antworten</B> erkannte kein astra-Modell als falsch.
+            {inWords(judges.length)} Werte bekannt waren: {remeasured.kappas.map((k) => k.toFixed(2)).join(", ")}. <B>An {fresh.answers} neuen Antworten</B> waren es nur {fresh.kappas.map((k) => k.toFixed(2)).join(", ")}.
           </>,
           <>
             <B>Im Betrieb</B> prüfen Code, {statements.models[0].split("-").pop()} und {statements.models[1]} zusammen jede Aussage. {statements.falseThrough === 0 ? "Keine" : statements.falseThrough} von {statements.falseOnes} absichtlich
@@ -196,7 +197,7 @@ function CheckStage() {
             Wahrer Grund ist die gekürzte Auftragstaxe.
           </>,
         ]}
-        source="docs/evidence/2026-12-11-z4-primary-run.md, 2026-12-28-judge-remeasure, 2026-12-26-second-rating und 2026-12-25-causal-judges.md"
+        source="docs/evidence/2026-12-11-z4-primary-run.md, …-25-causal-judges.md, …-26-second-rating, …-28-judge-remeasure, …-29-judge-more-answers"
       />
     </>
   );

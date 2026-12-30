@@ -82,7 +82,7 @@ Quelle: [Auftrag an das Modell](../tools/commentary_rag/generation.py), [product
 
 ## F71 · Im gespeicherten Lauf kamen 12 von 15 Aussagen durch. Welche davon ist falsch?
 
-In diesem Lauf keine: Ich habe alle 12 am Original gelesen und jede als belegt beurteilt. Bei zwei davon habe ich nicht angekreuzt, dass sie zur Frage passen. Die 35 von 71 stammen aus anderen Antworten: aus sechs Auswahlen, trotz aller Prüfungen, beurteilt am 19. Dezember. Nicht voll belegt heisst nicht falsch: 31 davon waren teilweise belegt, 4 nicht. Der gespeicherte Lauf zeigt, wie die Seite arbeitet, nicht, wie oft eine Prüfung etwas übersieht.
+In diesem Lauf keine: Ich habe alle 12 am Original gelesen und jede als belegt beurteilt. Bei zwei davon habe ich nicht angekreuzt, dass sie zur Frage passen. Die 35 von 71 stammen aus anderen Antworten, von Claude und vom damaligen lokalen Modell: aus sechs Auswahlen, trotz aller Prüfungen, beurteilt am 19. Dezember. Nicht voll belegt heisst nicht falsch: 31 davon waren teilweise belegt, 4 nicht. Der gespeicherte Lauf zeigt, wie die Seite arbeitet, nicht, wie oft eine Prüfung etwas übersieht.
 
 Quelle: [Bogen zu den Läufen vom 20. Dezember, Block A12](../docs/evidence/2026-12-20-agent-live/sheet-erhan.md), [Bewertungen, Einträge 14 und 15](../docs/evidence/human-ratings.md)
 
@@ -96,9 +96,11 @@ Quelle: [README.md](../README.md), Abschnitte «What TarifHub does» und «Archi
 
 Mit den amtlichen Dateien und mit meinen Freigaben stimmen sie überein, 174 von 174. Das hat ein eigenes Programm geprüft, das die Dateien des BAG selbst liest und keinen Code mit der Antwort teilt. Nicht für jede Antwort beurteilt ist, ob sie vollständig und brauchbar ist. Ich habe Sätze und Formen für Gruppen von Positionen freigegeben und nicht jede Antwort einzeln beurteilt. In einer Stichprobe vom 25. Dezember waren in der ersten Runde 19 von 20 korrekt, 16 vollständig und 14 brauchbar. Was ich beanstandete, ist korrigiert. Die Auswahl war bewusst, über alle 174 sagt sie nichts.
 
+Wenn jemand fragt, ob ich auch die Seite der Demo beurteilt habe: Beurteilt habe ich die ganze Antwort auf der Produktseite. Die Hauptseite zeigt davon einen Auszug, den habe ich nicht eigens beurteilt.
+
 Wenn jemand fragt, wer das Programm schrieb: Es kam mit demselben Pull Request wie die Antwort. Geprüft ist es mit 73 absichtlich verdorbenen Antworten, es bemerkte alle, und Codex hat die Änderung geprüft.
 
-Quelle: [Zweite Runde](../docs/evidence/2026-12-25-second-round-fixes.md), [Antworten des Produkts](../docs/evidence/2026-12-26-product-answers/README.md)
+Quelle: [Zweite Runde](../docs/evidence/2026-12-25-second-round-fixes.md), [Antworten des Produkts](../docs/evidence/2026-12-26-product-answers/README.md), [Architektur, Kapitel 10](../docs/architecture/10-quality-and-evaluation.md)
 
 ## F12 · Würde die Suche allein die richtigen Sätze finden?
 
@@ -250,7 +252,7 @@ Was herauskam: Von 30 Änderungen las das kleine Modell allein 7 fehlerfrei, mit
 
 Wenn jemand fragt, was der Gegenleser genau bringt: Er streicht. Bei vier der 30 Änderungen fand ich im Kommentar keinen Grund. Das kleine Modell zeigte dort trotzdem in jedem Durchgang einen, nach dem Gegenleser blieb keiner. Das grosse Modell allein zeigte dort auch keinen. Das habe ich erst nachträglich ausgezählt. Über alle 30: Das kleine Modell zeigte in drei Durchgängen 60 falsche Sätze, nach dem Gegenleser blieb einer. Dafür strich er auch sechs richtige, und was der Leser übersah, bringt er nicht zurück.
 
-Wenn jemand fragt, warum der Import weiter mit dem kleinen Modell liest: Der Versuch hatte eine engere Aufgabe, eine Änderung und einen Abschnitt aufs Mal. Beim Import muss das Modell bis zu 13 Gruppen von Änderungen je Abschnitt selbst zuordnen, dort habe ich das grosse noch nicht gemessen. Und meine Freigaben gelten für einen Vergleich, zu dem auch der Name des kleinen Modells gehört. Die gültige Antwort hängt nicht am Leser, sie zeigt nur Sätze, die ich freigegeben habe.
+Wenn jemand fragt, warum der Import weiter mit dem kleinen Modell liest: Einen grossen Leser mit Gegenleser habe ich am 29. Dezember auch dort eingebaut und neu gemessen, mit `claude-sonnet-5-6` in beiden Rollen. Er bestand alle fünf Bedingungen, die vorher feststanden. In 16 neuen Fällen zeigte er in keinem der drei Durchgänge einen falschen Grund. Jedes Mal übersah er aber richtige. Eingeschaltet ist er trotzdem nicht, wegen der Frage der Demo: Dort nannte er drei Sätze als Grund, die nur die Vorgeschichte erzählen, und meine Regel erlaubt dort keinen. Die gültige Antwort hängt nicht am Leser, sie zeigt nur Sätze, die ich freigegeben habe.
 
 Wenn jemand fragt, ob nach meinem Urteil noch etwas geändert wurde: Ja, die Art, wie die Modelle gefragt werden. Das kleine Modell durfte freien Text schreiben, bevor das verlangte Format griff, und manche Antwort war darum nicht lesbar. Ich habe das behoben, dabei auch für beide Leser die Form der Antwort geändert, und die Suche von GEPA neu begonnen, bevor eines der Modelle an den 30 Änderungen gemessen wurde. Regel, Fälle und Urteile blieben gleich.
 
@@ -258,7 +260,7 @@ Wenn jemand fragt, ob das wirklich Agenten sind: Im engen Sinn nicht ganz. Jeder
 
 Zeigen: A8.
 
-Quelle: [Versuch mit Leser und Gegenleser](../docs/evidence/2026-12-28-reason-review.md), [Seite des Versuchs](../experiments/reason-review/README.md), [ADR-026](../docs/adr/026-commentary-evidence-search.md)
+Quelle: [Versuch mit Leser und Gegenleser](../docs/evidence/2026-12-28-reason-review.md), [Leser mit Gegenleser im Import](../docs/evidence/2026-12-29-reviewed-reader.md), [Seite des Versuchs](../experiments/reason-review/README.md), [ADR-026](../docs/adr/026-commentary-evidence-search.md)
 
 ## F67 · Was ist GEPA?
 
@@ -278,11 +280,13 @@ Quelle: [Audit der Agent-Schleifen](../docs/evidence/2026-12-22-harness-audit.md
 
 Geplant waren 30 Fragen in mindestens 8 Familien. Eine Familie sind vier Fragen zum selben Abschnitt eines Kommentars. Nur fünf Familien kamen vorher in keinem aufgezeichneten Modelllauf vor. Text aus zwei der fünf Abschnitte stand allerdings schon vorher im Code. Für mehr hätte ich Text nehmen müssen, der in der Entwicklung schon vorkam. Die Folge: fünf Fallstudien, kein Nachweis eines Unterschieds. Der Text der Kommentare ist öffentlich, ein Modell kann ihn aus dem Training kennen.
 
-Quelle: [Änderungen gegenüber den Zwischenberichten](../docs/method/changes-since-interim-reports.md), [ADR-036](../docs/adr/036-evaluation-data-and-judges.md)
+Für eine andere Frage, wie gut ein Prüfmodell urteilt, kamen am 29. Dezember neue Antworten dazu, zu 100 anderen Fragen. 79 davon stammen aus meinen Suchfragen vom 24. und 25. Dezember. Auf 21 weitere gibt der Kommentar absichtlich keine Antwort, die hat Claude entworfen, und ich habe sie bestätigt. Das ersetzt die geplanten 30 nicht: Mehr Familien, die kein aufgezeichneter Lauf gesehen hatte, gab es nicht.
+
+Quelle: [Änderungen gegenüber den Zwischenberichten](../docs/method/changes-since-interim-reports.md), [ADR-036](../docs/adr/036-evaluation-data-and-judges.md), [Neue Antworten vom 29. Dezember](../docs/evidence/2026-12-29-judge-more-answers/README.md)
 
 ## F29 · Hat noch jemand beurteilt?
 
-Ja. Eine Fachperson mit Tariferfahrung hat dieselben 20 Antworten beurteilt, blind, ohne meine Urteile zu sehen. Bei 14 von 20 urteilten wir gleich, Cohens Kappa 0.45. Bei den anderen sechs war die Fachperson jedes Mal strenger. Nach der Lesart, die vorher feststand, hängt das Urteil bei diesen Antworten deutlich von der Person ab. Mit 20 weiteren Antworten zusammen sind es 32 von 40, Kappa 0.64, das ersetzt die erste Zahl nicht. Die 20 Antworten mit eingebautem Fehler hat sie alle abgelehnt.
+Ja. Eine Fachperson mit Tariferfahrung hat dieselben 20 Antworten beurteilt, blind, ohne meine Urteile zu sehen. Bei 14 von 20 urteilten wir gleich, Cohens Kappa 0.45. Bei den anderen sechs war die Fachperson jedes Mal strenger. Nach der Lesart, die vorher feststand, hängt das Urteil bei diesen Antworten deutlich von der Person ab. Mit 20 weiteren Antworten zusammen sind es 32 von 40, Kappa 0.64, das ersetzt die erste Zahl nicht. Die 20 Antworten mit eingebautem Fehler hat sie alle abgelehnt. Die 160 neuen Antworten vom 29. Dezember habe nur ich beurteilt.
 
 Quelle: [Zweite Beurteilung](../docs/evidence/2026-12-26-second-rating/README.md)
 
@@ -300,17 +304,24 @@ Quelle: [40 Sätze, davon 32 zum zweiten Mal](../docs/evidence/2026-12-26-forty-
 
 ## F32 · Was hast du selbst beurteilt?
 
-Alles, was als menschliches Urteil gezählt wird, mit einer Ausnahme: der zweiten Beurteilung durch die Fachperson, sie stimmte bei 14 von 20 Antworten mit mir überein. Das Verzeichnis hat 48 Einträge, jeder mit Datum, Umfang und Ergebnis, alle in docs/evidence/human-ratings.md. Das sind Antworten, einzelne Aussagen, Trainingsdaten, Suchfragen und die Sätze, die das Produkt zeigen darf. Die Einträge überschneiden sich, darum zähle ich sie nie zusammen. 19 der 60 Antworten aus der Auswertung mit den 20 Fragen hat niemand beurteilt. Die 60 schrieb eine frühere Fassung im Dezember, noch ohne die Prüfung danach. Sie sind nicht der Entwurf aus der Demo. 40 davon beurteilte ich nach einer Ziehung: 29 ja, 6 teilweise, 5 nein. Die Fachperson urteilte bei denselben 40 strenger: 21, 9 und 10. Eine weitere las ich gezielt nach, sie war «nein» und zählt hier nicht mit.
+Alles, was als menschliches Urteil gezählt wird, mit einer Ausnahme: der zweiten Beurteilung durch die Fachperson, sie stimmte bei 14 von 20 Antworten mit mir überein. Das Verzeichnis hat 50 Einträge, jeder mit Datum, Umfang und Ergebnis, alle in docs/evidence/human-ratings.md. Das sind Antworten, einzelne Aussagen, Trainingsdaten, Suchfragen und die Sätze, die das Produkt zeigen darf. Die Einträge überschneiden sich, darum zähle ich sie nie zusammen. 19 der 60 Antworten aus der Auswertung mit den 20 Fragen hat niemand beurteilt. Die 60 schrieb eine frühere Fassung im Dezember, noch ohne die Prüfung danach. Sie sind nicht der Entwurf aus der Demo. 40 davon beurteilte ich nach einer Ziehung: 29 ja, 6 teilweise, 5 nein. Die Fachperson urteilte bei denselben 40 strenger: 21, 9 und 10. Eine weitere las ich gezielt nach, sie war «nein» und zählt hier nicht mit.
+
+Am 29. Dezember kamen 100 neue Antworten dazu, von zwei Modellen, nach Los verteilt, und ich sah nicht, welches welche schrieb: 57 ja, 34 teilweise, 9 nein. Danach 60 weitere, nur damit genug falsche darunter sind: 25 ja, 24 teilweise, 11 nein. Wie oft ein Modell falsch antwortet, sagt das nicht. Auf 42 der 160 gibt der Kommentar absichtlich keine Antwort.
 
 Quelle: [Bewertungen](../docs/evidence/human-ratings.md)
 
 ## F33 · Wie verlässlich ist das Prüfmodell, und welche Version prüft im Produkt?
 
-In der Auswertung mit den 20 Fragen stimmte eines von vier Prüfmodellen genug mit mir überein, astra mit Kappa 0.69, verlangt waren 0.6. Gemessen an der Fachperson, die bei 14 von 20 Antworten gleich urteilte wie ich, kommt astra nur auf 0.36. Es stimmt also mit einem bestimmten Leser überein. Geprüft wurde dort am 11. Dezember `gpt-6.2-astra`. Die neuere Version `gpt-6.3-astra` habe ich am 28. Dezember an denselben 20 Antworten nachgemessen, in drei Durchgängen: Kappa 0.83, 0.69 und 0.69. Beide Grenzen, Kappa ab 0.6 und höchstens 4 von 20 eingebauten Fehlern angenommen, hielt sie in drei von drei ein. Von nur fünf weiteren Antworten, die ich falsch fand, nannte sie aber in keinem Durchgang eine falsch. Die ersten Ergebnisse kannte ich da schon. Welche Version besser ist, sagt das nicht, dafür sind 20 Antworten zu wenig. Im Produkt lesen `gpt-6-luna` und `gpt-6.3-astra` den Entwurf des Modells, aber jede Aussage einzeln. Das ist eine andere Aufgabe mit eigenen Messungen. Auf die gültige Antwort haben sie keinen Einfluss, die baut Code.
+In der Auswertung mit den 20 Fragen stimmte eines von vier Prüfmodellen genug mit mir überein, astra mit Kappa 0.69, verlangt waren 0.6. Gemessen an der Fachperson, die bei 14 von 20 Antworten gleich urteilte wie ich, kommt astra nur auf 0.36. Es stimmt also mit einem bestimmten Leser überein. Geprüft wurde dort am 11. Dezember `gpt-6.2-astra`. Die neuere Version `gpt-6.3-astra` habe ich am 28. Dezember an denselben 20 Antworten nachgemessen, in drei Durchgängen: Kappa 0.83, 0.69 und 0.69. Beide Grenzen, Kappa ab 0.6 und höchstens 4 von 20 eingebauten Fehlern angenommen, hielt sie in drei von drei ein. Von nur fünf weiteren Antworten, die ich falsch fand, nannte sie aber in keinem Durchgang eine falsch. Die ersten Ergebnisse kannte ich da schon. Welche Version besser ist, sagt das nicht, dafür sind 20 Antworten zu wenig.
+
+Darum habe ich am 29. Dezember neue Antworten beurteilt und die neuere Version daran gemessen, wieder in drei Durchgängen. An 100 Antworten kommt sie auf Kappa 0.26, 0.39 und 0.33. Auch mit der Unsicherheit gerechnet liegt sie in allen drei unter 0.6. An den 20 Antworten vom Dezember hielt sie die Grenze, an den neuen nicht. Die Zahlen vom Dezember ersetzt das nicht, es sind andere Fragen. Wie viele falsche Antworten sie nicht erkannte, zeigt A2.5.
+
+Das betrifft die Prüfung im Produkt nicht. Dort lesen `gpt-6-luna` und `gpt-6.3-astra` den Entwurf des Modells, jede Aussage einzeln neben ihrer Textstelle. Das ist eine andere Aufgabe mit eigenen Messungen. Auf die gültige Antwort haben sie keinen Einfluss, die baut Code.
 
 Wenn jemand nach der Fachperson fragt: Gemessen an ihr kommt die neuere Version an denselben 20 Antworten auf Kappa 0.35, 0.36 und 0.36.
+Wenn jemand nach den anderen Prüfmodellen fragt: An den 100 neuen Antworten kommt luna auf Kappa -0.11 und jev auf -0.07, je ein Durchgang. carbon habe ich dort nicht gefragt.
 
-Quelle: [Auswertung mit 20 Fragen](../docs/evidence/2026-12-11-z4-primary-run.md), [Zweite Beurteilung](../docs/evidence/2026-12-26-second-rating/README.md), [Nachmessung](../docs/evidence/2026-12-28-judge-remeasure/README.md)
+Quelle: [Auswertung mit 20 Fragen](../docs/evidence/2026-12-11-z4-primary-run.md), [Zweite Beurteilung](../docs/evidence/2026-12-26-second-rating/README.md), [Nachmessung](../docs/evidence/2026-12-28-judge-remeasure/README.md), [Neue Antworten vom 29. Dezember](../docs/evidence/2026-12-29-judge-more-answers/README.md)
 
 ## F70 · Auch ihr zwei Menschen liegt mit 0.45 unter 0.6. Was heisst das?
 
@@ -320,11 +331,19 @@ Quelle: [Zweite Beurteilung](../docs/evidence/2026-12-26-second-rating/README.md
 
 ## F34 · Woher wisst ihr, ob ein Prüfmodell eine falsche Antwort durchlässt?
 
-Aus zwei Proben, und sie sagen nicht dasselbe. Die erste sind 20 Antworten, in die ich selbst je einen Fehler eingebaut hatte. Keines der vier Prüfmodelle sagte dazu «ja». astra sagte zweimal «teilweise», jev und luna je viermal. carbon gab nur bei 17 ein Urteil ab und nahm keine davon an. Auch `gpt-6.3-astra` sagte zu keiner der 20 «ja», in keinem der drei Durchgänge. Die zweite sind fünf Antworten, die Claude geschrieben hatte und die ich mit «nein» beurteilte. astra nannte keine davon falsch: `gpt-6.2-astra` sagte zu allen fünf «ja», `gpt-6.3-astra` in drei Durchgängen zu vier, drei und drei, zu den übrigen «teilweise». Ein Prüfmodell kann also meine Grenzen einhalten und solche Antworten trotzdem durchlassen. Es sind nur fünf, nachträglich ausgezählt, und warum sie durchkamen, sagt die Zählung nicht. Die gültige Antwort baut Code, an ihr ändert kein Prüfmodell etwas.
+Aus drei Proben. Die erste sind 20 Antworten, in die ich selbst je einen Fehler eingebaut hatte. Keines der vier Prüfmodelle sagte dazu «ja». Die zweite sind fünf Antworten, die Claude geschrieben hatte und die ich mit «nein» beurteilte, das heisst falsch oder irreführend. Keine Version von astra nannte eine davon falsch. Fünf sind zu wenig für einen Schluss, darum die dritte: Am 29. Dezember habe ich 160 neue Antworten beurteilt, 20 davon mit «nein». `gpt-6.3-astra` erkannte in drei Durchgängen 14, 12 und 12 davon nicht als falsch. Es nannte jedes Mal 3 richtig und die übrigen teilweise richtig. Meine Grenze stand vorher fest: höchstens eine von fünf. Auch mit der Unsicherheit gerechnet liegt es in allen drei Durchgängen darüber. Ein Prüfmodell allein genügt also nicht, um falsche Antworten aufzuhalten. Die gültige Antwort baut Code, an ihr ändert kein Prüfmodell etwas.
 
-Wenn jemand nachfragt: Auch die Fachperson beurteilte alle fünf mit «nein». Für carbon, jev und luna sind diese fünf nicht ausgezählt.
+Eine mögliche Ursache habe ich geprüft. Meine Anleitung sagt, was gilt, wenn die Antwort nicht in den Unterlagen steht. Der Auftrag an das Prüfmodell sagte es nicht. Mit dieser einen Regel mehr erkannte es 10, 7 und 8 nicht. Nach dem vorher festgelegten Test ist damit nicht gezeigt, dass die Regel hilft.
 
-Quelle: [Auswertung mit 20 Fragen](../docs/evidence/2026-12-11-z4-primary-run.md), [Nachmessung](../docs/evidence/2026-12-28-judge-remeasure/README.md), [Zweite Beurteilung](../docs/evidence/2026-12-26-second-rating/README.md)
+Wenn jemand nachfragt, wann es Unbelegtes annimmt: Nur drei der 160 Antworten enthielten eine Aussage, die ich «nicht belegt» nannte. Eine davon bekam in jedem Durchgang ein «ja». Bei drei anderen Antworten sagte ich «nein» und das Prüfmodell jedes Mal «ja»: Der Fehler stand dort im Text über das, was fehlt, ohne Quelle.
+Wenn jemand nach den fünf alten fragt: `gpt-6.2-astra` sagte zu allen fünf «ja», `gpt-6.3-astra` in drei Durchgängen zu vier, drei und drei, zu den übrigen «teilweise». Auch die Fachperson beurteilte alle fünf mit «nein».
+Wenn jemand fragt, ob ich den Massstab geändert habe: Ja, an einer Stelle, am 28. Dezember, bevor es eine der neuen Antworten gab. Bei Fragen ohne Antwort im Kommentar galt im Dezember jede Auskunft als «nein». Neu ist es «teilweise», wenn die Antwort sagt, dass die Auskunft fehlt, und nur Belegtes dazuschreibt. Nach der strengen Lesart sind es 56 falsche, davon nicht erkannt 48, 46 und 46.
+Wenn jemand nach den anderen Prüfmodellen fragt: luna erkannte 13 der 20 nicht, jev 11, je ein Durchgang. Bei den eingebauten Fehlern sagte astra zweimal «teilweise», jev und luna je viermal. carbon gab nur bei 17 ein Urteil ab und nahm keine davon an.
+Wenn jemand fragt, welches Modell die 20 schrieb: alle das lokale, `qwen3.5:9b`. Von Claude waren 61 der 160, keine davon «nein». Ein Vergleich der beiden ist das nicht: Die Reserve ist auf falsche Antworten angelegt.
+
+Zeigen: A2.4 und A2.5.
+
+Quelle: [Auswertung mit 20 Fragen](../docs/evidence/2026-12-11-z4-primary-run.md), [Nachmessung](../docs/evidence/2026-12-28-judge-remeasure/README.md), [Zweite Beurteilung](../docs/evidence/2026-12-26-second-rating/README.md), [Neue Antworten vom 29. Dezember](../docs/evidence/2026-12-29-judge-more-answers/README.md)
 
 ## F35 · Und bei einzelnen falschen Sätzen?
 
@@ -362,9 +381,11 @@ Quelle: [Befehle in einer Passage](../docs/evidence/2026-12-27-planted-instructi
 
 Nein, heute nicht. Die Prüfmodelle sehen die Aussage und die zitierte Stelle, aber nicht, nach welcher Position gefragt ist. Ein Satz kann also durchkommen, der im Original steht und trotzdem nicht zu dieser Position gehört. Darum steht bei neuen Läufen unter jeder gezeigten Aussage, die den Kommentar zitiert, wo der zitierte Abschnitt die Position nennt, seit dem 29. Dezember auch auf der Hauptseite. Diese Zeile schreibt Code. Sie bestätigt nichts, das Urteil bleibt beim Leser. Die gültige Antwort betrifft das nicht, die baut Code.
 
-Eine eigene Prüfung dafür ist gebaut, aber ausgeschaltet. Eingeschaltet wird sie nur, wenn sie an neuen Aussagen, die ich ohne ihr Ergebnis beurteile, eine vorher festgelegte Regel besteht.
+Eine eigene Prüfung dafür habe ich gebaut und an neuen Aussagen gemessen. Die laufenden Prüfungen liessen darunter aber nur wenige unpassende durch: 2 von 179 auf dem Weg mit Claude und 7 von 106 mit dem lokalen Modell. Vorher festgelegt waren mindestens zehn je Weg. Darum ist es nicht entscheidbar, und sie bleibt aus.
 
-Quelle: [ADR-036](../docs/adr/036-evaluation-data-and-judges.md), Nachtrag vom 29. Dezember; [Wo der Abschnitt die Position nennt](../docs/evidence/2026-12-26-position-link.md)
+Wenn jemand fragt, was heute schon wirkt: Von 46 unpassenden Aussagen hielten die laufenden Prüfungen 37 zurück, 6 von 8 auf dem Weg mit Claude und 31 von 38 mit dem lokalen Modell. Eine Fehlerquote für andere Fragen ist das nicht.
+
+Quelle: [ADR-036](../docs/adr/036-evaluation-data-and-judges.md), Nachtrag vom 29. Dezember; [Prüfung auf die gefragte Position](../docs/evidence/2026-12-29-position-check/README.md); [Wo der Abschnitt die Position nennt](../docs/evidence/2026-12-26-position-link.md)
 
 ## F40 · Was hast du bei den Modellantworten nicht untersucht?
 
@@ -400,9 +421,9 @@ Quelle: [Vergleich lokaler Modelle](../docs/evidence/2026-12-13-local-model-comp
 
 ## F45 · Was kostet eine Frage?
 
-Die gültige Antwort kostet nichts, Code baut sie. Ein Klick auf «Fragen» mit Claude fragt auch die Prüfmodelle, bei der Frage der Demo sind das etwa USD 0.60 bis 0.80. Am 26. Dezember gemessen: Auf dem Weg «Agent» kostete das Nachsuchen zur Frage der Demo 0.0733 Dollar, auf dem Vergleichsweg mit Claude waren es 0.1656 für das Modell und 0.4594 für die Prüfungen. Das sind einzelne Läufe, aus den Tokens gerechnet, keine Rechnung. Mit dem lokalen Modell kosten nur die Prüfmodelle etwas.
+Die gültige Antwort kostet nichts, Code baut sie. Ein Klick auf «Fragen» mit Claude fragt auch die Prüfmodelle. Drei Läufe zur Frage der Demo, am 28. und 29. Dezember, kosteten USD 0.65 bis 0.91, das meiste davon für die Prüfungen. Am 26. Dezember einzeln gemessen: Auf dem Weg «Agent» kostete das Nachsuchen zur Frage der Demo 0.0733 Dollar, auf dem Vergleichsweg mit Claude waren es 0.1656 für das Modell und 0.4594 für die Prüfungen. Das sind einzelne Läufe, aus den Tokens gerechnet, keine Rechnung. Mit dem lokalen Modell kosten nur die Prüfmodelle etwas.
 
-Quelle: [Spuren der Modelle](../docs/evidence/2026-12-26-model-traces/README.md), [Befehle zum Change Analyst](../docs/agents/change-analyst.md)
+Quelle: [Spuren der Modelle](../docs/evidence/2026-12-26-model-traces/README.md), [Läufe vom 28. Dezember](../docs/evidence/2026-12-28-ai-engineering-console.md), [Läufe vom 29. Dezember](../docs/evidence/2026-12-29-known-faults-repaired.md)
 
 ## F62 · Was macht das lokale Modell, und warum zeigen Sie Claude?
 
@@ -500,9 +521,9 @@ Quelle: [Abschnittsleser](../docs/evidence/2026-12-24-section-reader.md), [Grün
 
 ## F59 · Warum habt ihr den Leser danach nicht verbessert?
 
-Im Produkt liest weiter dasselbe kleine Modell. Am 24. Dezember gab es kein zweites Paar von Ausgaben, an dem sich zeigt, ob eine Verbesserung wirklich hilft oder nur zu diesen zehn Fällen passt. Darum habe ich danach mehr davon beurteilt, zusammen 66 Änderungen aus elf Ausgaben des Kommentars. In einem Versuch habe ich gemessen, was ein grösseres Modell und ein Gegenleser bringen, und geprüft, ob eine neue Anweisung hilft. Was herauskam, steht bei der Frage zu LangGraph. Was heute schon hilft, ist die Prüfung im Code: Bei vier der zehn Änderungen vom 24. Dezember steht im Kommentar kein Grund. Das Modell nannte trotzdem einen, und der Code hielt ihn jedes Mal zurück.
+Im Produkt liest weiter dasselbe kleine Modell. Ein grosses mit Gegenleser ist seit dem 29. Dezember eingebaut und gemessen, aber ausgeschaltet, warum, steht bei der Frage zu LangGraph. Am 24. Dezember gab es kein zweites Paar von Ausgaben, an dem sich zeigt, ob eine Verbesserung wirklich hilft oder nur zu diesen zehn Fällen passt. Darum habe ich danach mehr davon beurteilt, zusammen 66 Änderungen aus elf Ausgaben des Kommentars. In einem Versuch habe ich gemessen, was ein grösseres Modell und ein Gegenleser bringen, und geprüft, ob eine neue Anweisung hilft. Was herauskam, steht bei der Frage zu LangGraph. Was heute schon hilft, ist die Prüfung im Code: Bei vier der zehn Änderungen vom 24. Dezember steht im Kommentar kein Grund. Das Modell nannte trotzdem einen, und der Code hielt ihn jedes Mal zurück.
 
-Quelle: [Abschnittsleser](../docs/evidence/2026-12-24-section-reader.md), [Versuch mit Leser und Gegenleser](../docs/evidence/2026-12-28-reason-review.md)
+Quelle: [Abschnittsleser](../docs/evidence/2026-12-24-section-reader.md), [Versuch mit Leser und Gegenleser](../docs/evidence/2026-12-28-reason-review.md), [Leser mit Gegenleser im Import](../docs/evidence/2026-12-29-reviewed-reader.md)
 
 # Wie es weiterginge
 

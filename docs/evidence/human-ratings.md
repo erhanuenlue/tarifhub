@@ -54,6 +54,10 @@ die den Grund nennen (Eintrag 47). In einem Versuch neben dem Produkt zeigte das
 kleine mit einem Gegenleser bei 13. Ein Programm, das die Anweisung des Lesers umschreibt, fand keine bessere als die von Hand. Am Produkt ändert sich dadurch
 nichts ([Evidenzseite](2026-12-28-reason-review.md)).
 
+**In den Import eingebaut, zeigte das grosse Modell in 16 neuen Fällen keinen falschen Grund und übersah etwa die Hälfte der richtigen.** Am 29. Dezember fand Erhan
+9 Gründe in 5 von 16 Fällen (Eintrag 50). Das grosse Modell mit Gegenleser zeigte davon in drei Durchgängen 5.5, 5.25 und 4.25. Es bestand die vorher festgelegte Regel und bleibt trotzdem
+ausgeschaltet: Bei den zwei Positionen der Demo bekäme ein Modell sonst drei Sätze zur Vorgeschichte als Gründe und vier freigegebene Stellen nicht mehr zuerst ([Evidenzseite](2026-12-29-reviewed-reader.md)).
+
 **Mit einer Zeile vor jeder Stelle fand die Suche das Gebrauchte früher.** Erhan prüfte 45 vorgeschlagene Fragen, schrieb 15 selbst und kreuzte zu jeder die Sätze an, die eine Antwort braucht
 (Eintrag 48). In einem zweiten Versuch neben dem Produkt schrieb ein Modell vor jede Stelle der Kommentare, wohin sie gehört. Damit waren bei 25 von 59 Fragen weniger Stellen zu lesen als mit der
 Suche heute, bei 7 mehr. Am Produkt ändert sich dadurch nichts ([Evidenzseite](2026-12-29-context-search.md)).
@@ -211,6 +215,7 @@ belegt», die Stufe ist dieselbe. Die Zahlen der Einträge lassen sich nicht add
 | 47 | 28. Dez. | Gründe im Kommentar zu Änderungen aus zehn Fassungen, als Massstab für den Versuch mit Leser und Gegenleser | 56 Änderungen, 404 Paare aus Satz und Änderung | 93 Gründe; zu 47 von 56 Änderungen mindestens einer; 0 nicht entscheidbar | Entwicklung und, bei 30 Änderungen, Messung |
 | 48 | 28. Dez. | Fragen und Belegsätze für den Versuch mit der Kontextzeile | 60 Fragen zu neun Kommentaren, 143 markierte Belegsätze | 59 von 60 Fragen zählen; 45 Vorschläge: 34 unverändert, 10 umformuliert, 1 gestrichen | Messung |
 | 49 | 29. Dez. | neue Antworten auf 100 Fragen, als Massstab für die Prüfmodelle, blind; dazu Aussagen des Produkts und ein Zusatz | 100 und 60 Antworten mit 372 und 142 Aussagen, 34 Antworten des Produkts mit 195 Aussagen, 40 konstruierte Aussagen; Zusatz: 14 Antworten mit 95 Aussagen | die 100: 57 ja, 34 teilweise, 9 nein; die 60: 25 ja, 24 teilweise, 11 nein | Messung |
+| 50 | 29. Dez. | Gründe im Kommentar zu neuen Änderungen, als Massstab für den grösseren Leser im Import | 16 Fälle, 100 Paare aus Satz und Änderung | 9 Gründe in 5 von 16 Fällen; 0 nicht entscheidbar | Messung |
 
 ## Antworten lesen während der Entwicklung
 
@@ -1426,6 +1431,22 @@ Erhan.
 - **Grenzen:** Ein Urteil, vom Autor. Das Kriterium für Fragen ohne Antwort im Kommentar ist feiner als im Dezember; er legte es am 28. Dezember fest, bevor es eine dieser Antworten gab. Teil 2 öffnete sich, weil Teil 1 weniger als 20 «nein»
   enthielt, und ist keine faire Mischung. 20 der konstruierten Aussagen passen absichtlich nicht zur gefragten Position. Darum wird keine Zeile der Tabelle zu einer anderen gezählt.
 
+## Das grosse Modell im Import
+
+### 50 · Gründe zu 16 neuen Änderungen (29. Dezember 2026)
+
+- **Datei:** [sein Export, unverändert](2026-12-29-reviewed-reader/judgement.json), [die Regel](2026-12-29-reviewed-reader/rule.md) und die [Evidenzseite](2026-12-29-reviewed-reader.md). Bogen `leser-8efeda543565`.
+- **Umfang:** 16 Fälle, je eine Änderung mit einem Abschnitt, 100 Paare aus Satz und Änderung, 34 verschiedene Sätze aus 5 Abschnitten. Es sind 10 verschiedene Änderungen, 6 davon mit zwei Abschnitten. 15 der Fälle
+  brachte die Fassung vom 1. Januar 2026, 1 die vom 1. Juli 2026. Es sind alle Paare aus einer Änderung und einem Abschnitt, nach denen der Import fragt und zu denen es noch kein Urteil gab.
+- **Kriterien:** wie in Eintrag 47. Steht der Grund an einer anderen Stelle des Kommentars, konnte er sie nennen. Der Bogen zeigte die Änderung so, wie Code sie aus den zwei amtlichen Listen beschreibt, und keine
+  Antwort eines Modells.
+- **Ergebnis:** 9 Gründe in 5 von 16 Fällen, 0 waren nicht entscheidbar. In 11 Fällen kreuzte er im gezeigten Abschnitt nichts an. Zu 10 davon nannte er einen anderen Abschnitt, in dem der Grund steht. Bei 6 fragt der
+  Import auch nach diesem Abschnitt, bei 4 nicht.
+- **Folge:** An diesen Urteilen und an denen der Einträge 30 und 47 gemessen bestand das grosse Modell mit Gegenleser die Regel: kein falscher Grund in den 16 Fällen, aber nur 5.5, 5.25 und 4.25 der 9 Gründe
+  gefunden. Eine Prüfung vor dem Einschalten hielt es an, darum liest beim Import weiterhin das kleine lokale Modell.
+- **Grenzen:** Ein Urteil, vom Autor, der diese Kommentare schon für andere Fragen gelesen hat. Alle 9 Gründe stammen aus einem Abschnitt, dessen Thema schon in Eintrag 47 vorkam. Es sind nur Änderungen eines Textes, keine
+  neue Position und keine Änderung der Taxpunkte. In den 4 Fällen, in denen der Import nach dem richtigen Abschnitt nicht fragt, kann kein Modell den Grund zeigen.
+
 ## Was in keinem Eintrag beurteilt ist
 
 - **19 der 60 Antworten aus Z4:** Die Einträge 6, 8 und 44 umfassen 41. Eintrag 45 betrifft 40 davon noch einmal.
@@ -1464,6 +1485,7 @@ Die Zahlen der Einträge dürfen nicht zusammengezählt werden:
 - Eintrag 47 betrifft andere Änderungen als Eintrag 30. Der Versuch braucht beide: die zehn aus Eintrag 30 nur zum Lernen, nicht zum Messen.
 - Eintrag 48 enthält neue Fragen, aber auch Abschnitte aus den sechs Kommentaren der Einträge 35 und 36. Dort zählte eine Frage nur in ihrer Ausgabe, hier sucht der Versuch über alle neun.
 - Eintrag 49 stellt 79 Fragen aus den Einträgen 35 und 36, dort ging es um ihre Belegsätze, hier um neue Antworten darauf. Teil 2 beantwortet Fragen aus Teil 1 ein zweites Mal, mit dem anderen Modell.
+- Eintrag 50 betrifft andere Änderungen als die Einträge 30 und 47. Die 5 Abschnitte sind dieselben wie bei einem Teil von Eintrag 47, er hatte ihre Sätze also schon gelesen.
 - Eintrag 31 enthält keine Aussage, die mit denselben Worten und Zitaten schon in den Einträgen 9 bis 16, 24 oder 25 steht. Gefragt wurde teils nach denselben
   Positionen, und die Passagen stammen aus demselben Kommentar.
 - Eintrag 33 stellt fünf Fragen aus Eintrag 32 noch einmal. Mit N8 entscheidet er auch zwei Zeilen aus Eintrag 17 neu, Z26 und Z28, nur in der Rolle.
@@ -1508,6 +1530,7 @@ hat nur die Antworten in Eintrag 45 beurteilt.
 | 47 | Grund oder nicht | allen Sätzen eines Abschnitts des BAG-Kommentars, mit der gedruckten Seite daneben |
 | 48 | übernommen, umformuliert oder gestrichen, dazu die markierten Sätze in einer oder zwei Auswahlen | den nummerierten Sätzen der neun BAG-Kommentare |
 | 49 | ja, teilweise, nein für die ganze Antwort; je Aussage belegt, teilweise, nicht belegt und ja, unklar, nein | dem ganzen BAG-Kommentar, die Pflichtaussagen daneben |
+| 50 | Grund oder nicht, dazu die Stelle, wenn der Grund anderswo im Kommentar steht | allen Sätzen eines Abschnitts des BAG-Kommentars, mit der gedruckten Seite daneben |
 | 32 und 33 | ja, nein, unsicher | dem Satz, seiner Rolle und den Positionen, bei denen er erscheinen soll |
 | 34 | ja, nein, unsicher, oder eine von zwei Fassungen | dem genauen Wortlaut, seiner Stelle und den Positionen |
 | 35 und 36 | übernommen, umformuliert oder gestrichen, dazu die markierten Sätze | dem Abschnitt des BAG-Kommentars, aus dem die Frage stammt |
@@ -1518,13 +1541,13 @@ hat nur die Antworten in Eintrag 45 beurteilt.
 
 **Kleine, verwandte Mengen.** Die Einträge 9 bis 17, 21 bis 28, 30 bis 34, 37 bis 43 und 46 betreffen alle dieselbe Änderung vom 1. Januar zum 1. Juli 2026.
 Die Zahlen beschreiben die gelesenen Fälle und lassen sich nicht auf andere Fragen übertragen. Die Einträge 35 und 36 betreffen sechs Kommentare von 2022 bis 2026. Eintrag 47 betrifft zehn Kommentare von 2021 bis 2026. Eintrag 48 betrifft neun Kommentare von 2022 bis 2026. Eintrag 49 betrifft
-die sechs Kommentare der Einträge 35 und 36, seine Aussagen des Produkts nur die Änderung vom Juli 2026.
+die sechs Kommentare der Einträge 35 und 36, seine Aussagen des Produkts nur die Änderung vom Juli 2026. Eintrag 50 betrifft die Kommentare vom Januar und vom Juli 2026.
 
 ## Nachzählen
 
 Das Skript zählt die eingecheckten Bögen der Einträge 9 bis 17 und 21 bis 28, zu Eintrag 16 auch das Protokoll der drei Durchgänge vom
 25. Dezember samt der [Evidenzseite](2026-12-25-causal-judges.md), die Markendatei zu Eintrag 29, die Antworten zu Eintrag 30, die
-Urteile zu Eintrag 31 mit den Antworten der zweiten Prüfung, die drei Bögen der Einträge 32 bis 34, die zwei Exporte der Einträge 35 und 36, das Ergebnis zu Eintrag 37, die vier Exporte der Einträge 38 bis 40 und 42, die Antworten zu Eintrag 41, den Export zu Eintrag 43, den Wortlaut zu Eintrag 46 und den Export zu Eintrag 47, ebenso den Export zu Eintrag 48 und die drei Exporte zu Eintrag 49, und vergleicht das Ergebnis mit dieser Seite. Es braucht nur Python ab 3.10. Weicht ein Kreuz oder eine gezählte Zahl ab, endet es mit 1. Was nicht in
+Urteile zu Eintrag 31 mit den Antworten der zweiten Prüfung, die drei Bögen der Einträge 32 bis 34, die zwei Exporte der Einträge 35 und 36, das Ergebnis zu Eintrag 37, die vier Exporte der Einträge 38 bis 40 und 42, die Antworten zu Eintrag 41, den Export zu Eintrag 43, den Wortlaut zu Eintrag 46 und den Export zu Eintrag 47, ebenso den Export zu Eintrag 48 und die drei Exporte zu Eintrag 49, dazu den Export zu Eintrag 50, und vergleicht das Ergebnis mit dieser Seite. Es braucht nur Python ab 3.10. Weicht ein Kreuz oder eine gezählte Zahl ab, endet es mit 1. Was nicht in
 diesen Dateien steht, zählt es nicht, zum Beispiel die Annahmen der Prüfmodelle zu den Einträgen 7 bis 14.
 
 ```bash

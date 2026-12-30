@@ -22,8 +22,8 @@ export interface Measurements {
     specialist: { model: string; kappa: number };
     /** Another model, asked about the same answers after the four values were known: three passes, the first beside December. */
     remeasured: { model: string; day: string; kappas: [number, number, number]; meets: number };
-    /** Claude's answers the author called wrong, and the models that called none of them wrong, in any pass. */
-    missed: { answers: number; models: [string, string] };
+    /** The re-measured model on new answers of other questions, with the same instruction: three passes, all below the threshold. */
+    fresh: { answers: number; day: string; kappas: [number, number, number] };
     claude: { answers: number; author: [number, number, number]; specialist: [number, number, number] };
     statements: { falseOnes: number; falseThrough: number; trueOnes: number; trueHeld: number; passes: number; models: string[] };
     alone: { model: string; passes: number; of: number; text: string };

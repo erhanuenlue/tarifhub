@@ -139,6 +139,7 @@ The console also expects `SERVING_BASE_URL`, the address of a service of the inh
 | `TARIFHUB_ANALYST_LIMIT_USD` | the dollar limit of route B |
 | `TARIFHUB_ANALYST_AGENT_MODEL` | another local model for the agent, the model order and the comparison arm |
 | `TARIFHUB_ANALYST_LOCAL_MODEL` | another local model for these and for the section reader; the approvals then no longer hold for a new import |
+| `TARIFHUB_ANALYST_IMPORT_READER` | `local` or `reviewed`: who reads the commentary at an import; when it is not set, the small local model, as decided in `tools/commentary_rag/import_reader.json` |
 | `TARIFHUB_ANALYST_VERIFIER`, `TARIFHUB_ANALYST_SECOND_CHECK`, `TARIFHUB_ANALYST_POSITION_CHECK` | which judges check on the comparison arm, and in which mode; the last one sets the third check, which is off on both routes when it is not set |
 | `ANALYST_BASE_URL` | where the console finds the API |
 | `CONSOLE_ALLOWED_HOSTS` | further host names from which the console accepts a request that starts something |
