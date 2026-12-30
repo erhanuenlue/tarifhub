@@ -10,7 +10,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from statement_text import CUT, MARK, broken
+from statement_text import CUT, MARK, broken, withheld
 
 PASSAGE = "2026-07-01/p4/s2.4/2"
 
@@ -70,3 +70,32 @@ def test_a_mark_of_the_prompt_is_broken(text):
 )
 def test_a_text_that_stops_is_broken(text):
     assert broken(text) == CUT
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Mit dieser Reduktion sinken die Kosten.",
+        "Der Schritt soll Fehlanreize beseitigen.",
+        "Die bisherige Massnahme entfällt.",
+        "Ziel davon ist eine Entlastung.",
+        "So soll der Verzicht wirken.",
+        "Vorgeschlagen hatte sie der Runde Tisch.",
+        "Die Auftragstaxe verändert sich dadurch.",
+    ],
+)
+def test_references_to_a_broken_statement_stop_until_a_new_subject(text):
+    claims = [
+        {"text": t} for t in (
+            "Die Auftragstaxe wird (<passage id=", text, "Beide wurden angepasst.",
+            "Die Reduktion der Position 1368.00 entfällt.", "Sie bleibt gleich.",
+        )
+    ]
+    rows = [
+        {"where": "claims", "index": i, "released": True, "confirmed_by": "judges"}
+        for i in range(len(claims))
+    ]
+    held = withheld(claims, rows, [], {})
+    assert {i: h.cause for i, h in held.items()} == {0: "broken_text", 1: "unclear_subject", 2: "unclear_subject"}
+    rows[1]["confirmed_by"] = "brief"
+    assert set(withheld(claims, rows, [], {})) == {0}

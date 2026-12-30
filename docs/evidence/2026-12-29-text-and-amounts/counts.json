@@ -4,7 +4,7 @@
   "answers": 189,
   "broken_text": 8,
   "statements": 1375,
-  "unclear_subject": 5
+  "unclear_subject": 8
  },
  "withheld": [
   {
@@ -148,6 +148,23 @@
   {
    "cause": "unclear_subject",
    "positions": [
+    "4707.20"
+   ],
+   "text": "Die Änderung tritt per 1. Juli 2026 in Kraft und handelt sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen.",
+   "file": "docs/evidence/2026-12-24-local-model-switch/runs-comparison.json"
+  },
+  {
+   "cause": "unclear_subject",
+   "positions": [
+    "1727.10",
+    "1749.00"
+   ],
+   "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+   "file": "docs/evidence/2026-12-17-judge-v2-evaluation/live/runs.json"
+  },
+  {
+   "cause": "unclear_subject",
+   "positions": [
     "3396.00"
    ],
    "text": "Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.",
@@ -159,6 +176,14 @@
     "4707.10"
    ],
    "text": "Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.",
+   "file": "docs/evidence/2026-12-24-local-model-switch/runs-comparison.json"
+  },
+  {
+   "cause": "unclear_subject",
+   "positions": [
+    "3333.00"
+   ],
+   "text": "Zusätzlich zu den Skaleneffekten profitieren diese Analysen von der fortgeschrittenen Automatisation und der zunehmenden Zentralisierung der Laborlandschaft.",
    "file": "docs/evidence/2026-12-24-local-model-switch/runs-comparison.json"
   }
  ]

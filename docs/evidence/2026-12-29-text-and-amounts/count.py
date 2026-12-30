@@ -5,7 +5,7 @@
 
 It reads every recorded answer about the editions of 1 January and 1 July 2026 under docs/evidence whose
 positions are recorded with it, whole, as the model wrote it, and calls no model. Every statement counts as
-released, so the counts are the most the checks can withhold. The answers the author judged for session 64 are
+released before the product checks run to a fixed point. The answers the author judged for session 64 are
 not among them, and neither is any file of the holdout.
 """
 
@@ -23,8 +23,7 @@ ROOT = HERE.parents[2]
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT / "tools" / "commentary_rag"))
 
-import amount_context  # noqa: E402
-import statement_text  # noqa: E402
+import answer_gate  # noqa: E402
 
 STORE = ROOT / "docs/evidence/2026-12-16-judge-v2/store/passages.json"
 EDITIONS = ("2026-01-01/", "2026-07-01/")
@@ -104,10 +103,11 @@ def main() -> None:
         known = {pid: r for pid, r in records.items() if r["edition"] == edition}
         counts["answers"] += 1
         counts["statements"] += len(claims)
-        for check in (statement_text.withheld, amount_context.withheld):
-            for n, why in check(claims, rows, asked, known).items():
-                counts[why.cause] += 1
-                held.append({"cause": why.cause, "positions": codes, "text": claims[n]["text"], "file": file})
+        for row in answer_gate._in_place(claims, rows, asked, known, answer_gate.PRODUCT_ONLY):
+            if not row["released"]:
+                cause = row["cause"]
+                counts[cause] += 1
+                held.append({"cause": cause, "positions": codes, "text": claims[row["index"]]["text"], "file": file})
     out = {"counts": dict(sorted(counts.items())), "withheld": sorted(held, key=lambda h: (h["cause"], h["text"], h["file"]))}
     if "--write" in sys.argv:
         (HERE / "counts.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

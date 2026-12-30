@@ -3,7 +3,7 @@
 The model reads its passages inside marks (``<passage id="2026-07-01/p4/s2.4/2" ...>``) and now and
 then copies one into its text, or stops in the middle of a sentence. No source check looks at that:
 the words that are there stand in the passage. ``broken`` says why such a text is not shown. It never
-changes a text: what a reader sees is what the checks read, or nothing.
+changes a text. When a product check removes a statement, references to it go too.
 """
 
 from __future__ import annotations
@@ -46,17 +46,45 @@ def broken(text: str) -> str | None:
     return None
 
 
+# An explicit pronoun can refer back even when the sentence names another position.
+_REFERENCE = re.compile(
+    r"\b(?:dies\w*|jene[rsmn]?|solche\w*|beiden?|sie|ihn|ihm|ihr\w*|damit|dadurch|dafür|dagegen|daraus|darauf|"
+    r"daran|dabei|dazu|darin|davon(?!\s+aus)|darum|daher|deshalb|deswegen|demnach|folglich|somit|hier\w*)\b|^\s*so\b", re.I
+)
+_SUBJECT = re.compile(
+    r"\b(?:die|der|den|dem)\s+(?:\w+\s+)?(?:Reduktion|Senkung|Kürzung|Erhöhung|Massnahmen?|Anpassung|Änderung|"
+    r"Einsparung|Schritt|Vorschlag|Empfehlung|Entscheid|Regelung)\b", re.I
+)
+
+
 def withheld(
     claims: Sequence[Mapping],
     rows: Sequence[Mapping],
     positions: Sequence[Mapping],
     records: Mapping[str, Mapping],
+    *,
+    after: str = RULE,
 ) -> dict[int, attribution.Held]:
-    """The released statements whose text is not whole, by index. What the code confirmed it has read
-    word by word (``brief_confirmation``)."""
-    return {
-        r["index"]: attribution.Held(BROKEN, (), {}, rule=RULE)
-        for r in rows
-        if r["where"] == "claims" and r["released"] and r["confirmed_by"] != "brief"
-        and broken(claims[r["index"]]["text"])
-    }
+    """Follow a chain across statements until a fresh start. Only product vetoes start it.
+    A brief confirmation always stands. The next pass also sees later checks' vetoes."""
+    out = {}
+    known = attribution.names(records)
+    hidden = False
+    for row in rows:
+        if row["where"] != "claims":
+            continue
+        if not row["released"]:
+            hidden |= (row.get("diagnosis") or {}).get("rule") in (RULE, after)
+            continue
+        index = row["index"]
+        text = claims[index]["text"]
+        if row["confirmed_by"] != "brief":
+            if broken(text):
+                out[index] = attribution.Held(BROKEN, (), rule=RULE)
+            elif hidden:
+                first = attribution._SENTENCE.split(text, maxsplit=1)[0]
+                named = attribution._named(first, positions, known) or re.search(r"\bTaxe\b", first, re.I)
+                if _REFERENCE.search(first) or (_SUBJECT.search(first) and not named):
+                    out[index] = attribution.Held(attribution.UNCLEAR_SUBJECT, (), rule=RULE)
+        hidden = index in out
+    return out

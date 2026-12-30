@@ -51,6 +51,7 @@ import re
 from collections.abc import Callable, Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
+from functools import partial
 
 import amount_context
 import attribution
@@ -170,7 +171,11 @@ def _by_section(*read) -> Mapping[int, attribution.Held]:
 RECORDED: tuple[LastCheck, ...] = (_by_section,)
 # Preserve every veto of RECORDED first. Removing a broken subject can otherwise make a
 # following statement appear to refer to the asked position instead.
-PRODUCT: tuple[LastCheck, ...] = (*RECORDED, statement_text.withheld, amount_context.withheld)
+PRODUCT_ONLY: tuple[LastCheck, ...] = (
+    partial(statement_text.withheld, after=amount_context.RULE),
+    amount_context.withheld,
+)
+PRODUCT: tuple[LastCheck, ...] = (*RECORDED, *PRODUCT_ONLY)
 _HELD_REASONS = REASONS | statement_text.REASONS | amount_context.REASONS
 
 
