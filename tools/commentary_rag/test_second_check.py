@@ -32,7 +32,8 @@ from test_answer_gate import (
 )  # fmt: skip
 from test_brief_confirmation import JAN, JUL, RUN2_CLAIM_1, SCREENING, TAXE
 from test_judge_v2 import answer as reply
-from test_judge_v2 import chat
+from test_judge_v2 import CHECKS, chat
+from test_number_guard import RECORDS as PASSAGES
 from test_product_evidence import S25_5
 
 KEY = {"OPENAI_API_KEY": "sk-test-not-a-key"}
@@ -119,6 +120,45 @@ def test_enforced_shows_only_what_the_second_judge_found_fully_supported():
     )
     assert gated.verification["summary"] == "2 von 3 Aussagen des Modells geprüft und übernommen"
     assert gated.verification["notice"] is None  # the check ran
+
+
+@pytest.mark.parametrize(("overall", "point", "cause"), [
+    ("belegt", "unsupported", "judge_no_verdict"),
+    ("belegt", "supported", None),
+    ("teilweise", "unsupported", "judge_partly"),
+    ("unbelegt", "unsupported", "judge_unsupported"),
+])
+def test_the_second_judge_objects_to_swapped_percentages(overall, point, cause):
+    pid = "2026-07-01/p5/s2.4/2"
+    original = (
+        "Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten "
+        "Laboranalysen um 22,0 % respektive 28,5 % zu."
+    )
+    text = original if point == "supported" else original.replace("22,0 % respektive 28,5 %", "28,5 % respektive 22,0 %")
+    points = dict.fromkeys(CHECKS, "not_applicable") | {"p02_attribution_of_values": point}
+    provider = Provider({text: {"urteil": overall, "belege": [(pid, original)], "pruefpunkte": points}})
+    gated = answer_gate.gate(
+        {"status": "answered", "claims": [claim(text, pid)], "missing_evidence": []},
+        positions=[TAXE, SCREENING], records={pid: PASSAGES[pid]}, supplied=[pid], excerpts={},
+        anchors=ANCHORS, editions=[JUL], earlier=JAN, judges=judges(), second=check("enforced", provider),
+    )
+    assert len(provider.sent) == 1
+    if cause is None:
+        assert released(gated) == {"Aussage 1": "judges"}
+    else:
+        assert released(gated) == {}
+        assert refused(gated) == {"Aussage 1": ("unconfirmed", cause)}
+    if cause == "judge_no_verdict":
+        assert gated.verification["not_released"][0]["reason"].endswith(" (Urteil widerspricht sich selbst)")
+        assert gated.protocol["second_check"]["statements"][0]["objections"] == ["p02_attribution_of_values"]
+
+
+def test_an_omitted_qualification_alone_does_not_withhold():
+    dropped = [{"zitat": "vorsichtig geschätzt", "art": "bedingung", "status": "dropped"}]
+    provider = Provider({SAVES: {"einschraenkungen": dropped}})
+    gated = gate(check("enforced", provider), [claim(SAVES, S24_3)])
+    assert released(gated) == {"Aussage 1": "judges"}
+    assert gated.protocol["second_check"]["statements"][0]["objections"] == ["einschraenkungen"]
 
 
 def test_a_statement_without_citation_support_is_named_with_its_own_cause():
