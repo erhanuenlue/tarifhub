@@ -6,7 +6,7 @@ today's release gate (``answer_gate``), in the mode the server sets for its rout
   adds how the check ended, how long it took and what it cost.
 * ``enforced``: a statement the judges of the source check released is shown only with a usable
   «belegt» of the second judge. No key, an error, a timeout, an answer cut off or outside the
-  schema, a quote that is not in the cited passage: each withholds it. So does a verdict that is
+  schema, a missing quote or a check point contradicting the release: each withholds it. So does a verdict that is
   not there when the question's own time is over (``left``).
 
 It can only withhold (``judge_v2.on_top``). Asked is every statement the gate releases on the judges'
@@ -39,9 +39,9 @@ import judge_v2 as jv
 CONFIG = Path(__file__).with_name("second_check.json")
 SWITCH = "TARIFHUB_ANALYST_SECOND_CHECK"  # unset: the route's mode in CONFIG; else one of MODES
 MODES = ("baseline", "shadow", "enforced")
-# Why a call brought no usable verdict, in plain German: a quote that is not there, and judge_v2's
-# technical errors.
+# Why a call brought no usable verdict, in plain German.
 UNUSABLE = {
+    "contradictory_verdict": "Urteil widerspricht sich selbst",
     "judge_quote_invalid": "kein Beleg, der so in der zitierten Passage steht",
     "no_key": "kein Schlüssel für das Prüfmodell",
     "timeout": "Zeitlimit überschritten",
@@ -113,7 +113,7 @@ class SecondCheck:
         started = time.monotonic()
         replies = self.ask(list(calls.values()), envelopes) if calls else {}
         latency = round(time.monotonic() - started, 3)
-        asked = {key: replies.get(call.id, _UNANSWERED) for key, call in calls.items()}
+        asked = {key: _checked(replies.get(call.id, _UNANSWERED)) for key, call in calls.items()}
         decided = {
             (d["where"], d["index"]): d
             for d in jv.on_top(answer or {}, rows, {k: a.verdict for k, a in asked.items()})
@@ -147,6 +147,16 @@ class SecondCheck:
 
 
 BASELINE = SecondCheck("baseline")
+
+
+def _checked(reply: Asked) -> Asked:
+    """Keep the judge's answer for the record. Only an unsupported point contradicts a release."""
+    verdict = reply.verdict
+    if verdict.released and "unsupported" in (verdict.answer or {}).get("pruefpunkte", {}).values():
+        return replace(reply, verdict=replace(
+            verdict, released=False, cause="judge_no_verdict", error="contradictory_verdict"
+        ))
+    return reply
 
 
 def _call(claim: Mapping, row: Mapping) -> jv.Call:

@@ -14,6 +14,7 @@
 
 The decision from [score.py](2026-12-29-reviewed-reader/score.py) is **`reviewed`**. All five conditions in the [fixed rule](2026-12-29-reviewed-reader/rule.md) hold.
 The reader proposes a reason and a second request checks whether it should stay. The same model fills both roles in three passes. The rule chose pass 1 for the console trial in advance.
+The rule for U1 counts each change alone. [Recounted afterwards](2026-12-29-logic-check.md#recounted-afterwards-nachträglich) with the changes of one section as one, the gain holds (9 sections to 0, p = 0.004).
 
 | Condition | Required | Pass 1 | Pass 2 | Pass 3 | Decision |
 |---|---|---:|---:|---:|---|

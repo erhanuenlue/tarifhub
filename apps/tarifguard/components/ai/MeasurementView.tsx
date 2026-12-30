@@ -244,7 +244,7 @@ function TrainingStage() {
         ))}
       </div>
       <p className="mt-2.5 text-[15px] leading-[22px] text-body">
-        Gefundene Änderungen von {t.of}, ein Paar sind zwei getrennt trainierte Modelle. Leerer Kreis: Trainingsdaten nach einer Regel. Voller Kreis: von Hand korrigierte.
+        Gefundene Einträge von {t.of}: Ein Eintrag ist eine Position in einem Satz, gefunden heisst, das Modell nennt ihre Nummer. Ein Paar sind zwei getrennt trainierte Modelle. Leerer Kreis: Trainingsdaten nach einer Regel. Voller Kreis: von Hand korrigierte.
       </p>
       <Notes
         notes={[

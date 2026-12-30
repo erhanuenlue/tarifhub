@@ -387,6 +387,7 @@ function messung() {
           : h("p", {}, r ? h("strong", {}, r.satz) : "Noch nicht gemessen."));
     })),
     results?.note && h("p", { class: "jetzt" }, results.note),
+    results && h("p", { class: "klein", "data-recount": "" }, "Nachträglich gerechnet: Einige Änderungen stammen aus demselben Abschnitt. Zählt man sie als eine, hält der Vorteil des grossen Lesers (11 Abschnitte zu 0). Der Vorteil des Gegenlesers ist dann nicht gezeigt (4 zu 0)."),
     h("div", { class: "regel" }, h("h3", {}, "So wird gezählt"),
       h("p", {}, "«Fehlerfrei gelesen» heisst: Der Leser zeigt genau die Sätze als Grund, die ein Mensch vorher angekreuzt hat, keinen mehr und keinen weniger. Nennt der Text keinen Grund, darf er auch keinen zeigen."),
       h("p", {}, "Jede Änderung wird dreimal gelesen. Sie zählt als fehlerfrei, wenn mindestens zwei der drei Durchgänge es sind."),

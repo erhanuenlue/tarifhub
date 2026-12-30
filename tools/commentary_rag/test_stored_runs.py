@@ -341,7 +341,7 @@ def test_the_second_file_alone_announces_pair_b_and_withholds_nothing(api, tmp_p
     other = tmp_path / "second.json"
     other.write_bytes(analyst_api._EVIDENCE_APPROVALS_CHANGED.read_bytes() + b"\n")
     monkeypatch.setattr(analyst_api, "_EVIDENCE_APPROVALS_CHANGED", other)
-    assert product_rows() == pair_a_alone
+    assert product_rows() == dict.fromkeys(PRODUCT, ("shown", True))
 
 
 def test_with_the_approvals_of_the_day_nothing_has_changed(api, monkeypatch):

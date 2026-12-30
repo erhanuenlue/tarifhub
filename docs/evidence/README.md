@@ -86,6 +86,7 @@ The table lists every record that a page of this documentation refers to: first 
 | 2026-12-29 | [Search with a context line: does it find the right passage earlier?](2026-12-29-context-search.md) |
 | 2026-12-29 | [The judges against 100 more answers the author rated](2026-12-29-judge-more-answers/README.md) |
 | 2026-12-29 | [29 December 2026 · Known faults repaired before the documentation is finished](2026-12-29-known-faults-repaired.md) |
+| 2026-12-29 | [A logic check of the whole project, and results recounted afterwards](2026-12-29-logic-check.md) |
 | 2026-12-29 | [Does the statement apply to the asked position? A third check, built and switched off](2026-12-29-position-check/README.md) |
 | 2026-12-29 | [Each judged reason says what the author found](2026-12-29-reason-marks.md) |
 | 2026-12-29 | [A larger reader with a critic in the import: measured before it may read](2026-12-29-reviewed-reader.md) |

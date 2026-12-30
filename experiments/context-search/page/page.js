@@ -305,6 +305,7 @@ function showLine(id) {
 // --- 3. the measurement --------------------------------------------------------------------------------------
 
 const COUNTED = "Gezählt wird, wie viele Stellen man von oben lesen muss, bis alles da ist, was die Antwort braucht. Mehr als 30 zählt als 30.";
+const RECOUNT = "Nachträglich gerechnet: Für mehrere Fragen kommt dieselbe Stelle als Beleg infrage. Zählt man so verbundene Fragen als eine, hält der Vorteil gegen heute (p\u00a0=\u00a00.0012). Der Vorteil gegen die Überschrift hält nicht (p\u00a0=\u00a00.0786).";
 const SHOWN = "«Gezeigt» heisst: Ein so grosser Unterschied käme durch Zufall in weniger als 5 von 100 Fällen vor (p unter 0.05, exakter Wilcoxon-Test für Paare).";
 const OTHERS = {
   "T-e5": "Suche heute, nur nach Sinn",
@@ -347,14 +348,14 @@ function headline(decision) {
   if (!b1.shown) return "Dass die Zeile hilft, ist nicht gezeigt";
   if (b1.direction === "more") return "Mit der Zeile muss man mehr lesen";
   if (!b2.shown) return "Die Zeile hilft. Ob es dafür ein Modell braucht, ist nicht gezeigt";
-  return b2.direction === "fewer" ? "Die Zeile hilft, auch gegenüber der einfachen Überschrift" : "Die Zeile hilft, die einfache Überschrift hilft mehr";
+  return b2.direction === "fewer" ? "Die Zeile hilft. Ob sie mehr hilft als eine einfache Überschrift, ist nicht gesichert" : "Die Zeile hilft, die einfache Überschrift hilft mehr";
 }
 
 function verdict(test, other) {
   const p = test.p < 0.0001 ? "p\u00a0unter\u00a00.0001" : `p\u00a0=\u00a0${test.p.toFixed(4)}`;
   if (test.role === "hint only") return `Nur ein Hinweis, weil der erste Vergleich nichts zeigt (${p}).`;
   if (!test.shown) return `Ein Vorteil ist nicht gezeigt (${p}).`;
-  return test.direction === "fewer" ? `Ein Vorteil der Kontextzeile ist gezeigt (${p}).` : `Gezeigt ist ein Nachteil der Kontextzeile gegenüber ${other} (${p}).`;
+  return test.direction === "fewer" ? `Nach der Regel ist ein Vorteil der Kontextzeile gezeigt (${p}).` : `Gezeigt ist ein Nachteil der Kontextzeile gegenüber ${other} (${p}).`;
 }
 
 function compared(title, counts, sentence, id) {
@@ -380,6 +381,7 @@ function showMeasurement() {
     compared("Zeile gegen heute", R.all.K_against_T, decision.tested ? verdict(decision.B1_K_against_T, "der Suche heute") : "Nur beschrieben, nicht getestet.", "b1"),
     compared("Zeile gegen Überschrift: Braucht es dafür ein Modell?", R.all.K_against_U, decision.tested ? verdict(decision.B2_K_against_U, "der Überschrift") : "Nur beschrieben, nicht getestet.", "b2"),
     el("p", { class: "small", style: "margin-top:14px" }, SHOWN),
+    decision.tested && el("p", { class: "small", "data-testid": "recount" }, RECOUNT),
     el(
       "section",
       { class: "also" },
