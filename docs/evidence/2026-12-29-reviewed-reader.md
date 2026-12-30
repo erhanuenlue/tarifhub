@@ -2,6 +2,8 @@
 
 **The larger reader with a critic passed all five measurement conditions and remains switched off because the demo passage check failed.**
 
+On 30 December 2026 neither wording with two added rules passed the [development trial](2026-12-30-reader-history.md). The planned repetition on the same 46 cases did not run. The reader stays off.
+
 | | |
 |---|---|
 | Question | On 24 December the author confirmed 3 of the 8 sentences that the small local model showed as the reason of a tariff change ([record](2026-12-24-section-reader.md)). May a larger model, with a second request that can strike its reasons, take its place in the import? |
@@ -91,7 +93,7 @@ The [demo comparison](2026-12-29-reviewed-reader/demo-passages.json) reports sev
 
 The local reading already shows five historical sentences and one marked «nicht zeigen» as reasons. Two of the three historical assignments above are shared with it (1368.00, 2.5/S9 and 4700.00, 2.5/S8). Only 4700.00, 2.4/S3 is new. The rule requires zero, even when the new reader makes fewer of these mistakes.
 
-**Found on the evening of 29 December, after this result was known:** three of the seven findings are no fault of the reader, the three passages approved in other roles. The agent starts from five passages, so an approved reason that enters can push another approved passage out. A reader that showed exactly the author's reasons would push passages out too: for 4700.00 three passages with approved reasons and four approved in other roles, from which the agent starts today, compete for five places. The other four findings are the reader's own. They stop the switch by themselves, and the rule stays as it was written.
+**Found on the evening of 29 December, after this result was known:** three of the seven findings are no fault of the reader, the three passages approved in other roles. The agent starts from five passages, so an approved reason that enters can push another approved passage out. A reader that showed exactly the author's reasons would push passages out too: for 4700.00 three passages with approved reasons and four approved in other roles, from which the agent starts today, compete for five places. The other four findings are the reader's own. They stop the switch by themselves, and the rule stays as it was written. The [counter-check](2026-12-30-reader-history/counter-check.json) shows what happens with a reader that makes no error.
 
 For the combined question three passages with approved reasons were in neither starting selection (`p4/s2.4/1`, `p5/s2.4/2`, `p6/s2.5/4`). Those are existing gaps. None of the seven findings measures the answer a fresh agent would generate.
 

@@ -1445,6 +1445,7 @@ Erhan.
   Import auch nach diesem Abschnitt, bei 4 nicht.
 - **Folge:** An diesen Urteilen und an denen der Einträge 30 und 47 gemessen bestand das grosse Modell mit Gegenleser die Regel: kein falscher Grund in den 16 Fällen, aber nur 5.5, 5.25 und 4.25 der 9 Gründe
   gefunden. Eine Prüfung vor dem Einschalten hielt es an, darum liest beim Import weiterhin das kleine lokale Modell.
+  Am 30. Dezember 2026 schieden beide Fassungen mit zwei ergänzten Regeln schon in der [Entwicklung](2026-12-30-reader-history.md) aus. Dafür dienten Urteile aus den Einträgen 30 und 47 erneut als Referenz. Die geplante Wiederholung an denselben 46 Fällen mit den Urteilen aus den Einträgen 30, 47 und 50 entfiel. Niemand bewertete etwas neu.
 - **Grenzen:** Ein Urteil, vom Autor, der diese Kommentare schon für andere Fragen gelesen hat. Alle 9 Gründe stammen aus einem Abschnitt, dessen Thema schon in Eintrag 47 vorkam. Es sind nur Änderungen eines Textes, keine
   neue Position und keine Änderung der Taxpunkte. In den 4 Fällen, in denen der Import nach dem richtigen Abschnitt nicht fragt, kann kein Modell den Grund zeigen.
 

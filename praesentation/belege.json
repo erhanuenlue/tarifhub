@@ -7516,6 +7516,18 @@
      "line": 29,
      "quote": "| Critic against the small reader alone | 6 changes to 0, p 0.031 | 4 sections to 0, p 0.125 | **no** |",
      "sha256": "14c2275562e0cace7a22720ec28ac39e35f13ffb41367a116ee76df248dbd6a2"
+    },
+    {
+     "path": "docs/evidence/2026-12-30-reader-history.md",
+     "line": 23,
+     "quote": "On 30 December 2026 each instruction ran for three passes.",
+     "sha256": "26760ccdf5bc77139328f584b2a7e805a287daa89c2eeec9e2e3b99ee80620e5"
+    },
+    {
+     "path": "docs/evidence/2026-12-30-reader-history.md",
+     "line": 3,
+     "quote": "Both wordings dropped the earlier history at the two demo positions, but both lost a required reason too often and showed more wrong reasons elsewhere.",
+     "sha256": "26760ccdf5bc77139328f584b2a7e805a287daa89c2eeec9e2e3b99ee80620e5"
     }
    ],
    "reread_after": "freeze"

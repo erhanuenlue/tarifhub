@@ -252,7 +252,7 @@ Was herauskam: Von 30 Änderungen las das kleine Modell allein 7 fehlerfrei, mit
 
 Wenn jemand fragt, was der Gegenleser genau bringt: Er streicht. Bei vier der 30 Änderungen fand ich im Kommentar keinen Grund. Das kleine Modell zeigte dort trotzdem in jedem Durchgang einen, nach dem Gegenleser blieb keiner. Das grosse Modell allein zeigte dort auch keinen. Das habe ich erst nachträglich ausgezählt. Über alle 30: Das kleine Modell zeigte in drei Durchgängen 60 falsche Sätze, nach dem Gegenleser blieb einer. Dafür strich er auch sechs richtige, und was der Leser übersah, bringt er nicht zurück.
 
-Wenn jemand fragt, warum der Import weiter mit dem kleinen Modell liest: Einen grossen Leser mit Gegenleser habe ich am 29. Dezember auch dort eingebaut und neu gemessen, mit `claude-sonnet-5-6` in beiden Rollen. Er bestand alle fünf Bedingungen, die vorher feststanden. In 16 neuen Fällen zeigte er in keinem der drei Durchgänge einen falschen Grund. Jedes Mal übersah er aber richtige. Eingeschaltet ist er trotzdem nicht, wegen der Frage der Demo: Dort nannte er drei Sätze als Grund, die nur die Vorgeschichte erzählen, und meine Regel erlaubt dort keinen. Die gültige Antwort hängt nicht am Leser, sie zeigt nur Sätze, die ich freigegeben habe.
+Wenn jemand fragt, warum der Import weiter mit dem kleinen Modell liest: Einen grossen Leser mit Gegenleser habe ich am 29. Dezember auch dort eingebaut und neu gemessen, mit `claude-sonnet-5-6` in beiden Rollen. Er bestand alle fünf Bedingungen, die vorher feststanden. In 16 neuen Fällen zeigte er in keinem der drei Durchgänge einen falschen Grund. Jedes Mal übersah er aber richtige. Eingeschaltet ist er trotzdem nicht, wegen der Frage der Demo: Dort nannte er drei Sätze als Grund, die nur die Vorgeschichte erzählen, und meine Regel erlaubt dort keinen. Am 30. Dezember habe ich es einmal mit zwei ergänzten Regeln in der Anweisung versucht. In der Entwicklung liessen beide Fassungen die Vorgeschichte bei den zwei Positionen weg, übersahen aber einen nötigen Grund zu oft und zeigten anderswo mehr falsche Gründe. Darum bleibt er aus. Die gültige Antwort hängt nicht am Leser, sie zeigt nur Sätze, die ich freigegeben habe.
 
 Wenn jemand fragt, ob nach meinem Urteil noch etwas geändert wurde: Ja, die Art, wie die Modelle gefragt werden. Das kleine Modell durfte freien Text schreiben, bevor das verlangte Format griff, und manche Antwort war darum nicht lesbar. Ich habe das behoben, dabei auch für beide Leser die Form der Antwort geändert, und die Suche von GEPA neu begonnen, bevor eines der Modelle an den 30 Änderungen gemessen wurde. Regel, Fälle und Urteile blieben gleich.
 
@@ -260,7 +260,7 @@ Wenn jemand fragt, ob das wirklich Agenten sind: Im engen Sinn nicht ganz. Jeder
 
 Zeigen: A8.
 
-Quelle: [Versuch mit Leser und Gegenleser](../docs/evidence/2026-12-28-reason-review.md), [Leser mit Gegenleser im Import](../docs/evidence/2026-12-29-reviewed-reader.md), [Seite des Versuchs](../experiments/reason-review/README.md), [ADR-026](../docs/adr/026-commentary-evidence-search.md)
+Quelle: [Versuch mit Leser und Gegenleser](../docs/evidence/2026-12-28-reason-review.md), [Leser mit Gegenleser im Import](../docs/evidence/2026-12-29-reviewed-reader.md), [Seite des Versuchs](../experiments/reason-review/README.md), [ADR-026](../docs/adr/026-commentary-evidence-search.md), [Entwicklungsversuch mit zwei ergänzten Regeln](../docs/evidence/2026-12-30-reader-history.md)
 
 ## F67 · Was ist GEPA?
 
