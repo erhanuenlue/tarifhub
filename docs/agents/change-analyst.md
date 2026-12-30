@@ -459,26 +459,24 @@ withheld it (`diagnosis`: `answer-gate/5`, `corrected` or `context`, and the rou
 
 ### The text and its amounts (both routes)
 
-The product's routes name two more checks that go with the attribution (`answer_gate.PRODUCT`); a replay of recorded
-decisions names only the attribution (`answer_gate.RECORDED`), because those were taken without them. Both only withhold,
-leave a code-confirmed statement alone and never change a text. Attribution runs first so that removing a broken sentence cannot undo
-a veto on the next sentence. The three run until none withholds anything more.
+On both product routes, `answer_gate.PRODUCT` preserves the attribution vetoes first. It then checks text and amounts.
+All three checks repeat until the set of visible statements stops shrinking. The two product checks skip statements
+confirmed against the brief. A replay keeps `answer_gate.RECORDED`, the attribution alone, as its default.
 
-- `statement_text.py` withholds a statement whose text is not whole (`broken_text`): it stops before its sentence ends, leaves
-  a quotation or a bracket open, or holds a mark of the prompt (`<passage id=`, a passage number). No judge looks at that.
-- `amount_context.py` reads the amounts of a statement, in francs and tax points, beside the clauses of the cited passages
-  that print them. A named position takes precedence. Otherwise the question and preceding statements supply the subject.
-  If every occurrence belongs to a different position, the statement goes (`unclear_subject`): «Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden» behind the cut
-  of 1245.00, while «dieser Massnahme» is the Auftragstaxe's in the source. The step of the asked position's own tariff is
-  its own where the sentence gives the right direction. Where every such clause is a proposal and the statement does not say
-  so, it goes too (`amount_proposed`): «Die Auftragstaxe wird um CHF 10.- reduziert», which was recommended, while CHF 5.-
-  was decided. «Statt um CHF 10.- sinkt sie um CHF 5.-» says so and stays, and so does «Damit ...» behind a statement that
-  calls it a proposal, if it continues the forecast. A separate decision cannot borrow this wording. A fee range in
-  the source does not establish a tariff cut by the same amount. Where the source leaves it open, the statement stays.
+- `statement_text.py` withholds unfinished text and marks of the prompt such as `<passage id=` (`broken_text`).
+  After either product check removes a statement, it also withholds a chain of references to it (`unclear_subject`).
+  The reference can stand anywhere in the first sentence. A new subject can end the chain.
+- `amount_context.py` checks repeated amounts written in digits in francs or tax points. It compares the subject of
+  each part of a sentence with the corresponding places in the cited passages. An explicit position takes precedence.
+  In its absence the check looks left, then to the sentence, the previous sentence, and finally to the question
+  together with the last named subject. Each candidate must fit. A total needs a word for the total, a group needs
+  a plural, and a tariff step from the brief needs one clear direction. A fee range supplies no separate cut.
+  A mismatch gives `unclear_subject`.
+- When the cited places only propose an amount, the statement needs a report of the proposal, a condition in the
+  subjunctive or a forecast following the report in the same statement. An unrecognised form can withhold a correct
+  statement (`amount_proposed`). For example, «Der Runde Tisch riet dazu» no longer suffices. A following sentence
+  cannot put a recommendation into effect without a decided amount of its own. Percentages are outside this check.
 
-The check ignores percentages. A sentence without an amount can still lose its subject. When either product check
-removes a position and a following «Diese Reduktion ...» could now refer to a different one, it withholds that sentence
-too. A statement that names its own position starts a new context.
 Evidence: [2026-12-29](../evidence/2026-12-29-text-and-amounts.md).
 
 ### Causes and reasons (`answer-gate/6`)
@@ -493,7 +491,7 @@ decides a release.
 | Code, numbers | `number_not_in_citation`, `not_in_named_passage` | «Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: ...», or the literal absence where it is established («Die Zahl 52,5 steht in keiner der zitierten Passagen») |
 | Code, place | `uncited`, `citation_unrelated`, `place_not_cited`, `no_checked_place` | what the code could not confirm of the citation or the place |
 | Code, attribution | `foreign_reason`, `foreign_section`, `unclear_reason`, `unclear_subject` | the section's owner where the corrected reading reads the same subject and the section is not about it, else «Die Prüfung konnte die Begründung keiner Position sicher zuordnen» (of a statement that explains nothing: «... die Aussage ...») |
-| Code, text and amounts | `broken_text`, `amount_proposed`, `unclear_subject` | «Der Text der Aussage ist abgebrochen oder enthält technische Zeichen»; «Die Quelle nennt diesen Betrag nur als Vorschlag, die Aussage sagt das nicht»; for another position's amount the neutral reason of the attribution |
+| Code, text and amounts | `broken_text`, `amount_proposed`, `unclear_subject` | «Der Text der Aussage ist abgebrochen oder enthält technische Zeichen»; «Die Quelle nennt diesen Betrag nur als Vorschlag, die Aussage sagt das nicht eindeutig»; for another position's amount the neutral reason of the attribution |
 | Judges | `says_nothing`, `judges_disagree`, `source_contradicts`, `code_judge_disagree` | a judgment: «Kein Prüfmodell hat ...», «Nicht alle Prüfmodelle haben ...», «Mindestens ein Prüfmodell bewertet ...» |
 | Second judge | `judge_partly`, `judge_unsupported`, `judge_quote_invalid`, `judge_no_verdict` | «Das zweite Prüfmodell bewertet ...», or that the second check gave no usable result; its notice says of a quote that did not hold only that the check of the quotes was not fully successful |
 | Nobody | `not_judged`, `call_failed`, `no_judge_answered` | that no judge gave a usable verdict («Die Quellenprüfung lieferte kein verwertbares Urteil» where every call failed or was refused) |

@@ -1,25 +1,13 @@
 # 29 December 2026 · Whole statements, and amounts with what the source says of them
 
-The author judged answers of two models and named faults that a reader could meet. Each was looked for in the product as it stood on commit `f3ad6cac`,
-with judges that confirm everything, so that only the code decides. Three could reach a reader of the model's draft and of the comparison page, on both
-routes. Two checks in code now stop them. The valid answer of the main page was never concerned: code builds it, and no model writes in it.
+The author found three faults in model text. They could reach readers at «Entwurf» and «Prüfung» on the main page
+and on the comparison page. Code builds the valid answer on the main page separately. These checks apply to the
+model text on both routes. They skip statements confirmed against the brief, even though the comparison page
+introduces the list with «bei jeder Aussage».
 
-Evidence label: **reproduced, then tested**. The tests ask no real model. The author's findings on his judged answers named the three faults, and the cause of
-the second was found on nine of those statements. The rules were then written and tested on recorded answers of the development and on cases of the project.
-One test sentence, the one with CHF 85 million, is a sentence of the commentary itself, which models copied in both.
-
-## Limits first
-
-- **Both checks read words and their places, not meaning.** They were written on the commentaries of 1 January and 1 July 2026 and on one section made up
-  for the tests. A commentary with other words needs another look.
-- **Amounts are francs and tax points.** The amount check skips percentages. A true sentence can still name another
-  position («Bei rund der Hälfte der abgerechneten Auftragstaxen ...» in an answer on 3333.00) without answering
-  the question.
-- **A statement that is right in substance can go.** One that puts a passage number into its text is withheld whole, because no text is changed after it was
-  checked. So is one that repeats another position's amount without naming that position: «Bisher wurden für Mikroskopie und Kultur bei negativem Resultat
-  78.3 TP verrechnet» in an answer on 3489.00 tells of 3417.00, and by its words the code cannot tell it from «Bisher wurden 78.3 TP verrechnet», which
-  would give 3489.00 a tariff it never had.
-- **This is no measured gain.** Nobody counted on new answers how many false statements remain.
+**Evidence from development, 29 and 30 December 2026.** Supporting test judges let the code decide each case.
+The author's examples helped identify the faults. The development answers helped choose the rules. There is
+no estimate here of how often a new answer will be right.
 
 ## What was wrong and what holds now
 
@@ -27,62 +15,71 @@ One test sentence, the one with CHF 85 million, is a sentence of the commentary 
 |---|---|---|---|
 | A text that breaks off or holds a mark of the prompt («... zu kürzen (`<passage id=`») | shown | withheld: «Der Text der Aussage ist abgebrochen oder enthält technische Zeichen» | `test_statement_text.py`; on both routes `test_a_broken_text_reaches_no_reader_on_either_route` |
 | Another position's amount. «Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden» behind the cut of 1245.00; the source says it of the Auftragstaxe | shown | withheld: «Die Prüfung konnte die Aussage keiner Position sicher zuordnen» | `test_amount_context.py` |
-| A proposal told as the decision. «Die Auftragstaxe wird um CHF 10.- reduziert»; recommended were CHF 10.-, decided CHF 5.- | shown | withheld: «Die Quelle nennt diesen Betrag nur als Vorschlag, die Aussage sagt das nicht» | `test_amount_context.py` |
+| A proposal told as the decision. «Die Auftragstaxe wird um CHF 10.- reduziert»; recommended were CHF 10.-, decided CHF 5.- | shown | withheld: «Die Quelle nennt diesen Betrag nur als Vorschlag, die Aussage sagt das nicht eindeutig» | `test_amount_context.py` |
 
 Why the older checks let them through: the judges read a statement beside its passage, and every word of these stands there. The attribution asks which position
 a section is about by its heading, and section 2.4 of July 2026 treats the Auftragstaxe and ten other positions under a heading that names none.
 
-## What the checks cost on the recorded statements
+## Why the rule changed
 
-[`count.py`](2026-12-29-text-and-amounts/count.py) puts the 1375 statements of 189 recorded answers of the development through both checks as if every one had been
-released. It names 19 ([`counts.json`](2026-12-29-text-and-amounts/counts.json)).
+Two rounds of finer word rules failed. Each repair opened the other direction. A forecast beside a decision
+could make the decision look like a proposal. Splitting a tariff change at a comma could lose the verb that
+gave its direction. The product now starts from the amounts in the cited commentary and accepts a few known
+forms. An unfamiliar form can withhold a correct statement. This is a deliberate cost.
 
-- 5 give another position's amount to the position asked about, and 6 tell the proposal as the decision. All 11 were read; none was right as it stood.
-- 8 have broken text. Six statements from 15 December contain a passage number. Two copy a table without its ending. These counts say nothing about factual accuracy. Since 16 December the
-  model is told to write no passage number, and no answer recorded since has one.
+- The test table in `test_amount_context.py` records who owns each amount in the two 2026 commentaries.
+  The 10 TP in section 2.5 belong to the Auftragstaxe. The 18 and 13 TP in section 2.4 belong to both
+  supplements. The range CHF 8 to 10 for a fee supplies no separate decision for CHF 10.
+- The check reads the named subject of each part of the sentence. Without a name it looks to the left,
+  then to the rest of the sentence, the earlier sentence and finally the question together with the last
+  named subject. A tariff step from the brief needs one clear direction. A total needs a word for the total
+  and either all its positions or no individual subject. An unnamed group needs a plural.
+- When every cited occurrence only proposes the amount, the statement needs a report with a finite verb,
+  a condition in the subjunctive or a forecast directly after the report or its next forecast. The report and
+  forecast use a closed vocabulary and words of the source. A separate statement cannot supply the recommendation.
+  A later assertion of implementation needs a decided amount of its own.
+- The gate preserves earlier attribution decisions first. Removing a broken subject cannot undo a veto on
+  the next sentence. After either product check removes a statement, the text check follows references such
+  as «Mit dieser Reduktion» in the first sentence of each following statement until the chain ends.
+  Each pass can only remove statements. The export keeps the new causes under their own names.
 
-Then they were run over the 176 statements of the two models that the product showed for July 2026 among the author's judged answers ([what the
-product showed, by his verdicts](2026-12-29-judge-more-answers/position/README.md)): they withhold 5, all five among the nine that did not concern the asked position, and all five repeat the CHF 85
-million the second rule was built on. Of the other four, two name the Auftragstaxe themselves and two tell of earlier cuts. This describes the repair. It is
-no measurement: nobody knows from it how often the faults come up in new answers. Those answers describe the product before the two checks: the product of
-29 December 2026 at `6925c886`; the gate decides the same at `f3ad6cac`, because the third check is off.
+## What the choice cost
 
-## A second reading, and what it changed
+A prototype withheld **49 of 1375** development statements for the two amount causes together. The previous
+version at `9c4f99d4` withheld 11. Some additional refusals caught errors such as «auf CHF 10.- reduziert».
+A separate session tried the prototype on the 176 July statements shown by the earlier product and judged
+by the author. It withheld 10. Six belonged to the nine statements that missed the asked position. The author
+had judged four right. A stricter rule that removed every following statement without its own named position
+withheld 19 of 176 and about 20 more of the 1375. That cost led to the narrower check for references.
+These figures describe the choice of rule. They are prototype results on data used for that choice and give
+no independent measurement. The original product results in chapter 10 belong to `6925c886`, before this change.
 
-A second reader, another Claude session, then wrote 26 right statements about the two commentaries, on purpose close to the rules and without a statement of the judged answers. The
-checks withheld 16 of them. Three causes were repaired: a proposal set against the decision or told as an aim («Statt um CHF 10.- wird der Tarif der Auftragstaxe
-nur um CHF 5.- gesenkt»), and an amount of the asked position itself («Der Tarif steigt um 5 TP», «Pro Analyse werden insgesamt CHF 81.- vergütet» on
-1368.00). The third was the end of a quotation. Wrong statements with the same words were put beside them and are withheld as before: «Die Auftragstaxe wird um CHF
-10.- statt um CHF 5.- gesenkt», «Der Tarif sinkt um 5 TP». The tests hold both kinds. Of the 26, 6 stay withheld: four repeat an amount of another position
-without naming it, two give a sum of their own that the source prints only as the proposal. The counts above were taken again after the repair and are the same.
+For the code here, [count.py](2026-12-29-text-and-amounts/count.py) starts with every statement visible and
+applies the two product checks until nothing more disappears. It uses 189 recorded development answers about
+1 January and 1 July 2026. [counts.json](2026-12-29-text-and-amounts/counts.json) lists the statements.
 
-## Independent checks on the two commentaries
+| Cause | Statements out of 1375 |
+|---|---:|
+| `broken_text` | 8 |
+| `unclear_subject`, including references after a removal | 34 |
+| `amount_proposed` | 35 |
 
-A further reading used new statements with judges that always agree. The two API routes were also exercised with scripted
-answers. These are regression tests. They do not measure how often a model makes these mistakes.
+The two latter causes account for 69 statements. The eight broken texts include six with passage numbers
+and two unfinished copies of a table. No count here says how many of the withheld statements are false.
 
-- With an unfinished statement about the Auftragstaxe removed first, «Die gesamte Vergütung bleibt gleich.» could pass
-  where the earlier attribution had refused it. Attribution now runs first. Each further pass can only remove statements.
-- A position named in a statement takes precedence over the question. In the January comparison, 78.3 TP belongs to
-  3417.00. Writing 3489.00 next to the amount does not make it that position's tariff.
-- «Der Runde Tisch riet dazu» introduces a proposal. The expected savings can follow in a later sentence. A decision
-  in a separate sentence or on the other side of «statt» cannot borrow that introduction. The upper end of a fee range
-  gives no evidence for a tariff cut of that size.
-- An ellipsis after an unfinished clause such as «dass die Vergütung ...» now withholds the statement. The check does
-  not parse German grammar.
+## Independent checks
 
-The follow-up review found a case where removing a false cut left «Diese Reduktion ...» next to another
-position. The product now withholds that reference even when it contains no amount. It also separates the direction
-of a change from its purpose, a tariff from a fee mentioned alongside it, and a conditional warning from a decision.
-The export keeps the two new causes under their own names. The recorded groups stay unchanged.
-
-Three true examples were already refused by the section check with the recorded settings. Two use «dafür» in the
-January comparison of diagnostic methods. One gives the recommendation on the Auftragstaxe from the July section on
-screening. The product keeps these vetoes. The development count above was reproduced with the same 19 statements.
+On `9c4f99d4`, the gate showed 51 of 99 wrong examples and withheld 3 of 13 right examples. In 25 more
+examples written before reading the prototype vocabulary, it showed 9 of 20 wrong examples and all 5 right
+ones. The current gate with supporting judges withholds all 119 wrong examples and shows all 18 right ones.
+The examples include the cases that led to repairs. The tests also keep a separate list of 38 correct
+wordings withheld on purpose, among them «Der Runde Tisch riet dazu» and a contrast with «Statt um CHF 10.-».
+These examples test behaviour on the two commentaries. They cannot establish performance on other texts.
 
 ## What did not change
 
-The comparison page lists the checks that can withhold a model statement. A statement confirmed against the official brief skips the final text and amount checks.
-The replays of recorded decisions name the older checks only (`answer_gate.RECORDED`), so every committed count stays as it was, and the page of a stored run
-does not name the new ones. No prompt, no threshold, no
-official value and no frozen file changes, and no paid call was made.
+The amount check reads digits in francs and tax points. It does not assess percentages, amounts written out
+in words or whether a figure is a level or a change. The text check does not parse German grammar.
+The default `answer_gate.RECORDED` keeps the earlier checks for a replay. A stored run lists only the checks
+that ran at the time. The gate version stays `answer-gate/7`. Official values, prompts, thresholds and
+recorded answers stay unchanged. The product tests use scripted providers.

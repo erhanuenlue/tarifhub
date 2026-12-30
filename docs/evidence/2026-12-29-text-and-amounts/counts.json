@@ -1,12 +1,175 @@
 {
  "counts": {
-  "amount_proposed": 6,
+  "amount_proposed": 35,
   "answers": 189,
   "broken_text": 8,
   "statements": 1375,
-  "unclear_subject": 8
+  "unclear_subject": 34
  },
  "withheld": [
+  {
+   "cause": "amount_proposed",
+   "positions": [
+    "1779.00"
+   ],
+   "text": "Ab dem 1. Juli 2026 wird auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet, um potenzielle Fehlanreize zu beseitigen, und es wird empfohlen, den Tarif der Auftragstaxe um CHF 10.- zu reduzieren, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.",
+   "file": "docs/evidence/2026-12-16-judge-v2/new-questions-runs.json"
+  },
+  {
+   "cause": "amount_proposed",
+   "positions": [
+    "4700.00",
+    "1368.00",
+    "6107.35"
+   ],
+   "text": "Begründung für Position 4700.00: Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen, die Auftragstaxe um CHF 10.- zu reduzieren, um CHF 85 Millionen jährlich einzusparen.",
+   "file": "docs/evidence/2026-12-24-local-model-switch/runs-rule.json"
+  },
+  {
+   "cause": "amount_proposed",
+   "positions": [
+    "4700.00"
+   ],
+   "text": "Das Neugeborenen-Screening Labor des Universitäts-Kinderspitals Zürich hatte eine Erhöhung bei Position 1368.00 beantragt. Begründung: Bei einer Reduktion der Auftragstaxe um 10 TP sei der Fehlbetrag nicht gedeckt. Nicht alle beantragten Tariferhöhungen sind nachvollziehbar und plausibel. Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, ist jedoch nicht quantifizierbar.",
+   "file": "docs/evidence/2026-12-16-facts-guard/live/runs.json"
+  },
+  {
+   "cause": "amount_proposed",
+   "positions": [
+    "4700.00"
+   ],
+   "text": "Das Neugeborenen-Screening Labor des Universitäts-Kinderspitals Zürich hatte eine Erhöhung des Tarifs der Position 1368.00 beantragt. Begründung: Bei einer Reduktion der Auftragstaxe um 10 TP sei der Fehlbetrag nicht gedeckt. Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, ist jedoch nicht quantifizierbar. Nicht alle geforderten Tariferhöhungen sind nachvollziehbar und plausibel.",
+   "file": "docs/evidence/2026-12-16-facts-guard/live/runs.json"
+  },
+  {
+   "cause": "amount_proposed",
+   "positions": [
+    "4700.00"
+   ],
+   "text": "Das Neugeborenen-Screening Labor des Universitäts-Kinderspitals Zürich hatte eine Erhöhung des Tarifs der Position 1368.00 beantragt. Bei einer Reduktion der Auftragstaxe um 10 TP könne der Fehlbetrag nicht gedeckt werden. Laut Kommentar scheint ein erhöhter Aufwand bezüglich der Auftragstaxe plausibel, ist jedoch nicht quantifizierbar. Nicht alle geforderten Tariferhöhungen seien nachvollziehbar und plausibel.",
+   "file": "docs/evidence/2026-12-18-true-reason/live/runs.json"
+  },
+  {
+   "cause": "amount_proposed",
+   "positions": [
+    "4700.00"
+   ],
+   "text": "Das Neugeborenen-Screening Labor des Universitäts-Kinderspitals Zürich hatte eine Erhöhung des Tarifs der Position 1368.00 beantragt. Nach seinen Angaben könnte bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden. Nicht alle geforderten Tariferhöhungen sind nachvollziehbar und plausibel. Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, ist jedoch nicht quantifizierbar.",
+   "file": "docs/evidence/2026-12-16-facts-guard/live/runs.json"
+  },
+  {
+   "cause": "amount_proposed",
+   "positions": [
+    "4700.00"
+   ],
+   "text": "Das Neugeborenen-Screening Labor des Universitäts-Kinderspitals Zürich hatte eine Erhöhung des Tarifs von 1368.00 beantragt. Seine Begründung: Bei einer Reduktion der Auftragstaxe um 10 TP könne der Fehlbetrag nicht gedeckt werden. Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, ist jedoch nicht quantifizierbar. Nicht alle geforderten Tariferhöhungen sind nachvollziehbar und plausibel.",
+   "file": "docs/evidence/2026-12-17-judge-v2-evaluation/live/runs.json"
+  },
+  {
+   "cause": "amount_proposed",
+   "positions": [
+    "1368.00",
+    "4700.00"
+   ],
+   "text": "Das Neugeborenen-Screening Labor des Universitäts-Kinderspitals in Zürich bezog sich auf die Medienmitteilung zum Runden Tisch und beantragte eine Erhöhung des Tarifs der Position 1368.00. Begründung: Bei einer Reduktion der Auftragstaxe um 10 TP könne der Fehlbetrag nicht gedeckt werden, und das Labor müsse von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein absehen. Zusätzlich wurden weitere Tariferhöhungen beantragt. Nicht alle davon sind nachvollziehbar und plausibel.",
+   "file": "docs/evidence/2026-12-20-agent-live/stored/runs/V02.json"
+  },
+  {
+   "cause": "amount_proposed",
+   "positions": [
+    "4700.00"
+   ],
+   "text": "Das Neugeborenen-Screening Labor hatte geltend gemacht, dass bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne. Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, ist jedoch nicht quantifizierbar. Nicht alle geforderten Tariferhöhungen sind nachvollziehbar und plausibel.",
+   "file": "docs/evidence/2026-12-16-facts-guard/live/runs.json"
+  },
+  {
+   "cause": "amount_proposed",
+   "positions": [
+    "1762.00"
+   ],
+   "text": "Der Runde Tisch Kostendämpfung empfiehlt, den Tarif der Auftragstaxe um CHF 10.- zu reduzieren, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt. Diese Empfehlung gilt für den gesamten Bereich der Laboranalysen, aber keine spezifische Verbindung zu Position 1762.00 wird hergestellt.",
+   "file": "docs/evidence/2026-12-16-judge-v2/new-questions-runs.json"
+  },
+  {
+   "cause": "amount_proposed",
+   "positions": [
+    "1762.00"
+   ],
+   "text": "Der Runde Tisch Kostendämpfung empfiehlt, den Tarif der Auftragstaxe um CHF 10.- zu reduzieren, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt. Diese Empfehlung gilt für die gesamte AL, aber keine spezifische Verbindung zur Position 1762.00 wird hergestellt.",
+   "file": "docs/evidence/2026-12-24-local-model-switch/runs-comparison.json"
+  },
+  {
+   "cause": "amount_proposed",
+   "positions": [
+    "4700.00"
+   ],
+   "text": "Der Runde Tisch empfahl deshalb, die Auftragstaxe zu überprüfen und anzupassen, etwa mit einer Reduktion um CHF 10.- per 1. Juli 2026. So soll der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führen. Angestrebt sind Einsparungen von jährlich rund CHF 85 Millionen.",
+   "file": "docs/evidence/2026-12-14-local-answer-input/console/live-claude-4700.json"
+  },
+  {
+   "cause": "amount_proposed",
+   "positions": [
+    "4700.00"
+   ],
+   "text": "Der Runde Tisch empfahl, die Auftragstaxe zu überprüfen und anzupassen, etwa durch eine Reduktion um CHF 10.- per 1. Juli 2026. Damit sollte der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führen. Die erwarteten Einsparungen lagen bei rund CHF 85 Millionen jährlich.",
+   "file": "docs/evidence/2026-12-15-passages/live/responses.json"
+  },
+  {
+   "cause": "amount_proposed",
+   "positions": [
+    "4700.00"
+   ],
+   "text": "Der Runde Tisch empfahl, die Auftragstaxe zu überprüfen und per 1. Juli 2026 zum Beispiel um CHF 10.- zu senken. So soll der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führen. Die erwarteten Einsparungen liegen bei rund CHF 85 Millionen pro Jahr.",
+   "file": "docs/evidence/2026-12-15-passages/live/responses.json"
+  },
+  {
+   "cause": "amount_proposed",
+   "positions": [
+    "4700.00"
+   ],
+   "text": "Der Runde Tisch empfahl, die Auftragstaxe zu überprüfen und zum Beispiel per 1. Juli 2026 um CHF 10.- zu senken. Damit sollte der Verzicht auf «fees for service» den Laboratorien keine höheren Entschädigungen bringen. Erwartet wurden Einsparungen von rund CHF 85 Millionen pro Jahr.",
+   "file": "docs/evidence/2026-12-15-passages/live/responses.json"
+  },
+  {
+   "cause": "amount_proposed",
+   "positions": [
+    "4700.00"
+   ],
+   "text": "Der Runde Tisch empfahl, die Auftragstaxe zu überprüfen und zum Beispiel per 1. Juli 2026 um CHF 10.- zu senken. So soll der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führen. Die Einsparung wurde auf rund CHF 85 Millionen pro Jahr geschätzt.",
+   "file": "docs/evidence/2026-12-14-local-answer-input/console/live-claude-4700.json"
+  },
+  {
+   "cause": "amount_proposed",
+   "positions": [
+    "4700.00"
+   ],
+   "text": "Der Runde Tisch hat deshalb empfohlen, die Auftragstaxe zu überprüfen, etwa mit einer Reduktion um CHF 10.- per 1. Juli 2026. So soll der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führen. Erwartet wurden jährliche Einsparungen von rund CHF 85 Millionen.",
+   "file": "docs/evidence/2026-12-15-verify-display/live/responses.json"
+  },
+  {
+   "cause": "amount_proposed",
+   "positions": [
+    "1368.00"
+   ],
+   "text": "Der Runde Tisch zur Kostendämpfung im Gesundheitswesen empfahl, die Auftragstaxe um CHF 10.- zu reduzieren. Mit Bezug darauf beantragte das Neugeborenen-Screening Labor des Universitäts-Kinderspitals Zürich, den Tarif der Position 1368.00 zu erhöhen. Als Grund nannte es: Bei einer Reduktion der Auftragstaxe um 10 TP könne der Fehlbetrag nicht gedeckt werden, und das Labor müsse von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein absehen.",
+   "file": "docs/evidence/2026-12-16-facts-guard/live/runs.json"
+  },
+  {
+   "cause": "amount_proposed",
+   "positions": [
+    "1368.00"
+   ],
+   "text": "Der Runde Tisch zur Kostendämpfung im Gesundheitswesen empfahl, die Auftragstaxe um CHF 10.- zu senken und so jährlich CHF 85 Millionen einzusparen. Daraufhin beantragte das Neugeborenen-Screening Labor des Universitäts-Kinderspitals Zürich, den Tarif der Position 1368.00 zu erhöhen. Als Grund nannte es: Werde die Auftragstaxe um 10 TP gesenkt, sei der Fehlbetrag nicht gedeckt, und man müsse das Neugeborenen-Screening für die Schweiz und Liechtenstein einstellen.",
+   "file": "docs/evidence/2026-12-16-facts-guard/live/runs.json"
+  },
+  {
+   "cause": "amount_proposed",
+   "positions": [
+    "1368.00"
+   ],
+   "text": "Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hatte empfohlen, die Auftragstaxe um CHF 10.- zu reduzieren, um jährlich CHF 85 Millionen einzusparen. Das Neugeborenen-Screening Labor des Universitäts-Kinderspitals in Zürich beantragte jedoch eine Erhöhung des Tarifs, da eine Reduktion der Auftragstaxe um 10 TP den Fehlbetrag nicht gedeckt hätte und die Durchführung des Neugeborenen-Screenings in der Schweiz und Liechtenstein gefährdet wäre.",
+   "file": "docs/evidence/2026-12-16-facts-guard/live/main-local.json"
+  },
   {
    "cause": "amount_proposed",
    "positions": [
@@ -18,17 +181,29 @@
   {
    "cause": "amount_proposed",
    "positions": [
-    "3333.00"
+    "4700.00",
+    "1368.00",
+    "6107.35"
    ],
-   "text": "Die Massnahme soll jährlich rund CHF 85 Millionen eingespart werden.",
-   "file": "docs/evidence/2026-12-24-local-model-switch/runs-comparison.json"
+   "text": "Der Zusammenhang besteht darin, dass bei einer Reduktion der Auftragstaxe um 10 TP (entspricht 5 TP zwischen dem ursprünglichen Tarif von 21.6 TP und dem plausibilisierten Tarif von 59.4 TP der Position 1368.00) die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten wird, indem der Tarif für die Position 1368.00 erhöht wird.",
+   "file": "docs/evidence/2026-12-24-local-model-switch/runs-rule.json"
   },
   {
    "cause": "amount_proposed",
    "positions": [
-    "1727.10"
+    "4700.00",
+    "1368.00",
+    "6107.35"
    ],
-   "text": "Die Maßnahme soll sicherstellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt und jährlich rund CHF 85 Millionen eingespart werden.",
+   "text": "Die Reduktion der Auftragstaxe bei Position 4700.00 um 10 TP von 21.6 TP auf 16.6 TP ergibt sich aus einer Empfehlung des Runde Tisches zur Kostendämpfung.",
+   "file": "docs/evidence/2026-12-24-local-model-switch/runs-rule.json"
+  },
+  {
+   "cause": "amount_proposed",
+   "positions": [
+    "6500.50"
+   ],
+   "text": "Im Zusammenhang mit dem Verzicht auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen ab dem 1. Juli 2026 wird die Auftragstaxe aufgrund einer Empfehlung des Runden Tisches zur Kostendämpfung überprüft und ggf. angepasst. Eine Reduktion um CHF 10.- wird empfohlen, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt. Damit sollen jährlich rund CHF 85 Millionen eingespart werden.",
    "file": "docs/evidence/2026-12-24-local-model-switch/runs-comparison.json"
   },
   {
@@ -42,6 +217,39 @@
   {
    "cause": "amount_proposed",
    "positions": [
+    "1012.00",
+    "1745.00"
+   ],
+   "text": "Im Zusammenhang mit dem Verzicht auf «fees for service» durch Laboratorien an Ärzte und Ärztinnen ab 1. Juli 2026 wird die Auftragstaxe der Positionen 1012.00 und 1745.00 aufgrund einer Empfehlung des Runden Tisches zur Kostendämpfung überprüft und gegebenenfalls angepasst, etwa mittels einer Reduktion um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.",
+   "file": "docs/evidence/2026-12-16-judge-v2/new-questions-runs.json"
+  },
+  {
+   "cause": "amount_proposed",
+   "positions": [
+    "6500.50"
+   ],
+   "text": "Im Zusammenhang mit dem Verzicht auf «fees for service» durch Laboratorien an Ärzte und Ärztinnen ab dem 1. Juli 2026 wird die Auftragstaxe aufgrund einer Empfehlung des Runden Tisches zur Kostendämpfung überprüft und ggf. angepasst, etwa mittels einer Reduktion um CHF 10.-, um sicherzustellen, dass der Verzicht nicht zu höheren Entschädigungen der Laboratorien führt. Damit sollen jährlich rund CHF 85 Millionen eingespart werden.",
+   "file": "docs/evidence/2026-12-17-judge-v2-evaluation/live/runs.json"
+  },
+  {
+   "cause": "amount_proposed",
+   "positions": [
+    "1653.00"
+   ],
+   "text": "Im Zusammenhang mit dem Verzicht auf «fees for service» durch Laboratorien an Ärzte und Ärztinnen wird die Auftragstaxe aufgrund einer Empfehlung des Runden Tisches zur Kostendämpfung auf CHF 10.- reduziert, um sicherzustellen, dass der Verzicht nicht zu höheren Entschädigungen führt.",
+   "file": "docs/evidence/2026-12-24-local-model-switch/runs-comparison.json"
+  },
+  {
+   "cause": "amount_proposed",
+   "positions": [
+    "1744.00"
+   ],
+   "text": "Im Zusammenhang mit der Tarifanpassung aufgrund der Empfehlung des Runden Tisches zur Kostendämpfung wird ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen verzichtet, was eine Reduktion der Auftragstaxe um CHF 10.- vorsichtig geschätzt wird, um potenzielle Fehlanreize zu beseitigen.",
+   "file": "docs/evidence/2026-12-24-local-model-switch/runs-comparison.json"
+  },
+  {
+   "cause": "amount_proposed",
+   "positions": [
     "1012.00"
    ],
    "text": "Im Zusammenhang mit der Tarifanpassung wird auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet, was eine Reduktion der Auftragstaxe um CHF 10.- per 1. Juli 2026 vorsieht.",
@@ -50,11 +258,46 @@
   {
    "cause": "amount_proposed",
    "positions": [
-    "1374.00",
-    "3396.00"
+    "1368.00",
+    "4700.00"
    ],
-   "text": "Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.",
-   "file": "docs/evidence/2026-12-24-local-model-switch/runs-comparison.json"
+   "text": "Mit Bezug auf die Medienmitteilung des Runden Tisches beantragte das Neugeborenen-Screening Labor, den Tarif der Position 1368.00 zu erhöhen. Begründung: Bei einer Reduktion der Auftragstaxe um 10 TP könne der Fehlbetrag nicht gedeckt werden, und man müsse von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein absehen. Zusätzlich wurden weitere Tariferhöhungen beantragt. Nicht alle geforderten Erhöhungen sind nachvollziehbar und plausibel.",
+   "file": "docs/evidence/2026-12-18-pair-b/live/final/claude/runs/ca-20261219T002213Z-db51bd81.json"
+  },
+  {
+   "cause": "amount_proposed",
+   "positions": [
+    "1368.00",
+    "4700.00"
+   ],
+   "text": "Mit Bezug auf die Medienmitteilung des Runden Tisches beantragte das Neugeborenen-Screening Labor, den Tarif der Position 1368.00 zu erhöhen. Begründung: Bei einer Reduktion der Auftragstaxe um 10 TP könne der Fehlbetrag nicht gedeckt werden, und man müsse von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein absehen. Zusätzlich wurden weitere Tariferhöhungen beantragt. Nicht alle geforderten Erhöhungen sind nachvollziehbar und plausibel.",
+   "file": "docs/evidence/2026-12-18-pair-b/live/final/claude/runs/ca-20261219T002213Z-db51bd81.json"
+  },
+  {
+   "cause": "amount_proposed",
+   "positions": [
+    "1368.00",
+    "4700.00"
+   ],
+   "text": "Mit Bezug auf die Medienmitteilung zum Runden Tisch beantragte das Neugeborenen-Screening Labor des Universitäts-Kinderspitals Zürich eine Erhöhung des Tarifs der Position 1368.00. Begründung: Bei einer Reduktion der Auftragstaxe um 10 TP könne der Fehlbetrag nicht gedeckt werden, und das Neugeborenen-Screening für die Schweiz und Liechtenstein müsse eingestellt werden. Zusätzlich wurden weitere Tariferhöhungen beantragt, die aber nicht alle nachvollziehbar und plausibel sind.",
+   "file": "docs/evidence/2026-12-18-demo-core/live-demo/runs/ca-20261218T185954Z-03754955.json"
+  },
+  {
+   "cause": "amount_proposed",
+   "positions": [
+    "1368.00",
+    "4700.00"
+   ],
+   "text": "Mit Bezug auf die Medienmitteilung zum Runden Tisch beantragte das Neugeborenen-Screening Labor des Universitäts-Kinderspitals Zürich eine Erhöhung des Tarifs der Position 1368.00. Begründung: Bei einer Reduktion der Auftragstaxe um 10 TP könne der Fehlbetrag nicht gedeckt werden, und das Neugeborenen-Screening für die Schweiz und Liechtenstein müsse eingestellt werden. Zusätzlich wurden weitere Tariferhöhungen beantragt, die aber nicht alle nachvollziehbar und plausibel sind.",
+   "file": "docs/evidence/2026-12-18-demo-core/live-demo/runs/ca-20261218T185954Z-03754955.json"
+  },
+  {
+   "cause": "amount_proposed",
+   "positions": [
+    "4700.00"
+   ],
+   "text": "Nach Anhörung der EAMGK-AL hat das EDI den Vorschlag übernommen, die Umsetzung aber verursachergerechter gestaltet: Die Auftragstaxe wird um CHF 5.- statt um die empfohlenen CHF 10.- gekürzt. Zusätzlich werden die Tarife der 10 umsatzstärksten Analysepositionen gekürzt, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt.",
+   "file": "docs/evidence/2026-12-13-demo-claude-runs/ca-20261213T151109Z-6b186052.json"
   },
   {
    "cause": "broken_text",
@@ -124,9 +367,86 @@
   {
    "cause": "unclear_subject",
    "positions": [
+    "1368.00",
+    "4700.00"
+   ],
+   "text": "Begründet wird der Ausgleich damit, dass die Argumente für die Reduktion der Auftragstaxe im besonderen Fall des Neugeborenen-Screenings nicht zutreffen. Als einziger Anbieter der Analyse entrichtet das Labor davon auszugehen keine «fees for service». Auch das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, weil das Labor seit vielen Jahren als einziges in der Schweiz diese Analyse anbietet.",
+   "file": "docs/evidence/2026-12-18-pair-b/live/final/claude/runs/ca-20261219T002213Z-db51bd81.json"
+  },
+  {
+   "cause": "unclear_subject",
+   "positions": [
+    "4700.00",
+    "1006.00"
+   ],
+   "text": "Beim Neugeborenen-Screening wird die Reduktion der Auftragstaxe um 5 TP ausgeglichen: Der Tarif der Position 1368.00 steigt von 59.4 TP auf 64.4 TP, damit die gesamte Vergütung beibehalten wird. Begründet wird dies damit, dass die Argumente zur Reduktion der Auftragstaxe in diesem spezifischen Fall nicht zutreffen.",
+   "file": "docs/evidence/2026-12-16-facts-guard/live/runs.json"
+  },
+  {
+   "cause": "unclear_subject",
+   "positions": [
+    "4700.00"
+   ],
+   "text": "Das EDI hat die Empfehlung nach Anhörung der EAMGK-AL übernommen, aber «verursachergerechter» umgesetzt. Die Auftragstaxe wird um CHF 5.- gekürzt, was rund CHF 42,5 Millionen einspart. Weitere rund CHF 42,5 Millionen sollen durch Kürzungen bei den 10 umsatzstärksten Analysepositionen eingespart werden.",
+   "file": "docs/evidence/2026-12-14-local-answer-input/console/live-claude-4700.json"
+  },
+  {
+   "cause": "unclear_subject",
+   "positions": [
+    "4700.00"
+   ],
+   "text": "Das EDI hörte die EAMGK-AL an und übernahm den Vorschlag, setzte ihn aber verursachergerechter um: Die Auftragstaxe wird um CHF 5.- gekürzt (Einsparung rund CHF 42,5 Millionen). Zusätzlich werden die Tarife der 10 umsatzstärksten Analysepositionen gekürzt (ebenfalls rund CHF 42,5 Millionen).",
+   "file": "docs/evidence/2026-12-15-passages/live/responses.json"
+  },
+  {
+   "cause": "unclear_subject",
+   "positions": [
+    "4700.00"
+   ],
+   "text": "Das EDI ist zuständig, die KLV und ihre Anhänge anzupassen. Dabei berücksichtigt es die Empfehlungen der beratenden Kommissionen, bei den Analysen jene des Ausschusses EAMGK-AL.",
+   "file": "docs/evidence/2026-12-13-demo-claude-runs/ca-20261213T151109Z-6b186052.json"
+  },
+  {
+   "cause": "unclear_subject",
+   "positions": [
+    "1368.00"
+   ],
+   "text": "Der Tarif von 59.4 TP trat am 1. Juli 2025 in Kraft. Er wurde anhand der transparent ausgewiesenen Gesamtkosten des Laboratoriums kalkuliert. Möglich war dies, weil das Neugeborenen-Screening in der Schweiz nur im Neugeborenen-Screening Labor angeboten wird und dieses nur diese Analyse durchführt. Vorausgegangen war ein Antrag des Labors vom 6. Dezember 2024. Darin hiess es, der damalige Tarif sei nicht kostendeckend und die flächendeckende Durchführung des Screenings sei gefährdet.",
+   "file": "docs/evidence/2026-12-16-facts-guard/live/runs.json"
+  },
+  {
+   "cause": "unclear_subject",
+   "positions": [
+    "1368.00",
+    "4700.00"
+   ],
+   "text": "Der Zusammenhang der beiden Änderungen: Der Tarif der Position 1368.00 wird erhöht, weil die Auftragstaxe um 5 TP reduziert wird. So bleibt die gesamte Vergütung für das Neugeborenen-Screening Schweiz erhalten. Grundlage sind der per 1. Juli 2025 in Kraft getretene, plausibilisierte Tarif von 59.4 TP für 1368.00 und der ursprüngliche Tarif von 21.6 TP für 4700.00.",
+   "file": "docs/evidence/2026-12-18-demo-core/live-demo/runs/ca-20261218T185954Z-03754955.json"
+  },
+  {
+   "cause": "unclear_subject",
+   "positions": [
+    "4700.00",
+    "1368.00",
+    "6107.35"
+   ],
+   "text": "Die Erhöhung des Tarifs für Position 1368.00 von 59.4 TP auf 64.4 TP kompensiert die Reduktion der Auftragstaxe, so dass die gesamte Vergütung beibehalten wird.",
+   "file": "docs/evidence/2026-12-24-local-model-switch/runs-rule.json"
+  },
+  {
+   "cause": "unclear_subject",
+   "positions": [
     "1245.00"
    ],
    "text": "Die Kürzung erfolgt im Rahmen der Tarifanpassung der Analysenliste aufgrund der Empfehlung des Runden Tisches zur Kostendämpfung, um potenzielle Fehlanreize durch «fees for service» zu beseitigen und jährliche Einsparungen von rund CHF 85 Millionen zu erzielen.",
+   "file": "docs/evidence/2026-12-24-local-model-switch/runs-comparison.json"
+  },
+  {
+   "cause": "unclear_subject",
+   "positions": [
+    "3333.00"
+   ],
+   "text": "Die Massnahme soll jährlich rund CHF 85 Millionen eingespart werden.",
    "file": "docs/evidence/2026-12-24-local-model-switch/runs-comparison.json"
   },
   {
@@ -140,10 +460,27 @@
   {
    "cause": "unclear_subject",
    "positions": [
+    "1727.10"
+   ],
+   "text": "Die Maßnahme soll sicherstellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt und jährlich rund CHF 85 Millionen eingespart werden.",
+   "file": "docs/evidence/2026-12-24-local-model-switch/runs-comparison.json"
+  },
+  {
+   "cause": "unclear_subject",
+   "positions": [
     "1718.10"
    ],
    "text": "Die Tarifsenkung ist Teil einer Anpassung der Analysenliste aufgrund der Empfehlung des Runden Tisches zur Kostendämpfung, die darauf abzielt, potenzielle Fehlanreize durch «fees for service» zu beseitigen und jährliche Einsparungen von rund CHF 85 Millionen zu erzielen.",
    "file": "docs/evidence/2026-12-24-local-model-switch/runs-comparison.json"
+  },
+  {
+   "cause": "unclear_subject",
+   "positions": [
+    "1368.00",
+    "4700.00"
+   ],
+   "text": "Die beiden Änderungen hängen direkt zusammen: Ausgehend vom Tarif von 59.4 TP für 1368.00 und dem ursprünglichen Tarif von 21.6 TP für 4700.00 wird 1368.00 erhöht, weil die Auftragstaxe um 5 TP reduziert wird. So bleibt die gesamte Vergütung für das Neugeborenen-Screening Schweiz erhalten.",
+   "file": "docs/evidence/2026-12-18-pair-b/live/before-mark/claude/runs/ca-20261219T001301Z-16fc2108.json"
   },
   {
    "cause": "unclear_subject",
@@ -156,11 +493,99 @@
   {
    "cause": "unclear_subject",
    "positions": [
+    "1374.00",
+    "3396.00"
+   ],
+   "text": "Die Änderungen sind Teil einer umfassenden Tarifanpassung aufgrund der Empfehlung des Runden Tisches zur Kostendämpfung, welche darauf abzielt, potenzielle Fehlanreize durch den Verzicht auf «fees for service» zu beseitigen und jährlich rund CHF 85 Millionen zu sparen.",
+   "file": "docs/evidence/2026-12-16-judge-v2/new-questions-runs.json"
+  },
+  {
+   "cause": "unclear_subject",
+   "positions": [
+    "1374.00",
+    "3396.00"
+   ],
+   "text": "Die Änderungen sind Teil einer umfassenden Tarifanpassung aufgrund der Empfehlung des Runden Tisches zur Kostendämpfung, welche darauf abzielt, potenzielle Fehlanreize durch den Verzicht auf «fees for service» zu beseitigen und jährlich rund CHF 85 Millionen zu sparen.",
+   "file": "docs/evidence/2026-12-24-local-model-switch/runs-comparison.json"
+  },
+  {
+   "cause": "unclear_subject",
+   "positions": [
+    "4700.00",
+    "1006.00"
+   ],
+   "text": "Diese Änderungen sind im Verhältnis zu transAL-2 vorgezogene Massnahmen und treten per 1. Juli 2026 in Kraft. Gleichzeitig läuft das Projekt transAL-2 planmässig weiter. Darin werden sämtliche Positionen der Analysenliste neu tarifiert, mit Ausnahme der Schnellen Analysen.",
+   "file": "docs/evidence/2026-12-16-facts-guard/live/runs.json"
+  },
+  {
+   "cause": "unclear_subject",
+   "positions": [
+    "4700.00"
+   ],
+   "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft. Es handelt sich um Massnahmen, die im Verhältnis zu transAL-2 vorgezogen werden.",
+   "file": "docs/evidence/2026-12-17-judge-v2-evaluation/live/runs.json"
+  },
+  {
+   "cause": "unclear_subject",
+   "positions": [
     "1727.10",
     "1749.00"
    ],
    "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
    "file": "docs/evidence/2026-12-17-judge-v2-evaluation/live/runs.json"
+  },
+  {
+   "cause": "unclear_subject",
+   "positions": [
+    "4707.10",
+    "4707.20"
+   ],
+   "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+   "file": "docs/evidence/2026-12-18-pair-b/smoke/after-claude/runs/ca-20261219T000743Z-ebe11c75.json"
+  },
+  {
+   "cause": "unclear_subject",
+   "positions": [
+    "4707.10",
+    "4707.20"
+   ],
+   "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+   "file": "docs/evidence/2026-12-18-pair-b/smoke/after-claude/runs/ca-20261219T000743Z-ebe11c75.json"
+  },
+  {
+   "cause": "unclear_subject",
+   "positions": [
+    "4700.00"
+   ],
+   "text": "Diesen Ausgleich bei der Position 1368.00 begründen die Passagen damit, dass die Argumente für die Reduktion der Auftragstaxe im spezifischen Fall des Neugeborenen-Screenings nicht zutreffen: Als einziger Anbieter der Analyse entrichtet das Laboratorium vermutlich keine «fees for service». Das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, weil das Laboratorium seit vielen Jahren als einziges in der Schweiz die Analyse anbietet.",
+   "file": "docs/evidence/2026-12-16-facts-guard/live/runs.json"
+  },
+  {
+   "cause": "unclear_subject",
+   "positions": [
+    "4707.10",
+    "4707.20"
+   ],
+   "text": "Im Zusammenhang mit dem Neugeborenen-Screening nennt der Kommentar für 4700.00 einen ursprünglichen Tarif von 21.6 TP und hält fest, dass die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.",
+   "file": "docs/evidence/2026-12-18-pair-b/smoke/after-claude/runs/ca-20261219T000743Z-ebe11c75.json"
+  },
+  {
+   "cause": "unclear_subject",
+   "positions": [
+    "4707.10",
+    "4707.20"
+   ],
+   "text": "Im Zusammenhang mit dem Neugeborenen-Screening nennt der Kommentar für 4700.00 einen ursprünglichen Tarif von 21.6 TP und hält fest, dass die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.",
+   "file": "docs/evidence/2026-12-18-pair-b/smoke/after-claude/runs/ca-20261219T000743Z-ebe11c75.json"
+  },
+  {
+   "cause": "unclear_subject",
+   "positions": [
+    "1374.00",
+    "3396.00"
+   ],
+   "text": "Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.",
+   "file": "docs/evidence/2026-12-24-local-model-switch/runs-comparison.json"
   },
   {
    "cause": "unclear_subject",
@@ -177,6 +602,48 @@
    ],
    "text": "Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.",
    "file": "docs/evidence/2026-12-24-local-model-switch/runs-comparison.json"
+  },
+  {
+   "cause": "unclear_subject",
+   "positions": [
+    "4700.00"
+   ],
+   "text": "Nach Anhörung der EAMGK-AL hat das EDI den Vorschlag aufgenommen, die Umsetzung aber verursachergerechter gestaltet. Die Auftragstaxe wird um CHF 5.- gekürzt, was rund CHF 42,5 Millionen einsparen soll. Weitere rund CHF 42,5 Millionen sollen durch Kürzungen bei den Tarifen der 10 umsatzstärksten Analysepositionen eingespart werden.",
+   "file": "docs/evidence/2026-12-14-local-answer-input/console/live-claude-4700.json"
+  },
+  {
+   "cause": "unclear_subject",
+   "positions": [
+    "4700.00"
+   ],
+   "text": "Nach Anhörung der EAMGK-AL übernahm das EDI den Vorschlag, setzte ihn aber verursachergerechter um. Die Auftragstaxe wird um CHF 5.- gekürzt, was rund CHF 42,5 Millionen einspart. Zusätzlich werden die Tarife der 10 umsatzstärksten Analysepositionen gekürzt, was ebenfalls rund CHF 42,5 Millionen einspart.",
+   "file": "docs/evidence/2026-12-15-passages/live/responses.json"
+  },
+  {
+   "cause": "unclear_subject",
+   "positions": [
+    "4700.00"
+   ],
+   "text": "Wegen der Reduktion der Auftragstaxe um 5 TP wird der Tarif der Position 1368.00 (Neugeborenen-Screening) von 59.4 TP auf 64.4 TP erhöht. So bleibt die gesamte Vergütung für das Neugeborenen-Screening Schweiz erhalten.",
+   "file": "docs/evidence/2026-12-16-facts-guard/live/runs.json"
+  },
+  {
+   "cause": "unclear_subject",
+   "positions": [
+    "1368.00",
+    "4700.00"
+   ],
+   "text": "Zusammenhang der beiden Änderungen: Ausgehend vom plausibilisierten Tarif von 59.4 TP für 1368.00 und dem ursprünglichen Tarif von 21.6 TP für 4700.00 bleibt die gesamte Vergütung für das Neugeborenen-Screening Schweiz erhalten. Dazu wird der Tarif der Position 1368.00 um so viel erhöht, wie die Auftragstaxe gesenkt wird, nämlich um 5 TP.",
+   "file": "docs/evidence/2026-12-18-pair-b/live/final/claude/runs/ca-20261219T002213Z-db51bd81.json"
+  },
+  {
+   "cause": "unclear_subject",
+   "positions": [
+    "1368.00",
+    "4700.00"
+   ],
+   "text": "Zusammenhang der beiden Änderungen: Ausgehend vom plausibilisierten Tarif von 59.4 TP für 1368.00 und dem ursprünglichen Tarif von 21.6 TP für 4700.00 bleibt die gesamte Vergütung für das Neugeborenen-Screening Schweiz erhalten. Dazu wird der Tarif der Position 1368.00 um so viel erhöht, wie die Auftragstaxe gesenkt wird, nämlich um 5 TP.",
+   "file": "docs/evidence/2026-12-18-pair-b/live/final/claude/runs/ca-20261219T002213Z-db51bd81.json"
   },
   {
    "cause": "unclear_subject",

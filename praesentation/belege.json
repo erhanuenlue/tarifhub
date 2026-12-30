@@ -2202,7 +2202,7 @@
      "path": "docs/architecture/10-quality-and-evaluation.md",
      "line": 17,
      "quote": "The answers of the product page were judged on the page that now stands at `/change-analyst/alle-aenderungen`. The excerpt on the main page has not been judged.",
-     "sha256": "6048678cdb60b6e2bdcaa4b0443e34405c1241ec151d76fb4991a2b3f03fa986"
+     "sha256": "3b58c7ecd43ae877f4c2c28b426f1d1c530f935c8b37cbf4d84d44ce19e71973"
     }
    ],
    "reread_after": "freeze"
@@ -4981,7 +4981,7 @@
      "path": "docs/architecture/06-runtime-view.md",
      "line": 35,
      "quote": "The release gate reads every statement. Code compares numbers, dates and positions, and judge models read the statement beside its passages.",
-     "sha256": "bd241d43c746009f376c7af3ef30d381b2e09e9a2c958eb0090354162d35d9cc"
+     "sha256": "d029a5e79d5788e83c98ea27399081904697a029b3c5d4ff126187281c937daa"
     }
    ],
    "reread_after": "freeze"
@@ -7628,7 +7628,7 @@
      "path": "docs/architecture/10-quality-and-evaluation.md",
      "line": 1045,
      "quote": "| Entry 14, judged on 19 December 2026 | six selections of positions | both routes;",
-     "sha256": "6048678cdb60b6e2bdcaa4b0443e34405c1241ec151d76fb4991a2b3f03fa986"
+     "sha256": "3b58c7ecd43ae877f4c2c28b426f1d1c530f935c8b37cbf4d84d44ce19e71973"
     }
    ],
    "reread_after": "freeze"
@@ -7802,7 +7802,7 @@
      "path": "docs/architecture/10-quality-and-evaluation.md",
      "line": 942,
      "quote": "The answers held more approved sentences than on 21 December",
-     "sha256": "6048678cdb60b6e2bdcaa4b0443e34405c1241ec151d76fb4991a2b3f03fa986"
+     "sha256": "3b58c7ecd43ae877f4c2c28b426f1d1c530f935c8b37cbf4d84d44ce19e71973"
     },
     {
      "path": "docs/evidence/2026-12-21-search-ways/README.md",
@@ -7862,7 +7862,7 @@
      "path": "docs/architecture/10-quality-and-evaluation.md",
      "line": 132,
      "quote": "by astra's verdicts B 19, A 18, C 16 `ja` of 20; no difference shown | 9 and 10 December 2026",
-     "sha256": "6048678cdb60b6e2bdcaa4b0443e34405c1241ec151d76fb4991a2b3f03fa986"
+     "sha256": "3b58c7ecd43ae877f4c2c28b426f1d1c530f935c8b37cbf4d84d44ce19e71973"
     }
    ],
    "reread_after": "freeze"

@@ -673,23 +673,6 @@ def test_removing_a_broken_subject_cannot_undo_a_section_veto(monkeypatch):
     assert refused(product) == {**refused(before), "Aussage 1": ("withheld", "broken_text")}
 
 
-@pytest.mark.parametrize(
-    ("position", "passages", "text"),
-    [
-        (SCREENING, ("6/s2.5/5",), "Zum Ausgleich der tieferen Auftragstaxe steigt der Tarif von 59.4 TP auf 64.4 TP."),
-        (SCREENING, ("6/s2.5/2",), "Zusammen mit der Auftragstaxe von 21.6 TP ergab der Tarif von 59.4 TP insgesamt CHF 81.-."),
-        (SCREENING, ("6/s2.5/5",), "Der Tarif der Position 1368.00 steigt um 5 TP, um die tiefere Taxe auszugleichen."),
-        (TAXE, ("4/s2.4/1",), "Nach dem Vorschlag des Runden Tisches würde die Auftragstaxe um CHF 10.- gekürzt."),
-        (TAXE, ("4/s2.4/1",), "Nach dem Vorschlag des Runden Tisches wäre die Auftragstaxe um CHF 10.- tiefer."),
-        (TAXE, ("4/s2.4/1",), "Der Runde Tisch rechnete mit jährlichen Einsparungen von rund CHF 85 Millionen."),
-        (SCREENING, ("6/s2.5/3",), "Das Labor warnte, eine Reduktion der Auftragstaxe um 10 TP gefährde die Durchführung des Neugeborenen-Screenings."),
-        (TAXE, ("4/s2.4/1", "4/s2.4/2", "5/s2.4/2"), "Das EDI kürzt die Auftragstaxe um CHF 5.-, weil bei rund der Hälfte der Aufträge CHF 8 bis 10.- an Ärztinnen und Ärzte zurückflossen."),
-    ],
-)
-def test_tariff_context_keeps_the_own_amount_and_a_reported_forecast(position, passages, text):
-    gated = _july_product(position, [claim(text, *(f"{JUL}/p{p}" for p in passages))])
-    assert [c["text"] for c in gated.answer["claims"]] == [text]
-
 
 def _july_product(position, claims, last=answer_gate.PRODUCT):
     return answer_gate.gate(
@@ -725,12 +708,11 @@ def test_a_reference_cannot_move_to_a_different_position_after_a_product_veto(hi
         claim("Diese Reduktion soll sicherstellen, dass der Verzicht auf «fees for service» nicht "
               "zu höheren Entschädigungen der Laboratorien führt.", pid),
         claim("Für die Auftragstaxe empfahl der Runde Tisch eine Kürzung um CHF 10.-.", pid),
-        claim("Damit sollten jährlich rund CHF 85 Millionen eingespart werden.", pid),
     ]
-    assert len(released(_july_product(position, claims, answer_gate.RECORDED))) == 5
+    assert len(released(_july_product(position, claims, answer_gate.RECORDED))) == 4
     product = _july_product(position, claims)
     assert refused(product)["Aussage 3"] == ("withheld", "unclear_subject")
-    assert list(released(product)) == ["Aussage 1", "Aussage 4", "Aussage 5"]
+    assert list(released(product)) == ["Aussage 1", "Aussage 4"]
 
 
 def test_new_causes_export_under_their_own_names():
@@ -741,3 +723,245 @@ def test_new_causes_export_under_their_own_names():
     ])
     rows = list(decision_export.rows(gated, ["4700.00"], passage_replay.inputs()["after"]))
     assert [r["group"] for r in rows] == ["amount_proposed", "broken_text"]
+
+
+# Amounts from the July commentary. In each answer the expected result is for the last claim.
+def _check_amount_answer(asked, statements, shown):
+    position = {"4700.00": TAXE, "1368.00": SCREENING}.get(asked, {"bag_code": asked, "designation": ""})
+    claims = [claim(text, *(f"{JUL}/p{p}" for p in passages.split())) for text, passages in statements]
+    gated = _july_product(position, claims)
+    assert gated.protocol["gate"]["statements"][-1]["released"] is shown
+    assert (claims[-1]["text"] in [c["text"] for c in gated.answer["claims"]]) is shown
+
+
+@pytest.mark.parametrize(
+    ("asked", "statements"),
+    [
+        ("4700.00", [("Das EDI senkte die Auftragstaxe um CHF 10.- und rechnet mit jährlichen Einsparungen von rund CHF 85 Millionen.", "4/s2.4/1")]),
+        ("4700.00", [("Das EDI entschied, die Auftragstaxe um CHF 10.- zu kürzen, was jährlich rund CHF 85 Millionen einsparen würde.", "4/s2.4/1")]),
+        ("4700.00", [("Das EDI kürzt die Auftragstaxe, und zwar um CHF 10.-.", "4/s2.4/1 5/s2.4/2")]),
+        ("1368.00", [("Für die Auftragstaxe beträgt der Tarif neu 64.4 TP.", "6/s2.5/5")]),
+        ("4700.00", [("Mit jährlichen Einsparungen von rund CHF 85 Millionen rechnet das EDI, das die Auftragstaxe um CHF 10.- senkte.", "4/s2.4/1")]),
+        ("4700.00", [("Um CHF 10.- senkte das EDI die Auftragstaxe; erwartet werden Einsparungen von CHF 85 Millionen.", "4/s2.4/1")]),
+        ("4700.00", [("Rund CHF 85 Millionen würde es jährlich einsparen, dass das EDI die Auftragstaxe um CHF 10.- kürzt.", "4/s2.4/1")]),
+        ("4700.00", [("Um CHF 10.-, so entschied das EDI, wird die Auftragstaxe gekürzt.", "4/s2.4/1")]),
+        ("4700.00", [("Gekürzt wird die Auftragstaxe, nämlich um CHF 10.-.", "4/s2.4/1 5/s2.4/2")]),
+        ("4700.00", [("Um CHF 10.-, nicht weniger, geht die Auftragstaxe zurück.", "4/s2.4/1 5/s2.4/2")]),
+        ("4700.00", [("Die Auftragstaxe fällt neu CHF 10.- tiefer aus.", "4/s2.4/1 5/s2.4/2")]),
+        ("1368.00", [("Der Tarif beträgt für die Auftragstaxe neu 64.4 TP.", "6/s2.5/5")]),
+        ("1368.00", [("Neu 64.4 TP beträgt der Tarif für die Auftragstaxe.", "6/s2.5/5")]),
+        ("1368.00", [("Auf 64.4 TP kommt neu die Auftragstaxe.", "6/s2.5/5")]),
+        ("1368.00", [("Die Auftragstaxe, so der Kommentar, beträgt neu 64.4 TP.", "6/s2.5/5")]),
+        ("1368.00", [("Der Tarif der Position 1368.00 sinkt von 21.6 TP auf 16.6 TP, also um 5 TP.", "6/s2.5/5")]),
+        ("1368.00", [("Um 5 TP, von 59.4 TP auf 64.4 TP, steigt die Auftragstaxe.", "6/s2.5/5")]),
+        ("4700.00", [("Wie vom Runden Tisch empfohlen, geht die Auftragstaxe um CHF 10.- zurück.", "4/s2.4/1")]),
+        ("4700.00", [("Der Runde Tisch empfahl es, und die Auftragstaxe sank um CHF 10.-.", "4/s2.4/1")]),
+        ("4700.00", [("Der Runde Tisch empfahl eine Kürzung um CHF 10.-. Das EDI setzte sie um.", "4/s2.4/1")]),
+        ("4700.00", [("Der Runde Tisch empfahl eine Kürzung um CHF 10.-. Damit werden jährlich rund CHF 85 Millionen eingespart.", "4/s2.4/1")]),
+        ("1749.00", [("Rund CHF 85 Millionen sollen damit jährlich eingespart werden.", "4/s2.4/1")]),
+        ("4700.00", [("Der Runde Tisch empfahl nicht nur, die Auftragstaxe um CHF 10.- zu senken, sie sinkt auch.", "4/s2.4/1")]),
+        ("4700.00", [("Die Auftragstaxe soll per 1. Juli 2026 um CHF 10.- reduziert werden.", "4/s2.4/1")]),
+        ("4700.00", [("Der Runde Tisch hat die Auftragstaxe um CHF 10.- zu reduzieren empfohlen und so jährlich CHF 85 Millionen eingespart.", "6/s2.5/3")]),
+        ("4700.00", [("Der Runde Tisch hat empfohlen und so jährlich CHF 85 Millionen eingespart.", "6/s2.5/3")]),
+        ("4700.00", [("Der Runde Tisch empfahl eine Reduktion um CHF 10.- per 1. Juli 2026. Seither ist die Auftragstaxe tiefer.", "4/s2.4/1")]),
+        ("4700.00", [("Der Runde Tisch empfahl eine Reduktion um CHF 10.-. So geschah es per 1. Juli 2026.", "4/s2.4/1")]),
+        ("4700.00", [("Der Runde Tisch empfahl eine Reduktion um CHF 10.-. Diese trat am 1. Juli 2026 ein.", "4/s2.4/1")]),
+        ("4700.00", [("Der Runde Tisch empfahl CHF 5.- und das EDI CHF 10.-.", "4/s2.4/1 4/s2.4/2")]),
+        ("4700.00", [("Der Runde Tisch empfahl eine Kürzung um CHF 5.-, das EDI entschied auf CHF 10.-.", "4/s2.4/1 4/s2.4/2")]),
+        ("4700.00", [("Bei einer Reduktion der Auftragstaxe um 10 TP könne gespart werden, was seit dem 1. Juli 2026 geschieht.", "6/s2.5/3")]),
+        ("4700.00", [("Per 1. Juli 2026: Auftragstaxe um CHF 10.- tiefer, wie empfohlen.", "4/s2.4/1")]),
+        ("4700.00", [("Auftragstaxe: minus CHF 10.- (Runder Tisch).", "4/s2.4/1")]),
+        ("4700.00", [("Die Auftragstaxe wird um 10 Franken reduziert.", "4/s2.4/1 5/s2.4/2")]),
+        ("4700.00", [("Die Auftragstaxe wird um 10 TP reduziert.", "6/s2.5/3")]),
+        ("4700.00", [("Die Reduktion der Auftragstaxe um CHF 10.- spart jährlich CHF 85 Mio.", "4/s2.4/1")]),
+        ("4700.00", [("Es wurde rund CHF 8 bis 10.- von der Auftragstaxe abgezogen.", "5/s2.4/2")]),
+        ("1368.00", [("Der Tarif der Auftragstaxe steigt von 59.4 TP auf 64.4 TP.", "6/s2.5/5")]),
+        ("1368.00", [("Die Position 1368.00 und die Auftragstaxe betragen neu 64.4 TP.", "6/s2.5/5")]),
+        ("1368.00", [("Die Auftragstaxe wird angepasst. Neu gelten 64.4 TP.", "6/s2.5/5")]),
+        ("1368.00", [
+            ("Die Auftragstaxe wird angepasst.", "6/s2.5/5"),
+            ("Neu gelten 64.4 TP.", "6/s2.5/5"),
+        ]),
+        ("1368.00", [("Die Position 1368.00 wird erhöht, die Taxe auf 64.4 TP.", "6/s2.5/5")]),
+        ("1368.00", [("Die Position 4700.00 beträgt neu 64.4 TP.", "6/s2.5/5")]),
+        ("1368.00", [("Mit 64.4 TP liegt die Auftragstaxe über der Position 1368.00.", "6/s2.5/5")]),
+        ("1368.00", [("Die Position 1368.00 sinkt um 5 TP.", "6/s2.5/5")]),
+        ("1368.00", [("Um 5 TP sinkt der Tarif.", "6/s2.5/5")]),
+        ("1368.00", [("Der Tarif steigt auf 16.6 TP.", "6/s2.5/5")]),
+        ("1368.00", [("Die Position 1368.00 kostet neu CHF 81.- mehr.", "6/s2.5/2")]),
+        ("1749.00", [("Die Position 1749.00 spart rund CHF 42,5 Millionen.", "4/s2.4/2")]),
+        ("1749.00", [("Die Position 1749.00 wird um CHF 5.- gekürzt.", "4/s2.4/2")]),
+        ("1749.00", [("Der Tarif sinkt um CHF 5.-, was rund CHF 42,5 Millionen einspart.", "4/s2.4/2")]),
+        ("4707.10", [("Die Auftragstaxe sinkt von 18 auf 13 TP.", "4/s2.4/3")]),
+        ("1006.00", [
+            ("Der Tarif sinkt um 20 %.", "5/s2.4/1"),
+            ("Die Auftragstaxe wird um CHF 10.- reduziert.", "4/s2.4/1"),
+            ("So soll der Verzicht auf «fees for service» nicht zu höheren Entschädigungen führen.", "4/s2.4/1"),
+        ]),
+        ("1006.00", [
+            ("Der Tarif sinkt um 20 %.", "5/s2.4/1"),
+            ("Die Auftragstaxe wird um CHF 10.- reduziert.", "4/s2.4/1"),
+            ("Die Reduktion soll verhindern, dass der Verzicht auf «fees for service» zu höheren Entschädigungen führt.", "4/s2.4/1"),
+        ]),
+        ("4700.00", [("Rund CHF 85 Millionen spart die Kürzung der Auftragstaxe pro Jahr.", "4/s2.4/1")]),
+        ("4700.00", [("Der Bundesrat folgte dem Runden Tisch und strich CHF 10.- von der Auftragstaxe.", "4/s2.4/1")]),
+        ("4700.00", [("CHF 10.- weniger gibt es ab dem 1. Juli 2026 pro Auftragstaxe.", "4/s2.4/1")]),
+        ("4700.00", [("Der Runde Tisch empfahl eine Anpassung, mit der die Auftragstaxe um CHF 10.- sinkt.", "4/s2.4/1")]),
+        ("4700.00", [("Die vom Runden Tisch empfohlene Reduktion um CHF 10.- kommt per 1. Juli 2026.", "4/s2.4/1")]),
+        ("4700.00", [("Die Empfehlung des Runden Tisches wurde befolgt: CHF 10.- weniger Auftragstaxe.", "4/s2.4/1 5/s2.4/2")]),
+        ("4700.00", [("Der Runde Tisch schlug eine Senkung vor, und so sanken die Taxen um CHF 10.-.", "4/s2.4/1")]),
+        ("4700.00", [("Der Runde Tisch empfahl eine Senkung um CHF 10.-; die Auftragstaxe ist seither um diesen Betrag tiefer.", "4/s2.4/1")]),
+        ("4700.00", [("Mit der Senkung um CHF 10.- sollen Fehlanreize verschwinden.", "4/s2.4/1")]),
+        ("4700.00", [("Die Auftragstaxe wird um CHF 10.- reduziert, damit die Laboratorien keine höheren Entschädigungen erhalten.", "4/s2.4/1 4/s2.4/2 5/s2.4/2")]),
+        ("4700.00", [("Bei einer Reduktion der Auftragstaxe um 10 TP könne der Fehlbetrag nicht gedeckt werden. Diese Reduktion gilt ab dem 1. Juli 2026.", "6/s2.5/3")]),
+        ("4700.00", [("Weil die Auftragstaxe um 10 TP sinkt, beantragte das Labor eine Erhöhung.", "6/s2.5/3")]),
+        ("1368.00", [("Bisher galten 21.6 TP, neu 16.6 TP.", "6/s2.5/5")]),
+        ("1368.00", [("Die Vergütung der Position 1368.00 fällt von 21.6 TP auf 16.6 TP.", "6/s2.5/5")]),
+        ("1368.00", [("64.4 TP: So hoch ist neu die Auftragstaxe.", "6/s2.5/5")]),
+        ("1368.00", [("Position 1368.00: neu 16.6 TP.", "6/s2.5/5")]),
+        ("1368.00", [("Der Tarif der Position 1368.00 wird wegen der Auftragstaxe um 5 TP reduziert.", "6/s2.5/5")]),
+        ("4700.00", [("Die Auftragstaxe steigt um 5 TP.", "6/s2.5/5")]),
+        ("4700.00", [("Um 5 TP erhöht wird die Position 4700.00.", "6/s2.5/5")]),
+        ("4700.00", [("Der Tarif liegt neu bei 64.4 TP statt 59.4 TP.", "6/s2.5/5")]),
+        ("1749.00", [("Mit CHF 5.- weniger pro Analyse ist die Position 1749.00 betroffen.", "4/s2.4/2")]),
+        ("1749.00", [("Das spart rund CHF 85 Millionen.", "4/s2.4/1")]),
+        ("1006.00", [
+            ("Der Tarif sinkt um 20 %.", "5/s2.4/1"),
+            ("Die Auftragstaxe wird um CHF 10.- reduziert.", "4/s2.4/1"),
+            ("Ziel davon ist, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen führt.", "4/s2.4/1"),
+        ]),
+        ("1368.00", [("Bei einer Reduktion der Position 1368.00 um 10 TP könne der Fehlbetrag nicht gedeckt werden.", "6/s2.5/3")]),
+        ("1368.00", [("Der Tarif der Position 1368.00 beträgt insgesamt CHF 81.-.", "6/s2.5/2")]),
+        ("4700.00", [("Die Auftragstaxe beträgt insgesamt CHF 81.-.", "6/s2.5/2")]),
+        ("1749.00", [("Die Kürzung der Position spart insgesamt rund CHF 42,5 Millionen.", "4/s2.4/2")]),
+        ("4700.00", [("Die Kürzung der Auftragstaxe spart insgesamt rund CHF 320 Millionen.", "5/s2.4/3")]),
+        ("1006.00", [
+            ("Der Tarif sinkt um 20 %.", "5/s2.4/1"),
+            ("Die Auftragstaxe wird um CHF 10.- reduziert.", "4/s2.4/1"),
+            ("Sie soll sicherstellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen führt.", "4/s2.4/1"),
+        ]),
+        ("1006.00", [
+            ("Der Tarif sinkt um 20 %.", "5/s2.4/1"),
+            ("Die Auftragstaxe wird um CHF 10.- reduziert.", "4/s2.4/1"),
+            ("Der Schritt soll Fehlanreize beseitigen, die durch «fees for service» bestanden haben könnten.", "4/s2.4/1"),
+        ]),
+        ("1006.00", [
+            ("Der Tarif sinkt um 20 %.", "5/s2.4/1"),
+            ("Die Auftragstaxe wird um CHF 10.- reduziert.", "4/s2.4/1"),
+            ("Vorgeschlagen hatte sie der Runde Tisch Kostendämpfung.", "4/s2.4/1"),
+        ]),
+        ("1749.00", [("Die zehn Positionen, darunter 1749.00, bringen allein durch 1749.00 rund CHF 42,5 Millionen.", "4/s2.4/2")]),
+        ("1749.00", [("Vitamin B12 bringt Einsparungen von rund CHF 42,5 Millionen.", "4/s2.4/2")]),
+        ("1749.00", [("Hier werden rund CHF 42,5 Millionen eingespart.", "4/s2.4/2")]),
+        ("1749.00", [("Der Tarif sinkt, was rund CHF 42,5 Millionen einspart.", "4/s2.4/2")]),
+        ("4700.00", [("Früher brachte die Auftragstaxe Einsparungen von rund CHF 320 Millionen.", "5/s2.4/3")]),
+        ("1368.00", [("Der Tarif liegt bei CHF 81.- insgesamt.", "6/s2.5/2")]),
+        ("1368.00", [("Dafür werden CHF 81.- verrechnet.", "6/s2.5/2")]),
+        ("1368.00", [("Um 10 TP wird die Position 1368.00 reduziert.", "6/s2.5/3")]),
+        ("4707.10", [("Die Zuschläge steigen von 13 auf 18 TP.", "4/s2.4/3")]),
+        ("4700.00", [("Der Runde Tisch empfahl die Senkung, wobei jährlich rund CHF 85 Millionen eingespart werden sollen, und die Auftragstaxe ist um CHF 10.- tiefer.", "4/s2.4/1")]),
+        ("4700.00", [("Der Runde Tisch hat die Senkung um CHF 10.- empfohlen und das ist per 1. Juli 2026 so.", "4/s2.4/1")]),
+        ("4700.00", [("Erwartet wird per 1. Juli 2026 eine Reduktion der Auftragstaxe um CHF 10.-.", "4/s2.4/1")]),
+        ("4700.00", [("Der Runde Tisch empfahl eine Anpassung. Erwartet sind CHF 85 Millionen, die Auftragstaxe sollte also um CHF 10.- sinken.", "4/s2.4/1")]),
+    ],
+)
+def test_mandatory_amounts_withheld(asked, statements):
+    _check_amount_answer(asked, statements, False)
+
+
+@pytest.mark.parametrize(
+    ("asked", "statements"),
+    [
+        ("1368.00", [("Der Tarif der Position 1368.00 steigt von 59.4 TP auf 64.4 TP, also um 5 TP.", "6/s2.5/5")]),
+        ("1368.00", [("Von 59.4 TP auf 64.4 TP, also um 5 TP, steigt der Tarif der Position 1368.00.", "6/s2.5/5")]),
+        ("1368.00", [("Um 5 TP steigt der Tarif der Position 1368.00, nämlich von 59.4 TP auf 64.4 TP.", "6/s2.5/5")]),
+        ("4700.00", [("Das EDI kürzt die Auftragstaxe, und zwar um CHF 5.-.", "4/s2.4/2")]),
+        ("4700.00", [("Das EDI entschied, die Auftragstaxe um CHF 5.- zu kürzen, was rund CHF 42,5 Millionen einspart.", "4/s2.4/2")]),
+        ("4700.00", [("Um CHF 5.- kürzt das EDI die Auftragstaxe.", "4/s2.4/2")]),
+        ("4700.00", [("Der Runde Tisch empfahl, die Auftragstaxe um CHF 10.- zu senken. Damit sollten jährlich rund CHF 85 Millionen eingespart werden.", "4/s2.4/1")]),
+        ("4700.00", [("Um CHF 10.- zu senken empfahl der Runde Tisch die Auftragstaxe.", "4/s2.4/1")]),
+        ("4700.00", [("Bei rund der Hälfte der abgerechneten Auftragstaxen wurde eine «fee for service» von rund CHF 8 bis 10.- vergütet.", "5/s2.4/2")]),
+        ("4700.00", [("Die Auftragstaxe wird um 5 TP von 21.6 TP auf 16.6 TP reduziert.", "6/s2.5/5")]),
+        ("1368.00", [("Pro Analyse werden insgesamt CHF 81.- vergütet.", "6/s2.5/2")]),
+        ("1368.00", [("Die Position 1368.00 und die Auftragstaxe ergaben zusammen insgesamt CHF 81.-.", "6/s2.5/2")]),
+        ("1749.00", [("Die Kürzung der Tarife der 10 umsatzstärksten Analysepositionen spart rund CHF 42,5 Millionen.", "4/s2.4/2")]),
+    ],
+)
+def test_mandatory_amounts_shown(asked, statements):
+    _check_amount_answer(asked, statements, True)
+
+
+@pytest.mark.parametrize(
+    ("asked", "statements"),
+    [
+        ("4700.00", [("Beschlossen hat das EDI für die Auftragstaxe eine Senkung um 10 Franken.", "4/s2.4/1")]),
+        ("4700.00", [("Der Runde Tisch empfahl, die Auftragstaxe um CHF 10.- zu senken. Genau dies tat das EDI.", "4/s2.4/1")]),
+        ("4700.00", [("CHF 10.- machen seit Juli die Einsparungen je Auftragstaxe aus.", "4/s2.4/1 5/s2.4/2")]),
+        ("4700.00", [("Aus der Empfehlung wurde ein Entscheid. Die Senkung beträgt CHF 10.-.", "4/s2.4/1")]),
+        ("4700.00", [("Die Auftragstaxe sank, wie der Runde Tisch es empfahl, um CHF 10.-.", "4/s2.4/1")]),
+        ("4700.00", [("Die Taxe wird gekürzt (CHF 10.- pro Auftrag).", "4/s2.4/1 5/s2.4/2")]),
+        ("4700.00", [("Der Runde Tisch empfahl die Kürzung um CHF 10.-. In dieser Höhe gilt sie nun.", "4/s2.4/1")]),
+        ("4700.00", [("Jährlich spart das EDI damit CHF 85 Millionen, denn es senkte die Auftragstaxe.", "4/s2.4/1")]),
+        ("1368.00", [("Wer die Auftragstaxe verrechnet, erhält dafür neu 64.4 Taxpunkte.", "6/s2.5/5")]),
+        ("1368.00", [("Den Wert von 16.6 TP hat seit Juli die Position 1368.00.", "6/s2.5/5")]),
+        ("1368.00", [("Die Auftragstaxe steigt, wie der Kommentar festhält, von 59.4 auf 64.4 TP.", "6/s2.5/5")]),
+        ("1368.00", [("Auf die Position 1368.00 entfallen von der Vergütung 21.6 TP.", "6/s2.5/2")]),
+        ("1368.00", [("Einschliesslich aller Kosten beträgt der Tarif der Analyse 1368.00 zusammen CHF 81.-.", "6/s2.5/2")]),
+        ("4700.00", [("Die Taxe erhält einen Zuschlag und liegt neu bei 64.4 TP.", "6/s2.5/5")]),
+        ("4707.20", [("Bei der Auftragstaxe liegt die Grenze pro Tag neu bei 13 Taxpunkten.", "4/s2.4/3")]),
+        ("1749.00", [("Rund CHF 42,5 Millionen spart allein die Analyse 1749.00.", "4/s2.4/2")]),
+        ("1749.00", [("Pro Analyse entfallen ab Juli CHF 5.-.", "4/s2.4/2")]),
+        ("1749.00", [("Rund CHF 320 Millionen betrugen die Einsparungen bei dieser Position.", "5/s2.4/3")]),
+        ("1006.00", [
+            ("Die Auftragstaxe wird um CHF 10.- reduziert.", "4/s2.4/1"),
+            ("Aus dieser Massnahme ergeben sich tiefere Kosten.", "4/s2.4/1"),
+        ]),
+        ("1006.00", [
+            ("Die Auftragstaxe wird um CHF 10.- reduziert.", "4/s2.4/1"),
+            ("Das Labor profitiert davon.", "4/s2.4/1"),
+        ]),
+    ],
+)
+def test_own_new_amounts_withheld(asked, statements):
+    _check_amount_answer(asked, statements, False)
+
+
+@pytest.mark.parametrize(
+    ("asked", "statements"),
+    [
+        ("4700.00", [("Eine Senkung der Auftragstaxe um CHF 10.- empfahl der Runde Tisch.", "4/s2.4/1")]),
+        ("4700.00", [("Um CHF 5.- wird nach dem Entscheid des EDI die Auftragstaxe gekürzt.", "4/s2.4/2")]),
+        ("1368.00", [("Für die Position 1368.00 gelten neu 64.4 TP, zuvor waren es 59.4 TP.", "6/s2.5/5")]),
+        ("1368.00", [("Insgesamt CHF 81.- erhielt das Labor pro Analyse.", "6/s2.5/2")]),
+        ("1749.00", [("Rund CHF 42,5 Millionen sollen die zehn umsatzstärksten Analysepositionen einsparen.", "4/s2.4/2")]),
+    ],
+)
+def test_own_new_amounts_shown(asked, statements):
+    _check_amount_answer(asked, statements, True)
+
+
+@pytest.mark.parametrize("text", [
+    "Die Auftragstaxe sinkt um 10 Fr.",
+    "Die Auftragstaxe sinkt um 10.- Franken.",
+    "Die Auftragstaxe sinkt um 10.– CHF.",
+    "Die Auftragstaxe sinkt um Fr. 10.–.",
+    "Der Runde Tisch empfahl eine Kürzung. Die Auftragstaxe liegt deshalb CHF 10.- tiefer.",
+    "Der Runde Tisch empfahl eine Senkung, die Einsparungen liegen bei CHF 85 Millionen.",
+    "Der Runde Tisch empfahl die Kürzung um CHF 10.-. Am 1. Juli 2026 erfolgte die Kürzung.",
+])
+def test_other_spellings_and_implementation_do_not_turn_a_proposal_into_a_decision(text):
+    _check_amount_answer("4700.00", [(text, "4/s2.4/1")], False)
+
+
+@pytest.mark.parametrize("text", [
+    "Die Auftragstaxe und die Position 1368.00 betragen neu 64.4 TP.",
+    "Die Auftragstaxe sowie die Position 1368.00 haben neu einen Tarif von je 64.4 TP.",
+    "Für die Position 1368.00 und die Auftragstaxe gelten je 16.6 TP.",
+])
+def test_both_subjects_must_own_a_shared_amount(text):
+    _check_amount_answer("1368.00", [(text, "6/s2.5/5")], False)
+
+
+def test_a_condition_cannot_cover_a_second_cut():
+    text = "Bei einer Reduktion der Auftragstaxe um 10 TP könne gespart werden und die Taxe sinkt nun um 10 TP."
+    _check_amount_answer("4700.00", [(text, "6/s2.5/3")], False)

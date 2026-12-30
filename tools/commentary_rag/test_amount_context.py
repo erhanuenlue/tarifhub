@@ -8,6 +8,7 @@ for these tests; none is from an answer Erhan judged.
 from __future__ import annotations
 
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 import pytest
@@ -16,6 +17,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import amount_context
 import attribution
+import passage_replay
+from test_answer_gate import SCREENING, TAXE, _july_product, claim
 
 ROUND_TABLE, DECISION, SURCHARGES, REASONS, BEFORE, OLD_TARIFF, STEP, OWN, OWN_NEXT = (
     f"2026-07-01/p{p}" for p in ("4/s2.4/1", "4/s2.4/2", "4/s2.4/3", "5/s2.4/2", "5/s2.4/3", "6/s2.5/2", "6/s2.5/5", "9/s9.1/1", "9/s9.1/2")
@@ -125,12 +128,11 @@ def test_an_amount_that_is_the_asked_one_s_or_open_or_named_stays(asked, text, c
     assert held([(text, cited)], asked) == {}
 
 
-def test_the_statement_before_it_can_name_whose_amount_it_is():
+def test_the_statement_before_it_does_not_assign_another_positions_savings():
     cut = ("Die Position 1749.00 gehört zu den umsatzstärksten.", DECISION)
     named = ("Der Runde Tisch empfahl, die Auftragstaxe stärker zu kürzen.", ROUND_TABLE)
     saving = ("Mit dieser Massnahme sollten jährlich rund CHF 85 Millionen eingespart werden.", ROUND_TABLE)
 
-    assert held([cut, named, saving], "1749.00") == {}
     assert held([named, cut, saving], "1749.00") == {2: OTHER}
 
 
@@ -154,7 +156,7 @@ def test_a_proposal_told_as_the_decision_is_withheld(asked, text, cited):
         ("4700.00", "Bei einer Reduktion um CHF 10.- würden rund CHF 85 Millionen eingespart.", ROUND_TABLE),
         ("4700.00", "Das EDI kürzt die Auftragstaxe um CHF 5.-.", DECISION),
         ("4700.00", "Die Auftragstaxe wird um 4 TP angehoben.", OWN_NEXT),
-        ("8101.00", "Beantragt war eine Anhebung der Position 8101.00 um 4 TP.", OWN),
+        ("4700.00", "Empfohlen wurde, die Auftragstaxe um CHF 10.- zu kürzen.", ROUND_TABLE),
         ("8102.00", "Die Position 8102.00 wird um 2 TP angehoben.", OWN),
     ],
 )
@@ -162,11 +164,9 @@ def test_a_proposal_called_one_and_a_decision_stay(asked, text, cited):
     assert held([(text, cited)], asked) == {}
 
 
-def test_a_proposal_the_statement_before_calls_one_stays():
-    proposal = ("Der Runde Tisch empfahl eine Kürzung der Auftragstaxe um CHF 10.-.", ROUND_TABLE)
+def test_a_forecast_on_its_own_does_not_establish_a_proposal():
     saving = ("Damit sollten jährlich rund CHF 85 Millionen eingespart werden.", ROUND_TABLE)
 
-    assert held([proposal, saving], "4700.00") == {}
     assert held([saving], "4700.00") == {0: PROPOSED}
 
 
@@ -180,22 +180,6 @@ def test_one_decided_place_among_the_cited_passages_is_enough():
 def test_what_the_code_confirmed_against_the_position_s_record_stays():
     assert held([("Der Tarif wird um CHF 5.- gekürzt.", DECISION)], "1749.00", by="brief") == {}
 
-
-@pytest.mark.parametrize(
-    "text",
-    [
-        "Statt um CHF 10.- wird der Tarif der Auftragstaxe nur um CHF 5.- gesenkt.",
-        "Die Auftragstaxe wird nicht um CHF 10.-, sondern um CHF 5.- gesenkt.",
-        "Das EDI senkt die Auftragstaxe um CHF 5.- und nicht um die ursprünglich vorgesehenen CHF 10.-.",
-        "Der Runde Tisch wollte die Auftragstaxe um CHF 10.- senken.",
-        "Der Runde Tisch regte an, die Auftragstaxe um CHF 10.- zu senken.",
-        "Ziel des Runden Tisches waren Einsparungen von rund CHF 85 Millionen pro Jahr.",
-        "Angestrebt waren Einsparungen von rund CHF 85 Millionen.",
-        "Der Runde Tisch wollte, dass die Auftragstaxe um CHF 10.- gesenkt wird.",
-    ],
-)
-def test_a_proposal_set_against_the_decision_or_told_as_an_aim_stays(text):
-    assert held([(text, ROUND_TABLE, DECISION)], "4700.00") == {}
 
 
 @pytest.mark.parametrize(
@@ -221,25 +205,7 @@ def test_a_statement_that_starts_anew_with_its_position_is_read_alone():
     proposal = ("Der Runde Tisch empfahl eine Kürzung.", ROUND_TABLE)
 
     assert held([proposal, ("Die Auftragstaxe wird um CHF 10.- reduziert.", ROUND_TABLE)], "4700.00") == {1: PROPOSED}
-    assert held([proposal, ("Einsparungen von CHF 85 Millionen waren das Ziel.", ROUND_TABLE)], "4700.00") == {}
 
-
-@pytest.mark.parametrize(
-    "text",
-    [
-        "Der Runde Tisch riet dazu, die Auftragstaxe um CHF 10.- zu kürzen.",
-        "Der Runde Tisch forderte, die Auftragstaxe um CHF 10.- zu senken.",
-        "Eine Kürzung um CHF 10.- stand zur Diskussion.",
-        "Geplant war eine Kürzung der Auftragstaxe um CHF 10.-.",
-        "Ursprünglich war eine Reduktion um CHF 10.- vorgesehen.",
-        "Für die Auftragstaxe beschloss das EDI CHF 5.- statt der vorgeschlagenen CHF 10.-.",
-        "Empfohlen wurde, die Auftragstaxe um CHF 10.- zu kürzen.",
-        "Die Kürzung um CHF 10.- war eine Empfehlung des Runden Tisches.",
-        "Das EDI entschied sich gegen die empfohlene Kürzung um CHF 10.-.",
-    ],
-)
-def test_a_recommendation_can_be_reported_in_other_words(text):
-    assert held([(text, ROUND_TABLE, DECISION)], "4700.00") == {}
 
 
 @pytest.mark.parametrize(
@@ -275,18 +241,6 @@ def test_naming_the_wrong_position_does_not_make_the_amount_its_own():
     assert held([(right, STEP), (wrong, STEP)], "1368.00", "4700.00") == {1: OTHER}
 
 
-@pytest.mark.parametrize(
-    "continuation",
-    [
-        "So sollten Fehlanreize entfallen. Damit sollten jährlich CHF 85 Millionen eingespart werden.",
-        "Die jährliche Einsparung wurde auf CHF 85 Millionen geschätzt.",
-        "Bei einer Senkung um CHF 10.- bliebe ein Fehlbetrag.",
-    ],
-)
-def test_a_forecast_can_continue_the_same_proposal(continuation):
-    proposal = "Der Runde Tisch empfahl eine Senkung der Auftragstaxe um CHF 10.-."
-    assert held([(f"{proposal} {continuation}", ROUND_TABLE)], "4700.00") == {}
-
 
 @pytest.mark.parametrize(
     "decision",
@@ -307,16 +261,126 @@ def test_a_forecast_cannot_turn_into_an_implemented_cut(decision):
     [
         ("Die Auftragstaxe wird um CHF 10.- gekürzt, wie vom Runden Tisch empfohlen.", False),
         ("Die Auftragstaxe wurde um CHF 10.- reduziert (Empfehlung des Runden Tisches).", False),
-        ("Die Auftragstaxe sollte nach dem Vorschlag des Runden Tisches um CHF 10.- sinken.", True),
-        ("Wie vom Runden Tisch empfohlen, sollte die Auftragstaxe um CHF 10.- sinken.", True),
-        ("Die vorgeschlagene Reduktion der Auftragstaxe um CHF 10.- wurde nicht beschlossen.", True),
-        ("Das EDI setzte die vorgeschlagene Kürzung um CHF 10.- nicht um.", True),
         ("Das EDI setzte die vorgeschlagene Kürzung um CHF 10.- um.", False),
         ("Die empfohlene Kürzung der Auftragstaxe um CHF 10.- tritt in Kraft.", False),
-        ("Die empfohlene Kürzung der Auftragstaxe um CHF 10.- tritt nicht in Kraft.", True),
         ("Die vorgeschlagene Kürzung der Auftragstaxe um CHF 10.- wird umgesetzt.", False),
-        ("Die vorgeschlagene Kürzung der Auftragstaxe um CHF 10.- wird nicht umgesetzt.", True),
     ],
 )
 def test_a_recommendation_and_its_implementation_are_different_claims(text, reported):
     assert held([(text, ROUND_TABLE, DECISION)], "4700.00") == ({} if reported else {0: PROPOSED})
+
+
+def test_every_amount_in_both_commentaries_has_the_expected_owners():
+    """One entry per occurrence. Empty owners mean a group, two owners a pair or their total."""
+    records = passage_replay.inputs()["after"]
+    known = attribution.names(records)
+
+    def names(text):
+        return attribution._named(text, [], known)
+
+    screening, fee = "1368.00", "4700.00"
+    supplements = "4707.10 4707.20"
+    expected = {
+        "2026-01-01/p3/s2.2/1": [("TP 84", "1619.00"), ("TP 75.6", "1619.00"), ("TP 63.3", "1619.00")],
+        "2026-01-01/p4/s2.3/1": [("TP 78.3", "3417.00"), ("TP 90", "3418.00")],
+        ROUND_TABLE: [("CHF 10", fee), ("CHF 85", fee)],
+        DECISION: [("CHF 5", fee), ("CHF 42.5", fee), ("CHF 42.5", "")],
+        SURCHARGES: [("TP 18", supplements), ("TP 13", supplements)],
+        REASONS: [("CHF 8-10", fee), ("CHF 5", fee)],
+        BEFORE: [("CHF 2", ""), ("CHF 320", "")],
+        OLD_TARIFF: [("TP 59.4", screening), ("TP 59.4", screening), ("TP 21.6", fee), ("CHF 81", "1368.00 4700.00")],
+        "2026-07-01/p6/s2.5/3": [("CHF 10", fee), ("CHF 85", fee), ("TP 10", fee)],
+        "2026-07-01/p6/s2.5/4": [("TP 5", fee)],
+        STEP: [
+            ("TP 59.4", screening), ("TP 21.6", fee), ("TP 59.4", screening), ("TP 64.4", screening),
+            ("TP 5", fee), ("TP 21.6", fee), ("TP 16.6", fee),
+        ],
+    }
+    actual = {}
+    for pid, record in records.items():
+        for (unit, value), places in amount_context._places([record["text"]], names).items():
+            label = f"{unit} {value:f}" if isinstance(value, Decimal) else "CHF 8-10"
+            for place in places:
+                actual.setdefault(pid, []).append((label, " ".join(sorted(place.owners))))
+    assert {pid: sorted(rows) for pid, rows in actual.items()} == {pid: sorted(rows) for pid, rows in expected.items()}
+
+
+# Right, and withheld on purpose. In a sequence this refers to the last statement.
+RIGHT_AND_WITHHELD_ON_PURPOSE = [
+    ("4700.00", [("Statt um CHF 10.- wird der Tarif der Auftragstaxe nur um CHF 5.- gesenkt.", ROUND_TABLE, DECISION)]),
+    ("4700.00", [("Die Auftragstaxe wird nicht um CHF 10.-, sondern um CHF 5.- gesenkt.", ROUND_TABLE, DECISION)]),
+    ("4700.00", [("Das EDI senkt die Auftragstaxe um CHF 5.- und nicht um die ursprünglich vorgesehenen CHF 10.-.", ROUND_TABLE, DECISION)]),
+    ("4700.00", [("Der Runde Tisch wollte die Auftragstaxe um CHF 10.- senken.", ROUND_TABLE, DECISION)]),
+    ("4700.00", [("Der Runde Tisch regte an, die Auftragstaxe um CHF 10.- zu senken.", ROUND_TABLE, DECISION)]),
+    ("4700.00", [("Ziel des Runden Tisches waren Einsparungen von rund CHF 85 Millionen pro Jahr.", ROUND_TABLE, DECISION)]),
+    ("4700.00", [("Angestrebt waren Einsparungen von rund CHF 85 Millionen.", ROUND_TABLE, DECISION)]),
+    ("4700.00", [("Der Runde Tisch wollte, dass die Auftragstaxe um CHF 10.- gesenkt wird.", ROUND_TABLE, DECISION)]),
+    ("4700.00", [("Der Runde Tisch riet dazu, die Auftragstaxe um CHF 10.- zu kürzen.", ROUND_TABLE, DECISION)]),
+    ("4700.00", [("Der Runde Tisch forderte, die Auftragstaxe um CHF 10.- zu senken.", ROUND_TABLE, DECISION)]),
+    ("4700.00", [("Eine Kürzung um CHF 10.- stand zur Diskussion.", ROUND_TABLE, DECISION)]),
+    ("4700.00", [("Geplant war eine Kürzung der Auftragstaxe um CHF 10.-.", ROUND_TABLE, DECISION)]),
+    ("4700.00", [("Ursprünglich war eine Reduktion um CHF 10.- vorgesehen.", ROUND_TABLE, DECISION)]),
+    ("4700.00", [("Für die Auftragstaxe beschloss das EDI CHF 5.- statt der vorgeschlagenen CHF 10.-.", ROUND_TABLE, DECISION)]),
+    ("4700.00", [("Die Kürzung um CHF 10.- war eine Empfehlung des Runden Tisches.", ROUND_TABLE, DECISION)]),
+    ("4700.00", [("Das EDI entschied sich gegen die empfohlene Kürzung um CHF 10.-.", ROUND_TABLE, DECISION)]),
+    ("4700.00", [("Der Runde Tisch empfahl eine Senkung der Auftragstaxe um CHF 10.-. Die jährliche Einsparung wurde auf CHF 85 Millionen geschätzt.", ROUND_TABLE)]),
+    ("4700.00", [("Der Runde Tisch empfahl eine Senkung der Auftragstaxe um CHF 10.-. Bei einer Senkung um CHF 10.- bliebe ein Fehlbetrag.", ROUND_TABLE)]),
+    ("4700.00", [("Die Auftragstaxe sollte nach dem Vorschlag des Runden Tisches um CHF 10.- sinken.", ROUND_TABLE, DECISION)]),
+    ("4700.00", [("Wie vom Runden Tisch empfohlen, sollte die Auftragstaxe um CHF 10.- sinken.", ROUND_TABLE, DECISION)]),
+    ("4700.00", [("Die vorgeschlagene Reduktion der Auftragstaxe um CHF 10.- wurde nicht beschlossen.", ROUND_TABLE, DECISION)]),
+    ("4700.00", [("Das EDI setzte die vorgeschlagene Kürzung um CHF 10.- nicht um.", ROUND_TABLE, DECISION)]),
+    ("4700.00", [("Die empfohlene Kürzung der Auftragstaxe um CHF 10.- tritt nicht in Kraft.", ROUND_TABLE, DECISION)]),
+    ("4700.00", [("Die vorgeschlagene Kürzung der Auftragstaxe um CHF 10.- wird nicht umgesetzt.", ROUND_TABLE, DECISION)]),
+    ("8101.00", [("Beantragt war eine Anhebung der Position 8101.00 um 4 TP.", OWN)]),
+    ("1749.00", [
+        ("Die Position 1749.00 gehört zu den umsatzstärksten.", DECISION),
+        ("Der Runde Tisch empfahl, die Auftragstaxe stärker zu kürzen.", ROUND_TABLE),
+        ("Mit dieser Massnahme sollten jährlich rund CHF 85 Millionen eingespart werden.", ROUND_TABLE),
+    ]),
+    ("4700.00", [
+        ("Der Runde Tisch empfahl eine Kürzung der Auftragstaxe um CHF 10.-.", ROUND_TABLE),
+        ("Damit sollten jährlich rund CHF 85 Millionen eingespart werden.", ROUND_TABLE),
+    ]),
+    ("4700.00", [
+        ("Der Runde Tisch empfahl eine Kürzung.", ROUND_TABLE),
+        ("Einsparungen von CHF 85 Millionen waren das Ziel.", ROUND_TABLE),
+    ]),
+    ("1368.00", [("Zum Ausgleich der tieferen Auftragstaxe steigt der Tarif von 59.4 TP auf 64.4 TP.", "2026-07-01/p6/s2.5/5")]),
+    ("1368.00", [("Zusammen mit der Auftragstaxe von 21.6 TP ergab der Tarif von 59.4 TP insgesamt CHF 81.-.", "2026-07-01/p6/s2.5/2")]),
+    ("1368.00", [("Der Tarif der Position 1368.00 steigt um 5 TP, um die tiefere Taxe auszugleichen.", "2026-07-01/p6/s2.5/5")]),
+    ("4700.00", [("Nach dem Vorschlag des Runden Tisches würde die Auftragstaxe um CHF 10.- gekürzt.", "2026-07-01/p4/s2.4/1")]),
+    ("4700.00", [("Nach dem Vorschlag des Runden Tisches wäre die Auftragstaxe um CHF 10.- tiefer.", "2026-07-01/p4/s2.4/1")]),
+    ("4700.00", [("Der Runde Tisch rechnete mit jährlichen Einsparungen von rund CHF 85 Millionen.", "2026-07-01/p4/s2.4/1")]),
+    ("1368.00", [("Das Labor warnte, eine Reduktion der Auftragstaxe um 10 TP gefährde die Durchführung des Neugeborenen-Screenings.", "2026-07-01/p6/s2.5/3")]),
+    ("4700.00", [("Das EDI kürzt die Auftragstaxe um CHF 5.-, weil bei rund der Hälfte der Aufträge CHF 8 bis 10.- an Ärztinnen und Ärzte zurückflossen.", "2026-07-01/p4/s2.4/1", "2026-07-01/p4/s2.4/2", "2026-07-01/p5/s2.4/2")]),
+    *[("1006.00", [
+        ("Der Tarif der Position 1006.00 sinkt um 20 %.", "2026-07-01/p5/s2.4/1"),
+        (hidden, ROUND_TABLE),
+        ("Diese Reduktion soll sicherstellen, dass der Verzicht auf «fees for service» nicht "
+         "zu höheren Entschädigungen der Laboratorien führt.", ROUND_TABLE),
+        ("Für die Auftragstaxe empfahl der Runde Tisch eine Kürzung um CHF 10.-.", ROUND_TABLE),
+        ("Damit sollten jährlich rund CHF 85 Millionen eingespart werden.", ROUND_TABLE),
+    ]) for hidden in ("Die Auftragstaxe wird um CHF 10.- reduziert.", "Die Auftragstaxe wird (<passage id=")],
+]
+
+
+@pytest.mark.parametrize(("asked", "statements"), RIGHT_AND_WITHHELD_ON_PURPOSE)
+def test_right_and_withheld_on_purpose(asked, statements):
+    if asked == "8101.00":  # the invented section
+        assert held(statements, asked) == {0: PROPOSED}
+        return
+    position = {"4700.00": TAXE, "1368.00": SCREENING}.get(asked, {"bag_code": asked, "designation": ""})
+    gated = _july_product(position, [claim(text, *pids) for text, *pids in statements])
+    last = gated.protocol["gate"]["statements"][-1]
+    assert not last["released"] and last["cause"] in (OTHER, PROPOSED)
+
+
+def test_a_forecast_can_continue_the_same_proposal():
+    text = ("Der Runde Tisch empfahl eine Senkung der Auftragstaxe um CHF 10.-. "
+            "So sollten Fehlanreize entfallen. Damit sollten jährlich CHF 85 Millionen eingespart werden.")
+    assert held([(text, ROUND_TABLE)], "4700.00") == {}
+
+
+def test_only_the_two_adjacent_surcharges_share_the_limit():
+    text = "Wegen der Kürzung der Auftragstaxe sinkt die Grenze für 4707.10 und 4707.20 von 18 auf 13 TP."
+    assert held([(text, SURCHARGES)], "4707.10") == {}
