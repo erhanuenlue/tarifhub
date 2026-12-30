@@ -70,7 +70,8 @@ function Notes({ notes, source, wide = false }: { notes: ReactNode[]; source: st
           </p>
         ))}
       </div>
-      <p className="mt-2 pl-[22px] font-mono text-[13px] leading-5 text-body [overflow-wrap:anywhere]" data-testid="source-path">
+      {/* tracked tighter: Linux sets this face wider than macOS, and a second line pushes a step past 1280 x 720 */}
+      <p className="mt-2 pl-[22px] font-mono text-[13px] leading-5 tracking-[-0.02em] text-body [overflow-wrap:anywhere]" data-testid="source-path">
         Nachweis: {source}
       </p>
     </>
