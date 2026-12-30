@@ -41,8 +41,13 @@ function explains(own: CommentaryCard[]): CommentaryCard[] {
   return history.length ? [...reasons, ...history].sort(byPlace) : reasons;
 }
 
+/** Two approvals can name the same sentence. Repeated wording elsewhere in the commentary has its own link. */
+function sentenceKey(card: CommentaryCard): string {
+  return JSON.stringify([card.role, card.text, card.segments.map((s) => [s.document_sha256, s.passage_id, s.start, s.end])]);
+}
+
 /** The sentences on the why, then those the headline rests on: a date of entry into force explains nothing, so it never stands alone
- * where an explanation is approved. What is said of both positions of a pair in the same role stands once. */
+ * where an explanation is approved. What is said of both positions of a pair in the same role at the same place stands once. */
 function sentencesOf(answer: EvidenceAnswer, asked: string[], headline: Statement | null): CommentaryCard[] {
   const cards = (blocks: { elements: Element[] }[]) => blocks.flatMap((b) => b.elements.filter((e): e is CommentaryCard => e.kind === "commentary"));
   const ground = cards([...answer.positions, ...(answer.pair ? [answer.pair] : [])]).filter((c) => headline?.approvals.includes(c.approval));
@@ -50,9 +55,10 @@ function sentencesOf(answer: EvidenceAnswer, asked: string[], headline: Statemen
   const own = asked.map((position) => cards(answer.positions.filter((b) => b.position === position)));
   const why = own.flatMap(explains);
   if (!why.length) return [];
+  const evidence = new Set(ground.map(sentenceKey));
   const said = new Map<string, CommentaryCard>();
-  for (const card of [...why, ...own.flat().filter((c) => ground.some((g) => g.text === c.text))]) {
-    const same = card.role + " " + card.text;
+  for (const card of [...why, ...own.flat().filter((c) => evidence.has(sentenceKey(c)))]) {
+    const same = sentenceKey(card);
     said.set(same, { ...card, positions: [...(said.get(same)?.positions ?? []), ...card.positions] });
   }
   return [...said.values()];
