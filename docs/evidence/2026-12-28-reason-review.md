@@ -2,6 +2,8 @@
 
 **On 30 changes that no instruction had been written, improved or chosen with, the larger model as the reader helped (23 against 7 of 30 changes read error-free), the critic helped the small reader (13 against 7) without coming near the larger reader alone, and GEPA found no better instruction than the one written by hand.**
 
+*Note of 30 December 2026: the rule counts each change alone, and several come from one section. [Recounted afterwards](2026-12-29-logic-check.md#recounted-afterwards-nachträglich) with the changes of one section as one, the advantage of the larger model holds (11 sections to 0, p 0.001) and that of the critic is not shown (4 to 0, p 0.125). The rule and its result stay as they are.*
+
 | | |
 |---|---|
 | Question | For one change of the Analysenliste and one section of the BAG commentary: which sentences give the reason? A1: does a larger model as the reader help? A2: does a second model, the critic, help? A3: does a program (GEPA) write a better instruction than we did by hand? |

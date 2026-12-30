@@ -2,6 +2,8 @@
 
 **With a line that a model wrote in front of each passage, fewer passages had to be read than with today's search in 25 of 59 questions and more in 7, and fewer than with a heading that code sets for free in 19 and more in 10; by the rule fixed before the run both advantages are shown (p 0.0002 and p 0.0320).**
 
+*Note of 30 December 2026: the rule counts each question alone, and several need the same passage. [Recounted afterwards](2026-12-29-logic-check.md#recounted-afterwards-nachträglich) with such questions as one, the advantage over today's search holds (p 0.001) and the one over the heading does not (p 0.079). The rule and its result stay as they are.*
+
 | | |
 |---|---|
 | Question B1 | Does a line that a model wrote in front of each passage help against today's search? K against T |

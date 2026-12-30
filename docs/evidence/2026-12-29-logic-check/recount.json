@@ -1,0 +1,176 @@
+{
+ "schema": "logic-check-recount/1",
+ "decided": "after the results were known",
+ "readers": {
+  "larger model against the small reader": {
+   "error_free": [
+    23,
+    7
+   ],
+   "each change": {
+    "groups": 30,
+    "ahead": 16,
+    "behind": 0,
+    "p": 3e-05
+   },
+   "changes of one section together": {
+    "groups": 19,
+    "ahead": 11,
+    "behind": 0,
+    "p": 0.00098
+   }
+  },
+  "critic against the small reader": {
+   "error_free": [
+    13,
+    7
+   ],
+   "each change": {
+    "groups": 30,
+    "ahead": 6,
+    "behind": 0,
+    "p": 0.03125
+   },
+   "changes of one section together": {
+    "groups": 19,
+    "ahead": 4,
+    "behind": 0,
+    "p": 0.125
+   }
+  },
+  "reader of the import against the small reader": {
+   "error_free": [
+    19,
+    7
+   ],
+   "each change": {
+    "groups": 30,
+    "ahead": 12,
+    "behind": 0,
+    "p": 0.00049
+   },
+   "changes of one section together": {
+    "groups": 19,
+    "ahead": 9,
+    "behind": 0,
+    "p": 0.00391
+   }
+  }
+ },
+ "search": {
+  "line against today's search": {
+   "fewer, same, more": [
+    25,
+    27,
+    7
+   ],
+   "each question": {
+    "groups": 59,
+    "ahead": 25,
+    "behind": 7,
+    "p": 0.00021
+   },
+   "linked by a shared passage": {
+    "groups": 22,
+    "ahead": 12,
+    "behind": 1,
+    "p": 0.00122
+   },
+   "linked by a passage both need": {
+    "groups": 24,
+    "ahead": 12,
+    "behind": 1,
+    "p": 0.00122
+   },
+   "linked by a shared section": {
+    "groups": 16,
+    "ahead": 10,
+    "behind": 0,
+    "p": 0.00195
+   },
+   "linked by a shared sentence": {
+    "groups": 42,
+    "ahead": 19,
+    "behind": 2,
+    "p": 3e-05
+   },
+   "exactly the same passages": {
+    "groups": 56,
+    "ahead": 24,
+    "behind": 7,
+    "p": 0.00028
+   }
+  },
+  "line against the heading": {
+   "fewer, same, more": [
+    19,
+    30,
+    10
+   ],
+   "each question": {
+    "groups": 59,
+    "ahead": 19,
+    "behind": 10,
+    "p": 0.03197
+   },
+   "linked by a shared passage": {
+    "groups": 22,
+    "ahead": 9,
+    "behind": 3,
+    "p": 0.07861
+   },
+   "linked by a passage both need": {
+    "groups": 24,
+    "ahead": 10,
+    "behind": 3,
+    "p": 0.06592
+   },
+   "linked by a shared section": {
+    "groups": 16,
+    "ahead": 8,
+    "behind": 2,
+    "p": 0.04688
+   },
+   "linked by a shared sentence": {
+    "groups": 42,
+    "ahead": 14,
+    "behind": 7,
+    "p": 0.02316
+   },
+   "exactly the same passages": {
+    "groups": 56,
+    "ahead": 19,
+    "behind": 9,
+    "p": 0.02944
+   }
+  }
+ },
+ "training": {
+  "entries": 17,
+  "different positions": 10,
+  "v1: position named": [
+   2,
+   0,
+   1
+  ],
+  "v1: position and kind right": [
+   1,
+   0,
+   1
+  ],
+  "v2: position named": [
+   0,
+   7,
+   10
+  ],
+  "v2: position and kind right": [
+   0,
+   7,
+   9
+  ],
+  "copying every number, whole sentence as evidence": {
+   "found": 17,
+   "evidence F1": 0.918
+  }
+ }
+}

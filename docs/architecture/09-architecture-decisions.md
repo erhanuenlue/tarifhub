@@ -43,7 +43,7 @@ Later notes in ADR-031 matter for the state on this branch:
 - Since 15 December 2026 the product cuts its own passages, with each footnote apart. The passages of the evaluation stay unchanged.
 - Since 20 December 2026 the development index can hold the handbook. The product index still takes the commentaries only.
 - On 26 December 2026 the reranker was decided: it stays out, because the gain that a rule of 2 December asked for was not reached. This does not call the rankings equal. The search in use had left only three of 76 search questions open on the first five passages, so no ranking could have become clearly better. The figures: [chapter 10, "Retrieval and cited answers"](10-quality-and-evaluation.md#retrieval-and-cited-answers).
-- On 29 December 2026 a note in ADR-031 recorded the experiment with a context line: both advantages were shown by its rule, and the index stays unchanged.
+- On 29 December 2026 a note in ADR-031 recorded the experiment with a context line: both advantages were shown by its rule, the one over a heading set by code does not hold in a recount made afterwards, and the index stays unchanged.
 - Since 29 December 2026 every effective date once stated for a document is kept, and the seal for sources from 2027 on judges by all of them.
 
 [ADR-032](../adr/032-intake-parser-routing.md) describes how pages could be routed to different parsers, with character recognition for scanned pages. It was measured on four pages and not implemented. It is kept as a record, and its rule for choosing the route is untested.
