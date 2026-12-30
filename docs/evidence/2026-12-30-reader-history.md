@@ -7,7 +7,7 @@
 | Question | On [29 December](2026-12-29-reviewed-reader.md) the larger reader and its critic met the five measurement conditions. The demo passage check stopped the switch. Can they leave out the earlier history without losing reasons elsewhere? |
 | Change | The reader and the critic each get two added rules. A sentence about another change can explain this one if the text connects them. A request or recommendation can be earlier history even when it concerns the right position. The two wordings differ on how to recognise that history. |
 | State | `decision` in `tools/commentary_rag/import_reader.json` is still `local`. Neither wording is in use. |
-| Reference | The author marked the reasons on 24 and 28 December 2026. Nobody judged anything new. |
+| Reference | The [approval sheet of 20 to 23 December](2026-12-20-evidence-answer/approval-sheet.md) supplies the excluded sentences and the required reason for 1368.00. The author marked the other reasons on [24 December](2026-12-24-section-reader.md) and [28 December](2026-12-28-reason-review.md). Nobody judged anything new. |
 | Rule | [One round](2026-12-30-reader-history/rule.md), committed at `48d0085f` before the first answer. Only a wording that met all four points could go on. |
 
 ## What this can show
@@ -33,7 +33,9 @@ On 30 December 2026 each instruction ran for three passes. Each development pass
 | 3 · Reasons found on those cases, of 162 | 126.6 | 135.9 | 143.5 |
 | 4 · Unread pairs or changes | 0 | 0 | 0 |
 
-**Why both stopped in development.** Each required reason had to survive at least two passes. In c045 the reader with A never proposed S4. With B it proposed S4 every time, but the critic struck it in [pass 2](2026-12-30-reader-history/trial/answers/B-2.jsonl) and [pass 3](2026-12-30-reader-history/trial/answers/B-3.jsonl). My interpretation is that the added warning about earlier requests also cost the reader a reason the author accepted. The failure occurred at different steps.
+**Why both stopped in development.** Each required reason had to survive at least two passes. In c045 the reader with A never proposed S4. With B it proposed S4 every time, but the critic struck it in [pass 2](2026-12-30-reader-history/trial/answers/B-2.jsonl) and [pass 3](2026-12-30-reader-history/trial/answers/B-3.jsonl).
+
+The [development example](../../experiments/reason-review/data/cases.json) puts the instruction and the reference in tension. In section 2.1 of July 2025, S4 gives the funding shortfall and the first request. S5 says the department refused that request. S6 describes the renewed request that succeeded. The author marked both S4 and S6 as reasons. The critic in B's third development pass called S4 the first, rejected request. It may have treated the entire sentence as history, including the shortfall. The fixed rule still requires S4. Even setting this example aside, both wordings failed point 3 independently.
 
 The development rule also allowed no increase in wrong sentences and a loss of at most three reasons. Both wordings found more reasons, but both exceeded the limit on wrong sentences. A wrong sentence counts once per case per pass if any group shows it. A marked reason earns the fraction of groups that show it. Neither gain can offset a failed point.
 
