@@ -68,7 +68,7 @@ for (const [width, height] of SIZES) {
         expect(await faults(page), id).toEqual([]);
         const size = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.scrollHeight]);
         expect(size[0], id).toBeLessThanOrEqual(width);
-        if (width === 1280) expect(size[1], id).toBeLessThanOrEqual(height + 60); // the notice of the mock stands above
+        if (width === 1280) expect(size[1], id).toBeLessThanOrEqual(id === "finetuning" ? height : height + 60); // include the mock notice for Finetuning
       }
     }
     expect(Array.from(new Set(asked)).sort()).toEqual(["/api/analyst/comparisons", "/api/analyst/health"]);

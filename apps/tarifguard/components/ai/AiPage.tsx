@@ -61,9 +61,11 @@ export function AiPage() {
     window.history.pushState(null, "", PATH + (query ? "?" + query : ""));
   }, []);
 
+  // Leave room for the mock banner above the training chart and its footer.
+  const fitNotice = health?.mock && view === "messung" && params.get("teil") === "finetuning";
   return (
-    <div lang="de" className="ai-page min-h-screen bg-card" data-testid="ai-page" data-view={view}>
-      <div className="relative mx-auto flex max-w-[1280px] flex-col px-4 sm:px-8 wide:min-h-[720px] xl:px-16" style={{ zoom }}>
+    <div lang="de" className={`ai-page bg-card ${fitNotice ? "" : "min-h-screen"}`} data-testid="ai-page" data-view={view}>
+      <div className={`relative mx-auto flex max-w-[1280px] flex-col px-4 sm:px-8 xl:px-16 ${fitNotice ? "" : "wide:min-h-[720px]"}`} style={{ zoom }}>
         <Header view={view} onView={(next) => show(next)} />
         <main id="ansicht" role="tabpanel" aria-labelledby={"ansicht-" + view} className="flex min-w-0 flex-1 flex-col">
           {/* never taken away: its run, the chosen step and what is open stay while another view is looked at */}

@@ -882,11 +882,14 @@ export function gateNoticeText(
 ): string | null {
   const held = v.not_released.filter((s) => NO_VERDICT.includes(s.cause));
   if (!v.notice || !held.length) return null;
+  // A contradictory reply is a completed check. The gate names it in the reason, under the shared no-verdict cause.
+  const contradiction = held.some((s) => s.cause === "judge_no_verdict" && s.reason.endsWith("(Urteil widerspricht sich selbst)"));
   const asked = v.second_check?.status === "ran" ? v.second_check.asked : null;
   const counted = asked === 1 ? "die 1 Aussage, die bis zur zweiten Prüfung kam" : `die ${asked} Aussagen, die bis zur zweiten Prüfung kamen`;
   return (
     `Betroffen: ${held.map((s) => s.name).join(", ")}. ` +
-    `Das heisst nicht, dass sie falsch ${held.length === 1 ? "ist" : "sind"}, nur dass ihre Prüfung nicht zu Ende kam.` +
+    `Das heisst nicht, dass sie falsch ${held.length === 1 ? "ist" : "sind"}` +
+    (contradiction ? "." : ", nur dass ihre Prüfung nicht zu Ende kam.") +
     (asked !== null && asked < v.statements ? ` Der Hinweis zählt nur ${counted}; geschrieben hat das Modell ${v.statements}.` : "")
   );
 }

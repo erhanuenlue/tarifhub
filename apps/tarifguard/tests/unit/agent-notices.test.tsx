@@ -77,6 +77,13 @@ describe("under the gate's notice", () => {
     );
   });
 
+  it("does not call a contradictory verdict an unfinished check, even beside a timeout", () => {
+    const contradiction = { ...refused(1, "judge_no_verdict"), reason: "Die zweite Prüfung lieferte kein verwertbares Ergebnis (Urteil widerspricht sich selbst)" };
+    expect(gateNoticeText(checked(1, [contradiction], { status: "failed" }))).toBe("Betroffen: Aussage 1. Das heisst nicht, dass sie falsch ist.");
+    const timeout = { ...refused(2, "judge_no_verdict"), reason: "Die zweite Prüfung lieferte kein verwertbares Ergebnis (Zeitlimit überschritten)" };
+    expect(gateNoticeText(checked(2, [contradiction, timeout]))).toBe("Betroffen: Aussage 1, Aussage 2. Das heisst nicht, dass sie falsch sind.");
+  });
+
   it("names several, and leaves the count out where the notice counts every statement", () => {
     const held = [refused(3, "judge_no_verdict"), refused(5, "judge_quote_invalid")];
     expect(gateNoticeText(checked(6, held))).toBe(`Betroffen: Aussage 3, Aussage 5. ${MORE}`);

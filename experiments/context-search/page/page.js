@@ -305,7 +305,7 @@ function showLine(id) {
 // --- 3. the measurement --------------------------------------------------------------------------------------
 
 const COUNTED = "Gezählt wird, wie viele Stellen man von oben lesen muss, bis alles da ist, was die Antwort braucht. Mehr als 30 zählt als 30.";
-const RECOUNT = "Nachträglich gerechnet: Mehrere Fragen brauchen dieselbe Stelle. Zählt man solche Fragen als eine, hält der Vorteil gegen heute (p\u00a0=\u00a00.0012). Der Vorteil gegen die Überschrift hält nicht (p\u00a0=\u00a00.0786).";
+const RECOUNT = "Nachträglich gerechnet: Für mehrere Fragen kommt dieselbe Stelle als Beleg infrage. Zählt man so verbundene Fragen als eine, hält der Vorteil gegen heute (p\u00a0=\u00a00.0012). Der Vorteil gegen die Überschrift hält nicht (p\u00a0=\u00a00.0786).";
 const SHOWN = "«Gezeigt» heisst: Ein so grosser Unterschied käme durch Zufall in weniger als 5 von 100 Fällen vor (p unter 0.05, exakter Wilcoxon-Test für Paare).";
 const OTHERS = {
   "T-e5": "Suche heute, nur nach Sinn",
