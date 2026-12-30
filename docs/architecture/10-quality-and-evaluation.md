@@ -592,7 +592,7 @@ Outlook, not tried: a larger model could be trained on a cloud GPU, for example 
 
 ## Frozen questions and model judges
 
-Two goals belong together here. Goal Z4 asks how the answers of the pilot hold on questions that were not used for development. Goal Z5 asks whether a model can rate such answers in place of a person. The result of 11 December 2026: measured against the author's ratings, one of four judge models, astra, met both thresholds that were fixed beforehand (kappa 0.69; against the specialist, on 26 December 2026, 0.36), and the totals of `ja` of the three answer variants lay at most 3 apart, which describes this run and shows no difference between them. On 100 new answers of 29 December 2026 the newer version of astra clearly missed both thresholds ([below](#100-more-answers-29-december-2026)). The judges are measured against the author's ratings. A specialist with tariff experience rated the same 20 answers blind: 14 of 20 verdicts are the same, Cohen's kappa 0.45.
+Two goals belong together here. Goal Z4 asks how the answers of the pilot hold on questions that were not used for development. Goal Z5 asks whether a model can rate such answers in place of a person. The result of 11 December 2026: measured against the author's ratings, one of four judge models, astra, met both thresholds that were fixed beforehand (kappa 0.69; against the specialist, on 26 December 2026, 0.36), and the totals of `ja` of the three answer variants lay at most 3 apart, which describes this run and shows no difference between them. On new answers of 29 December 2026 the newer version of astra clearly missed both thresholds ([below](#100-more-answers-29-december-2026)). The judges are measured against the author's ratings. A specialist with tariff experience rated the same 20 answers blind: 14 of 20 verdicts are the same, Cohen's kappa 0.45.
 
 ### The frozen questions
 
@@ -616,7 +616,7 @@ The chart shows both measures, for the four judges of December and, below a line
 
 *One of four judge models agrees closely enough with the author, and none that was compared does so with a second person. The line «allowed: 20 %» stands after the fourth of twenty boxes; 4 of 20 still meets the limit of at most 0.2. carbon has 17 verdicts, so 20 percent would be 3.4 boxes in its row; it let none through. Sources: [Z4 primary run](../evidence/2026-12-11-z4-primary-run.md), 11 December 2026, [second rating, in German](../evidence/2026-12-26-second-rating/README.md), 26 December, and [re-measurement](../evidence/2026-12-28-judge-remeasure/README.md), 28 December.*
 
-What to take from it: one of the four judges met both thresholds against the author's ratings, and against the specialist the same judge has kappa 0.36. The chart holds answers to the 20 frozen questions only. On 100 new answers `gpt-6.3-astra` met neither threshold ([below](#100-more-answers-29-december-2026)).
+What to take from it: one of the four judges met both thresholds against the author's ratings, and against the specialist the same judge has kappa 0.36. The chart holds answers to the 20 frozen questions only. On new answers `gpt-6.3-astra` met neither threshold ([below](#100-more-answers-29-december-2026)).
 
 | Judge | Model | Raw agreement with E1 | Kappa with E1 | Control: `ja` | Control: `ja` or `teilweise` | Meets both thresholds |
 |---|---|---|---|---|---|---|

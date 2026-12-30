@@ -1434,7 +1434,7 @@ Erhan.
 
 ## Das grosse Modell im Import
 
-### 50 · Gründe zu 16 neuen Änderungen (29. Dezember 2026)
+### 50 · Gründe zu 16 neuen Fällen (29. Dezember 2026)
 
 - **Datei:** [sein Export, unverändert](2026-12-29-reviewed-reader/judgement.json), [die Regel](2026-12-29-reviewed-reader/rule.md) und die [Evidenzseite](2026-12-29-reviewed-reader.md). Bogen `leser-8efeda543565`.
 - **Umfang:** 16 Fälle, je eine Änderung mit einem Abschnitt, 100 Paare aus Satz und Änderung, 34 verschiedene Sätze aus 5 Abschnitten. Es sind 10 verschiedene Änderungen, 6 davon mit zwei Abschnitten. 15 der Fälle
