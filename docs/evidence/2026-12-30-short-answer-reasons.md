@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Found | on 30 December 2026, on main `35653bca`, when the author judged the six short answers: four of them did not say why something changed (4700.00; 1012.00; 1745.00; 1012.00 with 1745.00) |
+| Found | on 30 December 2026, on main `35653bca`. For 4700.00, 1012.00, 1745.00 and the pair 1012.00 with 1745.00, only the date of entry into force appeared beside the values |
 | Cause | `excerptOf` in `apps/tarifguard/lib/ai-answer.ts` took the headline and, as its evidence, the first commentary sentence behind that headline. It never looked at the role a sentence was approved in. A headline that begins «Ab dem 1. Juli 2026» rests on the sentence of entry into force, so that sentence was the only one shown |
 | Not the cause | the approvals, the search, the answer itself: the whole answer under «Ganze Antwort mit allen Belegen» held every missing sentence |
 | Change | the console alone. No approval, no recorded answer, no text of the service and no measurement changed |
@@ -12,10 +12,10 @@
 ## The rule
 
 1. If the headline itself rests on a sentence approved as «Grund», as «Beschreibung» or as the link between two positions, nothing is added. That holds for 4700.00 with 1368.00 and for 1368.00: both look as before.
-2. Otherwise each position asked about gets all its sentences approved as «Grund», in the order of the whole answer. Where there is none, it gets those approved as «Beschreibung».
-3. A sentence approved as «Vorgeschichte» that the commentary prints between two reasons stays between them, under the heading «Vorgeschichte laut Kommentar, kein aktueller Entscheid». A reason may speak of it. History before the first reason or after the last one stays in the whole answer.
+2. Otherwise each position asked about gets all its sentences approved as «Grund», normally in the order of the whole answer. Where there is none, it gets those approved as «Beschreibung».
+3. If the commentary prints approved history between two reasons, the excerpt follows the printed order of those reasons and the intervening history. The heading «Vorgeschichte laut Kommentar, kein aktueller Entscheid» separates a proposal from the decision. History before the first reason or after the last one stays in the whole answer.
 4. After them stands the sentence the headline rests on, usually the one of entry into force. So the date from which a document is valid and the date from which the change applies stand under two headings.
-5. No sentence is shortened, and code does not choose among several reasons: it shows all or none. A sentence approved for both positions of a pair in the same role stands once. If it is approved for one of them alone, the heading names that position.
+5. The excerpt keeps every selected sentence whole and never picks one reason from several. Two approvals share one quotation only when role, wording and the exact places of all its parts agree. The same words elsewhere keep their own page links. For a pair, the heading names the position if a quotation applies to only one of the two.
 6. Without an approved explanation the short answer says so in the words of the answer.
 
 The headings are those of the whole answer. These sentences take the place of the cut-out page, and the link behind each opens the page of the BAG with the sentence marked.
@@ -27,7 +27,7 @@ The headings are those of the whole answer. These sentences take the place of th
 
 ## More than the six questions
 
-The main page offers six prepared questions. To see whether the rule holds beyond them, [all_answers.py](2026-12-30-short-answer-reasons/all_answers.py) built the answers to all 174 changed positions offline, and a unit test held the console's rule to each. **These other positions were computed only: the main page does not offer them, and nobody looked at their short answers.**
+The main page offers six prepared questions. [all_answers.py](2026-12-30-short-answer-reasons/all_answers.py) built 170 answers offline and loaded the four recorded single answers and both pairs. The counts below cover the 174 single positions. A unit test compared the excerpts with the approved sentences in each answer. During code review, the excerpts for all nine positions with descriptions only and ten positions with reasons were also compared with their whole answers.
 
 | Of 174 changed positions | |
 |---|---:|
@@ -42,12 +42,12 @@ The main page offers six prepared questions. To see whether the rule holds beyon
 
 - The answer to 4700.00 is long: four reasons and two sentences of history with 2262 characters. At 1280 x 720 it is the only one of the six that has to be scrolled. Its first reasons stand in the window without scrolling.
 - Some approved sentences of other positions belong together with an official text, a table or a line that names the column. None of the six has one, and a test fails if that changes. The short answer would have to show those parts before the main page may offer such a position.
-- Whether a short answer is complete and useful is a judgement, no result of this check.
+- The checks cover selection and attribution. They do not measure whether readers find the answers complete or useful.
 
 ## Commands
 
 ```bash
 scripts/analyst python docs/evidence/2026-12-30-short-answer-reasons/all_answers.py /tmp/all-answers.json
-cd apps/tarifguard && ALL_ANSWERS=/tmp/all-answers.json npx vitest run tests/unit/ai-answer.test.ts tests/unit/ai-answer-stage.test.tsx
-npx playwright test e2e/ai-answer.spec.ts e2e/ai-views.spec.ts
+cd apps/tarifguard && ALL_ANSWERS=/tmp/all-answers.json npx vitest run tests/unit/ai-answer.test.ts tests/unit/ai-answer-stage.test.tsx tests/unit/ai-answer-roles.test.tsx
+npx playwright test e2e/ai-answer.spec.ts e2e/ai-views.spec.ts e2e/ai-page.spec.ts
 ```

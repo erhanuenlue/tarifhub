@@ -763,9 +763,9 @@ model, and with the mock, only the first runs, and the four tiles before «Antwo
   it can say is the closed list `STEPS`. The recorder only listens: `test_run_progress.py` holds the requests to every provider to those without a token. A new step
   must carry no wording, citation, verdict or total. The console's proxy admits the route and the field by their patterns (`app/api/analyst/[...path]/route.ts`).
 - `GET /api/v1/health` says `route`, `model` and `configured`, from the settings alone.
-- «Antwort» is an excerpt (`lib/ai-answer.ts`). What it says on the why follows the role each sentence was approved in. If the headline itself rests on a reason, only the
-  cut-out of its page stands beside it; otherwise all reasons, with approved history the BAG prints between two of them, or the description where there is no reason,
-  then the sentence the headline rests on. Each stands whole and with its page
+- «Antwort» is an excerpt (`lib/ai-answer.ts`). If the headline rests on a reason, description or link between positions, keep its page cut-out.
+  Otherwise show all approved reasons per position, including approved history printed between them, or the description if there is no reason.
+  Then show the evidence for the headline. Combine quotations only if the role, wording and all source locations match
   ([30 December 2026](../evidence/2026-12-30-short-answer-reasons.md)). Never shorten one, and never pick one of several.
 - «Früheren Lauf ansehen» opens the stored run V02, marked GESPEICHERT and never by itself; the models of its checks come from `answers/V02.json`
   (`lib/v02-check-models.json`, written with `WRITE_V02=1 npx vitest run tests/unit/ai-stored.test.ts`).
