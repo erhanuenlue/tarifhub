@@ -1,0 +1,39 @@
+{
+ "without an error": {
+  "stops_of_29_december": 5,
+  "stops": [],
+  "named_only": [
+   "4700.00: the agent no longer starts from 2026-07-01/p6/s2.5/3, approved in another role",
+   "4700.00: the agent no longer starts from 2026-07-01/p6/s2.5/5, approved in another role",
+   "4700.00: the agent no longer starts from 2026-07-01/p7/s2.5/1, approved in another role",
+   "4700.00 and 1368.00: the agent no longer starts from 2026-07-01/p6/s2.5/3, approved in another role",
+   "4700.00 and 1368.00: the agent no longer starts from 2026-07-01/p6/s2.5/2, approved in another role"
+  ]
+ },
+ "small local model": {
+  "stops_of_29_december": 6,
+  "stops": [
+   "1368.00: 2.5/S4 stands as a reason, filed as «vorgeschichte»",
+   "1368.00: 2.5/S8 stands as a reason, filed as «vorgeschichte»",
+   "1368.00: 2.5/S9 stands as a reason, filed as «vorgeschichte»",
+   "1368.00: 2.5/S13 stands as a reason, filed as «vorgeschichte»",
+   "4700.00: 2.5/S8 stands as a reason, filed as «vorgeschichte»",
+   "4700.00: 2.5/S16 stands as a reason, filed as «nicht zeigen»"
+  ],
+  "named_only": []
+ },
+ "the given reading": {
+  "stops_of_29_december": 7,
+  "stops": [
+   "1368.00: 2.5/S9 stands as a reason, filed as «vorgeschichte»",
+   "4700.00: 2.4/S3 stands as a reason, filed as «vorgeschichte»",
+   "4700.00: 2.5/S8 stands as a reason, filed as «vorgeschichte»",
+   "1368.00: the agent no longer starts from 2026-07-01/p6/s2.5/4, which holds an approved reason"
+  ],
+  "named_only": [
+   "4700.00: the agent no longer starts from 2026-07-01/p6/s2.5/5, approved in another role",
+   "4700.00: the agent no longer starts from 2026-07-01/p7/s2.5/1, approved in another role",
+   "4700.00 and 1368.00: the agent no longer starts from 2026-07-01/p6/s2.5/2, approved in another role"
+  ]
+ }
+}
