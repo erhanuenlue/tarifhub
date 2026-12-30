@@ -341,7 +341,7 @@ The import can let a larger model read the commentary in place of the small loca
 [ADR-035](../adr/035-edition-import-section-reading.md)): `claude-sonnet-5-6` answers for one official change and one section whether each sentence
 gives the reason, and a second request, the critic, can strike a sentence it called a reason. `tools/commentary_rag/import_reader.json` holds the
 decision in its key `decision`: `local`, the small model, or `reviewed`. It stands on `local`. What decides is a rule written before the
-measurement: [2026-12-29](../evidence/2026-12-29-reviewed-reader.md). On 29 December 2026 the [larger reader with a critic](../evidence/2026-12-29-reviewed-reader.md) built into the import passed all five conditions (19 of 30 changes error-free in at least two of three passes, compared with 7 of 30 for the small reader in the 28 December experiment), but it remains switched off because the demo passage check failed.
+measurement: [2026-12-29](../evidence/2026-12-29-reviewed-reader.md). On 29 December 2026 the [larger reader with a critic](../evidence/2026-12-29-reviewed-reader.md) built into the import passed all five conditions (19 of 30 changes error-free in at least two of three passes, compared with 7 of 30 for the small reader in the 28 December experiment), but it remains switched off because the demo passage check failed. On 30 December 2026 both wordings with two added rules lost a required reason too often and showed more wrong sentences in the [development trial](../evidence/2026-12-30-reader-history.md), so the larger reader stays off on both routes.
 
 | Decision | Route the API runs | Who reads at an import |
 | --- | --- | --- |

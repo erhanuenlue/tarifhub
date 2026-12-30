@@ -91,6 +91,7 @@ The table lists every record that a page of this documentation refers to: first 
 | 2026-12-29 | [Each judged reason says what the author found](2026-12-29-reason-marks.md) |
 | 2026-12-29 | [A larger reader with a critic in the import: measured before it may read](2026-12-29-reviewed-reader.md) |
 | 2026-12-29 | [29 December 2026 · The check of the text](2026-12-29-text-and-amounts.md) |
+| 2026-12-30 | [The reviewed reader with two added rules, tried once and still switched off](2026-12-30-reader-history.md) |
 
 <!-- evidence-records:end -->
 
