@@ -1,4 +1,4 @@
-"""Counts the committed sheets behind entries 9 to 17, 21 to 43 and 46 to 49 and compares them with the page.
+"""Counts the committed sheets behind entries 9 to 17, 21 to 43 and 46 to 50 and compares them with the page.
 
     python3 docs/evidence/human-ratings/recount.py
 
@@ -26,6 +26,7 @@ Entries 38 to 40 and 42 are counted by the recount of their evidence page, which
 in his message. Entry 41 is counted from his answers to the sheet of sentences, entry 43 by the recount of its page, which runs the rule's own script again.
 Entry 46 is counted like entry 28, from the one line of his verdict. Entry 47 is counted from his export beside the cases of the experiment.
 Entry 48 is counted from his export alone. Entry 49 is counted from his three exports with the keys of the two sheets.
+Entry 50 is counted from his export beside the cases of the measurement, whose SHA-256 the export names.
 """
 
 from __future__ import annotations
@@ -66,6 +67,7 @@ REVIEW = EVIDENCE / "2026-12-28-reason-review"
 CASES = EVIDENCE.parents[1] / "experiments/reason-review/data/cases.json"
 CONTEXT = EVIDENCE / "2026-12-29-context-search"
 MORE = EVIDENCE / "2026-12-29-judge-more-answers"
+LARGER = EVIDENCE / "2026-12-29-reviewed-reader"
 PLACES = EVIDENCE / "2026-12-16-source-place"
 FRESH = EVIDENCE / "2026-12-17-judge-v2-evaluation/live"
 S2 = JUDGE / "erhan/facts-guard-mixed-erhan-final.md"
@@ -1316,7 +1318,41 @@ def entry_49():
         yield SECTION, f"| {words} | {of['belegt']} | {of['teilweise']} | {of['nicht belegt']} | {elsewhere} |"
 
 
-ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), *range(21, 44), 46, 47, 48, 49)}
+def entry_50():
+    export = data(LARGER / "judgement.json")
+    answers, cases = export["tasks"], data(LARGER / "cases.json")
+    same("entry 50: the cases the sheet was built from", hashlib.sha256((LARGER / "cases.json").read_bytes()).hexdigest(), export["cases_sha256"])
+    at = {c["id"]: (c["edition"], c["section"]) for c in cases["new"]}
+    same("entry 50: the cases on the sheet", set(answers), set(at))
+    same("entry 50: cases read in full", {a["gelesen"] for a in answers.values()}, {True})
+    sentences = {(s["edition"], s["section"]): len(s["sentences"]) for s in cases["sections"]}
+    editions = Counter(edition for edition, _ in at.values())
+    ticked = [a for a in answers.values() if a["grund"]]
+    empty = [a for a in answers.values() if not a["grund"]]
+    reasons = sum(len(a["grund"]) for a in ticked)
+    changes = Counter(tuple(g["key"] for g in c["groups"]) for c in cases["new"])
+    asked = {(c["edition"], c["section"], g["gid"]) for c in (*cases["new"], *cases["known"]) for g in c["groups"]}  # every pair of January the import asks about
+    named = {n: re.search(r"Abschnitt (\d+\.\d+)", a["anderswo"])[1] for n, a in answers.items() if a["anderswo"].strip()}
+    same("entry 50: another section only where nothing is ticked", {n for n in named if answers[n]["grund"] or named[n] == at[n][1]}, set())
+    too = sum(all((at[c["id"]][0], named[c["id"]], g["gid"]) in asked for g in c["groups"]) for c in cases["new"] if c["id"] in named)
+    yield SECTION, f"{len(answers)} Fälle, je eine Änderung mit einem Abschnitt, {sum(sentences[p] for p in at.values())} Paare aus Satz und Änderung"
+    yield ROW, f"{len(answers)} Fälle, {sum(sentences[p] for p in at.values())} Paare aus Satz und Änderung"
+    yield SECTION, f"{sum(sentences[p] for p in set(at.values()))} verschiedene Sätze aus {len(set(at.values()))} Abschnitten"
+    yield SECTION, f"{len(changes)} verschiedene Änderungen, {sum(n == 2 for n in changes.values())} davon mit zwei Abschnitten"
+    yield SECTION, f"{editions['2026-01-01']} der Fälle brachte die Fassung vom 1. Januar 2026, {editions['2026-07-01']} die vom 1. Juli 2026"
+    yield (OPENING, *BOTH), f"{reasons} Gründe in {len(ticked)} von {len(answers)} Fällen"
+    yield ROW, f"{sum(a['nicht_entscheidbar'] for a in answers.values())} nicht entscheidbar"
+    yield SECTION, f"{sum(a['nicht_entscheidbar'] for a in answers.values())} waren nicht entscheidbar"
+    yield SECTION, f"In {len(empty)} Fällen kreuzte er im gezeigten Abschnitt nichts an"
+    yield SECTION, f"Zu {len(named)} davon nannte er einen anderen Abschnitt"
+    yield SECTION, f"Bei {too} fragt der Import auch nach diesem Abschnitt, bei {len(named) - too} nicht"
+    yield SECTION, f"In den {len(named) - too} Fällen, in denen der Import nach dem richtigen Abschnitt nicht fragt"
+    known = {(c["edition"], c["section"]) for c in data(CASES)["changes"]}
+    same("entry 50: its sections stand in entry 47 too", set(at.values()) - known, set())
+    yield OVERLAP, f"Die {len(set(at.values()))} Abschnitte sind dieselben wie bei einem Teil von Eintrag 47"
+
+
+ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), *range(21, 44), 46, 47, 48, 49, 50)}
 
 
 # --- the comparison ----------------------------------------------------------------------------------

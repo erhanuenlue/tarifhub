@@ -90,6 +90,8 @@ The [demo comparison](2026-12-29-reviewed-reader/demo-passages.json) reports sev
 
 The local reading already shows five historical sentences and one marked «nicht zeigen» as reasons. Two of the three historical assignments above are shared with it (1368.00, 2.5/S9 and 4700.00, 2.5/S8). Only 4700.00, 2.4/S3 is new. The rule requires zero, even when the new reader makes fewer of these mistakes.
 
+**Found on the evening of 29 December, after this result was known:** three of the seven findings are no fault of the reader, the three passages approved in other roles. The agent starts from five passages, so an approved reason that enters can push another approved passage out. A reader that showed exactly the author's reasons would push passages out too: for 4700.00 three passages with approved reasons and four approved in other roles, from which the agent starts today, compete for five places. The other four findings are the reader's own. They stop the switch by themselves, and the rule stays as it was written.
+
 For the combined question three passages with approved reasons were in neither starting selection (`p4/s2.4/1`, `p5/s2.4/2`, `p6/s2.5/4`). Those are existing gaps. None of the seven findings measures the answer a fresh agent would generate.
 
 The [cached import](2026-12-29-reviewed-reader/import-cached.json) ran over a copy of the stored comparison with tariffs from a separate copy of the fresh installation.

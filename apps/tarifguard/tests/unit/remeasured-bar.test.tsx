@@ -35,10 +35,11 @@ describe("the bar measured later", () => {
     expect(fill.style.width).toBe("0%");
   });
 
-  it("says beside the bars what they do not show: how many wrong answers neither model called wrong", () => {
-    shown([0.95, 0.95, 0.95], 3);
-    expect(screen.getAllByTestId("limit")[0]).toHaveTextContent(`Die ${MEASURED.check.missed.answers} falschen Antworten erkannte kein astra-Modell als falsch.`);
-    expect(MEASURED.check.missed.answers).toBe(MEASURED.check.claude.author[2]);
+  it("says beside the bar that the same model stayed below the threshold on new answers, and on which days it was asked", () => {
+    render(<MeasurementView step="pruefung" onStep={() => undefined} />);
+    expect(screen.getAllByTestId("limit")[0]).toHaveTextContent(/bekannt waren: 0\.83, 0\.69, 0\.69\. An 100 neuen Antworten waren es nur 0\.26, 0\.39, 0\.33\.$/);
+    expect(screen.getByTestId("measurement")).toHaveTextContent("11. Dezember 2026. Nachgemessen: 28. und 29. Dezember 2026");
+    expect(Math.max(...MEASURED.check.fresh.kappas)).toBeLessThan(MEASURED.check.least);
   });
 
   it("changes neither the four bars of December nor the title and the tile", () => {

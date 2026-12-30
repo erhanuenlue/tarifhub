@@ -37,6 +37,10 @@
    "sha256": "ad66918291c78b82e860ddd5e2523736827271edfc834861196178ff53c6f1bb"
   },
   {
+   "path": "docs/evidence/2026-12-29-judge-more-answers/results.json",
+   "sha256": "876def1a80065652ab83fbddec8a476de2996d103e98f24d80a7da11549659a5"
+  },
+  {
    "path": "docs/evidence/2026-12-26-product-answers/round-1/export.json",
    "sha256": "5e1c22e2f2592334fb19846c3dcb3218ab0ded2a93528f11ac9c6a2e51c57f75"
   },
@@ -144,11 +148,13 @@
    ],
    "meets": 3
   },
-  "missed": {
-   "answers": 5,
-   "models": [
-    "gpt-6.2-astra",
-    "gpt-6.3-astra"
+  "fresh": {
+   "answers": 100,
+   "day": "2026-12-29",
+   "kappas": [
+    0.26,
+    0.39,
+    0.33
    ]
   },
   "claude": {
