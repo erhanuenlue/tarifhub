@@ -56,7 +56,8 @@ nichts ([Evidenzseite](2026-12-28-reason-review.md)).
 
 **In den Import eingebaut, zeigte das grosse Modell in 16 neuen Fällen keinen falschen Grund und übersah etwa die Hälfte der richtigen.** Am 29. Dezember fand Erhan
 9 Gründe in 5 von 16 Fällen (Eintrag 50). Das grosse Modell mit Gegenleser zeigte davon in drei Durchgängen 5.5, 5.25 und 4.25. Es bestand die vorher festgelegte Regel und bleibt trotzdem
-ausgeschaltet: Bei den zwei Positionen der Demo bekäme ein Modell sonst drei Sätze zur Vorgeschichte als Gründe und vier freigegebene Stellen nicht mehr zuerst ([Evidenzseite](2026-12-29-reviewed-reader.md)).
+ausgeschaltet: Bei den zwei Positionen der Demo stünden sonst drei Sätze zur Vorgeschichte als Gründe da, und ein Modell bekäme
+vier freigegebene Stellen nicht mehr zuerst ([Evidenzseite](2026-12-29-reviewed-reader.md)).
 
 **Mit einer Zeile vor jeder Stelle fand die Suche das Gebrauchte früher.** Erhan prüfte 45 vorgeschlagene Fragen, schrieb 15 selbst und kreuzte zu jeder die Sätze an, die eine Antwort braucht
 (Eintrag 48). In einem zweiten Versuch neben dem Produkt schrieb ein Modell vor jede Stelle der Kommentare, wohin sie gehört. Damit waren bei 25 von 59 Fragen weniger Stellen zu lesen als mit der
@@ -1437,7 +1438,7 @@ Erhan.
 
 - **Datei:** [sein Export, unverändert](2026-12-29-reviewed-reader/judgement.json), [die Regel](2026-12-29-reviewed-reader/rule.md) und die [Evidenzseite](2026-12-29-reviewed-reader.md). Bogen `leser-8efeda543565`.
 - **Umfang:** 16 Fälle, je eine Änderung mit einem Abschnitt, 100 Paare aus Satz und Änderung, 34 verschiedene Sätze aus 5 Abschnitten. Es sind 10 verschiedene Änderungen, 6 davon mit zwei Abschnitten. 15 der Fälle
-  brachte die Fassung vom 1. Januar 2026, 1 die vom 1. Juli 2026. Es sind alle Paare aus einer Änderung und einem Abschnitt, nach denen der Import fragt und zu denen es noch kein Urteil gab.
+  brachte die Fassung vom 1. Januar 2026, 1 die vom 1. Juli 2026. Es sind die neuen Fälle der Regel. Beim 1. Juli 2026 fragt der Import noch nach weiteren Paaren, deren Sätze niemand als solche beurteilt hat.
 - **Kriterien:** wie in Eintrag 47. Steht der Grund an einer anderen Stelle des Kommentars, konnte er sie nennen. Der Bogen zeigte die Änderung so, wie Code sie aus den zwei amtlichen Listen beschreibt, und keine
   Antwort eines Modells.
 - **Ergebnis:** 9 Gründe in 5 von 16 Fällen, 0 waren nicht entscheidbar. In 11 Fällen kreuzte er im gezeigten Abschnitt nichts an. Zu 10 davon nannte er einen anderen Abschnitt, in dem der Grund steht. Bei 6 fragt der
@@ -1485,7 +1486,7 @@ Die Zahlen der Einträge dürfen nicht zusammengezählt werden:
 - Eintrag 47 betrifft andere Änderungen als Eintrag 30. Der Versuch braucht beide: die zehn aus Eintrag 30 nur zum Lernen, nicht zum Messen.
 - Eintrag 48 enthält neue Fragen, aber auch Abschnitte aus den sechs Kommentaren der Einträge 35 und 36. Dort zählte eine Frage nur in ihrer Ausgabe, hier sucht der Versuch über alle neun.
 - Eintrag 49 stellt 79 Fragen aus den Einträgen 35 und 36, dort ging es um ihre Belegsätze, hier um neue Antworten darauf. Teil 2 beantwortet Fragen aus Teil 1 ein zweites Mal, mit dem anderen Modell.
-- Eintrag 50 betrifft andere Änderungen als die Einträge 30 und 47. Die 5 Abschnitte sind dieselben wie bei einem Teil von Eintrag 47, er hatte ihre Sätze also schon gelesen.
+- Eintrag 50 betrifft andere Paare aus Änderung und Abschnitt als die Einträge 30 und 47. Die 5 Abschnitte sind dieselben wie bei einem Teil von Eintrag 47, er hatte ihre Sätze also schon gelesen.
 - Eintrag 31 enthält keine Aussage, die mit denselben Worten und Zitaten schon in den Einträgen 9 bis 16, 24 oder 25 steht. Gefragt wurde teils nach denselben
   Positionen, und die Passagen stammen aus demselben Kommentar.
 - Eintrag 33 stellt fünf Fragen aus Eintrag 32 noch einmal. Mit N8 entscheidet er auch zwei Zeilen aus Eintrag 17 neu, Z26 und Z28, nur in der Rolle.
