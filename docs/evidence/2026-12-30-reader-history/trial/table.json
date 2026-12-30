@@ -1,0 +1,94 @@
+{
+ "kind": "DEVELOPMENT, no measurement",
+ "base": {
+  "cases": 36,
+  "wrong": 10,
+  "found": 126.6,
+  "ticked": 162,
+  "error_free": 72,
+  "unread": 0,
+  "never": {
+   "4700.00 2.4/S3": 3,
+   "4700.00 2.5/S8": 3,
+   "1368.00 2.5/S9": 2,
+   "1368.00 2.5/S12": 3
+  },
+  "always": {
+   "c045 S4": 3,
+   "c045 S6": 3,
+   "1368.00 2.5/S16": 0
+  },
+  "wrong_where": {
+   "c001 S2": 3,
+   "A01 S3": 1,
+   "A05 S4": 3,
+   "c023 S2": 2,
+   "c039 S3": 1
+  }
+ },
+ "A": {
+  "cases": 36,
+  "wrong": 21,
+  "found": 135.9,
+  "ticked": 162,
+  "error_free": 73,
+  "unread": 0,
+  "never": {},
+  "always": {
+   "c045 S4": 0,
+   "c045 S6": 3,
+   "1368.00 2.5/S16": 3
+  },
+  "wrong_where": {
+   "c001 S2": 3,
+   "c023 S2": 3,
+   "A01 S3": 1,
+   "A05 S4": 3,
+   "A07 S5": 3,
+   "A07 S9": 3,
+   "c002 S2": 2,
+   "c039 S3": 1,
+   "A07 S8": 1,
+   "A10 S6": 1
+  },
+  "meets": {
+   "1 earlier history is no reason": true,
+   "2 the three reasons stay": false,
+   "3 nothing lost elsewhere": false,
+   "4 read": true
+  }
+ },
+ "B": {
+  "cases": 36,
+  "wrong": 22,
+  "found": 143.5,
+  "ticked": 162,
+  "error_free": 76,
+  "unread": 0,
+  "never": {},
+  "always": {
+   "c045 S4": 1,
+   "c045 S6": 3,
+   "1368.00 2.5/S16": 3
+  },
+  "wrong_where": {
+   "c001 S2": 3,
+   "c002 S2": 1,
+   "c039 S3": 3,
+   "A05 S4": 3,
+   "A07 S5": 3,
+   "A07 S8": 3,
+   "A07 S9": 3,
+   "A10 S6": 1,
+   "c023 S2": 1,
+   "A01 S3": 1
+  },
+  "meets": {
+   "1 earlier history is no reason": true,
+   "2 the three reasons stay": false,
+   "3 nothing lost elsewhere": false,
+   "4 read": true
+  }
+ },
+ "goes_on": null
+}
