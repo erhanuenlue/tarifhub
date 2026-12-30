@@ -1,12 +1,15 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 import { cropOf, lineBands } from "@/components/ai/AnswerStage";
 import { excerptOf } from "@/lib/ai-answer";
-import { parseEvidenceAnswer, SELECTIONS } from "@/lib/evidence";
+import { type CommentaryCard, type EvidenceAnswer, parseEvidenceAnswer, SELECTIONS } from "@/lib/evidence";
 
 const recorded = (name: string) => parseEvidenceAnswer(JSON.parse(readFileSync(path.join(__dirname, "../fixtures/evidence", name + ".json"), "utf8"))[0])!;
 const excerpt = (variant: string, id: string) => excerptOf(recorded(`${variant}-${id}`), SELECTIONS.find((s) => s.id === id)!.positions);
+
+const cardsOf = (answer: EvidenceAnswer) => answer.positions.flatMap((b) => b.elements).filter((e): e is CommentaryCard => e.kind === "commentary");
+const said = (all: CommentaryCard[]) => all.map((c) => [c.role, c.positions.join("+"), c.sources[0].page]);
 
 /** The stage «Antwort» takes texts, values and places from the answer of code, and says when an approval is missing. */
 describe("the excerpt of the answer", () => {
@@ -25,6 +28,88 @@ describe("the excerpt of the answer", () => {
     expect(e.values.map((v) => (v.kind === "value" ? v.state : v.kind))).toEqual(["unverändert", "unverändert"]);
     expect(e.notices).toEqual(["Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür.", "Keine freigegebene Vorgeschichte vorhanden"]);
     expect(e.approved).toBe(true); // the sheet is decided: there was no history to approve
+  });
+
+  it("gives every approved reason, whole and with its page, before the date of entry into force", () => {
+    const e = excerpt("real", "4700.00");
+    const reasons = cardsOf(recorded("real-4700.00")).filter((c) => c.role === "grund");
+    expect(reasons.map((c) => c.sources[0].page)).toEqual([4, 4, 4, 5]);
+    expect(e.sentences.filter((c) => c.role === "grund").map((c) => c.text)).toEqual(reasons.map((c) => c.text));
+    expect(said(e.sentences).at(-1)).toEqual(["inkrafttreten", "4700.00", 5]);
+    expect(e.proof).toBeNull(); // the sentences stand in place of the cut page
+  });
+
+  it("keeps the history that the commentary prints between two reasons between them, and under its own role", () => {
+    const e = excerpt("real", "4700.00");
+    expect(e.sentences.map((c) => c.role)).toEqual(["grund", "grund", "vorgeschichte", "vorgeschichte", "grund", "grund", "inkrafttreten"]);
+    // the recommendation says what the waiver has to do with the cut, and the next reason speaks of it
+    expect(e.sentences[2].text).toMatch(/^In diesem Zusammenhang empfiehlt .* nicht zu höheren Entschädigungen der Laboratorien führt\.$/);
+    expect(e.sentences[4].text).toMatch(/den Vorschlag/);
+    // history before the first reason or after the last one is not part of the explanation
+    const answer = recorded("real-4700.00");
+    for (const c of cardsOf(answer)) if (c.role === "vorgeschichte") c.segments[0].passage_id = c.segments[0].passage_id.replace(/\/p\d+\//, "/p99/");
+    expect(excerptOf(answer, ["4700.00"]).sentences.map((c) => c.role)).toEqual(["grund", "grund", "grund", "grund", "inkrafttreten"]);
+  });
+
+  it("gives what the commentary describes where it names no reason: the document, and since when it is valid", () => {
+    for (const id of ["1012.00", "1745.00"]) {
+      const e = excerpt("real", id);
+      expect(said(e.sentences), id).toEqual([["beschreibung", id, 3], ["inkrafttreten", id, 4]]);
+      expect(e.sentences[0].text, id).toMatch(/^Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen .* wird auf die neue seit 01\.02\.2026 gültige Version aktualisiert\.$/);
+      expect(e.notices, id).toContain("Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür.");
+    }
+  });
+
+  it("says once what one sentence says of both positions, and names the position of a sentence on one of them", () => {
+    expect(said(excerpt("real", "pair-b").sentences)).toEqual([["beschreibung", "1012.00+1745.00", 3], ["inkrafttreten", "1012.00+1745.00", 4]]);
+    expect(excerpt("test", "pair-b").sentences[0].positions).toEqual(["1012.00"]); // of the other one nothing is approved here
+    // approved as a reason for one and as a description for the other, it stands under each role for its own position
+    const answer = recorded("real-pair-b");
+    cardsOf(answer).find((c) => c.role === "beschreibung" && c.positions[0] === "1745.00")!.role = "grund";
+    expect(said(excerptOf(answer, ["1012.00", "1745.00"]).sentences)).toEqual([["beschreibung", "1012.00", 3], ["grund", "1745.00", 3], ["inkrafttreten", "1012.00+1745.00", 4]]);
+  });
+
+  it("adds nothing where the headline itself rests on an approved reason", () => {
+    for (const id of ["pair-a", "1368.00"]) {
+      expect(excerpt("real", id).sentences, id).toEqual([]);
+      expect(excerpt("real", id).proof!.page, id).toBe(6);
+    }
+    // the same pair without that headline: the reasons of both positions, each its own, then what the new headline rests on
+    const answer = recorded("real-pair-a");
+    answer.overview!.statements = answer.overview!.statements.filter((s) => s.form !== "offset");
+    expect(new Set(excerptOf(answer, ["4700.00", "1368.00"]).sentences.map((c) => c.role + " " + c.positions))).toEqual(new Set(["grund 4700.00", "vorgeschichte 4700.00", "grund 1368.00", "inkrafttreten 1368.00"]));
+  });
+
+  it("holds for every recorded answer: an approved explanation is never left out, and none is made up", () => {
+    const names = readdirSync(path.join(__dirname, "../fixtures/evidence")).map((n) => n.slice(0, -5)).filter((n) => /^(real|empty|test|changed)-/.test(n));
+    expect(names.length).toBeGreaterThanOrEqual(37);
+    const answers = new Map(names.map((name) => [name, recorded(name)]));
+    // all 174 positions, where docs/evidence/2026-12-30-short-answer-reasons/all_answers.py has written them
+    if (process.env.ALL_ANSWERS)
+      for (const [name, answer] of Object.entries(JSON.parse(readFileSync(process.env.ALL_ANSWERS, "utf8")))) answers.set("all " + name, parseEvidenceAnswer(answer)!);
+    for (const [name, answer] of answers) {
+      const asked = answer.question.positions;
+      const e = excerptOf(answer, asked);
+      const cards = cardsOf(answer);
+      const ground = [...cards, ...(answer.pair?.elements ?? []).filter((c): c is CommentaryCard => c.kind === "commentary")].filter((c) => e.headline?.approvals.includes(c.approval));
+      const explained = ground.some((c) => ["grund", "beschreibung", "zusammenhang"].includes(c.role));
+      for (const position of explained ? [] : asked) {
+        const own = cards.filter((c) => c.positions.includes(position));
+        const due = own.some((c) => c.role === "grund") ? "grund" : "beschreibung";
+        const shown = e.sentences.filter((c) => c.positions.includes(position) && !["inkrafttreten", "vorgeschichte"].includes(c.role));
+        expect(shown.map((c) => c.text), `${name} ${position}`).toEqual(own.filter((c) => c.role === due).map((c) => c.text));
+      }
+      for (const c of e.sentences) expect(cards.some((own) => own.approval === c.approval && own.text === c.text), name).toBe(true);
+      if (!explained && !cards.some((c) => ["grund", "beschreibung"].includes(c.role))) expect(e.sentences, name).toEqual([]);
+    }
+    const none = excerptOf(recorded("changed-1762.00"), ["1762.00"]);
+    expect([none.sentences, none.proof]).toEqual([[], null]);
+    expect(none.notices[0]).toBe("Der Kommentar des BAG zum 1. Juli 2026 nennt diese Position nicht und erklärt diese Änderung nicht.");
+  });
+
+  it("has a sentence for the page in every one of the six, and none that was approved only together with something else", () => {
+    for (const s of SELECTIONS)
+      for (const c of excerpt("real", s.id).sentences) for (const together of ["about", "form", "list_text", "note", "table"]) expect(c, s.id).not.toHaveProperty(together);
   });
 
   it("holds the records of values its sentences name and no card shows", () => {

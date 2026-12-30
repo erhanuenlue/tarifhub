@@ -1,21 +1,22 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 
 import { LEAD_LINK, LINK } from "@/components/ai/Frame";
 import { shortHash } from "@/lib/api";
-import { excerptOf } from "@/lib/ai-answer";
+import { commentaryPlaces, excerptOf } from "@/lib/ai-answer";
 import { bffPath, longDate, type PageView } from "@/lib/analyst";
-import { type EvidenceAnswer, type FrozenRecord, type NewCard, type Selection, type SourceRef, statementParts, type ValueCard } from "@/lib/evidence";
+import { type CommentaryCard, type EvidenceAnswer, type FrozenRecord, isList, LIST_NOTE, type NewCard, type Selection, type SourceRef, statementParts, type ValueCard } from "@/lib/evidence";
 import { askedPositions } from "@/lib/ai-words";
 
 export const FROM_CODE = "Code, ohne Sprachmodell. Ein Taxpunkt (TP) ist ein Franken.";
 const APPROVED = "Diese Sätze hat ein Mensch freigegeben. Fehlt die Freigabe, gibt es zur Begründung nur den Entwurf des Modells.";
 
 /** The stage «Antwort»: an excerpt of the answer that code built, and nothing of a model. The values stand in navy mono with
- * version and record hash (the visual law); the page of the BAG is the real one, cut to the approved sentence. */
+ * version and record hash (the visual law). Beside them stand the approved sentences that say why, each with its page of the BAG;
+ * where the headline says it itself, the real page is cut to the sentence it rests on. */
 export function AnswerStage({ answer, selection, onOpen }: { answer: EvidenceAnswer; selection: Selection; onOpen: (source: SourceRef) => void }) {
-  const { headline, total, values, frozen, proof, notices } = useMemo(() => excerptOf(answer, selection.positions), [answer, selection]);
+  const { headline, total, values, frozen, sentences, proof, notices } = useMemo(() => excerptOf(answer, selection.positions), [answer, selection]);
   const names = new Map(askedPositions(selection).map((p) => [p.position, p.name]));
   const title = headline?.text.replace(/\.$/, "") ?? notices[0] ?? null;
   const said = headline ? notices : notices.slice(1);
@@ -70,9 +71,50 @@ export function AnswerStage({ answer, selection, onOpen }: { answer: EvidenceAns
             <p className="mt-[22px] text-base leading-6">{APPROVED}</p>
           </div>
         ) : null}
+        {sentences.length ? (
+          <div>
+            <Sentences cards={sentences} asked={selection.positions} onOpen={onOpen} />
+            <p className="text-base leading-6">{APPROVED}</p>
+          </div>
+        ) : null}
       </div>
     </div>
   );
+}
+
+/** The approved sentences of the commentary, verbatim and whole, each with its page, under the heading the answer gives their role.
+ * None of the six questions has a sentence that was approved only together with an official text, a note or a table: the full answer
+ * shows those (tests/unit/ai-answer.test.ts). */
+function Sentences({ cards, asked, onOpen }: { cards: CommentaryCard[]; asked: string[]; onOpen: (source: SourceRef) => void }) {
+  const heading = (c: CommentaryCard) => c.role_heading + (asked.every((p) => c.positions.includes(p)) ? "" : ", Position " + c.positions.join(", "));
+  const groups: { title: string; said: CommentaryCard[] }[] = [];
+  for (const c of cards)
+    if (groups.at(-1)?.title === heading(c)) groups.at(-1)!.said.push(c);
+    else groups.push({ title: heading(c), said: [c] });
+  return groups.map(({ title, said }) => (
+    <section key={said[0].approval} className="mb-2 text-base leading-6" data-testid="answer-sentences">
+      <h3 className="text-lg font-semibold leading-6 text-navy">{title}</h3>
+      <div className="space-y-2">
+        {said.map((c) => (
+          <div key={c.approval} data-testid="answer-sentence" data-role={c.role} data-position={c.positions.join(" ")}>
+            <p className="whitespace-pre-line">
+              {/* each point of a list on its own line, as the page prints it */}
+              <span data-testid="answer-sentence-text">{c.text.replaceAll(" • ", "\n• ")}</span>
+              {commentaryPlaces(c.sources).map((source) => (
+                <Fragment key={source.page}>
+                  {" "}
+                  <button type="button" className={LINK + " whitespace-nowrap text-[15px] !text-blue"} onClick={() => onOpen(source)} data-testid="answer-place">
+                    Kommentar des BAG, Seite {source.page}
+                  </button>
+                </Fragment>
+              ))}
+            </p>
+            {isList(c.text) ? <p className="text-[15px] leading-[22px]">{LIST_NOTE}</p> : null}
+          </div>
+        ))}
+      </div>
+    </section>
+  ));
 }
 
 /** Version and record hash of the frozen records a value comes from, the earlier edition first. */
