@@ -97,12 +97,14 @@ class Linked:
                 self.above[self.top(("question", question))] = self.top(("key", key))
 
     def top(self, item: Hashable) -> Hashable:
+        """Return the root of the group containing this question or shared key."""
         self.above.setdefault(item, item)
         while self.above[item] != item:
             item = self.above[item]
         return item
 
     def __call__(self, question: str) -> Hashable:
+        """Identify the group whose questions change sign together."""
         return self.top(("question", question))
 
 
