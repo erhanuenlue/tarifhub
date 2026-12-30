@@ -58,7 +58,7 @@ There are three ways to start. They differ in which model answers when a step as
 
 The smaller model stays the section reader for one recorded reason. Its name is part of the key of a stored comparison, and the approvals of the product page hold under that key ([ADR-033](../adr/033-local-models.md), note of 24 December 2026). Another section reader would make a new comparison without approved sentences.
 
-**Route B needs Ollama as well.** The section reader always asks the local model, whichever route the agent uses. So route B needs the smaller local model, a key and the network. Without a key, or with a limit of 0, the comparison page answers «Claude nicht freigegeben», and the main page says «Kein Sprachmodell eingerichtet» and shows the answer by code alone. The limit belongs to the books of the route: [chapter 8](08-crosscutting-concepts.md#books-and-spending-protection).
+**Route B needs Ollama as well.** The section reader asks the local model, whichever route the agent uses, unless `TARIFHUB_ANALYST_IMPORT_READER` (below) is set to `reviewed` on route B with a key and a limit above 0. So route B needs the smaller local model, a key and the network. Without a key, or with a limit of 0, the comparison page answers «Claude nicht freigegeben», and the main page says «Kein Sprachmodell eingerichtet» and shows the answer by code alone. The limit belongs to the books of the route: [chapter 8](08-crosscutting-concepts.md#books-and-spending-protection).
 
 **Route C shows stored test data.** One command, `npm run dev:mock`, starts the console with two small stand-ins for the APIs behind it. No model runs, and none can: the answers are files, recorded from the real API or written by hand, for the six prepared questions with the author's approvals in force. The console says so in a banner that begins with «Mock-Modus:», on the main page as well, and there the four steps before the answer say «nicht gelaufen». Like a fresh installation it begins with the edition of January alone: the import on the comparison page, played back from a recording, comes before the first question. What mock, replay and live mean is told in [chapter 8](08-crosscutting-concepts.md#mock-replay-and-live).
 
@@ -139,6 +139,7 @@ The console also expects `SERVING_BASE_URL`, the address of a service of the inh
 | `TARIFHUB_ANALYST_LIMIT_USD` | the dollar limit of route B |
 | `TARIFHUB_ANALYST_AGENT_MODEL` | another local model for the agent, the model order and the comparison arm |
 | `TARIFHUB_ANALYST_LOCAL_MODEL` | another local model for these and for the section reader; the approvals then no longer hold for a new import |
+| `TARIFHUB_ANALYST_IMPORT_READER` | `local` or `reviewed`: who reads the commentary at an import; `reviewed`, a larger Claude model with a critic, reads only on route B with a key and a limit above 0; when it is not set, the small local model, as decided in `tools/commentary_rag/import_reader.json` |
 | `TARIFHUB_ANALYST_VERIFIER`, `TARIFHUB_ANALYST_SECOND_CHECK`, `TARIFHUB_ANALYST_POSITION_CHECK` | which judges check on the comparison arm, and in which mode; the last one sets the third check, which is off on both routes when it is not set |
 | `ANALYST_BASE_URL` | where the console finds the API |
 | `CONSOLE_ALLOWED_HOSTS` | further host names from which the console accepts a request that starts something |

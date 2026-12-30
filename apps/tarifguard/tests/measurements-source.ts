@@ -20,12 +20,13 @@ const Z4 = E + "2026-12-11-z4-primary-run.md";
 const RATINGS_2 = E + "2026-12-26-second-rating/summen.json";
 const CAUSAL = E + "2026-12-25-causal-judges.md";
 const REMEASURED = E + "2026-12-28-judge-remeasure/results.json";
+const MORE = E + "2026-12-29-judge-more-answers/results.json";
 const ROUNDS = [1, 2, 3].map((n) => `${E}2026-12-26-product-answers/round-${n}/export.json`);
 const TRAINING = E + "2026-12-23-z3-dataset-v2.md";
 /** Still edited by others: their row is matched, their hash is not pinned. */
 const RATINGS = E + "human-ratings.md";
 const CHAPTER = "docs/architecture/10-quality-and-evaluation.md";
-const CLOSED = [SEARCH, SEARCH_PAGE, PHASE3, WAYS, PAIR_B, Z4, RATINGS_2, CAUSAL, REMEASURED, ...ROUNDS, TRAINING];
+const CLOSED = [SEARCH, SEARCH_PAGE, PHASE3, WAYS, PAIR_B, Z4, RATINGS_2, CAUSAL, REMEASURED, MORE, ...ROUNDS, TRAINING];
 
 type Read = (file: string) => string;
 const disk: Read = (file) => readFileSync(path.join(ROOT, file), "utf8");
@@ -115,14 +116,24 @@ function remeasured(read: Read, answers: number, least: number): Measurements["c
   return { model: found.judge.model.split("/").pop()!, day: found.day, kappas: three(kappas), meets };
 }
 
-/** The author's «nein» that no pass of either model called «nein». One that did would make the page's sentence false, so it stops. */
-function missed(read: Read, wrong: number): Measurements["check"]["missed"] {
-  type Judged = { author_nein: { answers: number; ja: number; teilweise: number; nein: number }; all_40: { table: number[][] } };
-  const found = JSON.parse(read(REMEASURED)) as { judge: { model: string }; december: Judged & { model: string }; passes: Judged[] };
-  for (const { author_nein: n, all_40 } of [found.december, ...found.passes]) {
-    if (n.answers !== wrong || n.ja + n.teilweise !== wrong || n.nein !== 0 || all_40.table[2].join() !== [n.ja, n.teilweise, n.nein].join()) throw new Error("re-measurement: the author's wrong answers");
-  }
-  return { answers: wrong, models: [found.december.model.split("/").pop()!, found.judge.model.split("/").pop()!] };
+/** The same model on new answers: each kappa again from the pass's own counts. One at the threshold would make the page's «nur» false, so it stops. */
+function fresh(read: Read, { model, day: before }: { model: string; day: string }, least: number): Measurements["check"]["fresh"] {
+  type Pass = { pass: number; kappa_main: { kappa: number; of: number; table: number[][] } };
+  const found = JSON.parse(read(MORE)) as { measured_against: { at: string }; tables: string; thresholds: { kappa_min: number }; author: { "main answers": { of: number } }; judges: Record<string, { passes: Pass[] }>; calls: Record<string, { models_returned: Record<string, number>; last_reply: string }[]> };
+  const day = found.measured_against.at.slice(0, 10);
+  const answers = found.author["main answers"].of;
+  const { passes } = found.judges["astra-6.3 v0"];
+  const calls = found.calls["astra-6.3 v0"];
+  if (!found.tables.startsWith("rows: the author, ja, teilweise, nein; columns: the judge, ja, teilweise, nein,") || found.thresholds.kappa_min !== least || passes.map((p) => p.pass).join() !== "1,2,3") throw new Error("new answers: read otherwise");
+  if (calls.length !== 3 || calls.some((c) => Object.keys(c.models_returned).join() !== model || !c.last_reply.startsWith(day)) || day.slice(0, 7) !== before.slice(0, 7)) throw new Error("new answers: another model or day");
+  const sum = (values: number[]) => values.reduce((a, b) => a + b, 0);
+  const kappas = passes.map(({ pass, kappa_main: { kappa, of, table } }) => {
+    const same = sum(table.map((r, i) => r[i])) / answers;
+    const chance = sum(table.map((r, i) => sum(r) * sum(table.map((q) => q[i])))) / answers ** 2;
+    if (of !== answers || sum(table.flat()) !== answers || Math.abs((same - chance) / (1 - chance) - kappa) > 1e-6 || kappa >= least) throw new Error(`new answers: pass ${pass}`);
+    return Number(kappa.toFixed(2));
+  });
+  return { answers, day, kappas: three(kappas) };
 }
 
 function check(read: Read): Measurements["check"] {
@@ -161,8 +172,9 @@ function check(read: Read): Measurements["check"] {
   const b45 = only(entry, /\(1368\.00, wrong reason\): («[^»]+»)\n {4}- Accepted by astra in passes ([\d, ]+)\.\n/, "b45");
   if (entry.split("Accepted by").length !== 2) throw new Error("b45: accepted by another check as well");
   const one = only(causal, /luna \(`([^`]+)`\) and astra \(`([^`]+)`, low effort\)/, "causal models");
+  const later = remeasured(read, answers, least);
   return {
-    answers, least, judges: named, specialist: { model: best[1], kappa: Number(best[2]) }, remeasured: remeasured(read, answers, least), missed: missed(read, author[2]),
+    answers, least, judges: named, specialist: { model: best[1], kappa: Number(best[2]) }, remeasured: later, fresh: fresh(read, later, least),
     claude: { answers: sum(author), author, specialist },
     statements: { falseOnes, falseThrough: passes(product[1])[0], trueOnes, trueHeld: passes(product[2])[0], passes: passes(product[1]).length, models: [one[1], one[2]] },
     alone: { model: one[2], passes: b45[2].split(",").length, of: passes(product[1]).length, text: b45[1] },
@@ -200,4 +212,4 @@ export function readMeasurements(read: Read = disk): Measurements {
   };
 }
 export const onDisk = disk;
-export const FILES = { SEARCH, PHASE3, CHAPTER, WAYS, RATINGS, Z4, RATINGS_2, CAUSAL, REMEASURED, TRAINING, ROUND_2: ROUNDS[1] };
+export const FILES = { SEARCH, PHASE3, CHAPTER, WAYS, RATINGS, Z4, RATINGS_2, CAUSAL, REMEASURED, MORE, TRAINING, ROUND_2: ROUNDS[1] };
