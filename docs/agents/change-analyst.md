@@ -764,9 +764,10 @@ model, and with the mock, only the first runs, and the four tiles before «Antwo
   must carry no wording, citation, verdict or total. The console's proxy admits the route and the field by their patterns (`app/api/analyst/[...path]/route.ts`).
 - `GET /api/v1/health` says `route`, `model` and `configured`, from the settings alone.
 - «Antwort» is an excerpt (`lib/ai-answer.ts`). If the headline rests on a reason, description or link between positions, keep its page cut-out.
-  Otherwise show all approved reasons per position, including approved history printed between them, or the description if there is no reason.
-  Then show the evidence for the headline. Combine quotations only if the role, wording and all source locations match
-  ([30 December 2026](../evidence/2026-12-30-short-answer-reasons.md)). Never shorten one, and never pick one of several.
+  Otherwise show every approved reason per position, or the descriptions if there is no reason. Lead with lists where a point contains the
+  position number (bridge `a`) or its trimmed name (bridge `c`). Keep the introduction and all matching points whole and indicate any omission.
+  Other lists stay whole. History stays in the whole answer. End with the headline evidence. Preserve all source markers and combine quotations
+  only when role, displayed words and all locations agree ([short answers](../evidence/2026-12-30-short-answer-reasons.md)).
 - «Früheren Lauf ansehen» opens the stored run V02, marked GESPEICHERT and never by itself; the models of its checks come from `answers/V02.json`
   (`lib/v02-check-models.json`, written with `WRITE_V02=1 npx vitest run tests/unit/ai-stored.test.ts`).
 - «Was das Modell bekommt» shows lines of the prompts themselves: `python tools/commentary_rag/console_rules.py write` after a change to one of them.
