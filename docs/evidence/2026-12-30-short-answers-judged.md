@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Question | Is each short answer correct, complete for the question asked, and useful? |
-| Who | Erhan Ünlü, author of the project and its human reference. He approved the sentences himself earlier and knows the answers. His first remark in round 1 names a «KI-Vorprüfung aller sechs Kurzantworten» |
+| Who | Erhan Ünlü, author of the project and its human reference. He approved the sentences himself earlier and knows the answers. His first remark in round 1 names a «KI-Vorprüfung aller sechs Kurzantworten». On 31 December 2026 he stated that no AI was used for these judgements. |
 | Cases | all six questions of the main page, no sample |
 | Rule | [rule.md](2026-12-30-short-answers-judged/rule.md), in German, fixed before the sheet was handed out and not changed since (sha256 `53f8cc49…`). Passed means three times «Ja» |
 | Round 1 | 30 December 2026, copied from the sheet at 20:14 (Swiss time), console at `35653bca` ([his export, unchanged](2026-12-30-short-answers-judged/round-1.txt)) |

@@ -57,7 +57,6 @@ TOOLS = (
     ("a claude.ai project", "Claude-Projekt auf claude.ai", "Planung, Aufträge, Entwürfe, Skripte"),
     ("other independent reviews", "Weitere Prüfungen und Entwürfe", "ChatGPT, Codex, Gemini, Claude, Perplexity"),
     ("claude, readings", "Weitere Prüfungen und Entwürfe", ""),
-    ("ai pre-check", "Weitere Prüfungen und Entwürfe", ""),
     ("proposals and drafts", "Weitere Prüfungen und Entwürfe", ""),
     ("design feedback", "Weitere Prüfungen und Entwürfe", ""),
     ("reading of the slides", "Weitere Prüfungen und Entwürfe", ""),
