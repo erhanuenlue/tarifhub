@@ -1,0 +1,188 @@
+{
+ "routes": {
+  "claude": {
+   "before": {
+    "runs": 10,
+    "reasons_shown": [
+     4,
+     4,
+     3,
+     4,
+     4,
+     4,
+     2,
+     4,
+     4,
+     4
+    ],
+    "mean_shown": 3.7,
+    "by_reason": {
+     "Z37": 10,
+     "Z38": 10,
+     "Z02": 8,
+     "Z04": 9
+    },
+    "mean_written": 4,
+    "statements_shown": 106,
+    "statements_written": 123,
+    "runs_without_a_shown_statement": 0,
+    "consequence_1368_shown": 10,
+    "different_answers": 10,
+    "same_reasons": false,
+    "searches": 10,
+    "output_tokens": 37899,
+    "mean_seconds": 54.6,
+    "cost_usd": 6.32,
+    "all_attempts_usd": 6.73
+   },
+   "with_rule": {
+    "runs": 10,
+    "reasons_shown": [
+     4,
+     3,
+     3,
+     4,
+     4,
+     3,
+     3,
+     4,
+     3,
+     4
+    ],
+    "mean_shown": 3.5,
+    "by_reason": {
+     "Z37": 10,
+     "Z38": 10,
+     "Z02": 7,
+     "Z04": 8
+    },
+    "mean_written": 4,
+    "statements_shown": 96,
+    "statements_written": 116,
+    "runs_without_a_shown_statement": 0,
+    "consequence_1368_shown": 10,
+    "different_answers": 10,
+    "same_reasons": false,
+    "searches": 10,
+    "output_tokens": 35104,
+    "mean_seconds": 48.5,
+    "cost_usd": 5.53,
+    "all_attempts_usd": 5.53
+   },
+   "broken_attempts": {
+    "before": 3,
+    "with_rule": 0
+   },
+   "gain": -0.2,
+   "p": 0.72136,
+   "benefit": false,
+   "no_harm": true
+  },
+  "local": {
+   "before": {
+    "runs": 5,
+    "reasons_shown": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "mean_shown": 0,
+    "by_reason": {
+     "Z37": 0,
+     "Z38": 0,
+     "Z02": 0,
+     "Z04": 0
+    },
+    "mean_written": 0,
+    "statements_shown": 10,
+    "statements_written": 35,
+    "runs_without_a_shown_statement": 0,
+    "consequence_1368_shown": 0,
+    "different_answers": 1,
+    "same_reasons": true,
+    "searches": 0,
+    "output_tokens": 1980,
+    "mean_seconds": 39.4,
+    "cost_usd": 0.44,
+    "all_attempts_usd": 0.44
+   },
+   "with_rule": {
+    "runs": 5,
+    "reasons_shown": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "mean_shown": 0,
+    "by_reason": {
+     "Z37": 0,
+     "Z38": 0,
+     "Z02": 0,
+     "Z04": 0
+    },
+    "mean_written": 3,
+    "statements_shown": 10,
+    "statements_written": 30,
+    "runs_without_a_shown_statement": 0,
+    "consequence_1368_shown": 0,
+    "different_answers": 1,
+    "same_reasons": true,
+    "searches": 0,
+    "output_tokens": 2205,
+    "mean_seconds": 45.8,
+    "cost_usd": 0.81,
+    "all_attempts_usd": 0.81
+   },
+   "broken_attempts": {
+    "before": 0,
+    "with_rule": 0
+   },
+   "gain": 0.0,
+   "p": null,
+   "benefit": false,
+   "no_harm": true
+  }
+ },
+ "points": {
+  "1 the start changes only where it should": true,
+  "2 a benefit on at least one route": false,
+  "3 no harm in the count on either route": true,
+  "4 no harm in the author's judgement": true
+ },
+ "total_usd": 13.51,
+ "judgement": {
+  "claude": {
+   "before": {
+    "answers": 2,
+    "korrekt": 2,
+    "vollstaendig": 2,
+    "brauchbar": 2
+   },
+   "with_rule": {
+    "answers": 2,
+    "korrekt": 2,
+    "vollstaendig": 1,
+    "brauchbar": 2
+   }
+  },
+  "local": {
+   "before": {
+    "answers": 1,
+    "korrekt": 1,
+    "vollstaendig": 0,
+    "brauchbar": 0
+   },
+   "with_rule": {
+    "answers": 1,
+    "korrekt": 1,
+    "vollstaendig": 0,
+    "brauchbar": 0
+   }
+  }
+ },
+ "decision": "leave as it is"
+}
