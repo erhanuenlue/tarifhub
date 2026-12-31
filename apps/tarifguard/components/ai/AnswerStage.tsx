@@ -1,21 +1,22 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 
 import { LEAD_LINK, LINK } from "@/components/ai/Frame";
 import { shortHash } from "@/lib/api";
-import { excerptOf } from "@/lib/ai-answer";
+import { commentaryPlaces, excerptOf, type QuotationCard } from "@/lib/ai-answer";
 import { bffPath, longDate, type PageView } from "@/lib/analyst";
-import { type EvidenceAnswer, type FrozenRecord, type NewCard, type Selection, type SourceRef, statementParts, type ValueCard } from "@/lib/evidence";
+import { type CommentaryCard, type EvidenceAnswer, type FrozenRecord, isList, LIST_NOTE, type NewCard, type Selection, type SourceRef, statementParts, type ValueCard } from "@/lib/evidence";
 import { askedPositions } from "@/lib/ai-words";
 
 export const FROM_CODE = "Code, ohne Sprachmodell. Ein Taxpunkt (TP) ist ein Franken.";
 const APPROVED = "Diese Sätze hat ein Mensch freigegeben. Fehlt die Freigabe, gibt es zur Begründung nur den Entwurf des Modells.";
 
 /** The stage «Antwort»: an excerpt of the answer that code built, and nothing of a model. The values stand in navy mono with
- * version and record hash (the visual law); the page of the BAG is the real one, cut to the approved sentence. */
+ * version and record hash (the visual law). Beside them stand the approved sentences that say why, each with its page of the BAG;
+ * where the headline says it itself, the real page is cut to the sentence it rests on. */
 export function AnswerStage({ answer, selection, onOpen }: { answer: EvidenceAnswer; selection: Selection; onOpen: (source: SourceRef) => void }) {
-  const { headline, total, values, frozen, proof, notices } = useMemo(() => excerptOf(answer, selection.positions), [answer, selection]);
+  const { headline, total, values, frozen, sentences, proof, notices } = useMemo(() => excerptOf(answer, selection.positions), [answer, selection]);
   const names = new Map(askedPositions(selection).map((p) => [p.position, p.name]));
   const title = headline?.text.replace(/\.$/, "") ?? notices[0] ?? null;
   const said = headline ? notices : notices.slice(1);
@@ -70,8 +71,85 @@ export function AnswerStage({ answer, selection, onOpen }: { answer: EvidenceAns
             <p className="mt-[22px] text-base leading-6">{APPROVED}</p>
           </div>
         ) : null}
+        {sentences.length ? (
+          <div>
+            <Sentences cards={sentences} asked={selection.positions} onOpen={onOpen} />
+            <p className="text-base leading-6">{APPROVED}</p>
+          </div>
+        ) : null}
       </div>
     </div>
+  );
+}
+
+const PARTIAL_LIST_NOTE = "Aus einer Aufzählung des Kommentars: Hier steht nur der Teil zu dieser Position. Die übrigen Punkte stehen in der ganzen Antwort.";
+
+/** Verbatim quotations under the headings of the whole answer. A partial list keeps its introduction and whole points.
+ * Its link opens the same marker as the full list.
+ * None of the six questions has a sentence that was approved only together with an official text, a note or a table: the full answer
+ * shows those (tests/unit/ai-answer.test.ts). */
+function Sentences({ cards, asked, onOpen }: { cards: QuotationCard[]; asked: string[]; onOpen: (source: SourceRef) => void }) {
+  const heading = (c: CommentaryCard) => c.role_heading + (asked.every((p) => c.positions.includes(p)) ? "" : ", Position " + c.positions.join(", "));
+  const groups: { title: string; said: QuotationCard[] }[] = [];
+  for (const c of cards)
+    if (groups.at(-1)?.title === heading(c)) groups.at(-1)!.said.push(c);
+    else groups.push({ title: heading(c), said: [c] });
+  return groups.map(({ title, said }) => (
+    <section key={said[0].approval} className="mb-2 text-base leading-6" data-testid="answer-sentences">
+      <h3 className="text-lg font-semibold leading-6 text-navy">{title}</h3>
+      <div className="space-y-2">
+        {said.map((c) => (
+          <div key={c.approval} data-testid="answer-sentence" data-role={c.role} data-position={c.positions.join(" ")}>
+            <p className="whitespace-pre-line">
+              <Quotation card={c} onOpen={onOpen} />
+            </p>
+            {isList(c.text) ? <p className="text-[15px] leading-[22px]">{c.partialList ? PARTIAL_LIST_NOTE : LIST_NOTE}</p> : null}
+          </div>
+        ))}
+      </div>
+    </section>
+  ));
+}
+
+/** Each segment has its own marker, even when two are on the same page. The search terms can differ from
+ * the printed words. Separate a footnote only at an exact match inside the approved text. */
+function Quotation({ card, onOpen }: { card: CommentaryCard; onOpen: (source: SourceRef) => void }) {
+  const places = commentaryPlaces(card.sources);
+  const notes = card.segments.map((s) => /\/fn(\d+)$/.exec(s.passage_id)?.[1]);
+  const points = (text: string) => text.replaceAll(" • ", "\n• ");
+  const parts = [];
+  let start = 0;
+  for (const [i, number] of notes.entries()) {
+    if (!number) continue;
+    const words = places[i]?.find.join(" ");
+    if (!words) continue;
+    const at = card.text.indexOf(words, start);
+    if (at < 0) continue;
+    parts.push(points(card.text.slice(start, at)));
+    parts.push(
+      <span key={i} role="doc-footnote" data-marker={`[${number}] `} className="block text-[15px] before:content-[attr(data-marker)]">
+        {points(words)}
+      </span>,
+    );
+    start = at + words.length;
+  }
+  return (
+    <>
+      <span data-testid="answer-sentence-text">{parts}{points(card.text.slice(start))}</span>
+      {places.map((source, i) => {
+        const samePage = places.filter((s) => s.page === source.page);
+        const number = notes[i];
+        const suffix = number ? ` [${number}]` : samePage.length > 1 ? ` (${samePage.indexOf(source) + 1}/${samePage.length})` : "";
+        return (
+          <Fragment key={i}>
+            {" "}
+            <button type="button" className={LINK + " whitespace-nowrap text-[15px] !text-blue"} onClick={() => onOpen(source)} data-testid="answer-place">
+              Kommentar des BAG, Seite {source.page}{suffix}
+            </button>
+          </Fragment>
+        );
+      })}
+    </>
   );
 }
 

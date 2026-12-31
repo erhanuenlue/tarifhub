@@ -5,7 +5,8 @@ import { approvals, faults, imported, live, NAVY, openPage, runTo, runToEnd, ste
 
 /**
  * /change-analyst at every width, for all six questions, by keyboard and with reduced motion: nothing is cut, nothing overlaps, and at
- * 1280 x 720 nothing scrolls. The views «Vorbereitung» and «Messung» show committed data and ask the API for no measurement.
+ * 1280 x 720 nothing scrolls but the answer to 4700.00: all four reasons remain, with the point about this position first. The views
+ * «Vorbereitung» and «Messung» show committed data and ask the API for no measurement.
  */
 const QUESTIONS = ["pair-a", "pair-b", "4700.00", "1368.00", "1012.00", "1745.00"];
 const SIZES = [[1280, 720], [1024, 768], [768, 1024], [390, 844]] as const;
@@ -46,7 +47,7 @@ for (const [width, height] of SIZES) {
         expect(await faults(page), `${id} ${step}`).toEqual([]);
         const size = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.scrollHeight]);
         expect(size[0], `${id} ${step}`).toBeLessThanOrEqual(width);
-        if (width === 1280) expect(size[1], `${id} ${step}`).toBeLessThanOrEqual(height);
+        if (width === 1280 && !(id === "4700.00" && step === "antwort")) expect(size[1], `${id} ${step}`).toBeLessThanOrEqual(height);
       }
       await expect(page.getByTestId("answer-headline")).toBeVisible();
       expect(await page.getByTestId("answer-headline").evaluate((e) => e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight)), id).toBeLessThanOrEqual(width >= 1000 ? 2.05 : 9);
