@@ -248,7 +248,7 @@ export function QuestionView({
       </section>
       <Announce>{announcement(run, said)}</Announce>
       <Footer>
-        <FooterWords stage={stage} run={run} onTrace={() => setPanel("trace")} />
+        <FooterWords stage={stage} run={run} mock={health?.mock === true} onTrace={() => setPanel("trace")} />
       </Footer>
       {panel === "given" ? <GivenPanel sent={sent} onClose={() => setPanel(null)} /> : null}
       {panel === "trace" && response ? <TracePanel run={response} of={runOf(run)} onClose={() => setPanel(null)} /> : null}
@@ -459,8 +459,9 @@ function runOf(run: ModelRun): string {
   return `Lauf von ${String(run.asked.getHours()).padStart(2, "0")}:${String(run.asked.getMinutes()).padStart(2, "0")} Uhr`;
 }
 
-function FooterWords({ stage, run, onTrace }: { stage: StageId | null; run: ModelRun; onTrace: () => void }) {
-  if (stage === "antwort") return <>Diese Antwort baut Code bei jeder Frage neu, ohne Modellaufruf.</>;
+function FooterWords({ stage, run, mock, onTrace }: { stage: StageId | null; run: ModelRun; mock: boolean; onTrace: () => void }) {
+  if (stage === "antwort")
+    return mock ? <>Diese Antwort hat Code gebaut. Im Mock-Modus kommt sie aus einer Aufzeichnung.</> : <>Diese Antwort baut Code bei jeder Frage neu, ohne Modellaufruf.</>;
   const tag = (text: string) => <span className="mr-2.5 inline-block rounded bg-navy px-[9px] text-sm font-semibold tracking-[0.02em] text-white" data-testid="run-tag">{text}</span>;
   if (run.state === "running")
     return <>{tag("LIVE")}{run.silent ? "Der Server meldet keine Zwischenschritte." : "Jede Bewegung folgt einer Meldung des Servers."}</>;

@@ -311,6 +311,7 @@ test("a refused run names the service's title, and the answer of code is there a
   await expect(page.getByTestId("open-stored")).toBeVisible();
   await page.getByTestId("tile-antwort").click();
   await expect(page.getByTestId("answer-headline")).toHaveText("Die Erhöhung gleicht die tiefere Auftragstaxe aus");
+  await expect(page.getByTestId("footer")).toHaveText("Diese Antwort baut Code bei jeder Frage neu, ohne Modellaufruf.");
 });
 
 test("without progress the tiles stand still, the seconds run, and the footer says why", async ({ page }) => {
@@ -366,7 +367,7 @@ test("the mock without the switch: the answer from code, four steps not run, and
   await expectTheCitations(page, RUN.answer.claims, RUN.passages, 15);
   await page.getByTestId("tile-antwort").click();
   await expect(page.getByTestId("run-tag")).toHaveCount(0);
-  await expect(page.getByTestId("footer")).toHaveText("Diese Antwort baut Code bei jeder Frage neu, ohne Modellaufruf.");
+  await expect(page.getByTestId("footer")).toHaveText("Diese Antwort hat Code gebaut. Im Mock-Modus kommt sie aus einer Aufzeichnung.");
   expect(asked.filter((a) => a.includes("agent-runs"))).toEqual([]);
 });
 
