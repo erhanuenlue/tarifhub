@@ -1,6 +1,7 @@
 # The rule of this measurement, written before the first run
 
-Written on 30 December 2026, on main `35653bc`. Nothing in this file changes after the first run of part B. What turns
+Written on 30 December 2026, on main `35653bc`. Clarified on 31 December before part B, on the branch from `c4c682f`.
+Nothing in this file changes after the first run of part B. What turns
 out to be wrong gets a dated note at the end.
 
 ## The question
@@ -10,8 +11,9 @@ Before a language model writes a draft answer, code hands it at most five passag
 gives the reasons for 4700.00. The start holds section 2.5, whose heading names position 1368.00, because the section
 reader of the import linked three of its sentences to 4700.00 as well.
 
-The change: when one position is asked about, passages of sections whose heading names other positions, and not this one,
-go behind the rest. Two questions follow. Does it change the start only where it should? And is the draft better for it?
+For one position in a stored comparison, the change puts passages whose heading names only other positions last among
+the candidates from the section reading and the brief. The rules for dates, continuations and searches stay the same.
+Two questions follow. Does it change the start only where it should? And is the draft better for it?
 
 The valid answer on the page is built by code from approved sentences and does not depend on this. Only the draft does.
 
@@ -52,6 +54,8 @@ If part A fails, the change does something else than expected, and part B is not
 
 The local route sends temperature 0 and a fixed seed. Its repeated answers may be identical: that is what a user of this route
 gets, and then they are one observation, not five. The page therefore says how many different answers there were.
+Answers are compared by the ordered statements and their ordered citations as written, before checks. The same reasons
+means the same set of reason IDs shown, even when several sets would give the same number.
 
 **Every run counts**, also one without an answer. A run is repeated only if it broke for a technical reason: no answer of the
 interface, the outcome `provider_error` or `persistence_error`, or a checking model that failed. A repetition that breaks is
@@ -60,6 +64,12 @@ program stops, so that the cause can be found. All broken attempts stay on recor
 No other run is repeated and none is left out; an answer whose time ran out (`deadline`) is what a user gets and counts as a run
 that shows nothing. Where no question was asked at all (no interface, a missing key, a cost limit reached), the program stops
 and goes on after the repair.
+
+A failed check means a failure or error recorded by a source judge or a missing answer counted in `second_check.failed`.
+A verdict against a statement or a quotation rejected by code is still an answer. A pause between blocks does not
+clear the sequence of failures. After an interrupted request, a unique new record in that API's own directory recovers
+the attempt. If the interface failed to deliver an answer, nothing was shown. Any record already saved is kept with that
+technical failure. The tables describe the attempts that count. The overall cost includes any earlier attempts as well.
 
 ### What is counted
 
@@ -76,6 +86,7 @@ run. A reason counts when one statement cites its passage and says its content:
 `count.py` counts. On the nine stored drafts of December it finds 4, 4, 4, 4, 4 and 0, 0, 0, 0. These drafts are the
 development set of the patterns and stand in no result. The sentence that the waiver of the «fees for service» must not raise
 what laboratories are paid is approved as earlier history, so naming it alone counts for none of the four.
+The exact expressions in `count.py` fix the patterns, including punctuation and spacing.
 
 Beside it, without a threshold: the same count in all statements written; statements written and shown; the approved
 consequence `Z14` for 1368.00, which the new start no longer holds; the model's own searches; tokens, seconds, cost; the
@@ -86,8 +97,9 @@ number of different answers.
 The author reads up to six answers: for Claude the first two rounds in which both arms brought a shown statement, for the
 local route the first such round. If a route has fewer, the first rounds in which `with_rule` alone brought one take their
 place, with that one answer: where nothing was shown before, nothing was wrong either. A route in which `with_rule` never
-brought a shown statement has nothing to judge, and point 3 speaks for it alone. He sees the question, the statements shown
-and the pages of the BAG, in a shuffled order and without the name of the arm, the route or the model. For each he answers the
+brought a shown statement has nothing to judge, so it contributes no comparison to point 4. He sees the question, the
+statements shown and their BAG pages, including the official amendment when cited. Drafts are shuffled, without the name
+of the arm, the route or the model. For each he answers the
 three questions of 30 December: correct, complete, useful. He built the system, knows the commentary and knows what the change
 does, so he may guess the arm from what an answer says. This is no independent rating.
 

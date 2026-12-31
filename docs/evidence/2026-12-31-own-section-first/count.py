@@ -52,7 +52,17 @@ def named(statements: list[dict], wanted: dict = REASONS) -> list[str]:
 def counted(runs: list[dict]) -> dict[str, list[dict]]:
     """Per arm the run that counts in each round: the last one of the round."""
     last = {(r["arm"], r["round"]): r for r in runs}
+    if any(r["technical"] and r["attempt"] < 5 for r in last.values()):
+        raise SystemExit("STOP: a broken run is not complete")
     return {arm: [last[key] for key in sorted(last) if key[0] == arm] for arm in ARMS}
+
+
+def complete(route: str, runs: list[dict]) -> dict[str, list[dict]]:
+    """Both the sheet and the decision need every round of both arms."""
+    arms = counted(runs)
+    if any([r["round"] for r in arms[arm]] != list(range(1, ROUNDS[route] + 1)) for arm in ARMS):
+        raise SystemExit(f"STOP: the runs of the route {route} are not complete")
+    return arms
 
 
 def permutation(a: list[int], b: list[int]) -> float:
@@ -77,7 +87,10 @@ def arm_table(runs: list[dict]) -> dict:
         "statements_written": sum(len(r.get("written", [])) for r in runs),
         "runs_without_a_shown_statement": sum(not r.get("shown") for r in runs),
         "consequence_1368_shown": sum(bool(named(r.get("shown", []), CONSEQUENCE)) for r in runs),
-        "different_answers": len({json.dumps(r.get("written", []), sort_keys=True, ensure_ascii=False) for r in runs}),
+        "different_answers": len({
+            tuple((s["text"], tuple(s["citations"])) for s in r.get("written", [])) for r in runs
+        }),
+        "same_reasons": len({tuple(ids) for ids in shown}) == 1,
         "searches": sum(len(r.get("searches", [])) for r in runs),
         "output_tokens": sum((r.get("tokens") or {}).get("output_tokens", 0) for r in runs),
         "mean_seconds": round(mean(r.get("seconds") or 0 for r in runs), 1),
@@ -122,13 +135,11 @@ def result(folder: Path = HERE) -> dict:
     routes = {}
     for route, rounds in ROUNDS.items():
         runs = read(f"runs-{route}.json")["runs"]
-        arms = counted(runs)
-        if any([r["round"] for r in arms[arm]] != list(range(1, rounds + 1)) for arm in ARMS):
-            raise SystemExit(f"STOP: the runs of the route {route} are not complete")
+        arms = complete(route, runs)
         tables = {arm: arm_table(arms[arm]) for arm in ARMS}
         b, w = tables["before"], tables["with_rule"]
         # answers that repeat each other are one observation, so there is nothing to test
-        one_each = all(a["different_answers"] == 1 and len(set(a["reasons_shown"])) == 1 for a in (b, w))
+        one_each = all(a["different_answers"] == 1 and a["same_reasons"] for a in (b, w))
         p = None if one_each else permutation(b["reasons_shown"], w["reasons_shown"])
         # over all rounds, in whole numbers: as a difference of two means, 1.4 - 0.4 comes out below 1.0
         gain = sum(w["reasons_shown"]) - sum(b["reasons_shown"])

@@ -61,16 +61,17 @@ function set(t,change){S[t.id]={...own(t),...change,zeit:new Date().toISOString(
  try{localStorage.setItem(KEY,JSON.stringify(S));$('state').textContent='Gespeichert'}catch{$('state').textContent='Nicht gespeichert. Lass die Seite offen, bis du kopiert hast.'}
  $('copied').textContent='';show()}
 let marks={},note,paper,tabs=[];
-function page(n){paper.replaceChildren(el('img',{src:D.pages[n],alt:'Kommentar des BAG zum 1. Juli 2026, Seite '+n}));paper.scrollTop=0;for(const b of tabs)b.setAttribute('aria-pressed',b.dataset.page===String(n))}
+function page(n){paper.replaceChildren(el('img',{src:D.pages[n],alt:'BAG zum 1. Juli 2026, '+n}));paper.scrollTop=0;for(const b of tabs)b.setAttribute('aria-pressed',b.dataset.page===String(n))}
 function build(){
  const t=T[now],left=el('section',{className:'card'},el('h2',{id:'title',tabIndex:-1,textContent:`Entwurf ${now+1} von ${T.length}`}));
  for(const s of t.statements){
   const box=el('div',{className:'statement'},el('p',{textContent:s.text})),links=el('div',{className:'row'});
-  for(const p of s.places.filter((x,i,all)=>all.findIndex(y=>y.page===x.page&&y.section===x.section)===i)){const b=el('button',{type:'button',className:'place',textContent:`Seite ${p.page}, Abschnitt ${p.section}`});b.onclick=()=>page(p.page);links.append(b)}
+  for(const n of s.amendments){const label='Änderung S. '+n,b=el('button',{type:'button',className:'place',textContent:label});b.onclick=()=>page(label);links.append(b)}
+  for(const p of s.places.filter((x,i,all)=>all.findIndex(y=>y.page===x.page&&y.section===x.section)===i)){const b=el('button',{type:'button',className:'place',textContent:`Seite ${p.page}, Abschnitt ${p.section}`});b.onclick=()=>page('Seite '+p.page);links.append(b)}
   box.append(links);if(s.places.length)box.append(el('details',{},el('summary',{textContent:'Die Stelle als Text'}),...s.places.map(p=>el('p',{className:'quote',textContent:`Seite ${p.page}: «${p.text}»`}))));left.append(box)}
- const right=el('section',{className:'card'},el('h2',{textContent:'Kommentar des BAG'})),bar=el('div',{className:'row'});tabs=[];
- for(const n of Object.keys(D.pages)){const b=el('button',{type:'button',textContent:'Seite '+n});b.dataset.page=n;b.onclick=()=>page(n);tabs.push(b);bar.append(b)}
- paper=el('div',{className:'paper',tabIndex:0});paper.setAttribute('role','region');paper.setAttribute('aria-label','Seite des Kommentars');right.append(bar,el('p'),paper);
+ const right=el('section',{className:'card'},el('h2',{textContent:'Belege des BAG'})),bar=el('div',{className:'row'});tabs=[];
+ for(const n of Object.keys(D.pages)){const b=el('button',{type:'button',textContent:n});b.dataset.page=n;b.onclick=()=>page(n);tabs.push(b);bar.append(b)}
+ paper=el('div',{className:'paper',tabIndex:0});paper.setAttribute('role','region');paper.setAttribute('aria-label','Seite des BAG');right.append(bar,el('p'),paper);
  const mine=el('section',{className:'card'},el('h2',{textContent:'Dein Urteil zu Entwurf '+(now+1)}));marks={};
  for(const [q,title,text] of Q){marks[q]={};const r=el('div',{className:'row'});r.setAttribute('role','group');r.setAttribute('aria-label',title);
   for(const [v,l] of V){const b=el('button',{type:'button',textContent:l});b.onclick=()=>set(t,{[q]:own(t)[q]===v?'':v});marks[q][v]=b;r.append(b)}

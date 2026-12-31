@@ -159,9 +159,14 @@ def test_an_answer_that_was_wrong_before_too_is_no_harm(folder):
 
 
 def test_the_last_attempt_counts_and_broken_ones_are_told(folder):
-    at = folder(extra=[run(3, "with_rule", (), attempt=2, shown=[], route="claude", technical=["check astra failed"])])
+    at = folder()
+    path = at / "runs-claude.json"
+    kept = json.loads(path.read_text())
+    kept["runs"] = [r for r in kept["runs"] if (r["round"], r["arm"]) != (3, "with_rule")]
+    kept["runs"] += [run(3, "with_rule", (), attempt=n, shown=[], technical=["check astra failed"]) for n in range(1, 6)]
+    path.write_text(json.dumps(kept))
     made = count.result(at)["routes"]["claude"]
-    assert made["broken_attempts"] == {"before": 0, "with_rule": 1}
+    assert made["broken_attempts"] == {"before": 0, "with_rule": 5}
     assert made["with_rule"]["reasons_shown"] == [4, 4, 0, 4, 4, 4, 4, 4, 4, 4]
     assert made["with_rule"]["runs_without_a_shown_statement"] == 1
 
@@ -212,7 +217,10 @@ class Handler(BaseHTTPRequestHandler):
         run_id = f"{api.folder.name}-{number}"
         if wrong in ("500", "503"):
             return self.reply(int(wrong), {"title": "Claude nicht freigegeben"})
-        judge_ = {"name": "luna", "model": "gpt", "calls": 1, "failed": int(wrong == "judge"), "cost_usd": 0.01}
+        judges = [
+            {"name": "luna", "model": "openai/gpt-6-luna", "calls": 1, "failed": int(wrong == "judge"), "cost_usd": 0.01},
+            {"name": "astra", "model": "openai/gpt-6.3-astra", "calls": 1, "failed": 0, "cost_usd": 0},
+        ]
         record = {
             "run_id": run_id, "created_at": "2026-12-31T10:00:00+00:00", "outcome": wrong if wrong in ("provider_error", "refused", "deadline") else "answer",
             "provider": {"route": "claude", "model": api.model}, "answer": {"claims": [SAID["Z38"], SAID["Z04"]]},
@@ -220,8 +228,9 @@ class Handler(BaseHTTPRequestHandler):
             "searches": [{"arguments": {"query": "Auftragstaxe Grund", "seeking": "a sentence"}}],
             "gate": {"statements": [{"where": "claims", "index": 0, "released": True, "cause": None}, {"where": "claims", "index": 1, "released": False, "cause": "judges"}]},
             "shown": {"answer": {"claims": [SAID["Z38"]]}},
-            "verification": {"source_check": {"status": "off" if wrong == "unchecked" else "ran", "judges": [] if wrong == "unchecked" else [judge_], "cost_usd": 0.01}},
-            "second_check": {"cost_usd": 0.02}, "cost_usd": 0.3, "elapsed_ms": 1500, "calls": [{"usage": {"input_tokens": 5, "output_tokens": 7}}],
+            "verification": {"source_check": {"status": "off" if wrong == "unchecked" else "ran", "judges": [] if wrong == "unchecked" else judges, "cost_usd": 0.01}},
+            "second_check": {"mode": "enforced", "variant": "V1b", "model": "gpt-6.3-astra", "cost_usd": 0.02},
+            "cost_usd": 0.3, "elapsed_ms": 1500, "calls": [] if wrong == "refused" else [{"usage": {"input_tokens": 5, "output_tokens": 7}}],
         }  # fmt: skip
         (api.folder / f"{run_id}.json").write_text(json.dumps(record))
         return self.reply(200, {"run_id": run_id})
@@ -412,3 +421,150 @@ def test_what_it_prints_does_not_tell_the_drafts_apart(bench, capsys):
     lines = capsys.readouterr().out.splitlines()
     assert lines[:3] == ["round 1 before attempt 1: answer", "round 1 with_rule attempt 1: answer", "round 1: 2 of 2 runs brought a shown statement, USD 0.66"]
     assert not [x for x in lines if "attempt" in x and ("USD" in x or "shown" in x)]
+
+
+def test_a_change_of_gate_reason_is_not_a_different_draft(folder):
+    at = folder()
+    path = at / "runs-local.json"
+    kept = json.loads(path.read_text())
+    for r in kept["runs"]:
+        r["written"] = [*r["shown"], {**SAID["Z02"], "shown": False, "cause": "judges" if r["round"] == 1 else "numbers"}]
+    path.write_text(json.dumps(kept))
+    local = count.result(at)["routes"]["local"]
+    assert local["before"]["different_answers"] == 1 and local["p"] is None
+
+
+def test_equal_numbers_of_different_reasons_still_need_the_test(folder):
+    at = folder()
+    shown_by(at, "local", "before", [ALL[:1], *[ALL[1:2]] * 4])
+    shown_by(at, "local", "with_rule", [ALL[:2]] * 5)
+    assert count.result(at)["routes"]["local"]["p"] == pytest.approx(2 / 252, abs=1e-5)
+
+
+def test_a_last_broken_attempt_before_the_fifth_is_not_a_finished_round(folder):
+    at = folder()
+    path = at / "runs-local.json"
+    kept = json.loads(path.read_text())
+    kept["runs"][-1]["technical"] = ["http 500"]
+    path.write_text(json.dumps(kept))
+    for read in (count.result, sheet.chosen):
+        with pytest.raises(SystemExit, match="not complete"):
+            read(at)
+
+
+def test_after_an_interruption_the_stored_answer_is_not_asked_twice(bench, monkeypatch):
+    a, b, out, ask = bench()
+    original = live.post
+
+    def interrupted(*args):
+        original(*args)
+        raise KeyboardInterrupt
+
+    with monkeypatch.context() as patch:
+        patch.setattr(live, "post", interrupted)
+        with pytest.raises(KeyboardInterrupt):
+            ask()
+    ask()
+    assert (len(a.asked), len(b.asked)) == (2, 2)
+    assert json.loads(out.read_text())["runs"][0]["run_id"] == "a-1"
+
+
+def test_a_reader_can_open_the_official_page_even_without_a_commentary_citation():
+    anchor = {"claim": "official_amendment", "edition": "2026-07-01", "page": 3, "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441"}
+    claim = {"text": "Der Tarif sinkt.", "citations": [], "anchors": [anchor]}
+    record = {"run_id": "id", "created_at": "now", "provider": {}, "outcome": "answer", "passages": [], "shown": {"answer": {"claims": [claim]}}}
+    shown = live.extract(record)["shown"]
+    assert shown == [claim]
+    assert sheet.statement(shown[0], {})["amendments"] == [3]
+
+
+@pytest.mark.parametrize("change", ["missing judge", "second switched off", "model changed"])
+def test_the_product_checks_must_match(bench, monkeypatch, change):
+    def altered(self, status, body, reply=Handler.reply):
+        file = self.server.folder / f"{body['run_id']}.json"
+        record = json.loads(file.read_text())
+        if change == "missing judge":
+            record["verification"]["source_check"]["judges"].pop()
+        elif change == "second switched off":
+            record["second_check"] = {"mode": "baseline"}
+        else:
+            record["second_check"]["model"] = "another"
+        file.write_text(json.dumps(record))
+        reply(self, status, body)
+
+    monkeypatch.setattr(Handler, "reply", altered)
+    a, _, _, ask = bench()
+    with pytest.raises(SystemExit, match="checking models"):
+        ask()
+    assert len(a.asked) == 1
+
+
+def test_a_pending_record_does_not_turn_a_200_into_a_repeat(bench, monkeypatch):
+    a, _, out, ask = bench()
+    first = a.folder / "a-1.json"
+    delayed = a.folder / "delayed"
+
+    def late(self, status, body, reply=Handler.reply):
+        if body["run_id"] == "a-1":
+            first.rename(delayed)
+        reply(self, status, body)
+
+    monkeypatch.setattr(Handler, "reply", late)
+    with pytest.raises(SystemExit, match="record"):
+        ask()
+    delayed.rename(first)
+    ask()
+    assert len(a.asked) == 2 and json.loads(out.read_text())["runs"][0]["run_id"] == "a-1"
+
+
+def test_undecided_correctness_and_a_route_without_a_judged_answer(folder):
+    at = folder(claude=((), ALL))
+    for arm in count.ARMS:
+        shown_by(at, "local", arm, [()] * 5)
+    judge(at)
+    made = count.result(at)
+    assert list(made["judgement"]) == ["claude"] and made["decision"] == "take over"
+    changed = next(a for a in sheet.chosen(at) if a["arm"] == "with_rule")
+    path = at / "judgement.json"
+    data = json.loads(path.read_text())
+    data["antworten"][changed["id"]]["korrekt"] = "offen"
+    path.write_text(json.dumps(data))
+    assert count.result(at)["decision"] == "leave as it is"
+
+
+def test_a_pause_does_not_erase_consecutive_failures(bench):
+    a, b, out, ask = bench(with_rule={1: "judge"})
+    # Round 1 ended on the fifth broken attempt, two failures since the last stop.
+    history = [run(1, "before", ALL)] + [run(1, "with_rule", (), attempt=i, technical=["http 500"]) for i in range(1, 6)]
+    out.write_text(json.dumps({"route": "claude", "runs": history}))
+    with pytest.raises(SystemExit, match="3 attempts in a row"):
+        ask()
+    assert (len(a.asked), len(b.asked)) == (0, 1)
+
+
+def test_the_sheet_rejects_a_missing_pair(folder):
+    at = folder()
+    path = at / "runs-local.json"
+    kept = json.loads(path.read_text())
+    kept["runs"] = kept["runs"][:-2]
+    path.write_text(json.dumps(kept))
+    with pytest.raises(SystemExit, match="not complete"):
+        sheet.chosen(at)
+
+
+def test_a_response_recorded_by_the_api_is_kept_when_the_connection_breaks(bench, monkeypatch):
+    a, _, out, ask = bench()
+    original = live.post
+
+    def broken(*args):
+        status, reply = original(*args)
+        if reply["run_id"] == "a-1":
+            return 0, {"detail": "IncompleteRead"}
+        return status, reply
+
+    monkeypatch.setattr(live, "post", broken)
+    ask()
+    first = json.loads(out.read_text())["runs"][0]
+    assert first["technical"] == ["http 0"] and first["run_id"] == "a-1"
+    assert first["shown"] == [] and first["undelivered"] == [SAID["Z38"]]
+    assert first["cost_usd"] == pytest.approx(0.33) and len(a.asked) == 3
