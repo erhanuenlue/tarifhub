@@ -511,7 +511,7 @@ Quelle: [ADR-033](../docs/adr/033-local-models.md)
 
 ## F57 · Eine einfache Textregel findet 17 von 17. Wozu dann ein trainiertes Modell?
 
-Die Regel gibt jede Positionsnummer zurück, die im Satz steht, und jede Nummer der Referenz steht im Satz. Darum findet sie zwangsläufig alle, und dazu eine zu viel. Was sich ändert, sagt sie nie: Die Art der Änderung nennt sie in keinem Fall. 17 von 17 misst also nicht, ob jemand den Satz versteht. Das Experiment fragte etwas anderes: ob ein LoRA-Training das kleine Modell bei dieser Aufgabe verbessert. Das blieb nicht entscheidbar. Nachträglich fiel eine Schwäche meiner Regel auf: Auch reines Abschreiben hätte sie «besser» genannt. Am Ergebnis ändert das nichts, denn der erste Lauf verlor auch dann, wenn Nummer und Art zusammen stimmen müssen. Im Produkt läuft kein Adapter.
+Die Regel gibt jede Positionsnummer zurück, die im Satz steht, und jede Nummer der Referenz steht im Satz. Darum findet sie zwangsläufig alle, und dazu eine zu viel. Bei keinem dieser 17 Einträge nennt sie die Art der Änderung. Sie erkennt nur die Art «tarif», und auch das nur, wenn im Satz genau eine Positionsnummer und genau ein Wertepaar «von X auf Y» stehen. 17 von 17 misst also nicht, ob jemand den Satz versteht. Das Experiment fragte etwas anderes: ob ein LoRA-Training das kleine Modell bei dieser Aufgabe verbessert. Das blieb nicht entscheidbar. Nachträglich fiel eine Schwäche meiner Regel auf: Auch reines Abschreiben hätte sie «besser» genannt. Am Ergebnis ändert das nichts, denn der erste Lauf verlor auch dann, wenn Nummer und Art zusammen stimmen müssen. Im Produkt läuft kein Adapter.
 
 Quelle: [LoRA, V2](../docs/evidence/2026-12-23-z3-dataset-v2.md)
 

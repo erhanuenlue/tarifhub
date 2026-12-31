@@ -532,7 +532,7 @@ function Answer({
           <p data-testid="agent-nothing">Keine Aussage wurde übernommen.</p>
         )}
       </AiContent>
-      {claims.length ? <p className="text-xs text-body" data-testid="agent-amount-note">{AMOUNT_NOTE}</p> : null}
+      {claims.some((c) => c.judged) ? <p className="text-xs text-body" data-testid="agent-amount-note">{AMOUNT_NOTE}</p> : null}
       {claims.some((c) => positionLinks.has(c.index)) ? (
         <p className="text-xs text-muted" data-testid="agent-position-link-note">{POSITION_LINK_NOTE}</p>
       ) : null}

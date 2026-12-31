@@ -33,4 +33,11 @@ describe("the sentence on faults with amounts", () => {
     expect(screen.getByTestId("agent-nothing")).toBeInTheDocument();
     expect(texts("agent-amount-note")).toEqual([]);
   });
+
+  it("is absent when only code confirmed the statement, even with a commentary citation", async () => {
+    await answered(GATE.run_2_source_check_off);
+    expect(screen.getByTestId("agent-claim")).toHaveTextContent("kein Prüfmodell hat sie gelesen");
+    expect(screen.getByTestId("agent-citation")).toBeInTheDocument();
+    expect(texts("agent-amount-note")).toEqual([]);
+  });
 });
