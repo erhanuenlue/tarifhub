@@ -1,0 +1,633 @@
+{
+ "route": "claude",
+ "runs": [
+  {
+   "round": 1,
+   "arm": "before",
+   "attempt": 1,
+   "status": 200,
+   "technical": [
+    "check luna failed",
+    "check astra failed"
+   ],
+   "run_id": "ca-20261231T095233Z-3cd06f28",
+   "created_at": "2026-12-31T09:52:33+00:00",
+   "outcome": "answer",
+   "detail": null,
+   "provider": {
+    "route": "claude",
+    "model": "claude-opus-5-5"
+   },
+   "returned_models": [
+    "claude-opus-5-5"
+   ],
+   "attempts": [
+    {
+     "effort": "high",
+     "outcome": "answer",
+     "detail": null
+    }
+   ],
+   "started": [
+    "2026-07-01/p6/s2.5/3",
+    "2026-07-01/p6/s2.5/4",
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p7/s2.5/1",
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "found": [
+    "2026-07-01/p4/s2.4/1",
+    "2026-07-01/p5/s2.4/2",
+    "2026-07-01/p4/s2.4/3",
+    "2026-07-01/p4/s2.4/2",
+    "2026-07-01/p5/s2.4/1"
+   ],
+   "searches": [
+    "Auftragstaxe 4700.00 Reduktion 5 TP Begründung fees for service Zentralisierung Laborlandschaft Runder Tisch"
+   ],
+   "written": [
+    {
+     "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+     "citations": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "shown": true,
+     "cause": null
+    },
+    {
+     "text": "Die Mitglieder des Runden Tisches zur Kostendämpfung im Gesundheitswesen und der Verband der medizinischen Laboratorien der Schweiz (FAMH) haben sich darauf geeinigt, dass ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird. Damit sollen potenzielle Fehlanreize beseitigt werden, die durch solche Gegenleistungen bestanden haben könnten.",
+     "citations": [
+      "2026-07-01/p4/s2.4/1"
+     ],
+     "shown": false,
+     "cause": "no_judge_answered"
+    },
+    {
+     "text": "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und anzupassen, etwa mittels einer Reduktion um CHF 10.- per 1. Juli 2026. So soll sichergestellt werden, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt. Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.",
+     "citations": [
+      "2026-07-01/p4/s2.4/1",
+      "2026-07-01/p6/s2.5/3"
+     ],
+     "shown": false,
+     "cause": "no_judge_answered"
+    },
+    {
+     "text": "Nach Anhörung der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: Der Tarif der Auftragstaxe wird um CHF 5.- gekürzt, was zu Einsparungen von rund CHF 42,5 Millionen führt. Zusätzlich werden die Tarife der 10 umsatzstärksten Analysepositionen gekürzt, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt.",
+     "citations": [
+      "2026-07-01/p4/s2.4/2",
+      "2026-07-01/p6/s2.5/4"
+     ],
+     "shown": false,
+     "cause": "no_judge_answered"
+    },
+    {
+     "text": "Zur Begründung der Kürzung der Auftragstaxe wird vorsichtig geschätzt, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde. Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint deshalb eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht.",
+     "citations": [
+      "2026-07-01/p5/s2.4/2"
+     ],
+     "shown": false,
+     "cause": "no_judge_answered"
+    },
+    {
+     "text": "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst.",
+     "citations": [
+      "2026-07-01/p4/s2.4/3"
+     ],
+     "shown": false,
+     "cause": "no_judge_answered"
+    },
+    {
+     "text": "Diese Änderungen sind im Verhältnis zu transAL-2 vorgezogene Massnahmen und treten per 1. Juli 2026 in Kraft. Das Projekt transAL-2, in dem sämtliche Positionen der Analysenliste (mit Ausnahme der Schnellen Analysen) neu tarifiert werden, läuft gleichzeitig planmässig weiter. Die Kosteneinsparungen der beschlossenen Änderungen sollen in Zukunft ebenfalls monitorisiert werden.",
+     "citations": [
+      "2026-07-01/p5/s2.4/3"
+     ],
+     "shown": false,
+     "cause": "no_judge_answered"
+    },
+    {
+     "text": "Für das Neugeborenen-Screening wird die gesamte Vergütung beibehalten: Weil die Auftragstaxe um 5 TP reduziert wird, steigt der Tarif der Position 1368.00 von 59.4 TP auf 64.4 TP. Grundlage sind der per 1. Juli 2025 in Kraft getretene plausibilisierte Tarif von 59.4 TP für 1368.00 und der ursprüngliche Tarif von 21.6 TP für 4700.00.",
+     "citations": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "shown": false,
+     "cause": "no_judge_answered"
+    },
+    {
+     "text": "Begründet wird dies damit, dass die Argumente für die Reduktion der Auftragstaxe im spezifischen Fall des Neugeborenen-Screenings nicht zutreffen: Da das Laboratorium der einzige Anbieter der Analyse ist, ist davon auszugehen, dass es keine «fees for service» entrichtet. Das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, weil das Laboratorium seit vielen Jahren als einziges in der Schweiz die Analyse anbietet.",
+     "citations": [
+      "2026-07-01/p6/s2.5/5",
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "shown": false,
+     "cause": "no_judge_answered"
+    },
+    {
+     "text": "Beim Neugeborenen-Screening scheint ein erhöhter Aufwand bezüglich der Auftragstaxe plausibel, ist jedoch nicht quantifizierbar. Neugeborene müssen für eine einmalige Analyse erfasst werden und haben häufig noch keinen Vornamen und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt. Nicht alle vom Labor beantragten Tariferhöhungen sind nachvollziehbar und plausibel.",
+     "citations": [
+      "2026-07-01/p6/s2.5/3"
+     ],
+     "shown": false,
+     "cause": "no_judge_answered"
+    },
+    {
+     "text": "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) auf Basis des neuen Tarifmodells neu berechnet werden. Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+     "citations": [
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "shown": false,
+     "cause": "no_judge_answered"
+    }
+   ],
+   "shown": [
+    {
+     "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+     "citations": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "anchors": [
+      {
+       "claim": "official_amendment",
+       "edition": "2026-07-01",
+       "page": 25,
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441"
+      }
+     ],
+     "notes": [
+      "Zur Quelle, nicht zur Aussage: Abschnitt 2.5 (S. 6) nennt 4700.00 an der zitierten Stelle."
+     ]
+    }
+   ],
+   "source_check": {
+    "status": "failed",
+    "reason": null
+   },
+   "judges": [
+    {
+     "name": "luna",
+     "model": "openai/gpt-6-luna",
+     "calls": 13,
+     "failed": 13,
+     "cost_usd": 0.0
+    },
+    {
+     "name": "astra",
+     "model": "openai/gpt-6.3-astra",
+     "calls": 0,
+     "failed": 1,
+     "cost_usd": 0.0
+    }
+   ],
+   "second_check": {
+    "mode": "enforced",
+    "variant": "V1b",
+    "model": "gpt-6.3-astra",
+    "asked": 0,
+    "withheld": 0,
+    "failed": 0,
+    "unusable": 0,
+    "cost_usd": 0.0
+   },
+   "position_check": {
+    "mode": "baseline",
+    "model": null,
+    "status": null,
+    "cost_usd": null
+   },
+   "tokens": {
+    "input_tokens": 14872,
+    "output_tokens": 3882
+   },
+   "cost_usd": 0.137128,
+   "seconds": 42.2
+  },
+  {
+   "round": 1,
+   "arm": "before",
+   "attempt": 2,
+   "status": 200,
+   "technical": [
+    "check luna failed",
+    "check astra failed"
+   ],
+   "run_id": "ca-20261231T095345Z-c7f64a46",
+   "created_at": "2026-12-31T09:53:45+00:00",
+   "outcome": "answer",
+   "detail": null,
+   "provider": {
+    "route": "claude",
+    "model": "claude-opus-5-5"
+   },
+   "returned_models": [
+    "claude-opus-5-5"
+   ],
+   "attempts": [
+    {
+     "effort": "high",
+     "outcome": "answer",
+     "detail": null
+    }
+   ],
+   "started": [
+    "2026-07-01/p6/s2.5/3",
+    "2026-07-01/p6/s2.5/4",
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p7/s2.5/1",
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "found": [
+    "2026-07-01/p4/s2.4/1",
+    "2026-07-01/p5/s2.4/2",
+    "2026-07-01/p4/s2.4/3",
+    "2026-07-01/p4/s2.4/2",
+    "2026-07-01/p5/s2.4/1"
+   ],
+   "searches": [
+    "Auftragstaxe 4700.00 Reduktion 5 TP Begründung fees for service Zentralisierung Runder Tisch"
+   ],
+   "written": [
+    {
+     "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+     "citations": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "shown": true,
+     "cause": null
+    },
+    {
+     "text": "Hintergrund: Die Mitglieder des Runden Tisches zur Kostendämpfung im Gesundheitswesen und der Verband der medizinischen Laboratorien der Schweiz (FAMH) haben vereinbart, dass Laboratorien ab dem 1. Juli 2026 Ärztinnen und Ärzten im Zusammenhang mit Laboranalysen keine «fees for service» mehr bezahlen. Damit sollen mögliche Fehlanreize beseitigt werden, die durch solche Gegenleistungen bestanden haben könnten.",
+     "citations": [
+      "2026-07-01/p4/s2.4/1"
+     ],
+     "shown": false,
+     "cause": "no_judge_answered"
+    },
+    {
+     "text": "In diesem Zusammenhang empfahl der Runde Tisch, den Tarif der Auftragstaxe zu überprüfen und anzupassen, etwa mittels einer Reduktion um CHF 10.- per 1. Juli 2026. So soll der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führen. Mit dieser Massnahme sollten jährlich rund CHF 85 Millionen eingespart werden.",
+     "citations": [
+      "2026-07-01/p4/s2.4/1",
+      "2026-07-01/p6/s2.5/3"
+     ],
+     "shown": false,
+     "cause": "no_judge_answered"
+    },
+    {
+     "text": "Nach Anhörung der EAMGK-AL hat das EDI den Vorschlag aufgenommen, die Umsetzung jedoch verursachergerechter gestaltet: Es kürzt den Tarif der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt. Zusätzlich kürzt es die Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt.",
+     "citations": [
+      "2026-07-01/p4/s2.4/2",
+      "2026-07-01/p6/s2.5/4"
+     ],
+     "shown": false,
+     "cause": "no_judge_answered"
+    },
+    {
+     "text": "Zur Senkung der Auftragstaxe begründet der Kommentar: Vorsichtig geschätzt wurde bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet. Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint deshalb eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht.",
+     "citations": [
+      "2026-07-01/p5/s2.4/2"
+     ],
+     "shown": false,
+     "cause": "no_judge_answered"
+    },
+    {
+     "text": "Wegen der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst.",
+     "citations": [
+      "2026-07-01/p4/s2.4/3"
+     ],
+     "shown": false,
+     "cause": "no_judge_answered"
+    },
+    {
+     "text": "Die Änderungen sind im Verhältnis zu transAL-2 vorgezogene Massnahmen und treten per 1. Juli 2026 in Kraft. Das Projekt transAL-2, in dem sämtliche Positionen der Analysenliste (mit Ausnahme der Schnellen Analysen) neu tarifiert werden, läuft gleichzeitig planmässig weiter.",
+     "citations": [
+      "2026-07-01/p5/s2.4/3"
+     ],
+     "shown": false,
+     "cause": "no_judge_answered"
+    },
+    {
+     "text": "Die Kosteneinsparungen der beschlossenen Änderungen sollen künftig ebenfalls monitorisiert werden.",
+     "citations": [
+      "2026-07-01/p5/s2.4/3"
+     ],
+     "shown": false,
+     "cause": "no_judge_answered"
+    },
+    {
+     "text": "Folge für das Neugeborenen-Screening: Weil die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird, steigt der Tarif der Position 1368.00 von 59.4 TP auf 64.4 TP. So bleibt die gesamte Vergütung für das Neugeborenen-Screening Schweiz erhalten.",
+     "citations": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "shown": false,
+     "cause": "no_judge_answered"
+    },
+    {
+     "text": "Der Kommentar begründet die Erhöhung von 1368.00 damit, dass die Argumente für die Reduktion der Auftragstaxe beim Neugeborenen-Screening nicht zutreffen: Das Laboratorium ist der einzige Anbieter der Analyse, daher ist davon auszugehen, dass es keine «fees for service» entrichtet. Auch das Argument der Zentralisierung trifft nicht zu, weil es seit vielen Jahren das einzige Labor in der Schweiz ist, das die Analyse anbietet.",
+     "citations": [
+      "2026-07-01/p6/s2.5/5",
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "shown": false,
+     "cause": "no_judge_answered"
+    },
+    {
+     "text": "Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, ist jedoch nicht quantifizierbar. Neugeborene müssen für eine einmalige Analyse erfasst werden und haben häufig noch keinen Vornamen und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt.",
+     "citations": [
+      "2026-07-01/p6/s2.5/3"
+     ],
+     "shown": false,
+     "cause": "no_judge_answered"
+    },
+    {
+     "text": "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen von transAL-2 auf Basis des neuen Tarifmodells neu berechnet werden. Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+     "citations": [
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "shown": false,
+     "cause": "no_judge_answered"
+    }
+   ],
+   "shown": [
+    {
+     "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+     "citations": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "anchors": [
+      {
+       "claim": "official_amendment",
+       "edition": "2026-07-01",
+       "page": 25,
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441"
+      }
+     ],
+     "notes": [
+      "Zur Quelle, nicht zur Aussage: Abschnitt 2.5 (S. 6) nennt 4700.00 an der zitierten Stelle."
+     ]
+    }
+   ],
+   "source_check": {
+    "status": "failed",
+    "reason": null
+   },
+   "judges": [
+    {
+     "name": "luna",
+     "model": "openai/gpt-6-luna",
+     "calls": 13,
+     "failed": 13,
+     "cost_usd": 0.0
+    },
+    {
+     "name": "astra",
+     "model": "openai/gpt-6.3-astra",
+     "calls": 0,
+     "failed": 1,
+     "cost_usd": 0.0
+    }
+   ],
+   "second_check": {
+    "mode": "enforced",
+    "variant": "V1b",
+    "model": "gpt-6.3-astra",
+    "asked": 0,
+    "withheld": 0,
+    "failed": 0,
+    "unusable": 0,
+    "cost_usd": 0.0
+   },
+   "position_check": {
+    "mode": "baseline",
+    "model": null,
+    "status": null,
+    "cost_usd": null
+   },
+   "tokens": {
+    "input_tokens": 14871,
+    "output_tokens": 3759
+   },
+   "cost_usd": 0.134664,
+   "seconds": 30.5
+  },
+  {
+   "round": 1,
+   "arm": "before",
+   "attempt": 3,
+   "status": 200,
+   "technical": [
+    "check luna failed",
+    "check astra failed"
+   ],
+   "run_id": "ca-20261231T095445Z-e71b4506",
+   "created_at": "2026-12-31T09:54:45+00:00",
+   "outcome": "answer",
+   "detail": null,
+   "provider": {
+    "route": "claude",
+    "model": "claude-opus-5-5"
+   },
+   "returned_models": [
+    "claude-opus-5-5"
+   ],
+   "attempts": [
+    {
+     "effort": "high",
+     "outcome": "answer",
+     "detail": null
+    }
+   ],
+   "started": [
+    "2026-07-01/p6/s2.5/3",
+    "2026-07-01/p6/s2.5/4",
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p7/s2.5/1",
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "found": [
+    "2026-07-01/p5/s2.4/2",
+    "2026-07-01/p4/s2.4/1",
+    "2026-07-01/p4/s2.4/3",
+    "2026-07-01/p4/s2.4/2",
+    "2026-07-01/p6/s2.5/2"
+   ],
+   "searches": [
+    "Auftragstaxe 4700.00 Reduktion 5 TP Begründung fees for service Zentralisierung Laborlandschaft"
+   ],
+   "written": [
+    {
+     "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+     "citations": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "shown": true,
+     "cause": null
+    },
+    {
+     "text": "Hintergrund: Der Runde Tisch zur Kostendämpfung im Gesundheitswesen und der Verband der medizinischen Laboratorien der Schweiz (FAMH) haben vereinbart, dass ab dem 1. Juli 2026 Laboratorien Ärztinnen und Ärzten im Zusammenhang mit Laboranalysen keine «fees for service» mehr bezahlen. Damit sollen potenzielle Fehlanreize beseitigt werden, die durch solche Gegenleistungen bestanden haben könnten.",
+     "citations": [
+      "2026-07-01/p4/s2.4/1"
+     ],
+     "shown": false,
+     "cause": "no_judge_answered"
+    },
+    {
+     "text": "In diesem Zusammenhang empfiehlt der Runde Tisch, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion um CHF 10.- per 1. Juli 2026. So soll der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führen. Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.",
+     "citations": [
+      "2026-07-01/p4/s2.4/1",
+      "2026-07-01/p6/s2.5/3"
+     ],
+     "shown": false,
+     "cause": "no_judge_answered"
+    },
+    {
+     "text": "Nach Anhörung der EAMGK-AL hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: Der Tarif der Auftragstaxe wird um CHF 5.- gekürzt, was zu Einsparungen von rund CHF 42,5 Millionen führt. Zusätzlich werden die Tarife der 10 umsatzstärksten Analysepositionen gekürzt, was ebenfalls rund CHF 42,5 Millionen einspart.",
+     "citations": [
+      "2026-07-01/p4/s2.4/2"
+     ],
+     "shown": false,
+     "cause": "no_judge_answered"
+    },
+    {
+     "text": "Der Tarif der Auftragstaxe wird um 5 TP reduziert, die Tarife der 10 umsatzstärksten Analysepositionen um 10 bzw. 20%.",
+     "citations": [
+      "2026-07-01/p6/s2.5/4"
+     ],
+     "shown": false,
+     "cause": "no_judge_answered"
+    },
+    {
+     "text": "Begründung für die Kürzung der Auftragstaxe: Vorsichtig geschätzt wurde bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet. Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint deshalb eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht.",
+     "citations": [
+      "2026-07-01/p5/s2.4/2"
+     ],
+     "shown": false,
+     "cause": "no_judge_answered"
+    },
+    {
+     "text": "Wegen der Tarifkürzung der Auftragstaxe wird die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte pro Tag angepasst.",
+     "citations": [
+      "2026-07-01/p4/s2.4/3"
+     ],
+     "shown": false,
+     "cause": "no_judge_answered"
+    },
+    {
+     "text": "Zuvor konnte das Neugeborenen-Screening Labor pro Auftrag je einmal die Position 1368.00 zu 59.4 TP und die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen. Das entsprach einer totalen Vergütung von CHF 81.- pro Analyse.",
+     "citations": [
+      "2026-07-01/p6/s2.5/2"
+     ],
+     "shown": false,
+     "cause": "no_judge_answered"
+    },
+    {
+     "text": "Folge für das Neugeborenen-Screening: Die Auftragstaxe wird um 5 TP von 21.6 TP auf 16.6 TP reduziert. Damit die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten wird, wird der Tarif der Position 1368.00 von 59.4 TP auf 64.4 TP erhöht.",
+     "citations": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "shown": false,
+     "cause": "no_judge_answered"
+    },
+    {
+     "text": "Begründet wird dieser Ausgleich damit, dass die Argumente für die Reduktion der Auftragstaxe beim Neugeborenen-Screening nicht zutreffen: Weil das Laboratorium der einzige Anbieter der Analyse ist, ist davon auszugehen, dass es keine «fees for service» entrichtet. Auch das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, da das Laboratorium seit vielen Jahren als einziges in der Schweiz die Analyse anbietet.",
+     "citations": [
+      "2026-07-01/p6/s2.5/5",
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "shown": false,
+     "cause": "no_judge_answered"
+    },
+    {
+     "text": "Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, ist jedoch nicht quantifizierbar: Neugeborene haben häufig noch keine Vor- und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt.",
+     "citations": [
+      "2026-07-01/p6/s2.5/3"
+     ],
+     "shown": false,
+     "cause": "no_judge_answered"
+    },
+    {
+     "text": "Gültigkeit: Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+     "citations": [
+      "2026-07-01/p5/s2.4/3"
+     ],
+     "shown": false,
+     "cause": "no_judge_answered"
+    },
+    {
+     "text": "Die Kosteneinsparungen der beschlossenen Änderungen werden in Zukunft monitorisiert. Parallel läuft das Projekt transAL-2 planmässig weiter, in dem sämtliche Positionen der Analysenliste mit Ausnahme der Schnellen Analysen neu tarifiert werden.",
+     "citations": [
+      "2026-07-01/p5/s2.4/3"
+     ],
+     "shown": false,
+     "cause": "no_judge_answered"
+    },
+    {
+     "text": "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation. Er muss im Rahmen der Tarifrevision transAL-2 auf Basis des neuen Tarifmodells neu berechnet werden.",
+     "citations": [
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "shown": false,
+     "cause": "no_judge_answered"
+    }
+   ],
+   "shown": [
+    {
+     "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+     "citations": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "anchors": [
+      {
+       "claim": "official_amendment",
+       "edition": "2026-07-01",
+       "page": 25,
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441"
+      }
+     ],
+     "notes": [
+      "Zur Quelle, nicht zur Aussage: Abschnitt 2.5 (S. 6) nennt 4700.00 an der zitierten Stelle."
+     ]
+    }
+   ],
+   "source_check": {
+    "status": "failed",
+    "reason": null
+   },
+   "judges": [
+    {
+     "name": "luna",
+     "model": "openai/gpt-6-luna",
+     "calls": 12,
+     "failed": 12,
+     "cost_usd": 0.0
+    },
+    {
+     "name": "astra",
+     "model": "openai/gpt-6.3-astra",
+     "calls": 0,
+     "failed": 1,
+     "cost_usd": 0.0
+    }
+   ],
+   "second_check": {
+    "mode": "enforced",
+    "variant": "V1b",
+    "model": "gpt-6.3-astra",
+    "asked": 0,
+    "withheld": 0,
+    "failed": 0,
+    "unusable": 0,
+    "cost_usd": 0.0
+   },
+   "position_check": {
+    "mode": "baseline",
+    "model": null,
+    "status": null,
+    "cost_usd": null
+   },
+   "tokens": {
+    "input_tokens": 15090,
+    "output_tokens": 4056
+   },
+   "cost_usd": 0.14148,
+   "seconds": 32.0
+  }
+ ]
+}
