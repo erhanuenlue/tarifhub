@@ -1462,7 +1462,7 @@ Erhan.
 
 ### 51 · Die sechs Kurzantworten der Hauptseite, drei Runden (30. und 31. Dezember 2026)
 
-- **Datei:** seine Exporte: [Runde 1](2026-12-30-short-answers-judged/round-1.txt), am 31. Dezember 2026 auf seinen Wunsch um die ersten Worte der ersten Bemerkung gekürzt, unverändert [Runde 2](2026-12-30-short-answers-judged/round-2.txt) und [Runde 3](2026-12-30-short-answers-judged/round-3.txt), [die Regel](2026-12-30-short-answers-judged/rule.md) und die [Evidenzseite](2026-12-30-short-answers-judged.md). Bögen `kurz1-7dd15b96f740`, `kurz2-ded7b8d969f1` und `kurz3-cbe14a4c8914`.
+- **Datei:** seine Exporte, unverändert: [Runde 1](2026-12-30-short-answers-judged/round-1.txt), [Runde 2](2026-12-30-short-answers-judged/round-2.txt) und [Runde 3](2026-12-30-short-answers-judged/round-3.txt), [die Regel](2026-12-30-short-answers-judged/rule.md) und die [Evidenzseite](2026-12-30-short-answers-judged.md). Bögen `kurz1-7dd15b96f740`, `kurz2-ded7b8d969f1` und `kurz3-cbe14a4c8914`.
 - **Umfang:** Runde 1: alle sechs Fragen der Hauptseite, keine Stichprobe, Stand `35653bca`. Runde 2: die vier Kurzantworten, deren Anzeige sich danach geändert hat, Stand `55caba9a`. Runde 3: 4700.00, die einzige Kurzantwort, die sich nach Runde 2 noch geändert hat, Stand `48535a36`.
 - **Kriterien:** korrekt, vollständig für die gestellte Frage, brauchbar. Bestanden heisst dreimal «Ja». Die Regel stand vor dem Bogen fest. Neben jeder Kurzantwort lagen die Originale des BAG.
 - **Ergebnis:** Runde 1: korrekt 6 von 6, vollständig 2 von 6, brauchbar 2 von 6, bestanden 2 von 6. Runde 2: korrekt 4 von 4, vollständig 4 von 4, brauchbar 3 von 4, bestanden 3 von 4. Runde 3: 4700.00 korrekt, vollständig und brauchbar, also bestanden.
