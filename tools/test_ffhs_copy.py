@@ -277,7 +277,7 @@ class Excluded(Case):
             pages = [path for path in base if re.match(pattern, path)]
             self.assertTrue(pages, pattern)
             self.assertEqual([path for path in pages if not any(fc.under(path, p) for p in fc.EXCLUDE)], [], pattern)
-        self.assertEqual([p for p in (*fc.BASE_MATERIAL, *fc.BASE_DOCS) if not any(fc.under(path, p) for path in base)], [])
+        self.assertEqual([p for p in (*fc.BASE_MATERIAL, *fc.BASE_REPORTS, *fc.BASE_DOCS, *fc.PLACEHOLDERS) if not any(fc.under(path, p) for path in base)], [])
 
     def test_a_star_stands_for_one_segment(self):
         self.assertTrue(fc.under("docs/evidence/2026-01-01-x/measurement/new/a.json", "docs/evidence/*/measurement"))
@@ -1407,8 +1407,9 @@ class Abgrenzung(Case):
             section = fc.abgrenzung_text(repo, run_git(repo, "rev-parse", "HEAD")).partition(ABSENT)[2].partition("\n## ")[0]
         rows = dict(re.findall(r"^\| ([^|]+?) \| (\d+) \|", section, re.MULTILINE))
         self.assertEqual(sum(map(int, rows.values())), 2 * len(tracked - set(fc.copied(repo, "HEAD"))))  # the groups and their sum
-        self.assertEqual(rows[fc.LEFT_BASE], "5")
-        self.assertIn("`docs/summary.md`, `docs/adr/template.md`, `vault/` (2), ohne Namen (1)", section)
+        self.assertEqual((rows[fc.LEFT_BASE], rows["Arbeitsmaterial der Basis"]), ("2", "3"))
+        self.assertIn("`docs/adr/template.md`, `docs/summary.md` |", section)
+        self.assertIn("`vault/` (2), ohne Namen (1) |", section)
         self.assertNotIn(STACK.lower(), section)
         self.assertNotIn(SHORT.lower(), section)
 

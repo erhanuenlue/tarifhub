@@ -51,6 +51,9 @@ passing a folder it cannot compare.
 Limits: a GitHub address between ~~~ fences inside a notebook cell, or in an indented code block, is read as a
 link (no file of main holds one). OCR reads what tesseract reads, and the secret scan does not see that text.
 Compressed metadata inside a PDF is not read. The pages of the seven originals are not searched, their bytes are compared.
+--originals follows a link when the folder given to it is itself one; a linked file or subfolder inside is refused, and
+every original is compared with its pinned SHA-256. On 27 Dec 2026 tesseract opened no picture on macOS while TMPDIR was
+unset or under /tmp ("OCR control failed"): set it to `getconf DARWIN_USER_TEMP_DIR` first.
 gitleaks skips some file names by its own default configuration (.svg, pictures, .bin, lock files, node_modules), so a
 key written as text in such a file passes here: search the finished folder once more under neutral file names (0.txt,
 1.txt ...) before the transfer.
@@ -123,12 +126,16 @@ _REMOVED = "a page only about the container tools the project left behind (D3 d,
 
 BASE_MATERIAL = (
     "a" "i" "s" "e" + "-har" + "ness", "prompts", "vault", "knowledge",
+    "tools/curate.sh", "tools/cas_check.py", "tools/cas_baseline.json",
+)
+BASE_REPORTS = (
     "docs/pitch", "docs/presentation", "docs/cockpit",
     *(f"docs/method/{page}.md" for page in (
         "a" + "i-se-framework", "ai-tools", "decision-matrix", "eigenstaendigkeit", "fazit", "journal")),
     "docs/criterion-map.md", "docs/report-structure.md",
-    "tools/curate.sh", "tools/cas_check.py", "tools/cas_baseline.json",
 )
+PLACEHOLDERS = ("apps/kassenflow", "apps/meldepilot")
+MEASUREMENT_PLAN = "docs/method/paired-run-preregistration.md"
 BASE_DOCS = (
     "docs/arc42", "docs/summary.md", "docs/adr/legacy",
     *(f"docs/adr/{page}.md" for page in (
@@ -181,7 +188,9 @@ VIEWER = "docs/diagrams/change-analyst-request-path.html"
 EXCLUDE = {
     SKILLS: "agent skills of the inherited base, copied from a third party (Erhan, 12 Dec 2026)",
     VIEWER: "viewer page with embedded third-party code (issue #140, item 1)",
-    **dict.fromkeys(BASE_MATERIAL, _MATERIAL),
+    **dict.fromkeys((*BASE_MATERIAL, *BASE_REPORTS), _MATERIAL),
+    **dict.fromkeys(PLACEHOLDERS, "placeholder app of the inherited base, used by no page of the project work (Erhan, 31 Dec 2026)"),
+    MEASUREMENT_PLAN: "plan of 2 Aug 2026 for a measurement of the agent setup: preparation, no page links it (Erhan, 31 Dec 2026)",
     **dict.fromkeys(BASE_DOCS, _BASE_DOCS),
     **dict.fromkeys(REMOVED_PAGES, _REMOVED),
     **dict.fromkeys(RUN_RECORDS, "record of a run on the installation the project left behind (Erhan, 21 Dec 2026)"),
@@ -193,9 +202,13 @@ EXCLUDE = {
     **dict.fromkeys(PICTURES, "a picture or drawing that no page of the folder shows or links (Erhan, 27 Dec 2026)"),
 }
 # The groups of "Nicht in diesem Ordner" in ABGRENZUNG.md: title, reason, entries. Every entry of EXCLUDE is in one.
-LEFT_BASE = "Dokumentation und Arbeitsmaterial der Basis"
+LEFT_BASE = "Seiten, Nachweise und Zeichnungsquellen der Basis"
 ABSENT = (
-    (LEFT_BASE, "Gehört zur übernommenen Basis oder führt deren Unterlagen fort; die Projektarbeit steht in eigenen Seiten unter `docs/`.", (*BASE_MATERIAL, *BASE_DOCS, *BASE_REMAINS)),
+    (LEFT_BASE, "Beschreiben die übernommene Basis; die Projektarbeit steht in eigenen Seiten unter `docs/`.", (*BASE_DOCS, *BASE_REMAINS)),
+    ("Vortrag und Berichte der Basis", "Gehören zum Abschluss der Basis und sagen nichts über die Projektarbeit.", BASE_REPORTS),
+    ("Arbeitsmaterial der Basis", "Aufträge, Notizen und Werkzeuge, mit denen die Basis entstand; das Produkt braucht nichts davon.", BASE_MATERIAL),
+    ("Platzhalter der Basis", "Zwei angefangene Apps der Basis, nicht Teil der Projektarbeit; keine Seite der Projektarbeit braucht sie.", PLACEHOLDERS),
+    ("Messplan vom 2. August 2026", "Vorbereitung und kein Beitrag: Er plant eine Messung der Agenten-Einrichtung, und keine Seite verlinkt ihn.", (MEASUREMENT_PLAN,)),
     ("Skills, Einstellungen und Notizen der Programmieragenten", "Arbeitsmittel der Entwicklungssitzungen, nicht Teil des Produkts.",
      (SKILLS, *SESSION_FILES)),
     ("Nachweise früherer Läufe", "Beschreiben Läufe oder Bausteine einer Installation, die am 13. Dezember 2026 entfernt wurde.",
@@ -1795,17 +1808,20 @@ def run_rules(copy: Copy, programs: Programs, allow_missing_slides: bool) -> tup
 DESCRIPTIONS = {
     ".claude/": "Agenten-Einrichtung der Entwicklungssitzungen (Vorbereitung und Wartung)",
     ".github/": "CI",
-    "apps/": "Konsole TarifGuard und zwei Platzhalter",
+    "": "README, Lizenz, Arbeitsregeln der Entwicklungssitzungen, Einstellungen von Git und CI",
+    "apps/": "Konsole TarifGuard",
     "data/": "datierte Manifeste der BAG-Dokumente mit SHA-256",
     "db/": "Datenbankschema",
-    "docs/": "Dokumentation der Projektarbeit: Architektur, ADR, Nachweise, Bilder",
+    "docs/": "Dokumentation der Projektarbeit: Architektur in zwölf Kapiteln, Entscheide (ADR), Nachweise, Weg des Projekts und sechs Bilder der AI-Schritte",
     "experiments/": "Versuch neben dem Produkt: Leser, Gegenleser und Mensch suchen den Grund einer Tarifänderung; "
     "ein zweiter Versuch misst die Suche mit einer Kontextzeile",
-    "notebooks/": "ausgeführtes Notebook Z6 mit seinen Eingaben",
+    "notebooks/": "zwei ausgeführte Notebooks: die KI-Pipeline Schritt für Schritt und die Auswertung Z6 mit ihren Eingaben",
+    "praesentation/": "Folien der Schlusspräsentation (PDF) mit Quelle, Drehbuch, Fragenliste und der Prüfung jeder Zahl; Farben, Schriften und Wortmarke "
+    "folgen dem Auftritt der Basis, Inhalt und Zeichnungen sind Projektarbeit",
     "scripts/": "Startskripte",
     "services/": "Dienste der Plattform",
     "tools/": "Werkzeuge; darin der Change Analyst",
-    "apps/tarifguard/": "Konsole; im Projekt die Seite `/change-analyst`",
+    "apps/tarifguard/": "Konsole; im Projekt die Seiten unter `/change-analyst`",
     "services/ingestion/": "Import und Einfrieren; im Projekt datierter Import mehrerer Ausgaben und Ausgabenvergleich",
     "services/serving/": "Lese-API (REST, FHIR R4) mit der semantischen Suche; übernommen: am Code unter `src/` änderte sich nichts, nur an "
                          "README, Abhängigkeiten (`pyproject.toml`, `uv.lock`) und zwei Testdateien, eine davon neu",
@@ -1813,7 +1829,14 @@ DESCRIPTIONS = {
     "services/intelligence/": "TarifIQ, Regelprüfungen ohne Sprachmodell",
     "tools/bench/": "Messung der Antwortzeit der semantischen Suche",
     "tools/commentary_rag/": "Change Analyst: Änderungsbericht, Suche in den BAG-Kommentaren, Belegagent, API, Auswertung",
+    "tools/docs_navigation.py": "schreibt die Links zwischen den Seiten der Dokumentation und prüft sie",
+    "tools/docs_hook.py": "führt diese Prüfung beim Bau der Dokumentationsseite aus",
+    "tools/drawings/": "zeichnet die sechs Bilder der KI-Schritte und die zwei des Notebooks und vergleicht jede Zahl und jedes Zitat darin mit dem Nachweis; "
+    "`looked_at.json` hält fest, welche Fassung jemand angesehen hat",
+    "tools/journey_numbers.py": "zählt Pull Requests, Zeilen, Läufe, Issues und Sitzungen des Projekts",
+    "tools/journey_numbers.json": "die gezählten Werte dazu",
     "tools/search_eval/": "Auswertung der semantischen Suche",
+    **dict.fromkeys((f"tools/test_{name}.py" for name in ("docs_hook", "docs_navigation", "drawings", "journey_numbers")), "Tests dazu"),
 }
 # (folder, what the base brought) and (paths, text) of the project work. The links rule checks every path.
 TAKEN_OVER = (
@@ -1823,20 +1846,42 @@ TAKEN_OVER = (
   Sprachmodell und **die semantische Suche über Tarifdaten** (pgvector, e5-Embedder);"""),
     ("services/mcp/", "**der MCP-Server** mit lesenden Werkzeugen;"),
     ("services/intelligence/", "TarifIQ, Regelprüfungen ohne Sprachmodell;"),
-    ("apps/", "die Konsole TarifGuard und zwei Platzhalter;"),
+    ("apps/", """die Konsole TarifGuard. Zwei weitere Apps sind Platzhalter der Basis, nicht Teil der Projektarbeit, und liegen nur im
+  Repository auf GitHub;"""),
     ("db/", "das Datenbankschema;"),
     ("tools/search_eval/", "die Auswertung der semantischen Suche."),
 )
 PROJECT_WORK = """\
 - Der **Change Analyst** ([`tools/commentary_rag/`](tools/commentary_rag/)): Vergleich zweier datierter Ausgaben ohne
   Sprachmodell, der Änderungsbericht mit den amtlichen Belegen, die Belegantwort aus geprüften Quellen, die Suche in
-  den Kommentaren des BAG, seine API und die Konsolenseite `/change-analyst` ([`apps/tarifguard/`](apps/tarifguard/)).
+  den Kommentaren des BAG, seine API und drei Seiten der Konsole ([`apps/tarifguard/`](apps/tarifguard/)): Hauptseite
+  `/change-analyst`, Produktseite `/change-analyst/alle-aenderungen`, Vergleichsseite `/change-analyst/vergleichsarm`.
+- Die **Hauptseite** zeigt jeden Schritt der KI-Pipeline: Vorbereitung, Frage und Messung
+  ([Nachweis](docs/evidence/2026-12-28-ai-engineering-console.md)).
+- Der datierte Import mehrerer Ausgaben
+  ([`manifest.py`](services/ingestion/src/tarifhub_ingest/ingestion/manifest.py)) und der Ausgabenvergleich
+  ([`edition_comparison.py`](services/ingestion/src/tarifhub_ingest/ingestion/edition_comparison.py)).
+- Der **Dokumentenkorpus**: die Kommentare des BAG zu den Ausgaben der Analysenliste und das Handbuch zur
+  Analysenliste. Die Manifeste in [`data/manifests/`](data/manifests/) nennen Quelle und SHA-256 jedes Dokuments; die
+  Dokumente selbst liegen nicht im Repository auf GitHub; unveränderte Kopien der sieben, die das Produkt liest, liegen
+  nur im Ordner auf dem GitLab der Hochschule.
+- Der **zweite Leser des Imports** mit Gegenleser, gebaut, gemessen und ausgeschaltet: Der Import liest den Kommentar
+  weiterhin mit dem kleinen lokalen LLM ([Nachweis](docs/evidence/2026-12-29-reviewed-reader.md)).
 - Die **agentische Erweiterung**: der begrenzte Belegagent, der über weitere Suchen entscheidet
   ([`evidence_agent.py`](tools/commentary_rag/evidence_agent.py),
   [`agent_search.py`](tools/commentary_rag/agent_search.py)), und sein **Vergleich mit der einfachen Suche**
   ([Nachweis](docs/evidence/2026-12-21-search-ways/README.md)).
+- Der **Entwurf** eines LLM und seine Prüfungen: Code und zwei Prüfungen durch andere LLM, von denen die zweite nur
+  zurückhalten kann ([Architektur, Kapitel 8](docs/architecture/08-crosscutting-concepts.md#what-each-check-stops)).
+  Eine **dritte Prüfung**, welche die gefragte Position kennt, ist gebaut und ausgeschaltet: Ihre Messung hatte zu wenige
+  Fälle für einen Entscheid ([Nachweis](docs/evidence/2026-12-29-position-check/README.md)).
+- Die **Antwort der Produktseite**: Code baut sie aus amtlichen Werten und Sätzen des BAG, die der Autor freigegeben hat,
+  ohne LLM ([ADR-037](docs/adr/037-evidence-answer.md)).
 - Die **Auswertung gegen die menschliche Referenz** (Z4, Z5): vier Modelle als Prüfer, gemessen an den Urteilen des
   Autors ([`tools/commentary_rag/z4/`](tools/commentary_rag/z4/), [Nachweis](docs/evidence/2026-12-11-z4-primary-run.md)).
+  Von den vier erreicht im Dezember eines, `gpt-6.2-astra`, die Schwellen: Kappa 0.69 gegen den Autor, 0.36 gegen eine
+  zweite Person, die bei 14 von 20 Antworten gleich urteilte wie er, Kappa 0.45
+  ([zweite Beurteilung](docs/evidence/2026-12-26-second-rating/README.md)).
 - Das getrennte **Experiment zum Fine-Tuning** (LoRA, Z3), nicht Teil des Produkts
   ([`change_extractor.py`](tools/commentary_rag/change_extractor.py),
   [Nachweis](docs/evidence/2026-12-03-z3-change-extractor.md)).
@@ -1846,14 +1891,14 @@ PROJECT_WORK = """\
 - Der **Versuch «Suche mit Kontextzeile»** ([`experiments/context-search/`](experiments/context-search/README.md)), nicht Teil des
   Produkts: Ein Modell schreibt vor jede Stelle der BAG-Kommentare eine Zeile, und eine Messung mit vorher festgelegter Regel
   vergleicht die Suche mit und ohne diese Zeile ([Nachweis](docs/evidence/2026-12-29-context-search.md)).
-- Der datierte Import mehrerer Ausgaben
-  ([`manifest.py`](services/ingestion/src/tarifhub_ingest/ingestion/manifest.py)) und der Ausgabenvergleich
-  ([`edition_comparison.py`](services/ingestion/src/tarifhub_ingest/ingestion/edition_comparison.py)).
-- Der **Dokumentenkorpus**: die Kommentare des BAG zu den Ausgaben der Analysenliste und das Handbuch zur
-  Analysenliste. Die Manifeste in [`data/manifests/`](data/manifests/) nennen Quelle und SHA-256 jedes Dokuments; die
-  Dokumente selbst liegen nicht im Repository.
+- Das ausgeführte **Notebook der KI-Pipeline** ([`notebooks/ai-pipeline/`](notebooks/ai-pipeline/README.md)): zehn Schritte vom PDF zur
+  Antwort am Code des Projekts, mit gespeicherten Ausgaben eines echten Laufs.
 - Das ausgeführte **Notebook** ([`notebooks/z6-change-analyst/`](notebooks/z6-change-analyst/README.md)): Kosten,
-  Tokens, Latenz, Traces, Z4 und Z5."""
+  Tokens, Latenz, Traces, Z4 und Z5.
+- Die **Architektur in zwölf Kapiteln** ([`docs/architecture/`](docs/architecture/README.md)) mit Entscheiden, Nachweisen und
+  Bildern.
+- Die **Folien** der Schlusspräsentation ([`praesentation/`](praesentation/README.md)) mit Drehbuch, Fragenliste und der
+  Quelle jeder Zahl."""
 
 
 @dataclasses.dataclass
@@ -2029,6 +2074,9 @@ def abgrenzung_text(repo: Path, commit: str, self_text: str | None = None) -> st
         "",
         *absent_table(repo, commit),
         "",
+        "Kommentare in unverändertem Code der Basis nennen noch einige dieser Dateien. Kein Test, kein Import und kein Befehl",
+        "dieses Ordners liest eine davon.",
+        "",
         "## Nachprüfen",
         "",
         "Aus dem Wurzelverzeichnis eines vollständigen Klons des Repositorys auf GitHub, wo das Werkzeug liegt; der zweite",
@@ -2040,6 +2088,10 @@ def abgrenzung_text(repo: Path, commit: str, self_text: str | None = None) -> st
         "```",
         "",
         local_copy_line(repo, commit),
+        "",
+        "Nachweise und Messprotokolle nennen auch Commits, die `main` nicht enthält: Die meisten Pull Requests kamen als ein einziger Commit auf",
+        "`main`. Die einzelnen Commits ihrer Branches liegen beim Pull Request auf GitHub, abrufbar mit `git fetch origin",
+        "pull/<Nummer>/head`. Der Ordner auf dem GitLab der Hochschule enthält diesen Verlauf nicht.",
         "",
     ])
 

@@ -8,7 +8,7 @@ packages, not advisories.
 | `npm audit` (whole tree) | 23 (4 critical, 6 high, 13 moderate) | 8 (3 critical, 2 high, 3 moderate) | 10 (3 critical, 2 high, 5 moderate) | 0 |
 | `npm audit --omit=dev` (shipped tree) | 2 (moderate: `next`, `semver`) | 0 | 0 | 0 |
 
-The stub apps `apps/meldepilot` and `apps/kassenflow` went from 15 each, 2 of them shipped, to 0.
+Two placeholder apps of the inherited base, only in the repository on GitHub, went from 15 each, 2 of them shipped, to 0.
 
 ## What was raised on 31 December
 
