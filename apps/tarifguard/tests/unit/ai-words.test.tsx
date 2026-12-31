@@ -28,6 +28,16 @@ describe("the words of the page", () => {
     expect(said(13, 23)).toBe("13 Aussagen bestehen, zehn werden nicht gezeigt");
   });
 
+  it("say how many approved reasons a draft lacks, and nothing where none is known to be missing", () => {
+    const said = (open: number, all: number) => W.missingReasons({ open, all });
+    expect(said(2, 7)).toBe("Hier fehlen mindestens 2 von 7 freigegebenen Gründen.");
+    expect(said(1, 4)).toBe("Hier fehlt mindestens 1 von 4 freigegebenen Gründen.");
+    expect(said(4, 4)).toBe("Hier fehlen alle 4 freigegebenen Gründe.");
+    expect(said(1, 1)).toBe("Hier fehlt der freigegebene Grund.");
+    expect(said(0, 7)).toBeNull();
+    expect(said(0, 0)).toBeNull();
+  });
+
   it("say how the agent went", () => {
     expect(W.codeFinds(3)).toBe("Code findet mit diesen Wörtern drei neue Stellen");
     expect(W.codeFinds(1)).toBe("Code findet mit diesen Wörtern eine neue Stelle");

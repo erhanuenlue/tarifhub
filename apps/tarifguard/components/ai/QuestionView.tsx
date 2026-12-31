@@ -13,9 +13,9 @@ import { EvidenceSourceViewer } from "@/components/analyst/EvidenceSourceViewer"
 import { SourceViewer } from "@/components/analyst/SourceViewer";
 import { type AnswerExcerpt, excerptOf } from "@/lib/ai-answer";
 import type { Health } from "@/lib/ai-health";
-import { costOf, firstStatement, linesOf, originOf, passagesOf, type RunView, shownWithFound } from "@/lib/ai-run";
+import { costOf, firstStatement, linesOf, originOf, passagesOf, reasonGap, type RunView, shownWithFound } from "@/lib/ai-run";
 import {
-  AGAIN, agentHeadline, askedPositions, checkedHeadline, checkers, checkingHeadline, codeFinds, dollars, draftHeadline, ENOUGH, inWords, modelPlace,
+  AGAIN, agentHeadline, askedPositions, checkedHeadline, checkers, checkingHeadline, codeFinds, dollars, draftHeadline, ENOUGH, inWords, missingReasons, modelPlace,
   NONE_LEFT, NOT_RUN, reads, restsOnSearch, searchHeadline, seconds, whoAnswers, WRITING,
 } from "@/lib/ai-words";
 import { AMOUNT_NOTE, type Anchor, type ComparisonInfo, longDate } from "@/lib/analyst";
@@ -227,6 +227,7 @@ export function QuestionView({
         ) : null}
         {stage === null ? <Idle stored={stored} /> : stage === "antwort" ? <Answer answer={answer} selection={selection} stored={stored} off={run.state === "off"} onOpen={(source) => setOriginal({ source })} /> : (
           <Stage
+            answer={answer}
             stage={stage}
             run={run}
             positions={selection.positions}
@@ -331,8 +332,9 @@ function Answer({ answer, selection, stored, off, onOpen }: { answer: CodeAnswer
 
 /** One of the four steps around the run: a headline, a line below it, and the picture with its column. */
 function Stage({
-  stage, run, positions, health, comparison, pick, opened, drawing, stacked, sent, stored, onPart, onPassage, onOpen, onPanel, go,
+  answer, stage, run, positions, health, comparison, pick, opened, drawing, stacked, sent, stored, onPart, onPassage, onOpen, onPanel, go,
 }: {
+  answer: CodeAnswer;
   stage: Exclude<StageId, "antwort">;
   run: ModelRun;
   positions: string[];
@@ -376,10 +378,14 @@ function Stage({
     : <CheckingColumn replies={view.replies} />;
   // a notice of the service or the note takes a second line; the page moves closer together and still fits the window
   const note = noted && !failure;
+  const missing = stage === "pruefung" && !failure && view.statements && answer.state === "ready" ? missingReasons(reasonGap(answer.answer, view.statements)) : null;
   const long = note || (failure ? (failure.detail ?? "").length + (stored ? 40 : 0) : typeof lead === "string" ? lead.length : 0) > 145;
   return (
     <div data-testid={"stage-" + stage} className={long ? "wide:-mt-2.5" : ""}>
-      <h2 className={HEADLINE} data-testid="headline">{failure ? failure.title : headline}</h2>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6">
+        <h2 className={HEADLINE} data-testid="headline">{failure ? failure.title : headline}</h2>
+        {missing ? <p className="text-[15px] leading-[22px] text-navy" data-testid="missing-reasons">{missing}</p> : null}
+      </div>
       <p className={"mt-0.5 min-h-6 text-base text-body " + (long ? "leading-6 wide:min-h-5 wide:leading-5" : "leading-6")} data-testid="lead">
         {failure ? <>{failure.detail ? failure.detail + " " : null}{stored}</> : lead}
       </p>
