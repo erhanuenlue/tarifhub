@@ -609,10 +609,11 @@ def test_an_answer_the_code_check_withheld_whole_is_not_put_to_the_judges():
 class Delayed(Oracle):
     """A judge that answers after ``delay`` seconds, with its own ``timeout_s``."""
 
-    def __init__(self, name, decide, *, delay: float, timeout_s: float, cost_usd: float = 0.0, calls: int = 1) -> None:
+    def __init__(self, name, decide, *, delay: float, timeout_s: float) -> None:
         super().__init__(name, decide)
         self.delay, self.timeout_s = delay, timeout_s
-        self.cost_usd, self.calls = cost_usd, calls
+        self.cost_usd = 0.0
+        self.calls = 1
 
     def judge(self, items, texts):
         """The readings, after the delay."""
@@ -637,8 +638,10 @@ def test_a_judge_that_answered_after_its_own_timeout_is_late_whatever_the_order(
 
 @pytest.mark.parametrize(("delay", "cost", "status"), [(0.75, 0.0301, "ran"), (2.0, 0.0001, "failed")], ids=["astra answers", "astra never does"])
 def test_what_a_late_judge_cost_stays_in_the_record_and_its_reading_does_not(delay, cost, status):
-    astra = Delayed("astra", _supports, delay=delay, timeout_s=1.0, cost_usd=0.03)
-    luna = Delayed("luna", _supports, delay=0.55, timeout_s=0.1, cost_usd=0.0001, calls=3)
+    astra = Delayed("astra", _supports, delay=delay, timeout_s=1.0)
+    astra.cost_usd = 0.03
+    luna = Delayed("luna", _supports, delay=0.55, timeout_s=0.1)
+    luna.cost_usd, luna.calls = 0.0001, 3
 
     source = _control(astra, luna)[1]["source_check"]
 
