@@ -389,14 +389,14 @@ The author approved the prepared questions' sentences one by one, and for the ot
 
 In Z4 a model answered 20 frozen questions in three variants; four other models judged them, measured against the author's ratings. A specialist with tariff experience rated the same 20 answers blind: 14 of 20 verdicts are the same, Cohen's kappa 0.45. One judge, `gpt-6.2-astra`, meets both limits against the author's ratings (0.69); against the specialist's ratings it reaches 0.36. On 28 December 2026, after these results were known, the newer `gpt-6.3-astra` judged the same answers in three passes: kappa 0.83, 0.69 and 0.69 against the author's ratings, both limits met in 3 of 3. This is about whole answers and says nothing about the product's check of single statements. The limits also miss something: the author had rated five of 20 further answers wrong, and neither of the two models called one of them wrong ([re-measurement](docs/evidence/2026-12-28-judge-remeasure/README.md)).
 
-On 29 December 2026 `gpt-6.3-astra` judged 100 new answers, and 60 of a reserve in which errors are more likely; the author had rated all of them blind. With December's instruction it clearly misses both limits: kappa 0.26, 0.39 and 0.33 in three passes, and of the 20 answers he rated wrong or misleading it did not recognise 14, 12 and 12 as wrong; 3 of them it called right in every pass. One rule added to the instruction is not shown to help. This too is about whole answers, not about the product's check of single statements ([evidence](docs/evidence/2026-12-29-judge-more-answers/README.md)).
+On 29 December 2026 `gpt-6.3-astra` judged 100 new answers, and 60 of a reserve in which errors are more likely; the author had rated all of them blind. With December's instruction it clearly misses both limits: kappa 0.26, 0.39 and 0.33 in three passes, and of the 20 answers he rated wrong or misleading it did not recognise 14, 12 and 12 as wrong; in each pass it called 3 of them right. One rule added to the instruction is not shown to help. This too is about whole answers, not about the product's check of single statements ([evidence](docs/evidence/2026-12-29-judge-more-answers/README.md)).
 
 ## Evaluation
 
 **Strongest and weakest result per step:**
 
 - **Search:** all evidence in the first five for 73 of 76 easy questions; weakest, the import's reasons (3 of 8).
-- **Agent:** Claude found 25 of 27 sentences the simple search left open; weakest, no answer changed, no advantage shown.
+- **Agent:** Claude found 25 of 27 sentences the simple search left open, which with as many passages closes 22 of them; weakest, no answer changed, no advantage shown.
 - **Drafts and checks:** no made-up reason passed (0 of 40); weakest, 35 of 71 statements not fully supported, a rule missed locally by the second check.
 - **Answer by code:** a second program agreed on all 174; weakest, completeness was judged by the author on samples, so read the original.
 - **Judges:** on 20 answers one of four agrees closely enough with the author, kappa 0.69; weakest, not with a second person, 0.36 (the two people gave the same verdict on 14 of the 20, kappa 0.45), and it missed all five wrong answers among 20 others. On new answers of 29 December its newer version misses both limits.

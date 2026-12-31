@@ -68,7 +68,7 @@ On 15 December the author decided to show [only statements that the checks confi
 
 ### Simple search stays the default
 
-On 21 December [the shown answer stayed the same](evidence/2026-12-21-search-ways/README.md) in 36 of 36 agent runs on six prepared questions. Where passages were missing, the agent found more evidence for the shown sentences in 9 of 9 runs with `claude-opus-5-5`, in 0 of 9 with Qwen3-4B. Claude also read more passages; given as many, the simple search closes 22 of the 27 gaps that Claude closed 25 of. By a rule fixed beforehand simple search stays the default.
+On 21 December [the shown answer stayed the same](evidence/2026-12-21-search-ways/README.md) in 36 of 36 agent runs on six prepared questions. Where passages were missing, the agent found more evidence for the shown sentences in 9 of 9 runs with `claude-opus-5-5`, in 0 of 9 with Qwen3-4B. Claude also read more passages; given as many, the simple search closes 22 of the 27 gaps that Claude closed 25 of, and 12 of the 27 with as many as Qwen3-4B read. By a rule fixed beforehand simple search stays the default.
 
 ### Supported, complete, useful
 
