@@ -29,8 +29,7 @@
    "20 Sekunden",
    "30 Minuten vor dem Vortrag",
    "1280 mal 720 CSS-Pixeln",
-   "150 %",
-   "125 %"
+   "100 %"
   ],
   "3": [
    "Vektorindex, BM25, Code"
@@ -3006,6 +3005,30 @@
      "line": 183,
      "quote": "| 14 | 19. Dez. | freigegebene Aussagen, Bogen zu Paar B | 71 Aussagen | 36 belegt, 31 teilweise, 4 nicht belegt; 35 von 71 nicht voll belegt | Entwicklung |",
      "sha256": "45a5532c5e8334f0c4b0f1d28ef8db88a3c9d7599c44941fb53a3c1d87de4acd"
+    },
+    {
+     "path": "docs/evidence/2026-12-23-reader-first.md",
+     "line": 39,
+     "quote": "| Paar 4700.00 und 1368.00 | Ab dem 1. Juli 2026 sinkt der Tarif um 5.0 Taxpunkte, von 21.6 auf 16.6.",
+     "sha256": "ea10f5de7ab031ca17178e742ed2fd8f4015fba71fa2b9d2d0baeb58fd0383f3"
+    },
+    {
+     "path": "docs/evidence/2026-12-29-text-and-amounts.md",
+     "line": 46,
+     "quote": "- «Die Auftragstaxe wird um CHF 10.- reduziert» presents the recommendation as the decision. The decision",
+     "sha256": "d72c2144755a6685c7f83386265968b2e5bc1b5fdc0523cc48978e838a45754c"
+    },
+    {
+     "path": "docs/evidence/2026-12-29-text-and-amounts.md",
+     "line": 49,
+     "quote": "Two rounds of finer word rules failed. Each repair opened the other direction.",
+     "sha256": "d72c2144755a6685c7f83386265968b2e5bc1b5fdc0523cc48978e838a45754c"
+    },
+    {
+     "path": "docs/evidence/2026-12-29-text-and-amounts.md",
+     "line": 63,
+     "quote": "38 correct wordings withheld on purpose. A further review found seven ways through, reproduced in nine",
+     "sha256": "d72c2144755a6685c7f83386265968b2e5bc1b5fdc0523cc48978e838a45754c"
     }
    ],
    "reread_after": "freeze"
@@ -3818,6 +3841,31 @@
     "1": "1 Taxpunkt = 1 Franken"
    },
    "reread_after": "stable"
+  },
+  {
+   "id": "d-betrag",
+   "slide": "D",
+   "sources": [
+    {
+     "path": "docs/evidence/2026-12-20-evidence-answer/approval-sheet.md",
+     "line": 91,
+     "quote": "> Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen, die Auftragstaxe um CHF 10.- zu reduzieren",
+     "sha256": "f594cf0644f0c7c63f83a9c07fd1c5dd08e4445ce9fdedd5b1217e2551f5680b"
+    },
+    {
+     "path": "docs/evidence/2026-12-20-evidence-answer/approval-sheet.md",
+     "line": 27,
+     "quote": "> Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-",
+     "sha256": "f594cf0644f0c7c63f83a9c07fd1c5dd08e4445ce9fdedd5b1217e2551f5680b"
+    },
+    {
+     "path": "docs/evidence/2026-12-23-reader-first.md",
+     "line": 39,
+     "quote": "| Paar 4700.00 und 1368.00 | Ab dem 1. Juli 2026 sinkt der Tarif um 5.0 Taxpunkte, von 21.6 auf 16.6.",
+     "sha256": "ea10f5de7ab031ca17178e742ed2fd8f4015fba71fa2b9d2d0baeb58fd0383f3"
+    }
+   ],
+   "reread_after": "freeze"
   },
   {
    "id": "s1-jan",

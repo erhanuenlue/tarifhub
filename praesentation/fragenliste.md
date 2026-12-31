@@ -349,7 +349,9 @@ Quelle: [Auswertung mit 20 Fragen](../docs/evidence/2026-12-11-z4-primary-run.md
 
 Das betrifft den Entwurf des Modells und den Weg, der ihn prüft. Von 40 Aussagen mit einem falschen Grund oder einer falschen Zuordnung, gebaut für diesen Test, nahm ein einzelnes Modell drei mindestens einmal an, alle Prüfungen zusammen keine. Auch von Sätzen mit umgedrehtem Sinn, je 20 auf dem Weg mit Claude und dem lokalen, kam in drei Durchgängen keiner durch. Dafür hielten sie auch wahre zurück, mit Claude 3, 3 und 5 von 17, lokal 2, 2 und 2 von 15. Bei Sätzen, die wirklich ein Modell schrieb, war es früher schlechter: Am 19. Dezember waren von 71 Sätzen aus sechs Auswahlen, welche die Freigabe durchliess, 35 nicht voll belegt. Darum baut heute Code die gültige Antwort.
 
-Quelle: [Falsche Gründe](../docs/evidence/2026-12-25-causal-judges.md), [Umgedrehter Sinn](../docs/evidence/2026-12-26-reversed-meaning.md), [Bewertungen, Eintrag 14](../docs/evidence/human-ratings.md)
+Wenn jemand fragt, ob es zehn oder fünf Franken sind: Beides steht im Kommentar. Zehn hat der Runde Tisch für die Auftragstaxe empfohlen, fünf hat das Eidgenössische Departement des Innern beschlossen, kurz EDI. Stellt eine Aussage des Modells die zehn als beschlossen dar, ist sie falsch. Dieser Fehler ist bekannt und offen. Drei Anläufe, ihn mit Code abzufangen, genügten nicht: Beim letzten hielt der Code auch richtige Aussagen zurück, und die Gegenprüfung fand sieben Wege daran vorbei. Darum ist keiner davon eingebaut. Die gültige Antwort trifft der Fehler nicht, dort steht der Wert aus der amtlichen Liste: von 21.6 auf 16.6 Taxpunkte.
+
+Quelle: [Falsche Gründe](../docs/evidence/2026-12-25-causal-judges.md), [Umgedrehter Sinn](../docs/evidence/2026-12-26-reversed-meaning.md), [Bewertungen, Eintrag 14](../docs/evidence/human-ratings.md), [Zwei offene Fehler mit Beträgen](../docs/evidence/2026-12-29-text-and-amounts.md#two-faults-with-amounts-remain-open)
 
 ## F36 · Euer Prüfmodell luna hat die eigene Schwelle verfehlt. Warum prüft es trotzdem?
 
