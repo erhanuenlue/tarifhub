@@ -12,6 +12,10 @@ const RUN = v02.served.run;
 const WORDING = RUN.answer.claims.map((c) => c.text);
 const stage = (page: Page) => page.getByTestId("stage");
 const note = (page: Page, id: string) => page.getByTestId("tile-note-" + id);
+/** Where a draft or a statement of a model stands, the page says once how it can be wrong and which answer is valid. */
+const AMOUNTS =
+  "Ein Sprachmodell kann einen Betrag der falschen Position zuordnen oder einen Vorschlag als Entscheid darstellen. Gültig ist die Antwort, die Code baut.";
+const amounts = (page: Page) => page.getByTestId("amount-note").allTextContents();
 
 /** Every window of a statement's wording that is no wording of the BAG, looked for in the page with its attributes. */
 const OFFICIAL = RUN.passages.map((p) => p.text).join(" ").replace(/\s+/g, " ");
@@ -223,6 +227,7 @@ for (const [name, want] of CASES) {
       await page.getByTestId("tile-" + id).click();
       await page.waitForTimeout(350);
       expect(await faults(page), id).toEqual([]);
+      expect(await amounts(page), id).toEqual(id === "entwurf" || (id === "pruefung" && want.released) ? [AMOUNTS] : []);
     }
     await page.getByTestId("tile-pruefung").click();
     if (name === "nothing") await expect(page.getByTestId("statement-detail")).toHaveAttribute("data-state", "withheld");
@@ -332,6 +337,7 @@ test("without check models the page says so in today's words and shows what code
   await runToEnd(page);
   await expect(page.getByTestId("lead")).toContainText("Übernommen ist nur, was der Code am amtlichen Änderungsdokument bestätigt");
   await expect(note(page, "pruefung")).toHaveText("2 von 15");
+  expect(await amounts(page)).toEqual([]); // no check model has passed anything: code confirmed what is shown
   expect(await faults(page)).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(720);
   await page.getByTestId("tile-agent").click();
@@ -355,6 +361,7 @@ test("the mock without the switch: the answer from code, four steps not run, and
   for (const id of ["suche", "agent", "entwurf", "pruefung"]) {
     await page.getByTestId("tile-" + id).click();
     await expect(page.getByTestId("footer")).toHaveText("GESPEICHERTLauf vom 20. Dezember 2026, 62.6 Sekunden, USD 0.76. Trace und Kosten");
+    expect(await amounts(page), id).toEqual(id === "entwurf" || id === "pruefung" ? [AMOUNTS] : []);
   }
   await expectTheCitations(page, RUN.answer.claims, RUN.passages, 15);
   await page.getByTestId("tile-antwort").click();
