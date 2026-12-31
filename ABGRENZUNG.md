@@ -78,9 +78,9 @@ von sieben Dokumenten des BAG und `QUELLE.md` mit ihrer Herkunft; sie sind Fremd
 | `praesentation/` | neu | 18 | 0 | 0 | 18 | 11495 | 0 |  |
 | `scripts/` | erweitert | 4 | 1 | 2 | 1 | 105 | 6 | Startskripte |
 | `services/` | erweitert | 157 | 113 | 31 | 13 | 6725 | 238 | Dienste der Plattform |
-| `tools/` | erweitert | 454 | 2 | 3 | 449 | 286343 | 3 | Werkzeuge; darin der Change Analyst |
+| `tools/` | erweitert | 454 | 2 | 3 | 449 | 286346 | 3 | Werkzeuge; darin der Change Analyst |
 | Dateien im Wurzelverzeichnis | erweitert | 12 | 1 | 6 | 5 | 774 | 146 |  |
-| **Summe** | | 2648 | 173 | 84 | 2391 | 2016088 | 1650 | |
+| **Summe** | | 2648 | 173 | 84 | 2391 | 2016091 | 1650 | |
 
 ## Module unter `tools/`, `services/` und `apps/`
 
@@ -94,7 +94,7 @@ von sieben Dokumenten des BAG und `QUELLE.md` mit ihrer Herkunft; sie sind Fremd
 | `services/mcp/` | übernommen, angepasst | 10 | 7 | 3 | 0 | 87 | 71 | MCP-Server mit lesenden Werkzeugen |
 | `services/serving/` | erweitert | 34 | 29 | 4 | 1 | 1166 | 28 | Lese-API (REST, FHIR R4) mit der semantischen Suche; übernommen: am Code unter `src/` änderte sich nichts, nur an README, Abhängigkeiten (`pyproject.toml`, `uv.lock`) und zwei Testdateien, eine davon neu |
 | `tools/bench/` | übernommen, angepasst | 1 | 0 | 1 | 0 | 1 | 1 | Messung der Antwortzeit der semantischen Suche |
-| `tools/commentary_rag/` | neu | 424 | 0 | 0 | 424 | 282176 | 0 | Change Analyst: Änderungsbericht, Suche in den BAG-Kommentaren, Belegagent, API, Auswertung |
+| `tools/commentary_rag/` | neu | 424 | 0 | 0 | 424 | 282179 | 0 | Change Analyst: Änderungsbericht, Suche in den BAG-Kommentaren, Belegagent, API, Auswertung |
 | `tools/docs_hook.py` | neu | 1 | 0 | 0 | 1 | 96 | 0 |  |
 | `tools/docs_navigation.py` | neu | 1 | 0 | 0 | 1 | 456 | 0 |  |
 | `tools/drawings/` | neu | 17 | 0 | 0 | 17 | 2402 | 0 |  |
