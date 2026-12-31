@@ -128,6 +128,12 @@ Hat es nicht weitergesucht:
 
 Wurde nichts zurückgehalten, fällt der letzte Satz weg.
 
+Steht rechts neben der Überschrift, dass freigegebene Gründe fehlen:
+
+> Und Code zählt nach: Nicht alle Gründe für die Tarifänderung, die ich freigegeben habe, stehen hier.
+
+Steht die Zeile nicht da, fällt der Satz weg. Die Zahl nie vorher ankündigen, und bei Schritt 5 nicht sagen, dass dort alle Gründe stehen: Die Kachel «Antwort» zeigt einen Auszug, alle stehen unter «Ganze Antwort mit allen Belegen».
+
 ### Schritt 5 · 5:30 bis 6:15 · Antwort und Original
 
 **Klicken:** Kachel «Antwort». Rechts ist der Satz im Original schon markiert. Beim letzten Satz «Original öffnen», dann steht die ganze Seite da.

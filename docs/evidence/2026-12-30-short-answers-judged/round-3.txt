@@ -1,0 +1,28 @@
+Bogen Kurzantworten, Runde 3
+{
+ "schema": "kurzantwort-urteil/1",
+ "sheet": "kurz3-cbe14a4c8914",
+ "runde": 3,
+ "stand": "48535a36ad5fd1116b1241b1d241b482bb9b7d75",
+ "regel_sha256": "53f8cc4909f3886042447a056b1891dae61a7bd0fec0e58a559b72919b6a4870",
+ "urteil_von": "Erhan, Autor und menschliche Referenz",
+ "kopiert": "2026-12-31T09:18:19.917Z",
+ "offen": [],
+ "antworten": {
+  "4700.00": {
+   "hash": "61a3ec41fe45219b6de5fbf1e6239aa2969fa468e8fcfc12099eb1f4ecef5e12",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "Beide Listen und die amtliche Änderung (S. 25) bestätigen die Senkung von 21,6 auf 16,6 TP ab 1. Juli 2026. Der erste Punkt auf S. 5 erklärt direkt die Kürzung um CHF 5. Die Schätzung bleibt als solche erkennbar. Eine Senkung um CHF 10 hatte der Runde Tisch lediglich empfohlen. Den ausführlichen EDI-Entscheid könnte man für bessere Lesbarkeit in die ganze Antwort verschieben.",
+   "zeit": "2026-12-31T09:17:50.859Z"
+  }
+ },
+ "wortlaut": {
+  "teil": {
+   "worte": "«Aus einer Aufzählung des Kommentars: Hier steht nur der Teil zu dieser Position. Die übrigen Punkte stehen in der ganzen Antwort.»",
+   "darf_so_heissen": "ja",
+   "bemerkung": "Der Hinweis kann so bleiben. Er macht die Auswahl transparent. Auf S. 5 begründet nur der erste der drei Punkte die Senkung der Auftragstaxe. Die beiden anderen betreffen automatisierte Analysen."
+  }
+ }
+}

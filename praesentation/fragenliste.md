@@ -62,7 +62,9 @@ Wenn jemand fragt, was fehlte: Bei 33 der 35 fehlte der Bezug zur gefragten Posi
 
 Wenn jemand fragt, von welchem Modell sie waren: von Claude und vom damaligen lokalen Modell, Qwen3-4B. Seit dem 24. Dezember schreibt lokal Qwen3.5-9B.
 
-Quelle: [Bewertungen, Eintrag 14](../docs/evidence/human-ratings.md), [ADR-037](../docs/adr/037-evidence-answer.md)
+Wenn jemand fragt, warum dem Entwurf Gründe fehlen und ob sie in der Antwort stehen: Entweder schreibt das Modell einen Grund nicht, oder die Prüfung hält den Satz zurück. Gemessen habe ich das am 31. Dezember an der Frage nach 4700.00 allein: Claude schrieb in allen zehn Läufen die vier Gründe, gezeigt wurden im Mittel 3.7. Das lokale Modell schrieb keinen. In der gültigen Antwort fehlt keiner, den ich freigegeben habe: Die Kachel «Antwort» zeigt beim Paar nur den Kern, alle Gründe stehen unter «Ganze Antwort mit allen Belegen». «Mindestens» steht dort, weil Code nur sieht, welche Stelle eine Aussage nennt, nicht, ob sie den Grund auch sagt.
+
+Quelle: [Bewertungen, Eintrag 14](../docs/evidence/human-ratings.md), [ADR-037](../docs/adr/037-evidence-answer.md), [Messung vom 31. Dezember](../docs/evidence/2026-12-31-own-section-first.md)
 
 ## F9 · Wozu braucht es das Sprachmodell noch, wenn Code antwortet?
 
@@ -74,11 +76,11 @@ Quelle: [ADR-037](../docs/adr/037-evidence-answer.md), [README.md](../README.md)
 
 Vier Dinge. Den Auftrag mit seinen Regeln, auf Englisch. Die Frage. Angaben von Code, auf Deutsch: die zwei Tarifänderungen, je mit einem fertigen Satz, den es wörtlich übernehmen soll, welche Stelle das Datum und welche den Zusammenhang nennt, und ein paar Schreibregeln. Und die Stellen aus dem Kommentar, zuerst fünf, nach seiner Suche höchstens zehn. Das Fachwort dafür ist Prompt Augmentation. Die Sätze zu den Werten sind also vorgegeben, die übrigen formuliert das Modell selbst.
 
-Wenn jemand fragt, nach welcher Regel Code die ersten fünf wählt: Je Position zuerst Stellen mit Sätzen, die das kleine Modell beim Import mit der Änderung verknüpft hat, dann Stellen, die ihren Tarifschritt, ihre Nummer oder ihre Bezeichnung nennen. Eine Stelle jeder Position und die Stellen mit dem Datum haben Vorrang, freie Plätze füllen weitere solche Stellen und die Rangliste der Suche. Wie stark eine falsche Verknüpfung dort wirkt, habe ich nicht gemessen. Das Modell darf danach selbst weitersuchen, und was es schreibt, wird geprüft.
+Wenn jemand fragt, nach welcher Regel Code die ersten fünf wählt: Je Position zuerst Stellen mit Sätzen, die das kleine Modell beim Import mit der Änderung verknüpft hat, dann Stellen, die ihren Tarifschritt, ihre Nummer oder ihre Bezeichnung nennen. Eine Stelle jeder Position und die Stellen mit dem Datum haben Vorrang, freie Plätze füllen weitere solche Stellen und die Rangliste der Suche. Eine falsche Verknüpfung kann dort Gründe verdrängen: Bei der Frage nach 4700.00 allein steht unter diesen fünf keiner der vier Gründe, die ich freigegeben habe. Fragt man jede der 174 geänderten Positionen allein, sind es 188 von 212 Gründen, 132-mal ist das aber derselbe Satz. Am 31. Dezember habe ich einen anderen Anfang gemessen, der alle vier bringt. Die Entwürfe zeigten damit im Mittel nicht mehr Gründe, darum bleibt es, wie es ist. Das Modell darf danach selbst weitersuchen, und was es schreibt, wird geprüft.
 
 Zeigen: Kachel «Entwurf», rechts «Was das Modell dafür bekommt», und «Alles im Wortlaut ansehen».
 
-Quelle: [Auftrag an das Modell](../tools/commentary_rag/generation.py), [product_evidence.py](../tools/commentary_rag/product_evidence.py), [ADR-026](../docs/adr/026-commentary-evidence-search.md)
+Quelle: [Auftrag an das Modell](../tools/commentary_rag/generation.py), [product_evidence.py](../tools/commentary_rag/product_evidence.py), [ADR-026](../docs/adr/026-commentary-evidence-search.md), [Messung vom 31. Dezember](../docs/evidence/2026-12-31-own-section-first.md)
 
 ## F71 · Im gespeicherten Lauf kamen 12 von 15 Aussagen durch. Welche davon ist falsch?
 
@@ -96,11 +98,11 @@ Quelle: [README.md](../README.md), Abschnitte «What TarifHub does» und «Archi
 
 Mit den amtlichen Dateien und mit meinen Freigaben stimmen sie überein, 174 von 174. Das hat ein eigenes Programm geprüft, das die Dateien des BAG selbst liest und keinen Code mit der Antwort teilt. Nicht für jede Antwort beurteilt ist, ob sie vollständig und brauchbar ist. Ich habe Sätze und Formen für Gruppen von Positionen freigegeben und nicht jede Antwort einzeln beurteilt. In einer Stichprobe vom 25. Dezember waren in der ersten Runde 19 von 20 korrekt, 16 vollständig und 14 brauchbar. Was ich beanstandete, ist korrigiert. Die Auswahl war bewusst, über alle 174 sagt sie nichts.
 
-Wenn jemand fragt, ob ich auch die Seite der Demo beurteilt habe: Beurteilt habe ich die ganze Antwort auf der Produktseite. Die Hauptseite zeigt davon einen Auszug, den habe ich nicht eigens beurteilt.
+Wenn jemand fragt, ob ich auch die Seite der Demo beurteilt habe: Beurteilt habe ich die ganze Antwort auf der Produktseite. Die Hauptseite zeigt davon einen Auszug, die Kurzantwort. Alle sechs habe ich am 30. Dezember beurteilt: Alle waren korrekt, vier noch nicht vollständig und brauchbar. Bei 4700.00 fehlte der Grund, bei den drei anderen, worauf sich das neue Datum bezieht. Das ist behoben, und ich habe diese vier noch einmal beurteilt: 3 von 4 bestanden. Die letzte, 4700.00, bestand am 31. Dezember nach einer zweiten Korrektur.
 
 Wenn jemand fragt, wer das Programm schrieb: Es kam mit demselben Pull Request wie die Antwort. Geprüft ist es mit 73 absichtlich verdorbenen Antworten, es bemerkte alle, und Codex hat die Änderung geprüft.
 
-Quelle: [Zweite Runde](../docs/evidence/2026-12-25-second-round-fixes.md), [Antworten des Produkts](../docs/evidence/2026-12-26-product-answers/README.md), [Architektur, Kapitel 10](../docs/architecture/10-quality-and-evaluation.md)
+Quelle: [Zweite Runde](../docs/evidence/2026-12-25-second-round-fixes.md), [Antworten des Produkts](../docs/evidence/2026-12-26-product-answers/README.md), [Kurzantworten der Hauptseite](../docs/evidence/2026-12-30-short-answers-judged.md), [Architektur, Kapitel 10](../docs/architecture/10-quality-and-evaluation.md)
 
 ## F12 · Würde die Suche allein die richtigen Sätze finden?
 
@@ -304,7 +306,7 @@ Quelle: [40 Sätze, davon 32 zum zweiten Mal](../docs/evidence/2026-12-26-forty-
 
 ## F32 · Was hast du selbst beurteilt?
 
-Alles, was als menschliches Urteil gezählt wird, mit einer Ausnahme: der zweiten Beurteilung durch die Fachperson, sie stimmte bei 14 von 20 Antworten mit mir überein. Das Verzeichnis hat 50 Einträge, jeder mit Datum, Umfang und Ergebnis, alle in docs/evidence/human-ratings.md. Das sind Antworten, einzelne Aussagen, Trainingsdaten, Suchfragen und die Sätze, die das Produkt zeigen darf. Die Einträge überschneiden sich, darum zähle ich sie nie zusammen. 19 der 60 Antworten aus der Auswertung mit den 20 Fragen hat niemand beurteilt. Die 60 schrieb eine frühere Fassung im Dezember, noch ohne die Prüfung danach. Sie sind nicht der Entwurf aus der Demo. 40 davon beurteilte ich nach einer Ziehung: 29 ja, 6 teilweise, 5 nein. Die Fachperson urteilte bei denselben 40 strenger: 21, 9 und 10. Eine weitere las ich gezielt nach, sie war «nein» und zählt hier nicht mit.
+Alles, was als menschliches Urteil gezählt wird, mit einer Ausnahme: der zweiten Beurteilung durch die Fachperson, sie stimmte bei 14 von 20 Antworten mit mir überein. Das Verzeichnis hat 52 Einträge, jeder mit Datum, Umfang und Ergebnis, alle in docs/evidence/human-ratings.md. Das sind Antworten, einzelne Aussagen, Trainingsdaten, Suchfragen und die Sätze, die das Produkt zeigen darf. Die Einträge überschneiden sich, darum zähle ich sie nie zusammen. 19 der 60 Antworten aus der Auswertung mit den 20 Fragen hat niemand beurteilt. Die 60 schrieb eine frühere Fassung im Dezember, noch ohne die Prüfung danach. Sie sind nicht der Entwurf aus der Demo. 40 davon beurteilte ich nach einer Ziehung: 29 ja, 6 teilweise, 5 nein. Die Fachperson urteilte bei denselben 40 strenger: 21, 9 und 10. Eine weitere las ich gezielt nach, sie war «nein» und zählt hier nicht mit.
 
 Am 29. Dezember kamen 100 neue Antworten dazu, von zwei Modellen, nach Los verteilt, und ich sah nicht, welches welche schrieb: 57 ja, 34 teilweise, 9 nein. Danach 60 weitere, nur damit genug falsche darunter sind: 25 ja, 24 teilweise, 11 nein. Wie oft ein Modell falsch antwortet, sagt das nicht. Auf 42 der 160 gibt der Kommentar absichtlich keine Antwort.
 

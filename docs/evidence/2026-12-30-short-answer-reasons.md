@@ -52,7 +52,7 @@ Compared with `55caba9a` on the same 174 single answers and both pairs, only the
 - One reason on page 4 refers to «den Vorschlag». The recommendation it refers to appears only in the whole answer.
 - For 4700.00 with 1368.00 the headline explains the link between the positions. The cut-out shows the same passage as the first reason for the increase to 1368.00. The other two reasons and the four reasons for the cut to 4700.00 remain in the whole answer. For 1368.00 alone the headline explains the increase and the same two further reasons remain in the whole answer.
 - Some other positions need an official text, table, note or column heading alongside a quotation. The main page would have to show those parts before offering such a position. A test checks every commentary card in the six recorded answers, including the pair cards and those outside the excerpt, for those dependencies and attached footnotes.
-- The checks cover selection and attribution. They do not measure whether readers find the answers complete or useful.
+- The checks cover selection and attribution. They do not measure whether readers find the answers complete or useful. Added on 31 December 2026: the author judged the six short answers himself, in three rounds ([record](2026-12-30-short-answers-judged.md)); he knows the answers.
 
 ## How to repeat the comparison
 

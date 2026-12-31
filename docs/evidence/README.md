@@ -93,6 +93,7 @@ The table lists every record that a page of this documentation refers to: first 
 | 2026-12-29 | [29 December 2026 · The check of the text](2026-12-29-text-and-amounts.md) |
 | 2026-12-30 | [The reviewed reader with two added rules, tried once and still switched off](2026-12-30-reader-history.md) |
 | 2026-12-30 | [The short answer on the main page says why](2026-12-30-short-answer-reasons.md) |
+| 2026-12-30 | [The six short answers of the main page, judged by the author](2026-12-30-short-answers-judged.md) |
 | 2026-12-31 | [Starting from the position's own section: measured and not taken over](2026-12-31-own-section-first.md) |
 
 <!-- evidence-records:end -->

@@ -758,6 +758,8 @@ model, and with the mock, only the first runs, and the four tiles before «Antwo
   `alle-aenderungen` is another one (`agent_search.py`, ten passages, its words stay hidden). Never mix them.
 - `lib/ai-run.ts` builds the picture from the steps of the server while a run goes on and from the response at its end. `statements` is null until the response
   is there: nothing of a draft, no line and no sign of what is withheld can be in the page before the release gate is through. Keep it so.
+- `reasonGap` in `lib/ai-run.ts` counts, for «Prüfung», the approved reasons that no shown statement cites. It is a lower bound: a reason in two passages needs one of them, the EDI's decision
+  told in sections 2.4 and 2.5 needs one of the two, and a statement that code confirmed at the amendment counts for none. At zero the page says nothing. Never turn that into «vollständig».
 - A line of the picture is one entry of `answer.claims[].citations`, nothing else. A withheld statement has none, because the response does not say what it cited.
 - `GET /api/v1/agent-runs/progress/<uuid>` (`run_progress.py`) tells the steps, asked every 500 ms; the page sends the UUID as `progress` of its `POST agent-runs`. What
   it can say is the closed list `STEPS`. The recorder only listens: `test_run_progress.py` holds the requests to every provider to those without a token. A new step

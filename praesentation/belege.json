@@ -2220,8 +2220,20 @@
     {
      "path": "docs/architecture/10-quality-and-evaluation.md",
      "line": 17,
-     "quote": "The answers of the product page were judged on the page that now stands at `/change-analyst/alle-aenderungen`. The excerpt on the main page has not been judged.",
-     "sha256": "b5116664b01800bfe0ece44d06cc51ce05e42a1877703100afcc19fdce68a155"
+     "quote": "The answers of the product page were judged on the page that now stands at `/change-analyst/alle-aenderungen`. The six excerpts on the main page were judged apart from them.",
+     "sha256": "838466eb4ad69782a1be9ad1c7ac86845e8e71c786759cc218f9b0268080b434"
+    },
+    {
+     "path": "docs/evidence/human-ratings.md",
+     "line": 1460,
+     "quote": "### 51 · Die sechs Kurzantworten der Hauptseite, drei Runden (30. und 31. Dezember 2026)",
+     "sha256": "e24775de115c09e0d70461826fdf7085c239ca1dee0a4a3a32a35a691f1a86c5"
+    },
+    {
+     "path": "docs/evidence/human-ratings.md",
+     "line": 1465,
+     "quote": "- **Ergebnis:** Runde 1: korrekt 6 von 6, vollständig 2 von 6, brauchbar 2 von 6, bestanden 2 von 6. Runde 2: korrekt 4 von 4, vollständig 4 von 4, brauchbar 3 von 4, bestanden 3 von 4. Runde 3: 4700.00 korrekt, vollständig und brauchbar, also bestanden.",
+     "sha256": "e24775de115c09e0d70461826fdf7085c239ca1dee0a4a3a32a35a691f1a86c5"
     }
    ],
    "reread_after": "freeze"
@@ -2874,27 +2886,27 @@
     },
     {
      "path": "docs/evidence/human-ratings.md",
-     "line": 1454,
+     "line": 1490,
      "quote": "**19 der 60 Antworten aus Z4:** Die Einträge 6, 8 und 44 umfassen 41.",
-     "sha256": "45a5532c5e8334f0c4b0f1d28ef8db88a3c9d7599c44941fb53a3c1d87de4acd"
+     "sha256": "e24775de115c09e0d70461826fdf7085c239ca1dee0a4a3a32a35a691f1a86c5"
     },
     {
      "path": "docs/evidence/human-ratings.md",
-     "line": 1411,
+     "line": 1417,
      "quote": "### 49 · 160 neue Antworten und die Aussagen dazu (29. Dezember 2026)",
-     "sha256": "45a5532c5e8334f0c4b0f1d28ef8db88a3c9d7599c44941fb53a3c1d87de4acd"
+     "sha256": "e24775de115c09e0d70461826fdf7085c239ca1dee0a4a3a32a35a691f1a86c5"
     },
     {
      "path": "docs/evidence/human-ratings.md",
-     "line": 1437,
-     "quote": "### 50 · Gründe zu 16 neuen Fällen (29. Dezember 2026)",
-     "sha256": "45a5532c5e8334f0c4b0f1d28ef8db88a3c9d7599c44941fb53a3c1d87de4acd"
+     "line": 1471,
+     "quote": "### 52 · Sechs Entwürfe zu 4700.00, zwei Fassungen der ersten Textstellen (31. Dezember 2026)",
+     "sha256": "e24775de115c09e0d70461826fdf7085c239ca1dee0a4a3a32a35a691f1a86c5"
     },
     {
      "path": "docs/evidence/human-ratings.md",
-     "line": 1419,
+     "line": 1425,
      "quote": "Die 100 Antworten: 57 ja, 34 teilweise, 9 nein. Die 60 weiteren: 25 ja, 24 teilweise, 11 nein.",
-     "sha256": "45a5532c5e8334f0c4b0f1d28ef8db88a3c9d7599c44941fb53a3c1d87de4acd"
+     "sha256": "e24775de115c09e0d70461826fdf7085c239ca1dee0a4a3a32a35a691f1a86c5"
     },
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
@@ -6578,7 +6590,8 @@
    "id": "f8",
    "slide": "F8",
    "derived": {
-    "33": "the author's remarks name a missing or unclear tie to the position for 33 of the 35, ADR-037"
+    "33": "the author's remarks name a missing or unclear tie to the position for 33 of the 35, ADR-037",
+    "3.7": "3.70 on the page"
    },
    "sources": [
     {
@@ -6586,6 +6599,30 @@
      "line": 14,
      "quote": "On 19 December the author judged 71 statements the gate had let through, its second check included: 36 supported, 31 partly, 4 not, so 35 of 71 were not fully supported",
      "sha256": "7e3ef92ddef296610da3221a1613f7bb0752a506d77a92643c83f528013f184d"
+    },
+    {
+     "path": "docs/evidence/2026-12-31-own-section-first.md",
+     "line": 3,
+     "quote": "**For one question, on 4700.00 alone,",
+     "sha256": "1a2558586018335049b98cc5dc187a058674ce74a204ac48205731b84c8b9f1a"
+    },
+    {
+     "path": "docs/evidence/2026-12-31-own-section-first.md",
+     "line": 3,
+     "quote": "After the product checks, Claude showed 3.50 reasons on average instead of 3.70.",
+     "sha256": "1a2558586018335049b98cc5dc187a058674ce74a204ac48205731b84c8b9f1a"
+    },
+    {
+     "path": "docs/evidence/2026-12-31-own-section-first.md",
+     "line": 10,
+     "quote": "| Runs | 31 December 2026. Claude Opus 5.5 ran ten times per version",
+     "sha256": "1a2558586018335049b98cc5dc187a058674ce74a204ac48205731b84c8b9f1a"
+    },
+    {
+     "path": "docs/evidence/2026-12-31-own-section-first.md",
+     "line": 45,
+     "quote": "| Mean in all statements written, shown or not | 4.00 | 4.00 | 0.00 | 3.00 |",
+     "sha256": "1a2558586018335049b98cc5dc187a058674ce74a204ac48205731b84c8b9f1a"
     }
    ],
    "reread_after": "freeze"
@@ -7365,6 +7402,42 @@
      "line": 67,
      "quote": "You explain changes to the Swiss Analysenliste (AL) to a tariff analyst, using only the BAG",
      "sha256": "4ee8822cae96985a5a9e0ec62bda34c9b12574625524913b16530ff54e416e3a"
+    },
+    {
+     "path": "docs/evidence/2026-12-31-own-section-first.md",
+     "line": 25,
+     "quote": "| Reasons for 4700.00 alone, of 4 | 0 | 4 |",
+     "sha256": "1a2558586018335049b98cc5dc187a058674ce74a204ac48205731b84c8b9f1a"
+    },
+    {
+     "path": "docs/evidence/2026-12-31-own-section-first.md",
+     "line": 3,
+     "quote": "Neither model showed more reasons on average.",
+     "sha256": "1a2558586018335049b98cc5dc187a058674ce74a204ac48205731b84c8b9f1a"
+    },
+    {
+     "path": "docs/evidence/2026-12-31-own-section-first.md",
+     "line": 10,
+     "quote": "| Runs | 31 December 2026. Claude Opus 5.5 ran ten times per version",
+     "sha256": "1a2558586018335049b98cc5dc187a058674ce74a204ac48205731b84c8b9f1a"
+    },
+    {
+     "path": "docs/evidence/2026-12-31-own-section-first.md",
+     "line": 21,
+     "quote": "all 174 changed positions",
+     "sha256": "1a2558586018335049b98cc5dc187a058674ce74a204ac48205731b84c8b9f1a"
+    },
+    {
+     "path": "docs/evidence/2026-12-31-own-section-first.md",
+     "line": 26,
+     "quote": "| Reasons across the single positions, of 212 | 188 | 192 |",
+     "sha256": "1a2558586018335049b98cc5dc187a058674ce74a204ac48205731b84c8b9f1a"
+    },
+    {
+     "path": "docs/architecture/06-runtime-view.md",
+     "line": 13,
+     "quote": "132 of these one sentence that explains 132 positions",
+     "sha256": "20644c56fd06c16e28d636fb9aa99dfa6cdafcd7184c2d3ebd3a6c97aa17dc36"
     }
    ],
    "reread_after": "freeze"
