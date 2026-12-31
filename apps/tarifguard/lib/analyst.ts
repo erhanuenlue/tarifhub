@@ -845,7 +845,7 @@ export const CODE_CHECKS = [
   "ob eine genannte Passage die Zahlen der Aussage enthält",
   "ob ein Taxpunkt-Schritt (von A auf B) der gewählten Position dem Brief entspricht",
   "ob sie eine Änderung verneint, die der Brief belegt",
-  "ob ihr Text vollständig ist und keine technischen Zeichen enthält",
+  "ob ihr Text vollständig ist und keine technischen Zeichen enthält, ausser bei Aussagen, die der Code am Änderungsdokument bestätigt",
 ];
 /** A stored run predates the check of the text and lists only the checks in use at the time. */
 const CHECKS_OF_A_STORED_RUN = 6;
