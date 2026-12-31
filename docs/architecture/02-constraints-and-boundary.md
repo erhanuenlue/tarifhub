@@ -10,7 +10,7 @@ This chapter names the frame of the project work and the rules it had to keep. I
 
 ## Frame
 
-TarifHub's Change Analyst is an individual project in the module CAS AI Engineering, to be submitted on 8 January 2027. It has one author, Erhan. He builds the system, approves the commentary sentences the product page shows, and rates answers; his ratings are the reference against which the model judges are measured ([ADR-036](../adr/036-evaluation-data-and-judges.md)). That one person holds all three roles limits what the evidence can show, and each chapter says so where it matters.
+TarifHub's Change Analyst is an individual project in the module CAS AI Engineering. It has one author, Erhan. He builds the system, approves the commentary sentences the product page shows, and rates answers; his ratings are the reference against which the model judges are measured ([ADR-036](../adr/036-evaluation-data-and-judges.md)). That one person holds all three roles limits what the evidence can show, and each chapter says so where it matters.
 
 The project work does not start from nothing. It is built on the platform submitted on 3 July 2026, the inherited base (commit 530f850). This documentation describes only the project work. The inherited base appears in this chapter, once, as what was taken over.
 

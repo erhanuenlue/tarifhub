@@ -81,7 +81,7 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 22,
      "quote": "30 held-out questions over at least 8 change families | 20 questions in 5 families, four per family, frozen on 8 Dec 2026",
-     "sha256": "bc647f00769cdef486f4a6fe733a460ad632c42084041396ca28285f9a9dd1b9"
+     "sha256": "452dfeff391bb7d1be9355a7b2b7d13a5c44c0df19f3720428881f7ddfc8747a"
     },
     {
      "path": "docs/evidence/2026-12-11-z4-primary-run.md",
@@ -174,7 +174,7 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 22,
      "quote": "30 held-out questions over at least 8 change families | 20 questions in 5 families, four per family, frozen on 8 Dec 2026",
-     "sha256": "bc647f00769cdef486f4a6fe733a460ad632c42084041396ca28285f9a9dd1b9"
+     "sha256": "452dfeff391bb7d1be9355a7b2b7d13a5c44c0df19f3720428881f7ddfc8747a"
     }
    ],
    "reread_after": "freeze"
@@ -222,7 +222,7 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 22,
      "quote": "30 held-out questions over at least 8 change families | 20 questions in 5 families, four per family, frozen on 8 Dec 2026",
-     "sha256": "bc647f00769cdef486f4a6fe733a460ad632c42084041396ca28285f9a9dd1b9"
+     "sha256": "452dfeff391bb7d1be9355a7b2b7d13a5c44c0df19f3720428881f7ddfc8747a"
     },
     {
      "path": "docs/adr/036-evaluation-data-and-judges.md",
@@ -808,8 +808,8 @@
     {
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 73,
-     "quote": "So the comparison of the three variants within this run stands as a description, with the limits of the first row of the table (no test of a difference).",
-     "sha256": "bc647f00769cdef486f4a6fe733a460ad632c42084041396ca28285f9a9dd1b9"
+     "quote": "So the comparison of the three variants within this run stands as a description, with the limits of the row on the 30 held-out questions (no test of a difference).",
+     "sha256": "452dfeff391bb7d1be9355a7b2b7d13a5c44c0df19f3720428881f7ddfc8747a"
     }
    ],
    "reread_after": "phase 2"
@@ -864,9 +864,9 @@
    "sources": [
     {
      "path": "README.md",
-     "line": 440,
+     "line": 442,
      "quote": "| run on 9 to 11 December 2026:",
-     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
+     "sha256": "061a7f9bdcda1e4647816beb8535872b94f6a673dc941a9081a5ebee6e24a021"
     }
    ],
    "reread_after": "freeze"
@@ -1534,7 +1534,7 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 22,
      "quote": "30 held-out questions over at least 8 change families | 20 questions in 5 families, four per family, frozen on 8 Dec 2026",
-     "sha256": "bc647f00769cdef486f4a6fe733a460ad632c42084041396ca28285f9a9dd1b9"
+     "sha256": "452dfeff391bb7d1be9355a7b2b7d13a5c44c0df19f3720428881f7ddfc8747a"
     }
    ],
    "reread_after": "phase 2"
@@ -1548,13 +1548,13 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 61,
      "quote": "\"Unexposed\" says only that no recorded model run and no development snapshot held a test family's text (ADR-036, Consequences).",
-     "sha256": "bc647f00769cdef486f4a6fe733a460ad632c42084041396ca28285f9a9dd1b9"
+     "sha256": "452dfeff391bb7d1be9355a7b2b7d13a5c44c0df19f3720428881f7ddfc8747a"
     },
     {
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 22,
      "quote": "30 held-out questions over at least 8 change families | 20 questions in 5 families, four per family, frozen on 8 Dec 2026",
-     "sha256": "bc647f00769cdef486f4a6fe733a460ad632c42084041396ca28285f9a9dd1b9"
+     "sha256": "452dfeff391bb7d1be9355a7b2b7d13a5c44c0df19f3720428881f7ddfc8747a"
     }
    ],
    "reread_after": "phase 2"
@@ -1568,13 +1568,13 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 43,
      "quote": "ZB1, 3.2 (Table 2, Z5) and 4.1: at least 20 answers rated blind by two people",
-     "sha256": "bc647f00769cdef486f4a6fe733a460ad632c42084041396ca28285f9a9dd1b9"
+     "sha256": "452dfeff391bb7d1be9355a7b2b7d13a5c44c0df19f3720428881f7ddfc8747a"
     },
     {
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 43,
      "quote": "14 of 20 verdicts are the same, Cohen's kappa 0.45; over the 40 answers rated by both it is 32 of 40 and 0.64",
-     "sha256": "bc647f00769cdef486f4a6fe733a460ad632c42084041396ca28285f9a9dd1b9"
+     "sha256": "452dfeff391bb7d1be9355a7b2b7d13a5c44c0df19f3720428881f7ddfc8747a"
     },
     {
      "path": "docs/evidence/2026-12-26-second-rating/README.md",
@@ -1606,7 +1606,7 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 41,
      "quote": "**Changed: variant C ran the regex arm, not a trained extractor.**",
-     "sha256": "bc647f00769cdef486f4a6fe733a460ad632c42084041396ca28285f9a9dd1b9"
+     "sha256": "452dfeff391bb7d1be9355a7b2b7d13a5c44c0df19f3720428881f7ddfc8747a"
     }
    ],
    "reread_after": "phase 2"
@@ -1620,7 +1620,7 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 28,
      "quote": "An own loop with one search tool, bounded in code to two searches and three model calls per attempt (ADR-026).",
-     "sha256": "bc647f00769cdef486f4a6fe733a460ad632c42084041396ca28285f9a9dd1b9"
+     "sha256": "452dfeff391bb7d1be9355a7b2b7d13a5c44c0df19f3720428881f7ddfc8747a"
     }
    ],
    "reread_after": "phase 2"
@@ -1634,7 +1634,7 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 37,
      "quote": "300 to 500 change records from a teacher model, a teacher pilot of 30 records checked by hand",
-     "sha256": "bc647f00769cdef486f4a6fe733a460ad632c42084041396ca28285f9a9dd1b9"
+     "sha256": "452dfeff391bb7d1be9355a7b2b7d13a5c44c0df19f3720428881f7ddfc8747a"
     }
    ],
    "reread_after": "phase 2"
@@ -1662,7 +1662,7 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 39,
      "quote": "\"H2 is not decidable on the pre-2026 test families alone (enumerations only)\" (ADR-034, Consequences)",
-     "sha256": "bc647f00769cdef486f4a6fe733a460ad632c42084041396ca28285f9a9dd1b9"
+     "sha256": "452dfeff391bb7d1be9355a7b2b7d13a5c44c0df19f3720428881f7ddfc8747a"
     }
    ],
    "reread_after": "phase 2"
@@ -1676,7 +1676,7 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 39,
      "quote": "ZB1, 4.1: 30 development and 50 held-out test records for the extractor evaluation",
-     "sha256": "bc647f00769cdef486f4a6fe733a460ad632c42084041396ca28285f9a9dd1b9"
+     "sha256": "452dfeff391bb7d1be9355a7b2b7d13a5c44c0df19f3720428881f7ddfc8747a"
     }
    ],
    "reread_after": "phase 2"
@@ -1813,7 +1813,7 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 22,
      "quote": "30 held-out questions over at least 8 change families | 20 questions in 5 families, four per family, frozen on 8 Dec 2026",
-     "sha256": "bc647f00769cdef486f4a6fe733a460ad632c42084041396ca28285f9a9dd1b9"
+     "sha256": "452dfeff391bb7d1be9355a7b2b7d13a5c44c0df19f3720428881f7ddfc8747a"
     },
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
@@ -1837,9 +1837,9 @@
    "sources": [
     {
      "path": "README.md",
-     "line": 498,
+     "line": 500,
      "quote": "The console is a small demonstration without a login and without patient data. It is no billing system, and an answer is no legal advice.",
-     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
+     "sha256": "061a7f9bdcda1e4647816beb8535872b94f6a673dc941a9081a5ebee6e24a021"
     }
    ],
    "reread_after": "freeze"
@@ -1851,9 +1851,9 @@
    "sources": [
     {
      "path": "README.md",
-     "line": 334,
+     "line": 336,
      "quote": "| Claude API route: agent, model order and comparison arm | `claude-opus-5-5` | the same three roles |",
-     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
+     "sha256": "061a7f9bdcda1e4647816beb8535872b94f6a673dc941a9081a5ebee6e24a021"
     }
    ],
    "reread_after": "phase 2"
@@ -1865,9 +1865,9 @@
    "sources": [
     {
      "path": "README.md",
-     "line": 333,
+     "line": 335,
      "quote": "| Local route (the default): agent, model order and comparison arm | `qwen3.5:9b-q4_K_M` (Qwen3.5-9B through Ollama), since 24 December 2026",
-     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
+     "sha256": "061a7f9bdcda1e4647816beb8535872b94f6a673dc941a9081a5ebee6e24a021"
     }
    ],
    "reread_after": "phase 2"
@@ -1885,9 +1885,9 @@
     },
     {
      "path": "README.md",
-     "line": 333,
+     "line": 335,
      "quote": "| Local route (the default): agent, model order and comparison arm | `qwen3.5:9b-q4_K_M` (Qwen3.5-9B through Ollama), since 24 December 2026",
-     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
+     "sha256": "061a7f9bdcda1e4647816beb8535872b94f6a673dc941a9081a5ebee6e24a021"
     }
    ],
    "reread_after": "freeze"
@@ -1899,9 +1899,9 @@
    "sources": [
     {
      "path": "README.md",
-     "line": 336,
+     "line": 338,
      "quote": "| Embedding of the commentary passages | `intfloat/multilingual-e5-large`, revision",
-     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
+     "sha256": "061a7f9bdcda1e4647816beb8535872b94f6a673dc941a9081a5ebee6e24a021"
     }
    ],
    "reread_after": "phase 2"
@@ -1913,15 +1913,15 @@
    "sources": [
     {
      "path": "README.md",
-     "line": 337,
+     "line": 339,
      "quote": "| First check of the comparison arm, the source check, with `OPENAI_API_KEY` | `openai/gpt-6-luna` and `openai/gpt-6.3-astra` by default, `typesafe/jev-1.14.0` on request |",
-     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
+     "sha256": "061a7f9bdcda1e4647816beb8535872b94f6a673dc941a9081a5ebee6e24a021"
     },
     {
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 107,
      "quote": "The thresholds and the pair were chosen on 2026-12-14 by a fixed rule on the first half of 23 local runs (12 runs).",
-     "sha256": "bc647f00769cdef486f4a6fe733a460ad632c42084041396ca28285f9a9dd1b9"
+     "sha256": "452dfeff391bb7d1be9355a7b2b7d13a5c44c0df19f3720428881f7ddfc8747a"
     }
    ],
    "reread_after": "phase 2"
@@ -1933,9 +1933,9 @@
    "sources": [
     {
      "path": "README.md",
-     "line": 337,
+     "line": 339,
      "quote": "| First check of the comparison arm, the source check, with `OPENAI_API_KEY` | `openai/gpt-6-luna` and `openai/gpt-6.3-astra` by default, `typesafe/jev-1.14.0` on request |",
-     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
+     "sha256": "061a7f9bdcda1e4647816beb8535872b94f6a673dc941a9081a5ebee6e24a021"
     }
    ],
    "reread_after": "phase 2"
@@ -1985,9 +1985,9 @@
    "sources": [
     {
      "path": "README.md",
-     "line": 115,
-     "quote": "manifests/              NEW        address and SHA-256 of every BAG document in use",
-     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
+     "line": 116,
+     "quote": "manifests/              NEW        address and SHA-256 of the BAG documents of the product and the search",
+     "sha256": "061a7f9bdcda1e4647816beb8535872b94f6a673dc941a9081a5ebee6e24a021"
     }
    ],
    "reread_after": "phase 2"
@@ -2012,15 +2012,15 @@
    "sources": [
     {
      "path": "README.md",
-     "line": 300,
+     "line": 302,
      "quote": "A Swiss laboratory may bill an analysis only as the **Analysenliste** allows.",
-     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
+     "sha256": "061a7f9bdcda1e4647816beb8535872b94f6a673dc941a9081a5ebee6e24a021"
     },
     {
      "path": "README.md",
-     "line": 498,
+     "line": 500,
      "quote": "The console is a small demonstration without a login and without patient data. It is no billing system, and an answer is no legal advice.",
-     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
+     "sha256": "061a7f9bdcda1e4647816beb8535872b94f6a673dc941a9081a5ebee6e24a021"
     }
    ],
    "reread_after": "phase 2",
@@ -2170,15 +2170,15 @@
    "sources": [
     {
      "path": "README.md",
-     "line": 302,
+     "line": 304,
      "quote": "**No language model computes or changes a tariff value.** Values come from the official workbook through plain code.",
-     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
+     "sha256": "061a7f9bdcda1e4647816beb8535872b94f6a673dc941a9081a5ebee6e24a021"
     },
     {
      "path": "README.md",
-     "line": 374,
+     "line": 376,
      "quote": "A frozen record carries a SHA-256 hash over its content, and each change adds a version. A test in CI fails as soon as code on the path of a value can import a client for a language model.",
-     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
+     "sha256": "061a7f9bdcda1e4647816beb8535872b94f6a673dc941a9081a5ebee6e24a021"
     },
     {
      "path": "services/serving/tests/test_serving_boundary.py",
@@ -2760,13 +2760,13 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 22,
      "quote": "30 held-out questions over at least 8 change families | 20 questions in 5 families, four per family, frozen on 8 Dec 2026",
-     "sha256": "bc647f00769cdef486f4a6fe733a460ad632c42084041396ca28285f9a9dd1b9"
+     "sha256": "452dfeff391bb7d1be9355a7b2b7d13a5c44c0df19f3720428881f7ddfc8747a"
     },
     {
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 61,
      "quote": "Text of two of them stands verbatim in tracked code since 23 November 2026",
-     "sha256": "bc647f00769cdef486f4a6fe733a460ad632c42084041396ca28285f9a9dd1b9"
+     "sha256": "452dfeff391bb7d1be9355a7b2b7d13a5c44c0df19f3720428881f7ddfc8747a"
     },
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/rule.md",
@@ -2953,9 +2953,9 @@
     },
     {
      "path": "README.md",
-     "line": 338,
+     "line": 340,
      "quote": "| Second check of the comparison arm, both routes, with `OPENAI_API_KEY` | `gpt-6.3-astra`, effort `high` (variant V1b) |",
-     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
+     "sha256": "061a7f9bdcda1e4647816beb8535872b94f6a673dc941a9081a5ebee6e24a021"
     },
     {
      "path": "docs/evidence/human-ratings.md",
@@ -3065,7 +3065,7 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 107,
      "quote": "Over both halves, 166 shown statements (146 true, 13 false in a detail, 7 false), luna and astra together made 2 errors, luna alone 9, jev alone 7, astra alone 3",
-     "sha256": "bc647f00769cdef486f4a6fe733a460ad632c42084041396ca28285f9a9dd1b9"
+     "sha256": "452dfeff391bb7d1be9355a7b2b7d13a5c44c0df19f3720428881f7ddfc8747a"
     },
     {
      "path": "docs/evidence/human-ratings.md",
@@ -3192,9 +3192,9 @@
    "sources": [
     {
      "path": "README.md",
-     "line": 350,
+     "line": 352,
      "quote": "The providers called are Anthropic (the Claude API route; in measurements the Z4 answers, answers of the 100 new ones, both experiments, and the second reader of the import with its trial, which sent official changes and sections of the public commentary), OpenAI (both checks of the comparison arm; in measurements the third check and judges of Z4 and of the 100 new answers), TypeSafe (the first check when a setting names it; in measurements a judge of Z4 and of the 100 new answers) and Google (never in the product: a Z4 judge, two variants in the measurements of the second check, a judge in a trial run).",
-     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
+     "sha256": "061a7f9bdcda1e4647816beb8535872b94f6a673dc941a9081a5ebee6e24a021"
     },
     {
      "path": "docs/evidence/human-ratings.md",
@@ -3229,21 +3229,21 @@
    "sources": [
     {
      "path": "README.md",
-     "line": 333,
+     "line": 335,
      "quote": "| Local route (the default): agent, model order and comparison arm | `qwen3.5:9b-q4_K_M` (Qwen3.5-9B through Ollama), since 24 December 2026",
-     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
+     "sha256": "061a7f9bdcda1e4647816beb8535872b94f6a673dc941a9081a5ebee6e24a021"
     },
     {
      "path": "README.md",
-     "line": 279,
+     "line": 281,
      "quote": "both checks of the comparison arm, on either route; without it that page shows only what code confirms",
-     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
+     "sha256": "061a7f9bdcda1e4647816beb8535872b94f6a673dc941a9081a5ebee6e24a021"
     },
     {
      "path": "README.md",
-     "line": 350,
+     "line": 352,
      "quote": "On the local route without a key for the checks no question, value or passage leaves the computer, because Ollama runs locally; a console that is online loads two fonts from Google Fonts.",
-     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
+     "sha256": "061a7f9bdcda1e4647816beb8535872b94f6a673dc941a9081a5ebee6e24a021"
     }
    ],
    "reread_after": "phase 2"
@@ -3321,9 +3321,9 @@
     },
     {
      "path": "README.md",
-     "line": 333,
+     "line": 335,
      "quote": "| Local route (the default): agent, model order and comparison arm | `qwen3.5:9b-q4_K_M` (Qwen3.5-9B through Ollama), since 24 December 2026",
-     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
+     "sha256": "061a7f9bdcda1e4647816beb8535872b94f6a673dc941a9081a5ebee6e24a021"
     },
     {
      "path": "docs/evidence/2026-12-24-local-model-switch.md",
@@ -3357,9 +3357,9 @@
     },
     {
      "path": "README.md",
-     "line": 333,
+     "line": 335,
      "quote": "| Local route (the default): agent, model order and comparison arm | `qwen3.5:9b-q4_K_M` (Qwen3.5-9B through Ollama), since 24 December 2026",
-     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
+     "sha256": "061a7f9bdcda1e4647816beb8535872b94f6a673dc941a9081a5ebee6e24a021"
     }
    ],
    "reread_after": "phase 2"
@@ -3685,9 +3685,9 @@
     },
     {
      "path": "README.md",
-     "line": 498,
+     "line": 500,
      "quote": "The console is a small demonstration without a login and without patient data. It is no billing system, and an answer is no legal advice.",
-     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
+     "sha256": "061a7f9bdcda1e4647816beb8535872b94f6a673dc941a9081a5ebee6e24a021"
     }
    ],
    "reread_after": "phase 2"
@@ -5613,7 +5613,7 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 22,
      "quote": "30 held-out questions over at least 8 change families | 20 questions in 5 families, four per family, frozen on 8 Dec 2026",
-     "sha256": "bc647f00769cdef486f4a6fe733a460ad632c42084041396ca28285f9a9dd1b9"
+     "sha256": "452dfeff391bb7d1be9355a7b2b7d13a5c44c0df19f3720428881f7ddfc8747a"
     },
     {
      "path": "docs/evidence/2026-12-26-second-rating/README.md",
@@ -5674,9 +5674,9 @@
    "sources": [
     {
      "path": "README.md",
-     "line": 105,
+     "line": 106,
      "quote": "The documentation and literature behind a decision are cited in its ADR",
-     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
+     "sha256": "061a7f9bdcda1e4647816beb8535872b94f6a673dc941a9081a5ebee6e24a021"
     }
    ],
    "derived": {
@@ -6440,7 +6440,7 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 22,
      "quote": "30 held-out questions over at least 8 change families | 20 questions i",
-     "sha256": "bc647f00769cdef486f4a6fe733a460ad632c42084041396ca28285f9a9dd1b9"
+     "sha256": "452dfeff391bb7d1be9355a7b2b7d13a5c44c0df19f3720428881f7ddfc8747a"
     }
    ],
    "reread_after": "freeze"

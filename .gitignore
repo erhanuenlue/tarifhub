@@ -54,8 +54,7 @@ graphify-out/
 .claude/worktrees/
 # Eraser MCP render scratchpad (diagram deliverables are committed under docs/img/diagrams/)
 .eraser/
-docs/cas/bewertungskriterien-anker.md
-docs/cas/grading-anchors-operative.md
+docs/cas/
 
 vault/00-index.md
 

@@ -7,7 +7,7 @@ pages. A new page needs a nav entry and one run of this script. Standard library
 
     python3 tools/docs_navigation.py            # write the blocks
     python3 tools/docs_navigation.py --check    # write nothing, name every missing or stale block and every link to a
-                                                # heading that GitLab and GitHub do not find, exit 1
+                                                # heading that GitLab and GitHub do not find, but in SEALED, exit 1
 
 Every block stands between two comment lines, <!-- NAME:start --> and <!-- NAME:end -->:
 
