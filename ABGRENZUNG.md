@@ -97,12 +97,12 @@ von sieben Dokumenten des BAG und `QUELLE.md` mit ihrer Herkunft; sie sind Fremd
 | `docs/` | erweitert | 1400 | 4 | 2 | 1394 | 1398496 | 65 | Dokumentation der Projektarbeit: Architektur in zwölf Kapiteln, Entscheide (ADR), Nachweise, Weg des Projekts und sechs Bilder der AI-Schritte |
 | `experiments/` | neu | 89 | 0 | 0 | 89 | 35193 | 0 | Versuch neben dem Produkt: Leser, Gegenleser und Mensch suchen den Grund einer Tarifänderung; ein zweiter Versuch misst die Suche mit einer Kontextzeile |
 | `notebooks/` | neu | 175 | 0 | 0 | 175 | 122712 | 0 | zwei ausgeführte Notebooks: die KI-Pipeline Schritt für Schritt und die Auswertung Z6 mit ihren Eingaben |
-| `praesentation/` | neu | 18 | 0 | 0 | 18 | 11508 | 0 | Folien der Schlusspräsentation (PDF) mit Quelle, Drehbuch, Fragenliste und der Prüfung jeder Zahl; Farben, Schriften und Wortmarke folgen dem Auftritt der Basis, Inhalt und Zeichnungen sind Projektarbeit |
+| `praesentation/` | neu | 18 | 0 | 0 | 18 | 11507 | 0 | Folien der Schlusspräsentation (PDF) mit Quelle, Drehbuch, Fragenliste und der Prüfung jeder Zahl; Farben, Schriften und Wortmarke folgen dem Auftritt der Basis, Inhalt und Zeichnungen sind Projektarbeit |
 | `scripts/` | erweitert | 4 | 0 | 3 | 1 | 107 | 8 | Startskripte |
 | `services/` | erweitert | 157 | 113 | 31 | 13 | 6725 | 238 | Dienste der Plattform |
 | `tools/` | erweitert | 454 | 2 | 3 | 449 | 286414 | 3 | Werkzeuge; darin der Change Analyst |
-| Dateien im Wurzelverzeichnis | erweitert | 12 | 1 | 6 | 5 | 902 | 148 | README, Lizenz, Arbeitsregeln der Entwicklungssitzungen, Einstellungen von Git und CI |
-| **Summe** | | 2617 | 150 | 75 | 2392 | 2016397 | 1564 | |
+| Dateien im Wurzelverzeichnis | erweitert | 12 | 1 | 6 | 5 | 901 | 148 | README, Lizenz, Arbeitsregeln der Entwicklungssitzungen, Einstellungen von Git und CI |
+| **Summe** | | 2617 | 150 | 75 | 2392 | 2016395 | 1564 | |
 
 ## Module unter `tools/`, `services/` und `apps/`
 
