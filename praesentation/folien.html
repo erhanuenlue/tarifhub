@@ -467,14 +467,15 @@ supports it, exactly as written in the passage's id attribute.</pre><span class=
 <section class="slide" id="folie-12" data-nr="12" data-zeit="11:35-11:45" data-arc42="">
 <h2>Hilfsmittel, Quellen und Ihre Fragen</h2>
 <ul class="werkzeuge"><!-- gen:tools -->
-<li><b>Claude Code</b> <span>Programmcode, Tests, Dokumentation</span> <code>claude-opus-4-8</code> <code>claude-opus-5-5</code> <code>claude-fable-5-1</code> <span>teils ohne festgehaltene ID</span></li>
-<li><b>OpenAI Codex</b> <span>unabhängige Prüfung, nur lesend</span> <code>gpt-5.5</code> <code>gpt-5.6-sol</code> <code>gpt-6.2-sol</code> <code>gpt-6.3-astra</code> <span>teils ohne festgehaltene ID</span></li>
-<li><b>Prüfung vom 19. Dezember 2026</b> <span>Codex, ChatGPT, Gemini, Perplexity</span> <code>gpt-6.3-astra</code> <code>gemini-4-carbon</code> <span>teils ohne festgehaltene ID</span></li>
-<li><b>Claude</b> <span>Entwurf der Prüffragen, vom Autor geprüft</span> <code>claude-opus-5-5</code></li>
-<li><b>Vier Prüfmodelle</b> <span>Urteile über Antworten</span> <code>gpt-6.2-astra</code> <code>gemini-4-carbon</code> <code>gpt-6-luna</code> <code>jev-1.14.0</code></li>
-<li><b>diagram-design, Archify</b> <span>Zeichnungen</span> </li>
-<li><b>Eraser</b> <span>frühere Zeichnungen</span> </li>
-<li><b>Context7</b> <span>Nachschlagen in Dokumentation</span> </li>
+<li><b>Claude Code</b> <span>Code, Tests, Doku, Folien</span> <code>claude-opus-4-8</code> <code>claude-opus-5-5</code> <code>claude-opus-5-6</code> <code>claude-fable-5-2</code> <code>claude-sonnet-5-6</code> <code>claude-haiku-5-5</code> <span>teils ohne ID</span></li>
+<li><b>OpenAI Codex</b> <span>schrieb an dreizehn Änderungen, prüfte andere</span> <code>gpt-6.3-astra</code> <code>gpt-5.5</code> <code>gpt-5.6-sol</code> <code>gpt-6.1-sol</code> <code>gpt-6.2-sol</code> <code>gpt-6.2-astra</code> <span>teils ohne ID</span></li>
+<li><b>Claude-Projekt auf claude.ai</b> <span>Planung, Aufträge, Entwürfe, Skripte</span> <code>claude-fable-5-2</code> <code>claude-opus-5-5</code> <code>claude-opus-5-6</code> <span>teils ohne ID</span></li>
+<li><b>Weitere Prüfungen und Entwürfe</b> <span>ChatGPT, Codex, Gemini, Claude, Perplexity</span> <code>gpt-6.3-astra</code> <code>gemini-4-carbon</code> <code>claude-opus-5-6</code> <code>gemini-4-neon</code> <span>teils ohne ID</span></li>
+<li><b>Recherche und Ausblick</b> <span>ChatGPT, Gemini, Perplexity, NotebookLM</span>  <span>teils ohne ID</span></li>
+<li><b>Fragen und Fälle</b> <span>Entwurf, vom Autor freigegeben</span> <code>claude-opus-5-5</code> <code>claude-opus-5-6</code> <span>teils ohne ID</span></li>
+<li><b>Prüfmodelle</b> <span>in Messungen und Probelauf</span> <code>gpt-6.2-astra</code> <code>gemini-4-carbon</code> <code>gpt-6-luna</code> <code>jev-1.14.0</code> <code>gpt-6.2-sol</code> <code>gemini-4-neon</code> <code>gpt-6.3-astra</code></li>
+<li><b>diagram-design, Archify, Eraser</b> <span>Zeichnungen</span> </li>
+<li><b>Graphify, Context7, OpenRig, security-guidance</b> <span>Hilfen</span>  <span>teils ohne ID</span></li>
 <!-- /gen --></ul>
 <div class="quellen"><h3>Quellen</h3>
 <p>Bundesamt für Gesundheit: Analysenliste, Änderungen, Kommentare, Handbuch. bag.admin.ch/de/analysenliste-al</p>
@@ -633,7 +634,7 @@ supports it, exactly as written in the passage's id attribute.</pre><span class=
 <tr><td><b>Nachsuchen und Entwurf</b>, in der Demo</td><td><code>claude-opus-5-5</code></td><td>Anthropic</td><td>das stärkere Modell für die Demo</td></tr>
 <tr><td><b>Nachsuchen und Entwurf</b>, ohne Cloud</td><td><code>qwen3.5:9b-q4_K_M</code></td><td>eigener Mac</td><td>ohne Schlüssel und ohne Kosten; hielt am 24. Dezember vier Grenzen, die vor dem Lauf feststanden</td></tr>
 <tr><td><b>Suchen</b> nach Bedeutung</td><td><code>intfloat/multilingual-e5-large</code></td><td>eigener Mac</td><td>findet Umschreibungen, die Wortsuche findet Nummern</td></tr>
-<tr><td><b>Prüfen</b>, was ein Modell schreibt</td><td><code>gpt-6-luna</code> und <code>gpt-6.3-astra</code><br><code>jev-1.14.0</code> nur auf Wunsch</td><td>OpenAI<br>TypeSafe</td><td>luna und astra nach einer Regel gewählt, die vorher feststand</td></tr></tbody></table><p style="margin:8px 0 10px">Die vier Grenzen: gültige Antworten, Zeit, Speicher, damalige Produktseite unverändert.</p><ul class="punktliste"><li><b>Das Produkt sucht in den zwei Kommentaren von 2026.</b> Der Index für Messungen enthält 16, von 2021 bis 2026.</li><li><b>Jede Datei ist festgehalten:</b> Adresse und Prüfsumme (SHA-256) stehen im Repository.</li><li><b>Die Prüffragen waren eingefroren,</b> bevor der erste Lauf darauf startete. Entwickelt wurde an anderen Fragen.</li><li><b>An die Anbieter geht nur öffentliches Material des BAG:</b> Frage, Werte und Passagen. Prüfmodelle bekommen die Sätze des Modells mit ihren Passagen. Keine Personendaten.</li></ul>
+<tr><td><b>Prüfen</b>, was ein Modell schreibt</td><td><code>gpt-6-luna</code> und <code>gpt-6.3-astra</code><br><code>jev-1.14.0</code> nur auf Wunsch</td><td>OpenAI<br>TypeSafe</td><td>luna und astra nach einer Regel gewählt, die vorher feststand</td></tr></tbody></table><p style="margin:8px 0 10px">Die vier Grenzen: gültige Antworten, Zeit, Speicher, damalige Produktseite unverändert.</p><ul class="punktliste"><li><b>Das Produkt sucht in den zwei Kommentaren von 2026.</b> Der Index für Messungen enthält 16, von 2021 bis 2026.</li><li><b>Jede Datei ist festgehalten:</b> Adresse und Prüfsumme (SHA-256) stehen im Repository.</li><li><b>Die Prüffragen waren eingefroren,</b> bevor der erste Lauf darauf startete. Entwickelt wurde an anderen Fragen.</li><li><b>An die Anbieter gehen Frage, Werte und Passagen des BAG,</b> an Prüfmodelle die Sätze des Modells mit ihren Passagen, in Auswertungen auch Pflichtaussagen. Keine Personendaten.</li></ul>
 <h3 style="margin:8px 0 0;font-size:20px">Filter auf die Fassung, 23. Dezember</h3><p>Acht Entwicklungsfälle, im Messindex mit 16 Kommentaren: Ohne ihn stammten 22 von 40 Passagen aus einer anderen Fassung, mit ihm 0 von 35. Ein Fall fragt nach beiden Fassungen und fehlt bei den 35.</p>
 </div>
 <footer><span class="wort"><i>tarif</i><b>hub</b></span><span class="name">Change Analyst</span><span class="kapitel"><!-- gen:arc42 -->arc42, Kapitel <a href="../docs/architecture/03-context-and-scope.md">3</a> und <a href="../docs/architecture/04-solution-strategy.md">4</a> und <a href="../docs/architecture/05-building-block-view.md">5</a><!-- /gen --></span><span class="nr">A4</span><span class="weg"></span></footer>

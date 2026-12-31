@@ -16,4 +16,4 @@ cd "$ROOT/services/serving"
 uv sync --extra dev
 
 echo "Starting FastAPI dev server on http://localhost:8000 (Swagger UI at /docs)"
-exec uv run uvicorn tarifhub_serving.main:app --host 0.0.0.0 --port 8000 --reload "$@"
+exec uv run uvicorn tarifhub_serving.main:app --host 127.0.0.1 --port 8000 --reload "$@"

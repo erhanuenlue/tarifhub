@@ -353,7 +353,7 @@ Each module stands once in the table. The third column shortens the first senten
 | Release gate and judges | `position_link.py` | where the commentary names the asked position; decides nothing |
 | Release gate and judges | `position_check.py` | the third check: whether a statement applies to the position asked about; off on both routes |
 | Release gate and judges | `position_tie.py` | where the commentary ties the cited passages to that position, for the third check; off on both routes |
-| Release gate and judges | `claim_calibration.py` | measurement: calibrates the source check on development data |
+| Release gate and judges | `claim_calibration.py` | measurement: chooses the thresholds of the source check on development data |
 | Release gate and judges | `judge_questions.py` | measurement of the second judge: its five new development questions |
 | Release gate and judges | `judge_runs.py` | measurement of the second judge: every statement through every variant |
 | Release gate and judges | `judge_v0.py` | measurement of the second judge: the source check on the same statements |

@@ -36,7 +36,7 @@ Das gehört nicht zu den 11:45.
    (cd apps/tarifguard && npm ci && ANALYST_BASE_URL=http://127.0.0.1:8090 SERVING_BASE_URL=http://127.0.0.1:8000 npm run dev -- -H 127.0.0.1)
    ```
 
-4. Steht auf <http://127.0.0.1:3000/change-analyst> «Noch kein vorbereiteter Vergleich gespeichert», fehlen die Datenbanken: die API beenden, `scripts/analyst provision --start-manifest data/manifests/bag-al-start.json` ausführen, API wieder starten und unter «Neue Ausgabe importieren» die Fassung vom 1. Juli 2026 importieren. Der Import braucht das lokale Ollama.
+4. Endet der Start der API mit «Missing database», führe zuerst `scripts/analyst provision --start-manifest data/manifests/bag-al-start.json` aus und starte sie nochmals. Steht auf <http://127.0.0.1:3000/change-analyst> «Noch kein vorbereiteter Vergleich gespeichert», importiere unter «Neue Ausgabe importieren» die Fassung vom 1. Juli 2026. Der Import braucht das lokale Ollama.
 5. Wärme auf, wie unten beschrieben, und geh die fünf Schritte der Demo einmal durch.
 6. Den Hotspot des Telefons einschalten, den Mac damit verbinden und einmal «Fragen» anklicken. So kennt der Mac den zweiten Weg ins Netz.
 7. Beende beides mit Ctrl-C.

@@ -61,7 +61,7 @@ fest, bei welchen Sätzen die Seite aufgeklappt war. Der Entscheid nach der Rege
 Die Vergleichsseite des Produkts zeigt Sätze, die ein Sprachmodell geschrieben hat. Prüfmodelle entscheiden vorher, ob die zitierte Stelle im Kommentar des Bundesamts für Gesundheit (BAG)
 den Satz trägt. Wie gut sie das tun, misst das Projekt an Urteilen von Erhan. Diese Seite fragt: Kommt er bei demselben Satz und demselben Auszug später zum selben Urteil?
 
-32 der 40 Sätze hatte er am 19. Dezember schon beurteilt ([Eintrag 14](../human-ratings.md#14-71-freigegebene-aussagen-bogen-zu-paar-b-19-dezember-2026)). 14 waren dort «belegt», 14 «teilweise» und 4
+32 der 40 Sätze hatte er am 19. Dezember schon beurteilt ([Eintrag 14](../human-ratings.md#14--71-freigegebene-aussagen-bogen-zu-paar-b-19-dezember-2026)). 14 waren dort «belegt», 14 «teilweise» und 4
 «nicht belegt». Die anderen 8 hatte das Produkt damals zurückgehalten, sie waren noch nie beurteilt. Er wusste, dass ein Teil schon beurteilt war, aber nicht, welche Sätze und wie viele. Frage, Auswahl,
 Auswertung und Entscheid standen in der [Regel](regel.md) fest, bevor die Sätze gezogen waren. Die Regel ist unverändert, jede Angabe darin hat den Stand vom 25. Dezember 2026.
 

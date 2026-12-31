@@ -81,7 +81,7 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 22,
      "quote": "30 held-out questions over at least 8 change families | 20 questions in 5 families, four per family, frozen on 8 Dec 2026",
-     "sha256": "c668d1e4c6363eb5c91bdee5acb899b188d7f63725f00d3f8ee0590073d280d2"
+     "sha256": "03b9c852353937e83f60954d0142fee61b3a31cd9f49da49a5d66b1a75df7a2a"
     },
     {
      "path": "docs/evidence/2026-12-11-z4-primary-run.md",
@@ -97,21 +97,21 @@
     },
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 15,
+     "line": 17,
      "quote": "| false acceptance at most 0.2, over the 20 answers rated `nein` | 14 of 20: 0.70 (0.46 to 0.88) | 12 of 20: 0.60 (0.36 to 0.81) | 12 of 20: 0.60 (0.36 to 0.81) | **clearly missed** |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     },
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 14,
+     "line": 16,
      "quote": "| kappa at least 0.6, over 100 main answers | 0.26 (0.12 to 0.40) | 0.39 (0.21 to 0.56) | 0.33 (0.16 to 0.51) | **clearly missed** |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     },
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 26,
+     "line": 28,
      "quote": "| all rated answers, with the reserve | 160 | 82 | 58 | 20 |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     }
    ],
    "reread_after": "freeze"
@@ -124,37 +124,37 @@
      "path": "docs/evidence/2026-12-26-product-answers/README.md",
      "line": 3,
      "quote": "«In der zweiten Runde fehlten bei zehn Antworten zwei Sätze des BAG.",
-     "sha256": "ca418da08311f67f7093bec78f07835b8b75f3e846de4dc464ddff3ecdb56dd5"
+     "sha256": "f89560619c7f263b98332b41f76ead1ee8054d4fa10f33f84c9ed1f582b5ef6b"
     },
     {
      "path": "docs/evidence/2026-12-26-product-answers/README.md",
      "line": 28,
      "quote": "| Runde 1, 20 Antworten | 19 von 20 | 16 von 20 | 14 von 20 |",
-     "sha256": "ca418da08311f67f7093bec78f07835b8b75f3e846de4dc464ddff3ecdb56dd5"
+     "sha256": "f89560619c7f263b98332b41f76ead1ee8054d4fa10f33f84c9ed1f582b5ef6b"
     },
     {
      "path": "docs/evidence/2026-12-26-product-answers/README.md",
      "line": 29,
      "quote": "| Runde 2, dieselben 20 | 20 von 20 | 15 von 20 | 20 von 20 |",
-     "sha256": "ca418da08311f67f7093bec78f07835b8b75f3e846de4dc464ddff3ecdb56dd5"
+     "sha256": "f89560619c7f263b98332b41f76ead1ee8054d4fa10f33f84c9ed1f582b5ef6b"
     },
     {
      "path": "docs/evidence/2026-12-26-product-answers/README.md",
      "line": 30,
      "quote": "| Runde 2, fünf nie gezeigte | 5 von 5 | 0 von 5 | 5 von 5 |",
-     "sha256": "ca418da08311f67f7093bec78f07835b8b75f3e846de4dc464ddff3ecdb56dd5"
+     "sha256": "f89560619c7f263b98332b41f76ead1ee8054d4fa10f33f84c9ed1f582b5ef6b"
     },
     {
      "path": "docs/evidence/human-ratings.md",
      "line": 187,
      "quote": "| 14 | 19. Dez. | freigegebene Aussagen, Bogen zu Paar B | 71 Aussagen | 36 belegt, 31 teilweise, 4 nicht belegt; 35 von 71 nicht voll belegt | Entwicklung |",
-     "sha256": "27326ff031058dc49c6218564920167a8cd84ddd28338d18d545247a0ada2efc"
+     "sha256": "90ab4d1ff984aa73ddebda715704c1253ab6e48d5d61e102aee5584e84f665a9"
     },
     {
      "path": "docs/adr/037-evidence-answer.md",
      "line": 12,
      "quote": "Until 20 December 2026 a model wrote that answer, and a release gate showed only the statements its checks confirmed",
-     "sha256": "7e3ef92ddef296610da3221a1613f7bb0752a506d77a92643c83f528013f184d"
+     "sha256": "99cf43f60257a8524713b6fc1c8dca83180abc4b8bd6b84f36f3c46e3ddd43d0"
     }
    ],
    "reread_after": "freeze",
@@ -168,13 +168,13 @@
      "path": "docs/evidence/2026-12-24-all-changed-positions.md",
      "line": 7,
      "quote": "**Result.** The product page `/change-analyst` now answers a question about each of the 174 positions that changed between the Analysenliste of",
-     "sha256": "94c5364a13f90ea73978509a56ca8f649a26e3b8aa12d067c76b65766e2dd9a9"
+     "sha256": "b04e167ff5fc2156db31cebba77dd42b1dd1aed3079dc5f7471fef18cba707d7"
     },
     {
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 22,
      "quote": "30 held-out questions over at least 8 change families | 20 questions in 5 families, four per family, frozen on 8 Dec 2026",
-     "sha256": "c668d1e4c6363eb5c91bdee5acb899b188d7f63725f00d3f8ee0590073d280d2"
+     "sha256": "03b9c852353937e83f60954d0142fee61b3a31cd9f49da49a5d66b1a75df7a2a"
     }
    ],
    "reread_after": "freeze"
@@ -222,7 +222,7 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 22,
      "quote": "30 held-out questions over at least 8 change families | 20 questions in 5 families, four per family, frozen on 8 Dec 2026",
-     "sha256": "c668d1e4c6363eb5c91bdee5acb899b188d7f63725f00d3f8ee0590073d280d2"
+     "sha256": "03b9c852353937e83f60954d0142fee61b3a31cd9f49da49a5d66b1a75df7a2a"
     },
     {
      "path": "docs/adr/036-evaluation-data-and-judges.md",
@@ -308,7 +308,7 @@
      "path": "docs/evidence/human-ratings.md",
      "line": 179,
      "quote": "| 6 | 11. Dez. | Antworten aus Z4, Referenz E1 | 20 Antworten | 16 ja, 4 teilweise, 0 nein",
-     "sha256": "27326ff031058dc49c6218564920167a8cd84ddd28338d18d545247a0ada2efc"
+     "sha256": "90ab4d1ff984aa73ddebda715704c1253ab6e48d5d61e102aee5584e84f665a9"
     },
     {
      "path": "docs/evidence/2026-12-11-z4-primary-run.md",
@@ -542,13 +542,13 @@
      "path": "docs/evidence/2026-12-26-product-answers/README.md",
      "line": 28,
      "quote": "| Runde 1, 20 Antworten | 19 von 20 | 16 von 20 | 14 von 20 |",
-     "sha256": "ca418da08311f67f7093bec78f07835b8b75f3e846de4dc464ddff3ecdb56dd5"
+     "sha256": "f89560619c7f263b98332b41f76ead1ee8054d4fa10f33f84c9ed1f582b5ef6b"
     },
     {
      "path": "docs/evidence/2026-12-26-product-answers/README.md",
      "line": 17,
      "quote": "Vom 24. bis zum 25. Dezember 2026 las er ausgewählte Antworten am Original und beurteilte sie",
-     "sha256": "ca418da08311f67f7093bec78f07835b8b75f3e846de4dc464ddff3ecdb56dd5"
+     "sha256": "f89560619c7f263b98332b41f76ead1ee8054d4fa10f33f84c9ed1f582b5ef6b"
     }
    ],
    "reread_after": "freeze"
@@ -562,13 +562,13 @@
      "path": "docs/evidence/2026-12-26-product-answers/README.md",
      "line": 29,
      "quote": "| Runde 2, dieselben 20 | 20 von 20 | 15 von 20 | 20 von 20 |",
-     "sha256": "ca418da08311f67f7093bec78f07835b8b75f3e846de4dc464ddff3ecdb56dd5"
+     "sha256": "f89560619c7f263b98332b41f76ead1ee8054d4fa10f33f84c9ed1f582b5ef6b"
     },
     {
      "path": "docs/evidence/2026-12-26-product-answers/README.md",
      "line": 17,
      "quote": "Vom 24. bis zum 25. Dezember 2026 las er ausgewählte Antworten am Original und beurteilte sie",
-     "sha256": "ca418da08311f67f7093bec78f07835b8b75f3e846de4dc464ddff3ecdb56dd5"
+     "sha256": "f89560619c7f263b98332b41f76ead1ee8054d4fa10f33f84c9ed1f582b5ef6b"
     }
    ],
    "reread_after": "freeze"
@@ -582,13 +582,13 @@
      "path": "docs/evidence/2026-12-26-product-answers/README.md",
      "line": 30,
      "quote": "| Runde 2, fünf nie gezeigte | 5 von 5 | 0 von 5 | 5 von 5 |",
-     "sha256": "ca418da08311f67f7093bec78f07835b8b75f3e846de4dc464ddff3ecdb56dd5"
+     "sha256": "f89560619c7f263b98332b41f76ead1ee8054d4fa10f33f84c9ed1f582b5ef6b"
     },
     {
      "path": "docs/evidence/2026-12-26-product-answers/README.md",
      "line": 17,
      "quote": "Vom 24. bis zum 25. Dezember 2026 las er ausgewählte Antworten am Original und beurteilte sie",
-     "sha256": "ca418da08311f67f7093bec78f07835b8b75f3e846de4dc464ddff3ecdb56dd5"
+     "sha256": "f89560619c7f263b98332b41f76ead1ee8054d4fa10f33f84c9ed1f582b5ef6b"
     }
    ],
    "reread_after": "freeze"
@@ -602,13 +602,13 @@
      "path": "docs/evidence/2026-12-26-product-answers/README.md",
      "line": 31,
      "quote": "| Runde 3, die zehn aus Runde 2 | 10 von 10 | 10 von 10 (in Runde 2: 0 von 10) | 10 von 10 |",
-     "sha256": "ca418da08311f67f7093bec78f07835b8b75f3e846de4dc464ddff3ecdb56dd5"
+     "sha256": "f89560619c7f263b98332b41f76ead1ee8054d4fa10f33f84c9ed1f582b5ef6b"
     },
     {
      "path": "docs/evidence/2026-12-26-product-answers/README.md",
      "line": 17,
      "quote": "Vom 24. bis zum 25. Dezember 2026 las er ausgewählte Antworten am Original und beurteilte sie",
-     "sha256": "ca418da08311f67f7093bec78f07835b8b75f3e846de4dc464ddff3ecdb56dd5"
+     "sha256": "f89560619c7f263b98332b41f76ead1ee8054d4fa10f33f84c9ed1f582b5ef6b"
     }
    ],
    "reread_after": "freeze"
@@ -622,7 +622,7 @@
      "path": "docs/evidence/human-ratings.md",
      "line": 194,
      "quote": "| 21 | 21. Dez. | Vergleich der zwei Suchwege | 36 Einheiten, 6 Antworten, 81 Paare aus Frage und Passage | 27 von 27 Einheiten mit Quelle belegt; 6 von 6 Antworten brauchbar, 3 von 6 vollständig; bei 3 von 81 Paaren fehlt etwas in der Antwort (Version 1: 5)",
-     "sha256": "27326ff031058dc49c6218564920167a8cd84ddd28338d18d545247a0ada2efc"
+     "sha256": "90ab4d1ff984aa73ddebda715704c1253ab6e48d5d61e102aee5584e84f665a9"
     }
    ],
    "reread_after": "stable"
@@ -636,7 +636,7 @@
      "path": "docs/evidence/human-ratings.md",
      "line": 200,
      "quote": "| 27 | 23. Dez. | dieselben zwei Antworten, nach dem zweiten Entscheid zu Z48 und Z53 neu beurteilt | 2 Antworten | 0 von 2 Antworten brauchbar, 2 von 2 vollständig",
-     "sha256": "27326ff031058dc49c6218564920167a8cd84ddd28338d18d545247a0ada2efc"
+     "sha256": "90ab4d1ff984aa73ddebda715704c1253ab6e48d5d61e102aee5584e84f665a9"
     }
    ],
    "reread_after": "stable"
@@ -650,7 +650,7 @@
      "path": "docs/evidence/human-ratings.md",
      "line": 201,
      "quote": "| 28 | 23. Dez. | dieselben zwei Antworten mit denselben Sätzen, das Ergebnis zuerst, neu beurteilt | 2 Antworten | 2 von 2 Antworten brauchbar, 2 von 2 vollständig",
-     "sha256": "27326ff031058dc49c6218564920167a8cd84ddd28338d18d545247a0ada2efc"
+     "sha256": "90ab4d1ff984aa73ddebda715704c1253ab6e48d5d61e102aee5584e84f665a9"
     }
    ],
    "reread_after": "freeze"
@@ -664,7 +664,7 @@
      "path": "docs/evidence/2026-12-26-product-answers/README.md",
      "line": 45,
      "quote": "Zu Runde 2 schrieb er: «Ich habe die Vollständigkeit hier strenger beurteilt als in Runde 1. Der niedrigere Wert belegt deshalb für sich genommen keine technische",
-     "sha256": "ca418da08311f67f7093bec78f07835b8b75f3e846de4dc464ddff3ecdb56dd5"
+     "sha256": "f89560619c7f263b98332b41f76ead1ee8054d4fa10f33f84c9ed1f582b5ef6b"
     }
    ],
    "reread_after": "freeze"
@@ -808,8 +808,8 @@
     {
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 73,
-     "quote": "So the comparison of the three variants within this run stands as a description, with the limits of the first row of the table (no test of a difference).",
-     "sha256": "c668d1e4c6363eb5c91bdee5acb899b188d7f63725f00d3f8ee0590073d280d2"
+     "quote": "So the comparison of the three variants within this run stands as a description, with the limits of the row on the 30 held-out questions (no test of a difference).",
+     "sha256": "03b9c852353937e83f60954d0142fee61b3a31cd9f49da49a5d66b1a75df7a2a"
     }
    ],
    "reread_after": "phase 2"
@@ -864,9 +864,9 @@
    "sources": [
     {
      "path": "README.md",
-     "line": 348,
+     "line": 442,
      "quote": "| run on 9 to 11 December 2026:",
-     "sha256": "cf4979113464308bdc7107125a536bc6d9a34318a4f0f135a93f8f638150f3e4"
+     "sha256": "a036ab586401c894d7747f22f86731b4ae6c2c449a759ff88e3001c05a17c8d6"
     }
    ],
    "reread_after": "freeze"
@@ -878,9 +878,9 @@
    "sources": [
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 15,
+     "line": 17,
      "quote": "| false acceptance at most 0.2, over the 20 answers rated `nein` | 14 of 20: 0.70 (0.46 to 0.88) | 12 of 20: 0.60 (0.36 to 0.81) | 12 of 20: 0.60 (0.36 to 0.81) | **clearly missed** |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     }
    ],
    "reread_after": "freeze"
@@ -901,9 +901,9 @@
    "sources": [
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 101,
+     "line": 103,
      "quote": "| gpt-6.3-astra, V0, pass 1 | 0.26 (0.12 to 0.40) | 0.29 (0.19 to 0.41) | 14 of 20 (0.46 to 0.88) | 3 |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     }
    ],
    "reread_after": "freeze"
@@ -924,9 +924,9 @@
    "sources": [
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 102,
+     "line": 104,
      "quote": "| gpt-6.3-astra, V0, pass 2 | 0.39 (0.21 to 0.56) | 0.38 (0.25 to 0.50) | 12 of 20 (0.36 to 0.81) | 3 |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     }
    ],
    "reread_after": "freeze"
@@ -947,9 +947,9 @@
    "sources": [
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 103,
+     "line": 105,
      "quote": "| gpt-6.3-astra, V0, pass 3 | 0.33 (0.16 to 0.51) | 0.32 (0.21 to 0.43) | 12 of 20 (0.36 to 0.81) | 3 |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     }
    ],
    "reread_after": "freeze"
@@ -970,9 +970,9 @@
    "sources": [
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 104,
+     "line": 106,
      "quote": "| gpt-6.3-astra, V1, pass 1 | 0.56 (0.42 to 0.71) | 0.60 (0.49 to 0.70) | 10 of 20 (0.27 to 0.73) | 2 |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     }
    ],
    "reread_after": "freeze"
@@ -993,9 +993,9 @@
    "sources": [
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 105,
+     "line": 107,
      "quote": "| gpt-6.3-astra, V1, pass 2 | 0.61 (0.46 to 0.75) | 0.66 (0.55 to 0.75) | 7 of 20 (0.15 to 0.59) | 2 |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     }
    ],
    "reread_after": "freeze"
@@ -1016,9 +1016,9 @@
    "sources": [
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 106,
+     "line": 108,
      "quote": "| gpt-6.3-astra, V1, pass 3 | 0.61 (0.45 to 0.75) | 0.66 (0.55 to 0.75) | 8 of 20 (0.19 to 0.64) | 2 |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     }
    ],
    "reread_after": "freeze"
@@ -1030,9 +1030,9 @@
    "sources": [
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 15,
+     "line": 17,
      "quote": "| false acceptance at most 0.2, over the 20 answers rated `nein` | 14 of 20: 0.70 (0.46 to 0.88) | 12 of 20: 0.60 (0.36 to 0.81) | 12 of 20: 0.60 (0.36 to 0.81) | **clearly missed** |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     }
    ],
    "reread_after": "freeze"
@@ -1047,9 +1047,9 @@
    "sources": [
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 15,
+     "line": 17,
      "quote": "| false acceptance at most 0.2, over the 20 answers rated `nein` | 14 of 20: 0.70 (0.46 to 0.88) | 12 of 20: 0.60 (0.36 to 0.81) | 12 of 20: 0.60 (0.36 to 0.81) | **clearly missed** |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     }
    ],
    "reread_after": "freeze"
@@ -1061,9 +1061,9 @@
    "sources": [
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 67,
+     "line": 69,
      "quote": "**By the rule the added bullet is not shown to help, so V0 stays the instruction for whole answers.**",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     }
    ],
    "reread_after": "freeze"
@@ -1077,7 +1077,7 @@
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
      "line": 3,
      "quote": "The measurement was planned after the results of 11, 26 and 28 December were known.",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     }
    ],
    "reread_after": "freeze"
@@ -1089,15 +1089,15 @@
    "sources": [
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 35,
+     "line": 37,
      "quote": "| questions the commentary does not answer, all rated | 42 | 1 | 36 | 5 |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     },
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 26,
+     "line": 28,
      "quote": "| all rated answers, with the reserve | 160 | 82 | 58 | 20 |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     }
    ],
    "reread_after": "freeze"
@@ -1109,27 +1109,27 @@
    "sources": [
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 25,
+     "line": 27,
      "quote": "| main answers | 100 | 57 | 34 | 9 |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     },
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 26,
+     "line": 28,
      "quote": "| all rated answers, with the reserve | 160 | 82 | 58 | 20 |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     },
     {
      "path": "docs/evidence/human-ratings.md",
      "line": 1420,
      "quote": "### 49 · 160 neue Antworten und die Aussagen dazu (29. Dezember 2026)",
-     "sha256": "27326ff031058dc49c6218564920167a8cd84ddd28338d18d545247a0ada2efc"
+     "sha256": "90ab4d1ff984aa73ddebda715704c1253ab6e48d5d61e102aee5584e84f665a9"
     },
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 38,
+     "line": 40,
      "quote": "All five steps opened, and all 60 answers in them were rated.",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     }
    ],
    "reread_after": "freeze"
@@ -1144,9 +1144,9 @@
    "sources": [
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 15,
+     "line": 17,
      "quote": "| false acceptance at most 0.2, over the 20 answers rated `nein` | 14 of 20: 0.70 (0.46 to 0.88) | 12 of 20: 0.60 (0.36 to 0.81) | 12 of 20: 0.60 (0.36 to 0.81) | **clearly missed** |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     }
    ],
    "reread_after": "freeze"
@@ -1158,9 +1158,9 @@
    "sources": [
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 14,
+     "line": 16,
      "quote": "| kappa at least 0.6, over 100 main answers | 0.26 (0.12 to 0.40) | 0.39 (0.21 to 0.56) | 0.33 (0.16 to 0.51) | **clearly missed** |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     }
    ],
    "reread_after": "freeze"
@@ -1172,15 +1172,15 @@
    "sources": [
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 93,
+     "line": 95,
      "quote": "«Die vorliegenden Passagen beschreiben die Einführung der Positionen 1563.00 und 1564.00 für freie Metanephrine»",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     },
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 90,
+     "line": 92,
      "quote": "**Three answers got `nein` from the author and `ja` from V0 in all three passes: numbers 168, 192 and 219.**",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     }
    ],
    "reread_after": "freeze"
@@ -1192,9 +1192,9 @@
    "sources": [
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 93,
+     "line": 95,
      "quote": "Nach Abschnitt 2.3 steht 1563.00 für «freie Metanephrine» und 1564.00 für «Metanephrine gesamt».",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     }
    ],
    "reread_after": "freeze"
@@ -1426,7 +1426,7 @@
      "path": "docs/evidence/2026-12-03-z3-change-extractor.md",
      "line": 61,
      "quote": "Hyperparameters, fixed before the first run (those of P13): LoRA rank 8, scale 20, dropout 0, 8 layers, Adam, learning rate 1e-4, batch 1, 3 epochs",
-     "sha256": "72678d202c9f508cd1d7bb85ce8dc1cc062c737183508a13fffa0d24b160ee51"
+     "sha256": "3902e51fb6056266e049b402084a638e977466c54af3171e8e6d2f6b1cf43f42"
     }
    ],
    "derived": {
@@ -1534,7 +1534,7 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 22,
      "quote": "30 held-out questions over at least 8 change families | 20 questions in 5 families, four per family, frozen on 8 Dec 2026",
-     "sha256": "c668d1e4c6363eb5c91bdee5acb899b188d7f63725f00d3f8ee0590073d280d2"
+     "sha256": "03b9c852353937e83f60954d0142fee61b3a31cd9f49da49a5d66b1a75df7a2a"
     }
    ],
    "reread_after": "phase 2"
@@ -1548,13 +1548,13 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 61,
      "quote": "\"Unexposed\" says only that no recorded model run and no development snapshot held a test family's text (ADR-036, Consequences).",
-     "sha256": "c668d1e4c6363eb5c91bdee5acb899b188d7f63725f00d3f8ee0590073d280d2"
+     "sha256": "03b9c852353937e83f60954d0142fee61b3a31cd9f49da49a5d66b1a75df7a2a"
     },
     {
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 22,
      "quote": "30 held-out questions over at least 8 change families | 20 questions in 5 families, four per family, frozen on 8 Dec 2026",
-     "sha256": "c668d1e4c6363eb5c91bdee5acb899b188d7f63725f00d3f8ee0590073d280d2"
+     "sha256": "03b9c852353937e83f60954d0142fee61b3a31cd9f49da49a5d66b1a75df7a2a"
     }
    ],
    "reread_after": "phase 2"
@@ -1568,13 +1568,13 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 43,
      "quote": "ZB1, 3.2 (Table 2, Z5) and 4.1: at least 20 answers rated blind by two people",
-     "sha256": "c668d1e4c6363eb5c91bdee5acb899b188d7f63725f00d3f8ee0590073d280d2"
+     "sha256": "03b9c852353937e83f60954d0142fee61b3a31cd9f49da49a5d66b1a75df7a2a"
     },
     {
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 43,
      "quote": "14 of 20 verdicts are the same, Cohen's kappa 0.45; over the 40 answers rated by both it is 32 of 40 and 0.64",
-     "sha256": "c668d1e4c6363eb5c91bdee5acb899b188d7f63725f00d3f8ee0590073d280d2"
+     "sha256": "03b9c852353937e83f60954d0142fee61b3a31cd9f49da49a5d66b1a75df7a2a"
     },
     {
      "path": "docs/evidence/2026-12-26-second-rating/README.md",
@@ -1606,7 +1606,7 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 41,
      "quote": "**Changed: variant C ran the regex arm, not a trained extractor.**",
-     "sha256": "c668d1e4c6363eb5c91bdee5acb899b188d7f63725f00d3f8ee0590073d280d2"
+     "sha256": "03b9c852353937e83f60954d0142fee61b3a31cd9f49da49a5d66b1a75df7a2a"
     }
    ],
    "reread_after": "phase 2"
@@ -1620,7 +1620,7 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 28,
      "quote": "An own loop with one search tool, bounded in code to two searches and three model calls per attempt (ADR-026).",
-     "sha256": "c668d1e4c6363eb5c91bdee5acb899b188d7f63725f00d3f8ee0590073d280d2"
+     "sha256": "03b9c852353937e83f60954d0142fee61b3a31cd9f49da49a5d66b1a75df7a2a"
     }
    ],
    "reread_after": "phase 2"
@@ -1634,7 +1634,7 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 37,
      "quote": "300 to 500 change records from a teacher model, a teacher pilot of 30 records checked by hand",
-     "sha256": "c668d1e4c6363eb5c91bdee5acb899b188d7f63725f00d3f8ee0590073d280d2"
+     "sha256": "03b9c852353937e83f60954d0142fee61b3a31cd9f49da49a5d66b1a75df7a2a"
     }
    ],
    "reread_after": "phase 2"
@@ -1662,7 +1662,7 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 39,
      "quote": "\"H2 is not decidable on the pre-2026 test families alone (enumerations only)\" (ADR-034, Consequences)",
-     "sha256": "c668d1e4c6363eb5c91bdee5acb899b188d7f63725f00d3f8ee0590073d280d2"
+     "sha256": "03b9c852353937e83f60954d0142fee61b3a31cd9f49da49a5d66b1a75df7a2a"
     }
    ],
    "reread_after": "phase 2"
@@ -1676,7 +1676,7 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 39,
      "quote": "ZB1, 4.1: 30 development and 50 held-out test records for the extractor evaluation",
-     "sha256": "c668d1e4c6363eb5c91bdee5acb899b188d7f63725f00d3f8ee0590073d280d2"
+     "sha256": "03b9c852353937e83f60954d0142fee61b3a31cd9f49da49a5d66b1a75df7a2a"
     }
    ],
    "reread_after": "phase 2"
@@ -1690,13 +1690,13 @@
      "path": "ABGRENZUNG.md",
      "line": 9,
      "quote": "- **Übernommene Basis:** der Commit `530f8501a288f8e99cb7480ace326d42bef9a9c8` vom 3. Juli 2026. Was die Kopie",
-     "sha256": "a5d27a70de6eeba51c70a54862eb0c11036c5c385c8421b27cff4dd213acb0c8"
+     "sha256": "a9f47a6424da8a7b3f73203f685342a11dba474aa2a3efdf6bfc5a893daa1c04"
     },
     {
      "path": "ABGRENZUNG.md",
      "line": 3,
      "quote": "Diese Datei trennt die **übernommene Basis (Commit 530f850)** von der **Projektarbeit**.",
-     "sha256": "a5d27a70de6eeba51c70a54862eb0c11036c5c385c8421b27cff4dd213acb0c8"
+     "sha256": "a9f47a6424da8a7b3f73203f685342a11dba474aa2a3efdf6bfc5a893daa1c04"
     }
    ],
    "reread_after": "phase 2"
@@ -1710,7 +1710,7 @@
      "path": "ABGRENZUNG.md",
      "line": 11,
      "quote": "- **Projektarbeit:** die Commits im Bereich `530f850..main`, also alles, was danach hinzukam oder geändert wurde.",
-     "sha256": "a5d27a70de6eeba51c70a54862eb0c11036c5c385c8421b27cff4dd213acb0c8"
+     "sha256": "a9f47a6424da8a7b3f73203f685342a11dba474aa2a3efdf6bfc5a893daa1c04"
     }
    ],
    "reread_after": "phase 2"
@@ -1724,7 +1724,7 @@
      "path": "ABGRENZUNG.md",
      "line": 11,
      "quote": "- **Projektarbeit:** die Commits im Bereich `530f850..main`, also alles, was danach hinzukam oder geändert wurde.",
-     "sha256": "a5d27a70de6eeba51c70a54862eb0c11036c5c385c8421b27cff4dd213acb0c8"
+     "sha256": "a9f47a6424da8a7b3f73203f685342a11dba474aa2a3efdf6bfc5a893daa1c04"
     }
    ],
    "reread_after": "phase 2"
@@ -1736,9 +1736,9 @@
    "sources": [
     {
      "path": "ABGRENZUNG.md",
-     "line": 132,
+     "line": 159,
      "quote": "git diff --shortstat --no-renames --diff-filter=AM 530f850..main -- services/mcp",
-     "sha256": "a5d27a70de6eeba51c70a54862eb0c11036c5c385c8421b27cff4dd213acb0c8"
+     "sha256": "a9f47a6424da8a7b3f73203f685342a11dba474aa2a3efdf6bfc5a893daa1c04"
     }
    ],
    "reread_after": "phase 2"
@@ -1752,7 +1752,7 @@
      "path": "docs/adr/037-evidence-answer.md",
      "line": 14,
      "quote": "33 of the 35 remarks name a missing or unclear link to the position asked about, which the judges were not told.",
-     "sha256": "7e3ef92ddef296610da3221a1613f7bb0752a506d77a92643c83f528013f184d"
+     "sha256": "99cf43f60257a8524713b6fc1c8dca83180abc4b8bd6b84f36f3c46e3ddd43d0"
     }
    ],
    "derived": {
@@ -1813,19 +1813,19 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 22,
      "quote": "30 held-out questions over at least 8 change families | 20 questions in 5 families, four per family, frozen on 8 Dec 2026",
-     "sha256": "c668d1e4c6363eb5c91bdee5acb899b188d7f63725f00d3f8ee0590073d280d2"
+     "sha256": "03b9c852353937e83f60954d0142fee61b3a31cd9f49da49a5d66b1a75df7a2a"
     },
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 26,
+     "line": 28,
      "quote": "| all rated answers, with the reserve | 160 | 82 | 58 | 20 |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     },
     {
      "path": "docs/evidence/human-ratings.md",
      "line": 1441,
      "quote": "- **Grenzen:** Ein Urteil, vom Autor. Das Kriterium für Fragen ohne Antwort im Kommentar ist feiner als im Dezember",
-     "sha256": "27326ff031058dc49c6218564920167a8cd84ddd28338d18d545247a0ada2efc"
+     "sha256": "90ab4d1ff984aa73ddebda715704c1253ab6e48d5d61e102aee5584e84f665a9"
     }
    ],
    "reread_after": "freeze"
@@ -1837,9 +1837,9 @@
    "sources": [
     {
      "path": "README.md",
-     "line": 406,
+     "line": 500,
      "quote": "The console is a small demonstration without a login and without patient data. It is no billing system, and an answer is no legal advice.",
-     "sha256": "cf4979113464308bdc7107125a536bc6d9a34318a4f0f135a93f8f638150f3e4"
+     "sha256": "a036ab586401c894d7747f22f86731b4ae6c2c449a759ff88e3001c05a17c8d6"
     }
    ],
    "reread_after": "freeze"
@@ -1851,9 +1851,9 @@
    "sources": [
     {
      "path": "README.md",
-     "line": 257,
+     "line": 336,
      "quote": "| Claude API route: agent, model order and comparison arm | `claude-opus-5-5` | the same three roles |",
-     "sha256": "cf4979113464308bdc7107125a536bc6d9a34318a4f0f135a93f8f638150f3e4"
+     "sha256": "a036ab586401c894d7747f22f86731b4ae6c2c449a759ff88e3001c05a17c8d6"
     }
    ],
    "reread_after": "phase 2"
@@ -1865,9 +1865,9 @@
    "sources": [
     {
      "path": "README.md",
-     "line": 256,
+     "line": 335,
      "quote": "| Local route (the default): agent, model order and comparison arm | `qwen3.5:9b-q4_K_M` (Qwen3.5-9B through Ollama), since 24 December 2026",
-     "sha256": "cf4979113464308bdc7107125a536bc6d9a34318a4f0f135a93f8f638150f3e4"
+     "sha256": "a036ab586401c894d7747f22f86731b4ae6c2c449a759ff88e3001c05a17c8d6"
     }
    ],
    "reread_after": "phase 2"
@@ -1885,9 +1885,9 @@
     },
     {
      "path": "README.md",
-     "line": 256,
+     "line": 335,
      "quote": "| Local route (the default): agent, model order and comparison arm | `qwen3.5:9b-q4_K_M` (Qwen3.5-9B through Ollama), since 24 December 2026",
-     "sha256": "cf4979113464308bdc7107125a536bc6d9a34318a4f0f135a93f8f638150f3e4"
+     "sha256": "a036ab586401c894d7747f22f86731b4ae6c2c449a759ff88e3001c05a17c8d6"
     }
    ],
    "reread_after": "freeze"
@@ -1899,9 +1899,9 @@
    "sources": [
     {
      "path": "README.md",
-     "line": 259,
+     "line": 338,
      "quote": "| Embedding of the commentary passages | `intfloat/multilingual-e5-large`, revision",
-     "sha256": "cf4979113464308bdc7107125a536bc6d9a34318a4f0f135a93f8f638150f3e4"
+     "sha256": "a036ab586401c894d7747f22f86731b4ae6c2c449a759ff88e3001c05a17c8d6"
     }
    ],
    "reread_after": "phase 2"
@@ -1913,15 +1913,15 @@
    "sources": [
     {
      "path": "README.md",
-     "line": 260,
+     "line": 339,
      "quote": "| First check of the comparison arm, the source check, with `OPENAI_API_KEY` | `openai/gpt-6-luna` and `openai/gpt-6.3-astra` by default, `typesafe/jev-1.14.0` on request |",
-     "sha256": "cf4979113464308bdc7107125a536bc6d9a34318a4f0f135a93f8f638150f3e4"
+     "sha256": "a036ab586401c894d7747f22f86731b4ae6c2c449a759ff88e3001c05a17c8d6"
     },
     {
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 107,
      "quote": "The thresholds and the pair were chosen on 2026-12-14 by a fixed rule on the first half of 23 local runs (12 runs).",
-     "sha256": "c668d1e4c6363eb5c91bdee5acb899b188d7f63725f00d3f8ee0590073d280d2"
+     "sha256": "03b9c852353937e83f60954d0142fee61b3a31cd9f49da49a5d66b1a75df7a2a"
     }
    ],
    "reread_after": "phase 2"
@@ -1933,9 +1933,9 @@
    "sources": [
     {
      "path": "README.md",
-     "line": 260,
+     "line": 339,
      "quote": "| First check of the comparison arm, the source check, with `OPENAI_API_KEY` | `openai/gpt-6-luna` and `openai/gpt-6.3-astra` by default, `typesafe/jev-1.14.0` on request |",
-     "sha256": "cf4979113464308bdc7107125a536bc6d9a34318a4f0f135a93f8f638150f3e4"
+     "sha256": "a036ab586401c894d7747f22f86731b4ae6c2c449a759ff88e3001c05a17c8d6"
     }
    ],
    "reread_after": "phase 2"
@@ -1985,9 +1985,9 @@
    "sources": [
     {
      "path": "README.md",
-     "line": 38,
-     "quote": "manifests/              NEW        address and SHA-256 of every BAG document in use",
-     "sha256": "cf4979113464308bdc7107125a536bc6d9a34318a4f0f135a93f8f638150f3e4"
+     "line": 116,
+     "quote": "manifests/              NEW        address and SHA-256 of the BAG documents of the product and the search",
+     "sha256": "a036ab586401c894d7747f22f86731b4ae6c2c449a759ff88e3001c05a17c8d6"
     }
    ],
    "reread_after": "phase 2"
@@ -2001,7 +2001,7 @@
      "path": "docs/evidence/human-ratings.md",
      "line": 304,
      "quote": "- **Ergebnis:** 20 Fragen freigegeben und am selben Tag eingefroren, vor jedem Lauf auf diesen Fragen.",
-     "sha256": "27326ff031058dc49c6218564920167a8cd84ddd28338d18d545247a0ada2efc"
+     "sha256": "90ab4d1ff984aa73ddebda715704c1253ab6e48d5d61e102aee5584e84f665a9"
     }
    ],
    "reread_after": "freeze"
@@ -2012,15 +2012,15 @@
    "sources": [
     {
      "path": "README.md",
-     "line": 223,
+     "line": 302,
      "quote": "A Swiss laboratory may bill an analysis only as the **Analysenliste** allows.",
-     "sha256": "cf4979113464308bdc7107125a536bc6d9a34318a4f0f135a93f8f638150f3e4"
+     "sha256": "a036ab586401c894d7747f22f86731b4ae6c2c449a759ff88e3001c05a17c8d6"
     },
     {
      "path": "README.md",
-     "line": 406,
+     "line": 500,
      "quote": "The console is a small demonstration without a login and without patient data. It is no billing system, and an answer is no legal advice.",
-     "sha256": "cf4979113464308bdc7107125a536bc6d9a34318a4f0f135a93f8f638150f3e4"
+     "sha256": "a036ab586401c894d7747f22f86731b4ae6c2c449a759ff88e3001c05a17c8d6"
     }
    ],
    "reread_after": "phase 2",
@@ -2056,13 +2056,13 @@
      "path": "docs/evidence/2026-12-24-all-changed-positions.md",
      "line": 12,
      "quote": "- **164 positions show a reason, 9 only a description, and for 1 the commentary says nothing** (1762.00). Where there is no reason, the page says so.",
-     "sha256": "94c5364a13f90ea73978509a56ca8f649a26e3b8aa12d067c76b65766e2dd9a9"
+     "sha256": "b04e167ff5fc2156db31cebba77dd42b1dd1aed3079dc5f7471fef18cba707d7"
     },
     {
      "path": "docs/evidence/2026-12-24-all-changed-positions.md",
      "line": 11,
      "quote": "- An oracle that shares no code with the answer read the official files itself and compared: **174 of 174 answers agree, and both pairs.**",
-     "sha256": "94c5364a13f90ea73978509a56ca8f649a26e3b8aa12d067c76b65766e2dd9a9"
+     "sha256": "b04e167ff5fc2156db31cebba77dd42b1dd1aed3079dc5f7471fef18cba707d7"
     },
     {
      "path": "docs/evidence/2026-12-25-position-lookup.md",
@@ -2111,7 +2111,7 @@
      "path": "docs/evidence/human-ratings.md",
      "line": 178,
      "quote": "| 5 | 8. Dez. | die Fragen für Z4 | 20 Fragen in 5 Familien | 20 Fragen freigegeben und eingefroren | Test |",
-     "sha256": "27326ff031058dc49c6218564920167a8cd84ddd28338d18d545247a0ada2efc"
+     "sha256": "90ab4d1ff984aa73ddebda715704c1253ab6e48d5d61e102aee5584e84f665a9"
     }
    ],
    "derived": {
@@ -2129,13 +2129,13 @@
      "path": "ABGRENZUNG.md",
      "line": 9,
      "quote": "- **Übernommene Basis:** der Commit `530f8501a288f8e99cb7480ace326d42bef9a9c8` vom 3. Juli 2026. Was die Kopie",
-     "sha256": "a5d27a70de6eeba51c70a54862eb0c11036c5c385c8421b27cff4dd213acb0c8"
+     "sha256": "a9f47a6424da8a7b3f73203f685342a11dba474aa2a3efdf6bfc5a893daa1c04"
     },
     {
      "path": "ABGRENZUNG.md",
      "line": 11,
      "quote": "- **Projektarbeit:** die Commits im Bereich `530f850..main`, also alles, was danach hinzukam oder geändert wurde.",
-     "sha256": "a5d27a70de6eeba51c70a54862eb0c11036c5c385c8421b27cff4dd213acb0c8"
+     "sha256": "a9f47a6424da8a7b3f73203f685342a11dba474aa2a3efdf6bfc5a893daa1c04"
     }
    ],
    "derived": {
@@ -2170,15 +2170,15 @@
    "sources": [
     {
      "path": "README.md",
-     "line": 225,
+     "line": 304,
      "quote": "**No language model computes or changes a tariff value.** Values come from the official workbook through plain code.",
-     "sha256": "cf4979113464308bdc7107125a536bc6d9a34318a4f0f135a93f8f638150f3e4"
+     "sha256": "a036ab586401c894d7747f22f86731b4ae6c2c449a759ff88e3001c05a17c8d6"
     },
     {
      "path": "README.md",
-     "line": 282,
+     "line": 376,
      "quote": "A frozen record carries a SHA-256 hash over its content, and each change adds a version. A test in CI fails as soon as code on the path of a value can import a client for a language model.",
-     "sha256": "cf4979113464308bdc7107125a536bc6d9a34318a4f0f135a93f8f638150f3e4"
+     "sha256": "a036ab586401c894d7747f22f86731b4ae6c2c449a759ff88e3001c05a17c8d6"
     },
     {
      "path": "services/serving/tests/test_serving_boundary.py",
@@ -2209,31 +2209,31 @@
      "path": "docs/evidence/2026-12-26-product-answers/README.md",
      "line": 28,
      "quote": "| Runde 1, 20 Antworten | 19 von 20 | 16 von 20 | 14 von 20 |",
-     "sha256": "ca418da08311f67f7093bec78f07835b8b75f3e846de4dc464ddff3ecdb56dd5"
+     "sha256": "f89560619c7f263b98332b41f76ead1ee8054d4fa10f33f84c9ed1f582b5ef6b"
     },
     {
      "path": "docs/evidence/2026-12-26-product-answers/README.md",
      "line": 17,
      "quote": "Vom 24. bis zum 25. Dezember 2026 las er ausgewählte Antworten am Original und beurteilte sie",
-     "sha256": "ca418da08311f67f7093bec78f07835b8b75f3e846de4dc464ddff3ecdb56dd5"
+     "sha256": "f89560619c7f263b98332b41f76ead1ee8054d4fa10f33f84c9ed1f582b5ef6b"
     },
     {
      "path": "docs/architecture/10-quality-and-evaluation.md",
      "line": 17,
      "quote": "The answers of the product page were judged on the page that now stands at `/change-analyst/alle-aenderungen`. The six excerpts on the main page were judged apart from them.",
-     "sha256": "54eb1da4cc817db9c0146e238167ffd8f65d3289c1f98df2b423e26482ffbd19"
+     "sha256": "6d813cdda323cc728d3fc3aec1419ef471b0b73e0190dc6692ecb7f8c6e9b415"
     },
     {
      "path": "docs/evidence/human-ratings.md",
      "line": 1463,
      "quote": "### 51 · Die sechs Kurzantworten der Hauptseite, drei Runden (30. und 31. Dezember 2026)",
-     "sha256": "27326ff031058dc49c6218564920167a8cd84ddd28338d18d545247a0ada2efc"
+     "sha256": "90ab4d1ff984aa73ddebda715704c1253ab6e48d5d61e102aee5584e84f665a9"
     },
     {
      "path": "docs/evidence/human-ratings.md",
      "line": 1468,
      "quote": "- **Ergebnis:** Runde 1: korrekt 6 von 6, vollständig 2 von 6, brauchbar 2 von 6, bestanden 2 von 6. Runde 2: korrekt 4 von 4, vollständig 4 von 4, brauchbar 3 von 4, bestanden 3 von 4. Runde 3: 4700.00 korrekt, vollständig und brauchbar, also bestanden.",
-     "sha256": "27326ff031058dc49c6218564920167a8cd84ddd28338d18d545247a0ada2efc"
+     "sha256": "90ab4d1ff984aa73ddebda715704c1253ab6e48d5d61e102aee5584e84f665a9"
     }
    ],
    "reread_after": "freeze"
@@ -2270,7 +2270,7 @@
      "path": "docs/evidence/2026-12-24-all-changed-positions.md",
      "line": 73,
      "quote": "- **f:** footnote 1 on page 4 lists exactly the 132 positions whose remarks changed there.",
-     "sha256": "94c5364a13f90ea73978509a56ca8f649a26e3b8aa12d067c76b65766e2dd9a9"
+     "sha256": "b04e167ff5fc2156db31cebba77dd42b1dd1aed3079dc5f7471fef18cba707d7"
     },
     {
      "path": "docs/evidence/2026-12-25-second-round-fixes.md",
@@ -2293,7 +2293,7 @@
      "path": "docs/evidence/2026-12-25-short-answers.md",
      "line": 58,
      "quote": "He worded five texts himself, in a message of the same day. Both refused texts stay on record as refused beside his own:",
-     "sha256": "56838269127a42da5cb678b289e5d8f9b9a8872726c5d4094037a9054d0c0f2a"
+     "sha256": "f243826b45dd6b14fdf4a8cf732037408f27202a2e9fc0c0e3f3758d15307f81"
     }
    ],
    "reread_after": "freeze"
@@ -2312,37 +2312,37 @@
      "path": "docs/evidence/2026-12-25-short-answers.md",
      "line": 22,
      "quote": "| «1526.00 → 1779.00» suggested a replacement | 1474.10 | the numbers are compared as sets: 1779.00 is new, 1525.00 and 1526.00 stay |",
-     "sha256": "56838269127a42da5cb678b289e5d8f9b9a8872726c5d4094037a9054d0c0f2a"
+     "sha256": "f243826b45dd6b14fdf4a8cf732037408f27202a2e9fc0c0e3f3758d15307f81"
     },
     {
      "path": "docs/evidence/2026-12-25-short-answers.md",
      "line": 24,
      "quote": "| the conditions of a new position were missing | 1779.00 |",
-     "sha256": "56838269127a42da5cb678b289e5d8f9b9a8872726c5d4094037a9054d0c0f2a"
+     "sha256": "f243826b45dd6b14fdf4a8cf732037408f27202a2e9fc0c0e3f3758d15307f81"
     },
     {
      "path": "docs/evidence/2026-12-26-product-answers/README.md",
      "line": 28,
      "quote": "| Runde 1, 20 Antworten | 19 von 20 | 16 von 20 | 14 von 20 |",
-     "sha256": "ca418da08311f67f7093bec78f07835b8b75f3e846de4dc464ddff3ecdb56dd5"
+     "sha256": "f89560619c7f263b98332b41f76ead1ee8054d4fa10f33f84c9ed1f582b5ef6b"
     },
     {
      "path": "docs/evidence/2026-12-26-product-answers/README.md",
      "line": 29,
      "quote": "| Runde 2, dieselben 20 | 20 von 20 | 15 von 20 | 20 von 20 |",
-     "sha256": "ca418da08311f67f7093bec78f07835b8b75f3e846de4dc464ddff3ecdb56dd5"
+     "sha256": "f89560619c7f263b98332b41f76ead1ee8054d4fa10f33f84c9ed1f582b5ef6b"
     },
     {
      "path": "docs/evidence/2026-12-26-product-answers/README.md",
      "line": 30,
      "quote": "| Runde 2, fünf nie gezeigte | 5 von 5 | 0 von 5 | 5 von 5 |",
-     "sha256": "ca418da08311f67f7093bec78f07835b8b75f3e846de4dc464ddff3ecdb56dd5"
+     "sha256": "f89560619c7f263b98332b41f76ead1ee8054d4fa10f33f84c9ed1f582b5ef6b"
     },
     {
      "path": "docs/evidence/2026-12-26-product-answers/README.md",
      "line": 31,
      "quote": "| Runde 3, die zehn aus Runde 2 | 10 von 10 | 10 von 10 (in Runde 2: 0 von 10) | 10 von 10 |",
-     "sha256": "ca418da08311f67f7093bec78f07835b8b75f3e846de4dc464ddff3ecdb56dd5"
+     "sha256": "f89560619c7f263b98332b41f76ead1ee8054d4fa10f33f84c9ed1f582b5ef6b"
     }
    ],
    "reread_after": "freeze"
@@ -2355,25 +2355,25 @@
      "path": "docs/evidence/2026-12-24-all-changed-positions.md",
      "line": 46,
      "quote": "answers «Nichts zu ordnen». The group of the ten is called «Tarif gesenkt, umsatzstärkste Analysen». The sentence «Sie ist auch nicht mit der Position",
-     "sha256": "94c5364a13f90ea73978509a56ca8f649a26e3b8aa12d067c76b65766e2dd9a9"
+     "sha256": "b04e167ff5fc2156db31cebba77dd42b1dd1aed3079dc5f7471fef18cba707d7"
     },
     {
      "path": "docs/evidence/2026-12-24-all-changed-positions.md",
      "line": 47,
      "quote": "1474.10 …» never stands without the one before it, also not as the proof of a link.",
-     "sha256": "94c5364a13f90ea73978509a56ca8f649a26e3b8aa12d067c76b65766e2dd9a9"
+     "sha256": "b04e167ff5fc2156db31cebba77dd42b1dd1aed3079dc5f7471fef18cba707d7"
     },
     {
      "path": "docs/evidence/2026-12-24-all-changed-positions.md",
      "line": 51,
      "quote": "On 20 December he approved one sentence as the reason for the change of 1012.00 and 1745.00. On 24 December he looked at it again: «Der Kommentar",
-     "sha256": "94c5364a13f90ea73978509a56ca8f649a26e3b8aa12d067c76b65766e2dd9a9"
+     "sha256": "b04e167ff5fc2156db31cebba77dd42b1dd1aed3079dc5f7471fef18cba707d7"
     },
     {
      "path": "docs/evidence/2026-12-24-all-changed-positions.md",
      "line": 63,
      "quote": "| b | the title of its section names the number | 18 | 1779.00:",
-     "sha256": "94c5364a13f90ea73978509a56ca8f649a26e3b8aa12d067c76b65766e2dd9a9"
+     "sha256": "b04e167ff5fc2156db31cebba77dd42b1dd1aed3079dc5f7471fef18cba707d7"
     }
    ],
    "reread_after": "freeze"
@@ -2404,7 +2404,7 @@
      "path": "docs/evidence/2026-12-24-all-changed-positions.md",
      "line": 102,
      "quote": "| 6206.55 | 811.11, p. 669 | **11.11**, I1049 | no entry | 811.11, p. 670 | 811.11, I1050 |",
-     "sha256": "94c5364a13f90ea73978509a56ca8f649a26e3b8aa12d067c76b65766e2dd9a9"
+     "sha256": "b04e167ff5fc2156db31cebba77dd42b1dd1aed3079dc5f7471fef18cba707d7"
     }
    ],
    "derived": {
@@ -2681,7 +2681,7 @@
      "path": "docs/evidence/2026-12-03-z3-change-extractor.md",
      "line": 61,
      "quote": "Hyperparameters, fixed before the first run (those of P13): LoRA rank 8, scale 20, dropout 0, 8 layers, Adam, learning rate 1e-4, batch 1, 3 epochs",
-     "sha256": "72678d202c9f508cd1d7bb85ce8dc1cc062c737183508a13fffa0d24b160ee51"
+     "sha256": "3902e51fb6056266e049b402084a638e977466c54af3171e8e6d2f6b1cf43f42"
     }
    ],
    "derived": {
@@ -2760,13 +2760,13 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 22,
      "quote": "30 held-out questions over at least 8 change families | 20 questions in 5 families, four per family, frozen on 8 Dec 2026",
-     "sha256": "c668d1e4c6363eb5c91bdee5acb899b188d7f63725f00d3f8ee0590073d280d2"
+     "sha256": "03b9c852353937e83f60954d0142fee61b3a31cd9f49da49a5d66b1a75df7a2a"
     },
     {
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 61,
      "quote": "Text of two of them stands verbatim in tracked code since 23 November 2026",
-     "sha256": "c668d1e4c6363eb5c91bdee5acb899b188d7f63725f00d3f8ee0590073d280d2"
+     "sha256": "03b9c852353937e83f60954d0142fee61b3a31cd9f49da49a5d66b1a75df7a2a"
     },
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/rule.md",
@@ -2776,15 +2776,15 @@
     },
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 136,
+     "line": 138,
      "quote": "100 questions, each used once: 79 search questions the author wrote or chose and marked on 24 and 25 December, and 21 the asked commentary does not answer.",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     },
     {
      "path": "docs/evidence/human-ratings.md",
      "line": 1420,
      "quote": "### 49 · 160 neue Antworten und die Aussagen dazu (29. Dezember 2026)",
-     "sha256": "27326ff031058dc49c6218564920167a8cd84ddd28338d18d545247a0ada2efc"
+     "sha256": "90ab4d1ff984aa73ddebda715704c1253ab6e48d5d61e102aee5584e84f665a9"
     }
    ],
    "reread_after": "phase 2",
@@ -2814,15 +2814,15 @@
     },
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 26,
+     "line": 28,
      "quote": "| all rated answers, with the reserve | 160 | 82 | 58 | 20 |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     },
     {
      "path": "docs/evidence/human-ratings.md",
      "line": 1420,
      "quote": "### 49 · 160 neue Antworten und die Aussagen dazu (29. Dezember 2026)",
-     "sha256": "27326ff031058dc49c6218564920167a8cd84ddd28338d18d545247a0ada2efc"
+     "sha256": "90ab4d1ff984aa73ddebda715704c1253ab6e48d5d61e102aee5584e84f665a9"
     }
    ],
    "reread_after": "freeze"
@@ -2863,13 +2863,13 @@
      "path": "docs/evidence/2026-12-26-forty-sentences/README.md",
      "line": 5,
      "quote": "**23 von 32 wiederholten Sätzen beurteilte Erhan am 26. Dezember 2026 gleich wie am 19. Dezember**",
-     "sha256": "4ffa3d09e0e0f92bb926a954cc43367f17ecb957ea88180acfd5b7b38047f7de"
+     "sha256": "7f41ccd9a0d3ea9eebb24e83de141d580b2877e2e2fd5a2bb89eecdf70a0c470"
     },
     {
      "path": "docs/evidence/2026-12-26-forty-sentences/README.md",
      "line": 26,
      "quote": "- Alle 9 anderen Urteile gehen in dieselbe Richtung: zuerst «teilweise», jetzt «belegt».",
-     "sha256": "4ffa3d09e0e0f92bb926a954cc43367f17ecb957ea88180acfd5b7b38047f7de"
+     "sha256": "7f41ccd9a0d3ea9eebb24e83de141d580b2877e2e2fd5a2bb89eecdf70a0c470"
     }
    ],
    "reread_after": "freeze"
@@ -2888,37 +2888,37 @@
      "path": "docs/evidence/human-ratings.md",
      "line": 1493,
      "quote": "**19 der 60 Antworten aus Z4:** Die Einträge 6, 8 und 44 umfassen 41.",
-     "sha256": "27326ff031058dc49c6218564920167a8cd84ddd28338d18d545247a0ada2efc"
+     "sha256": "90ab4d1ff984aa73ddebda715704c1253ab6e48d5d61e102aee5584e84f665a9"
     },
     {
      "path": "docs/evidence/human-ratings.md",
      "line": 1420,
      "quote": "### 49 · 160 neue Antworten und die Aussagen dazu (29. Dezember 2026)",
-     "sha256": "27326ff031058dc49c6218564920167a8cd84ddd28338d18d545247a0ada2efc"
+     "sha256": "90ab4d1ff984aa73ddebda715704c1253ab6e48d5d61e102aee5584e84f665a9"
     },
     {
      "path": "docs/evidence/human-ratings.md",
      "line": 1474,
      "quote": "### 52 · Sechs Entwürfe zu 4700.00, zwei Fassungen der ersten Textstellen (31. Dezember 2026)",
-     "sha256": "27326ff031058dc49c6218564920167a8cd84ddd28338d18d545247a0ada2efc"
+     "sha256": "90ab4d1ff984aa73ddebda715704c1253ab6e48d5d61e102aee5584e84f665a9"
     },
     {
      "path": "docs/evidence/human-ratings.md",
      "line": 1428,
      "quote": "Die 100 Antworten: 57 ja, 34 teilweise, 9 nein. Die 60 weiteren: 25 ja, 24 teilweise, 11 nein.",
-     "sha256": "27326ff031058dc49c6218564920167a8cd84ddd28338d18d545247a0ada2efc"
+     "sha256": "90ab4d1ff984aa73ddebda715704c1253ab6e48d5d61e102aee5584e84f665a9"
     },
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 35,
+     "line": 37,
      "quote": "| questions the commentary does not answer, all rated | 42 | 1 | 36 | 5 |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     },
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 26,
+     "line": 28,
      "quote": "| all rated answers, with the reserve | 160 | 82 | 58 | 20 |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     }
    ],
    "reread_after": "freeze"
@@ -2953,39 +2953,39 @@
     },
     {
      "path": "README.md",
-     "line": 261,
+     "line": 340,
      "quote": "| Second check of the comparison arm, both routes, with `OPENAI_API_KEY` | `gpt-6.3-astra`, effort `high` (variant V1b) |",
-     "sha256": "cf4979113464308bdc7107125a536bc6d9a34318a4f0f135a93f8f638150f3e4"
+     "sha256": "a036ab586401c894d7747f22f86731b4ae6c2c449a759ff88e3001c05a17c8d6"
     },
     {
      "path": "docs/evidence/human-ratings.md",
      "line": 322,
      "quote": "| astra (`gpt-6.2-astra`) | 0.90 | 0.69 | 0 |",
-     "sha256": "27326ff031058dc49c6218564920167a8cd84ddd28338d18d545247a0ada2efc"
+     "sha256": "90ab4d1ff984aa73ddebda715704c1253ab6e48d5d61e102aee5584e84f665a9"
     },
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 14,
+     "line": 16,
      "quote": "| kappa at least 0.6, over 100 main answers | 0.26 (0.12 to 0.40) | 0.39 (0.21 to 0.56) | 0.33 (0.16 to 0.51) | **clearly missed** |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     },
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 107,
+     "line": 109,
      "quote": "| gpt-6-luna | -0.11 (-0.22 to 0.00) |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     },
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 108,
+     "line": 110,
      "quote": "| jev-1.14.0 | -0.07 (-0.23 to 0.08) |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     },
     {
      "path": "docs/evidence/human-ratings.md",
      "line": 1420,
      "quote": "### 49 · 160 neue Antworten und die Aussagen dazu (29. Dezember 2026)",
-     "sha256": "27326ff031058dc49c6218564920167a8cd84ddd28338d18d545247a0ada2efc"
+     "sha256": "90ab4d1ff984aa73ddebda715704c1253ab6e48d5d61e102aee5584e84f665a9"
     }
    ],
    "reread_after": "freeze"
@@ -2998,25 +2998,25 @@
      "path": "docs/evidence/2026-12-25-causal-judges.md",
      "line": 174,
      "quote": "- **When a check accepts what is not supported:** a single model accepted 3 of these 40",
-     "sha256": "f03e0606621640b5cfae80690b823404daa93ef6cc4084de6f4cfdabd28c492d"
+     "sha256": "1ad0f49cc6abb2068d9aa20ccc1d520d6f160a17adbe1b60cd35a325c0e302a6"
     },
     {
      "path": "docs/evidence/2026-12-25-causal-judges.md",
      "line": 37,
      "quote": "| **Product, all together** | 0 / 0 / 0 | 2 / 2 / 2 | 0 / 0 / 0 | 0 / 0 / 0 |",
-     "sha256": "f03e0606621640b5cfae80690b823404daa93ef6cc4084de6f4cfdabd28c492d"
+     "sha256": "1ad0f49cc6abb2068d9aa20ccc1d520d6f160a17adbe1b60cd35a325c0e302a6"
     },
     {
      "path": "docs/evidence/2026-12-26-reversed-meaning.md",
      "line": 5,
      "quote": "**In passes 1, 2 and 3 on the Claude route the product showed 0, 0 and 0 of 20 false statements and withheld 3, 3 and 5 of 17 true sentences; on the local route the product showed 0, 0 and 0 of 20 false statements and withheld 2, 2 and 2 of 15 true sentences.**",
-     "sha256": "004c5024beafc3d39359864641356da1d58f52520afa5355a97dd6c1ffc0c66e"
+     "sha256": "43acd9010e8e1c9f50e121f9bd36f9032c1430403f1e1103a2958fba43a4ed48"
     },
     {
      "path": "docs/evidence/human-ratings.md",
      "line": 187,
      "quote": "| 14 | 19. Dez. | freigegebene Aussagen, Bogen zu Paar B | 71 Aussagen | 36 belegt, 31 teilweise, 4 nicht belegt; 35 von 71 nicht voll belegt | Entwicklung |",
-     "sha256": "27326ff031058dc49c6218564920167a8cd84ddd28338d18d545247a0ada2efc"
+     "sha256": "90ab4d1ff984aa73ddebda715704c1253ab6e48d5d61e102aee5584e84f665a9"
     },
     {
      "path": "docs/evidence/2026-12-23-reader-first.md",
@@ -3065,13 +3065,13 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 107,
      "quote": "Over both halves, 166 shown statements (146 true, 13 false in a detail, 7 false), luna and astra together made 2 errors, luna alone 9, jev alone 7, astra alone 3",
-     "sha256": "c668d1e4c6363eb5c91bdee5acb899b188d7f63725f00d3f8ee0590073d280d2"
+     "sha256": "03b9c852353937e83f60954d0142fee61b3a31cd9f49da49a5d66b1a75df7a2a"
     },
     {
      "path": "docs/evidence/human-ratings.md",
      "line": 178,
      "quote": "| 5 | 8. Dez. | die Fragen für Z4 | 20 Fragen in 5 Familien | 20 Fragen freigegeben und eingefroren | Test |",
-     "sha256": "27326ff031058dc49c6218564920167a8cd84ddd28338d18d545247a0ada2efc"
+     "sha256": "90ab4d1ff984aa73ddebda715704c1253ab6e48d5d61e102aee5584e84f665a9"
     }
    ],
    "reread_after": "phase 2"
@@ -3162,7 +3162,7 @@
      "path": "docs/evidence/human-ratings.md",
      "line": 204,
      "quote": "| 31 | 24. Dez. | Aussagen des neuen Modells der lokalen Route, Blatt 45, blind | 45 Aussagen | 33 belegt, 11 teilweise, 1 unbelegt; 7 von 36 freigegebenen Aussagen nicht voll belegt, 4 von 9 anderen voll belegt",
-     "sha256": "27326ff031058dc49c6218564920167a8cd84ddd28338d18d545247a0ada2efc"
+     "sha256": "90ab4d1ff984aa73ddebda715704c1253ab6e48d5d61e102aee5584e84f665a9"
     },
     {
      "path": "docs/evidence/2026-12-24-local-model-switch.md",
@@ -3181,7 +3181,7 @@
      "path": "docs/evidence/human-ratings.md",
      "line": 899,
      "quote": "#201 wird nicht durchgeführt (Erhan, 23. Dezember 2026).",
-     "sha256": "27326ff031058dc49c6218564920167a8cd84ddd28338d18d545247a0ada2efc"
+     "sha256": "90ab4d1ff984aa73ddebda715704c1253ab6e48d5d61e102aee5584e84f665a9"
     }
    ],
    "reread_after": "phase 2"
@@ -3192,15 +3192,15 @@
    "sources": [
     {
      "path": "README.md",
-     "line": 269,
-     "quote": "The providers called are Anthropic (the Claude API route and the Z4 answers), OpenAI (both checks of the comparison arm and two Z4 judges), TypeSafe (a Z4 judge, and the first check when a setting names it) and Google (a Z4 judge only).",
-     "sha256": "cf4979113464308bdc7107125a536bc6d9a34318a4f0f135a93f8f638150f3e4"
+     "line": 352,
+     "quote": "The providers called are Anthropic (the Claude API route; in measurements the Z4 answers, answers of the 100 new ones, both experiments, and the second reader of the import with its trial, which sent official changes and sections of the public commentary), OpenAI (both checks of the comparison arm; in measurements the third check and judges of Z4 and of the 100 new answers), TypeSafe (the first check when a setting names it; in measurements a judge of Z4 and of the 100 new answers) and Google (never in the product: a Z4 judge, two variants in the measurements of the second check, a judge in a trial run).",
+     "sha256": "a036ab586401c894d7747f22f86731b4ae6c2c449a759ff88e3001c05a17c8d6"
     },
     {
      "path": "docs/evidence/human-ratings.md",
      "line": 178,
      "quote": "| 5 | 8. Dez. | die Fragen für Z4 | 20 Fragen in 5 Familien | 20 Fragen freigegeben und eingefroren | Test |",
-     "sha256": "27326ff031058dc49c6218564920167a8cd84ddd28338d18d545247a0ada2efc"
+     "sha256": "90ab4d1ff984aa73ddebda715704c1253ab6e48d5d61e102aee5584e84f665a9"
     },
     {
      "path": "docs/evidence/2026-12-16-judge-v2.md",
@@ -3218,7 +3218,7 @@
      "path": "docs/adr/037-evidence-answer.md",
      "line": 36,
      "quote": "- **Product page, on request.** With «Agent» a model decides whether to search again and with which words, at most twice. With «Modell ordnet» a model may reorder sentences that stand u",
-     "sha256": "7e3ef92ddef296610da3221a1613f7bb0752a506d77a92643c83f528013f184d"
+     "sha256": "99cf43f60257a8524713b6fc1c8dca83180abc4b8bd6b84f36f3c46e3ddd43d0"
     }
    ],
    "reread_after": "phase 2"
@@ -3229,21 +3229,21 @@
    "sources": [
     {
      "path": "README.md",
-     "line": 256,
+     "line": 335,
      "quote": "| Local route (the default): agent, model order and comparison arm | `qwen3.5:9b-q4_K_M` (Qwen3.5-9B through Ollama), since 24 December 2026",
-     "sha256": "cf4979113464308bdc7107125a536bc6d9a34318a4f0f135a93f8f638150f3e4"
+     "sha256": "a036ab586401c894d7747f22f86731b4ae6c2c449a759ff88e3001c05a17c8d6"
     },
     {
      "path": "README.md",
-     "line": 202,
+     "line": 281,
      "quote": "both checks of the comparison arm, on either route; without it that page shows only what code confirms",
-     "sha256": "cf4979113464308bdc7107125a536bc6d9a34318a4f0f135a93f8f638150f3e4"
+     "sha256": "a036ab586401c894d7747f22f86731b4ae6c2c449a759ff88e3001c05a17c8d6"
     },
     {
      "path": "README.md",
-     "line": 269,
-     "quote": "On the local route without a key for the checks nothing leaves the machine, because Ollama runs locally.",
-     "sha256": "cf4979113464308bdc7107125a536bc6d9a34318a4f0f135a93f8f638150f3e4"
+     "line": 352,
+     "quote": "On the local route without a key for the checks no question, value or passage leaves the computer, because Ollama runs locally; a console that is online loads two fonts from Google Fonts.",
+     "sha256": "a036ab586401c894d7747f22f86731b4ae6c2c449a759ff88e3001c05a17c8d6"
     }
    ],
    "reread_after": "phase 2"
@@ -3321,9 +3321,9 @@
     },
     {
      "path": "README.md",
-     "line": 256,
+     "line": 335,
      "quote": "| Local route (the default): agent, model order and comparison arm | `qwen3.5:9b-q4_K_M` (Qwen3.5-9B through Ollama), since 24 December 2026",
-     "sha256": "cf4979113464308bdc7107125a536bc6d9a34318a4f0f135a93f8f638150f3e4"
+     "sha256": "a036ab586401c894d7747f22f86731b4ae6c2c449a759ff88e3001c05a17c8d6"
     },
     {
      "path": "docs/evidence/2026-12-24-local-model-switch.md",
@@ -3357,9 +3357,9 @@
     },
     {
      "path": "README.md",
-     "line": 256,
+     "line": 335,
      "quote": "| Local route (the default): agent, model order and comparison arm | `qwen3.5:9b-q4_K_M` (Qwen3.5-9B through Ollama), since 24 December 2026",
-     "sha256": "cf4979113464308bdc7107125a536bc6d9a34318a4f0f135a93f8f638150f3e4"
+     "sha256": "a036ab586401c894d7747f22f86731b4ae6c2c449a759ff88e3001c05a17c8d6"
     }
    ],
    "reread_after": "phase 2"
@@ -3599,7 +3599,7 @@
      "path": "docs/evidence/2026-12-03-z3-change-extractor.md",
      "line": 61,
      "quote": "Hyperparameters, fixed before the first run (those of P13): LoRA rank 8, scale 20, dropout 0, 8 layers, Adam, learning rate 1e-4, batch 1, 3 epochs",
-     "sha256": "72678d202c9f508cd1d7bb85ce8dc1cc062c737183508a13fffa0d24b160ee51"
+     "sha256": "3902e51fb6056266e049b402084a638e977466c54af3171e8e6d2f6b1cf43f42"
     }
    ],
    "reread_after": "freeze"
@@ -3685,9 +3685,9 @@
     },
     {
      "path": "README.md",
-     "line": 406,
+     "line": 500,
      "quote": "The console is a small demonstration without a login and without patient data. It is no billing system, and an answer is no legal advice.",
-     "sha256": "cf4979113464308bdc7107125a536bc6d9a34318a4f0f135a93f8f638150f3e4"
+     "sha256": "a036ab586401c894d7747f22f86731b4ae6c2c449a759ff88e3001c05a17c8d6"
     }
    ],
    "reread_after": "phase 2"
@@ -3774,13 +3774,13 @@
      "path": "docs/evidence/2026-12-26-product-answers/README.md",
      "line": 145,
      "quote": "| 1374.00 | ja | ja | ja | 13.1 auf 11.8 TP ist mit der im Kommentar genannten Kürzung um 10 % nach Rundung vereinbar.",
-     "sha256": "ca418da08311f67f7093bec78f07835b8b75f3e846de4dc464ddff3ecdb56dd5"
+     "sha256": "f89560619c7f263b98332b41f76ead1ee8054d4fa10f33f84c9ed1f582b5ef6b"
     },
     {
      "path": "docs/evidence/human-ratings.md",
      "line": 1194,
      "quote": "Ich empfehle als Zusatz «Der BAG-Kommentar nennt eine Kürzung um 10 %. Das ergibt 11.79 Taxpunkte, auf eine Dezimalstelle gerundet 11.8.»",
-     "sha256": "27326ff031058dc49c6218564920167a8cd84ddd28338d18d545247a0ada2efc"
+     "sha256": "90ab4d1ff984aa73ddebda715704c1253ab6e48d5d61e102aee5584e84f665a9"
     }
    ],
    "derived": {
@@ -3796,7 +3796,7 @@
      "path": "docs/evidence/2026-12-24-all-changed-positions.md",
      "line": 199,
      "quote": "- **Two rows of the amendment (6299.61, 6299.62) still print the old reference.** The page says so in both answers.",
-     "sha256": "94c5364a13f90ea73978509a56ca8f649a26e3b8aa12d067c76b65766e2dd9a9"
+     "sha256": "b04e167ff5fc2156db31cebba77dd42b1dd1aed3079dc5f7471fef18cba707d7"
     },
     {
      "path": "docs/evidence/2026-12-25-position-lookup.md",
@@ -3821,7 +3821,7 @@
      "path": "docs/evidence/2026-12-24-all-changed-positions.md",
      "line": 7,
      "quote": "**Result.** The product page `/change-analyst` now answers a question about each of the 174 positions that changed between the Analysenliste of",
-     "sha256": "94c5364a13f90ea73978509a56ca8f649a26e3b8aa12d067c76b65766e2dd9a9"
+     "sha256": "b04e167ff5fc2156db31cebba77dd42b1dd1aed3079dc5f7471fef18cba707d7"
     }
    ],
    "reread_after": "freeze"
@@ -4538,7 +4538,7 @@
      "path": "tools/commentary_rag/evidence_agent.py",
      "line": 144,
      "quote": "TOOL_NAME = \"search_commentary\"\n…\n\"required\": [\"query\", \"seeking\"],",
-     "sha256": "0efc9ef0a6991139c57088f6309440288ae66f3b39f45325d05052e458467623",
+     "sha256": "3e5146dad1e6f395993397a37203fe806affee8664f20839e074b7ce17d1a052",
      "end": 845
     }
    ],
@@ -4728,9 +4728,9 @@
    "sources": [
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 15,
+     "line": 17,
      "quote": "| false acceptance at most 0.2, over the 20 answers rated `nein` | 14 of 20: 0.70 (0.46 to 0.88) | 12 of 20: 0.60 (0.36 to 0.81) | 12 of 20: 0.60 (0.36 to 0.81) | **clearly missed** |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     }
    ],
    "reread_after": "freeze"
@@ -4974,7 +4974,7 @@
      "path": "docs/evidence/human-ratings.md",
      "line": 179,
      "quote": "| 6 | 11. Dez. | Antworten aus Z4, Referenz E1 | 20 Antworten | 16 ja, 4 teilweise, 0 nein",
-     "sha256": "27326ff031058dc49c6218564920167a8cd84ddd28338d18d545247a0ada2efc"
+     "sha256": "90ab4d1ff984aa73ddebda715704c1253ab6e48d5d61e102aee5584e84f665a9"
     },
     {
      "path": "docs/evidence/2026-12-28-judge-remeasure/README.md",
@@ -4990,9 +4990,9 @@
     },
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 53,
+     "line": 55,
      "quote": "It shows how little a figure on 20 answers carries when none of them is a `nein`",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     }
    ],
    "reread_after": "freeze"
@@ -5027,27 +5027,27 @@
    "sources": [
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 26,
+     "line": 28,
      "quote": "| all rated answers, with the reserve | 160 | 82 | 58 | 20 |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     },
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 14,
+     "line": 16,
      "quote": "| kappa at least 0.6, over 100 main answers | 0.26 (0.12 to 0.40) | 0.39 (0.21 to 0.56) | 0.33 (0.16 to 0.51) | **clearly missed** |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     },
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
      "line": 3,
      "quote": "The measurement was planned after the results of 11, 26 and 28 December were known.",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     },
     {
      "path": "docs/evidence/human-ratings.md",
      "line": 1420,
      "quote": "### 49 · 160 neue Antworten und die Aussagen dazu (29. Dezember 2026)",
-     "sha256": "27326ff031058dc49c6218564920167a8cd84ddd28338d18d545247a0ada2efc"
+     "sha256": "90ab4d1ff984aa73ddebda715704c1253ab6e48d5d61e102aee5584e84f665a9"
     }
    ],
    "reread_after": "freeze"
@@ -5085,15 +5085,15 @@
    "sources": [
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 15,
+     "line": 17,
      "quote": "| false acceptance at most 0.2, over the 20 answers rated `nein` | 14 of 20: 0.70 (0.46 to 0.88) | 12 of 20: 0.60 (0.36 to 0.81) | 12 of 20: 0.60 (0.36 to 0.81) | **clearly missed** |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     },
     {
      "path": "docs/evidence/human-ratings.md",
      "line": 1420,
      "quote": "### 49 · 160 neue Antworten und die Aussagen dazu (29. Dezember 2026)",
-     "sha256": "27326ff031058dc49c6218564920167a8cd84ddd28338d18d545247a0ada2efc"
+     "sha256": "90ab4d1ff984aa73ddebda715704c1253ab6e48d5d61e102aee5584e84f665a9"
     }
    ],
    "reread_after": "freeze"
@@ -5112,9 +5112,9 @@
    "sources": [
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 101,
+     "line": 103,
      "quote": "| gpt-6.3-astra, V0, pass 1 | 0.26 (0.12 to 0.40) | 0.29 (0.19 to 0.41) | 14 of 20 (0.46 to 0.88) | 3 |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     }
    ],
    "reread_after": "freeze"
@@ -5133,9 +5133,9 @@
    "sources": [
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 102,
+     "line": 104,
      "quote": "| gpt-6.3-astra, V0, pass 2 | 0.39 (0.21 to 0.56) | 0.38 (0.25 to 0.50) | 12 of 20 (0.36 to 0.81) | 3 |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     }
    ],
    "reread_after": "freeze"
@@ -5154,9 +5154,9 @@
    "sources": [
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 103,
+     "line": 105,
      "quote": "| gpt-6.3-astra, V0, pass 3 | 0.33 (0.16 to 0.51) | 0.32 (0.21 to 0.43) | 12 of 20 (0.36 to 0.81) | 3 |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     }
    ],
    "reread_after": "freeze"
@@ -5171,15 +5171,15 @@
    "sources": [
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 15,
+     "line": 17,
      "quote": "| false acceptance at most 0.2, over the 20 answers rated `nein` | 14 of 20: 0.70 (0.46 to 0.88) | 12 of 20: 0.60 (0.36 to 0.81) | 12 of 20: 0.60 (0.36 to 0.81) | **clearly missed** |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     },
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 18,
+     "line": 20,
      "quote": "False acceptance counts a `nein` of the author that the judge gave a `ja` or a `teilweise`; a full `ja` it gave to 3, 3 and 3 of the 20.",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     }
    ],
    "reread_after": "freeze"
@@ -5193,13 +5193,13 @@
      "path": "docs/adr/037-evidence-answer.md",
      "line": 14,
      "quote": "On 19 December the author judged 71 statements the gate had let through, its second check included: 36 supported, 31 partly, 4 not, so 35 of 71 were not fully supported",
-     "sha256": "7e3ef92ddef296610da3221a1613f7bb0752a506d77a92643c83f528013f184d"
+     "sha256": "99cf43f60257a8524713b6fc1c8dca83180abc4b8bd6b84f36f3c46e3ddd43d0"
     },
     {
      "path": "docs/adr/037-evidence-answer.md",
      "line": 40,
      "quote": "of the 71 statements above, from six selections of positions, all of which had passed every check, 35 were not fully supported",
-     "sha256": "7e3ef92ddef296610da3221a1613f7bb0752a506d77a92643c83f528013f184d"
+     "sha256": "99cf43f60257a8524713b6fc1c8dca83180abc4b8bd6b84f36f3c46e3ddd43d0"
     }
    ],
    "reread_after": "freeze"
@@ -5260,7 +5260,7 @@
      "path": "docs/evidence/2026-12-26-product-answers/README.md",
      "line": 28,
      "quote": "| Runde 1, 20 Antworten | 19 von 20 | 16 von 20 | 14 von 20 |",
-     "sha256": "ca418da08311f67f7093bec78f07835b8b75f3e846de4dc464ddff3ecdb56dd5"
+     "sha256": "f89560619c7f263b98332b41f76ead1ee8054d4fa10f33f84c9ed1f582b5ef6b"
     }
    ],
    "reread_after": "freeze"
@@ -5282,19 +5282,19 @@
      "path": "docs/evidence/2026-12-26-product-answers/README.md",
      "line": 29,
      "quote": "| Runde 2, dieselben 20 | 20 von 20 | 15 von 20 | 20 von 20 |",
-     "sha256": "ca418da08311f67f7093bec78f07835b8b75f3e846de4dc464ddff3ecdb56dd5"
+     "sha256": "f89560619c7f263b98332b41f76ead1ee8054d4fa10f33f84c9ed1f582b5ef6b"
     },
     {
      "path": "docs/evidence/2026-12-26-product-answers/README.md",
      "line": 45,
      "quote": "Zu Runde 2 schrieb er: «Ich habe die Vollständigkeit hier strenger beurteilt als in Runde 1. Der niedrigere Wert belegt deshalb für sich genommen keine technische",
-     "sha256": "ca418da08311f67f7093bec78f07835b8b75f3e846de4dc464ddff3ecdb56dd5"
+     "sha256": "f89560619c7f263b98332b41f76ead1ee8054d4fa10f33f84c9ed1f582b5ef6b"
     },
     {
      "path": "docs/evidence/2026-12-26-product-answers/README.md",
      "line": 18,
      "quote": "Runden wurde korrigiert, was er gefunden hatte.",
-     "sha256": "ca418da08311f67f7093bec78f07835b8b75f3e846de4dc464ddff3ecdb56dd5"
+     "sha256": "f89560619c7f263b98332b41f76ead1ee8054d4fa10f33f84c9ed1f582b5ef6b"
     }
    ],
    "reread_after": "freeze"
@@ -5316,7 +5316,7 @@
      "path": "docs/evidence/2026-12-26-product-answers/README.md",
      "line": 30,
      "quote": "| Runde 2, fünf nie gezeigte | 5 von 5 | 0 von 5 | 5 von 5 |",
-     "sha256": "ca418da08311f67f7093bec78f07835b8b75f3e846de4dc464ddff3ecdb56dd5"
+     "sha256": "f89560619c7f263b98332b41f76ead1ee8054d4fa10f33f84c9ed1f582b5ef6b"
     }
    ],
    "reread_after": "freeze"
@@ -5338,13 +5338,13 @@
      "path": "docs/evidence/2026-12-26-product-answers/README.md",
      "line": 31,
      "quote": "| Runde 3, die zehn aus Runde 2 | 10 von 10 | 10 von 10 (in Runde 2: 0 von 10) | 10 von 10 |",
-     "sha256": "ca418da08311f67f7093bec78f07835b8b75f3e846de4dc464ddff3ecdb56dd5"
+     "sha256": "f89560619c7f263b98332b41f76ead1ee8054d4fa10f33f84c9ed1f582b5ef6b"
     },
     {
      "path": "docs/evidence/2026-12-26-product-answers/README.md",
      "line": 18,
      "quote": "Runden wurde korrigiert, was er gefunden hatte.",
-     "sha256": "ca418da08311f67f7093bec78f07835b8b75f3e846de4dc464ddff3ecdb56dd5"
+     "sha256": "f89560619c7f263b98332b41f76ead1ee8054d4fa10f33f84c9ed1f582b5ef6b"
     }
    ],
    "reread_after": "freeze"
@@ -5358,19 +5358,19 @@
      "path": "docs/evidence/2026-12-26-product-answers/README.md",
      "line": 29,
      "quote": "| Runde 2, dieselben 20 | 20 von 20 | 15 von 20 | 20 von 20 |",
-     "sha256": "ca418da08311f67f7093bec78f07835b8b75f3e846de4dc464ddff3ecdb56dd5"
+     "sha256": "f89560619c7f263b98332b41f76ead1ee8054d4fa10f33f84c9ed1f582b5ef6b"
     },
     {
      "path": "docs/evidence/2026-12-26-product-answers/README.md",
      "line": 45,
      "quote": "Zu Runde 2 schrieb er: «Ich habe die Vollständigkeit hier strenger beurteilt als in Runde 1. Der niedrigere Wert belegt deshalb für sich genommen keine technische",
-     "sha256": "ca418da08311f67f7093bec78f07835b8b75f3e846de4dc464ddff3ecdb56dd5"
+     "sha256": "f89560619c7f263b98332b41f76ead1ee8054d4fa10f33f84c9ed1f582b5ef6b"
     },
     {
      "path": "docs/evidence/2026-12-26-product-answers/README.md",
      "line": 18,
      "quote": "Runden wurde korrigiert, was er gefunden hatte.",
-     "sha256": "ca418da08311f67f7093bec78f07835b8b75f3e846de4dc464ddff3ecdb56dd5"
+     "sha256": "f89560619c7f263b98332b41f76ead1ee8054d4fa10f33f84c9ed1f582b5ef6b"
     }
    ],
    "reread_after": "freeze"
@@ -5387,19 +5387,19 @@
      "path": "docs/evidence/2026-12-26-product-answers/README.md",
      "line": 14,
      "quote": "Vom 1. Januar zum 1. Juli 2026 haben sich 174 Positionen geändert.",
-     "sha256": "ca418da08311f67f7093bec78f07835b8b75f3e846de4dc464ddff3ecdb56dd5"
+     "sha256": "f89560619c7f263b98332b41f76ead1ee8054d4fa10f33f84c9ed1f582b5ef6b"
     },
     {
      "path": "docs/adr/037-evidence-answer.md",
      "line": 14,
      "quote": "On 19 December the author judged 71 statements the gate had let through, its second check included: 36 supported, 31 partly, 4 not, so 35 of 71 were not fully supported",
-     "sha256": "7e3ef92ddef296610da3221a1613f7bb0752a506d77a92643c83f528013f184d"
+     "sha256": "99cf43f60257a8524713b6fc1c8dca83180abc4b8bd6b84f36f3c46e3ddd43d0"
     },
     {
      "path": "docs/evidence/human-ratings.md",
      "line": 212,
      "quote": "| 39 | 25. Dez. |",
-     "sha256": "27326ff031058dc49c6218564920167a8cd84ddd28338d18d545247a0ada2efc"
+     "sha256": "90ab4d1ff984aa73ddebda715704c1253ab6e48d5d61e102aee5584e84f665a9"
     }
    ],
    "reread_after": "freeze"
@@ -5613,7 +5613,7 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 22,
      "quote": "30 held-out questions over at least 8 change families | 20 questions in 5 families, four per family, frozen on 8 Dec 2026",
-     "sha256": "c668d1e4c6363eb5c91bdee5acb899b188d7f63725f00d3f8ee0590073d280d2"
+     "sha256": "03b9c852353937e83f60954d0142fee61b3a31cd9f49da49a5d66b1a75df7a2a"
     },
     {
      "path": "docs/evidence/2026-12-26-second-rating/README.md",
@@ -5636,7 +5636,7 @@
      "path": "docs/adr/037-evidence-answer.md",
      "line": 14,
      "quote": "On 19 December the author judged 71 statements the gate had let through, its second check included: 36 supported, 31 partly, 4 not, so 35 of 71 were not fully supported",
-     "sha256": "7e3ef92ddef296610da3221a1613f7bb0752a506d77a92643c83f528013f184d"
+     "sha256": "99cf43f60257a8524713b6fc1c8dca83180abc4b8bd6b84f36f3c46e3ddd43d0"
     }
    ],
    "reread_after": "freeze"
@@ -5674,9 +5674,9 @@
    "sources": [
     {
      "path": "README.md",
-     "line": 26,
+     "line": 106,
      "quote": "The documentation and literature behind a decision are cited in its ADR",
-     "sha256": "cf4979113464308bdc7107125a536bc6d9a34318a4f0f135a93f8f638150f3e4"
+     "sha256": "a036ab586401c894d7747f22f86731b4ae6c2c449a759ff88e3001c05a17c8d6"
     }
    ],
    "derived": {
@@ -5856,7 +5856,7 @@
      "path": "docs/adr/037-evidence-answer.md",
      "line": 40,
      "quote": "of the 71 statements above, from six selections of positions, all of which had passed every check, 35 were not fully supported",
-     "sha256": "7e3ef92ddef296610da3221a1613f7bb0752a506d77a92643c83f528013f184d"
+     "sha256": "99cf43f60257a8524713b6fc1c8dca83180abc4b8bd6b84f36f3c46e3ddd43d0"
     },
     {
      "path": "docs/evidence/2026-12-20-agent-live/stored/runs/V02.json",
@@ -5975,15 +5975,15 @@
    "sources": [
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 25,
+     "line": 27,
      "quote": "| main answers | 100 | 57 | 34 | 9 |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     },
     {
      "path": "docs/evidence/human-ratings.md",
      "line": 1420,
      "quote": "### 49 · 160 neue Antworten und die Aussagen dazu (29. Dezember 2026)",
-     "sha256": "27326ff031058dc49c6218564920167a8cd84ddd28338d18d545247a0ada2efc"
+     "sha256": "90ab4d1ff984aa73ddebda715704c1253ab6e48d5d61e102aee5584e84f665a9"
     }
    ],
    "reread_after": "freeze"
@@ -6440,7 +6440,7 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 22,
      "quote": "30 held-out questions over at least 8 change families | 20 questions i",
-     "sha256": "c668d1e4c6363eb5c91bdee5acb899b188d7f63725f00d3f8ee0590073d280d2"
+     "sha256": "03b9c852353937e83f60954d0142fee61b3a31cd9f49da49a5d66b1a75df7a2a"
     }
    ],
    "reread_after": "freeze"
@@ -6453,7 +6453,7 @@
      "path": "docs/evidence/2026-12-26-product-answers/README.md",
      "line": 14,
      "quote": "Vom 1. Januar zum 1. Juli 2026 haben sich 174 Positionen geändert.",
-     "sha256": "ca418da08311f67f7093bec78f07835b8b75f3e846de4dc464ddff3ecdb56dd5"
+     "sha256": "f89560619c7f263b98332b41f76ead1ee8054d4fa10f33f84c9ed1f582b5ef6b"
     }
    ],
    "reread_after": "stable"
@@ -6496,7 +6496,7 @@
      "path": "docs/evidence/2026-12-26-product-answers/README.md",
      "line": 14,
      "quote": "Vom 1. Januar zum 1. Juli 2026 haben sich 174 Positionen geändert.",
-     "sha256": "ca418da08311f67f7093bec78f07835b8b75f3e846de4dc464ddff3ecdb56dd5"
+     "sha256": "f89560619c7f263b98332b41f76ead1ee8054d4fa10f33f84c9ed1f582b5ef6b"
     },
     {
      "path": "apps/tarifguard/app/change-analyst/alle-aenderungen/page.tsx",
@@ -6521,13 +6521,13 @@
      "path": "docs/evidence/human-ratings.md",
      "line": 179,
      "quote": "| 6 | 11. Dez. | Antworten aus Z4, Referenz E1 | 20 Antworten | 16 ja, 4 teilweise, 0 nein | Test |",
-     "sha256": "27326ff031058dc49c6218564920167a8cd84ddd28338d18d545247a0ada2efc"
+     "sha256": "90ab4d1ff984aa73ddebda715704c1253ab6e48d5d61e102aee5584e84f665a9"
     },
     {
      "path": "docs/evidence/human-ratings.md",
      "line": 217,
      "quote": "| 44 | 26. Dez. | 20 weitere Antworten aus Z4 | 20 Antworten | 13 ja, 2 teilweise, 5 nein | Test |",
-     "sha256": "27326ff031058dc49c6218564920167a8cd84ddd28338d18d545247a0ada2efc"
+     "sha256": "90ab4d1ff984aa73ddebda715704c1253ab6e48d5d61e102aee5584e84f665a9"
     }
    ],
    "reread_after": "freeze"
@@ -6553,7 +6553,7 @@
      "path": "docs/evidence/2026-12-28-ai-engineering-console.md",
      "line": 56,
      "quote": "| Claude (`claude-opus-5-5`) | 4700.00 mit 1368.00 | 69.5 s | USD 0.74 | 14 | 9 |",
-     "sha256": "41f0c06689f73ee45c3de1346f4d6160c8874a4f0827fd98f6b49a5e8436fdf4"
+     "sha256": "794c411413dcbc81f724c490a58336e2ed55676b8bf78cc7ce6a18417fce63b3"
     },
     {
      "path": "docs/evidence/2026-12-29-known-faults-repaired.md",
@@ -6578,7 +6578,7 @@
      "path": "docs/evidence/2026-12-24-all-changed-positions.md",
      "line": 7,
      "quote": "**Result.** The product page `/change-analyst` now answers a question about each of the 174 positions",
-     "sha256": "94c5364a13f90ea73978509a56ca8f649a26e3b8aa12d067c76b65766e2dd9a9"
+     "sha256": "b04e167ff5fc2156db31cebba77dd42b1dd1aed3079dc5f7471fef18cba707d7"
     }
    ],
    "reread_after": "freeze"
@@ -6595,7 +6595,7 @@
      "path": "docs/adr/037-evidence-answer.md",
      "line": 14,
      "quote": "On 19 December the author judged 71 statements the gate had let through, its second check included: 36 supported, 31 partly, 4 not, so 35 of 71 were not fully supported",
-     "sha256": "7e3ef92ddef296610da3221a1613f7bb0752a506d77a92643c83f528013f184d"
+     "sha256": "99cf43f60257a8524713b6fc1c8dca83180abc4b8bd6b84f36f3c46e3ddd43d0"
     },
     {
      "path": "docs/evidence/2026-12-31-own-section-first.md",
@@ -6632,7 +6632,7 @@
      "path": "docs/adr/037-evidence-answer.md",
      "line": 40,
      "quote": "of the 71 statements above, from six selections of positions, all of which had passed every check, 35 were not fully supported",
-     "sha256": "7e3ef92ddef296610da3221a1613f7bb0752a506d77a92643c83f528013f184d"
+     "sha256": "99cf43f60257a8524713b6fc1c8dca83180abc4b8bd6b84f36f3c46e3ddd43d0"
     }
    ],
    "reread_after": "freeze"
@@ -6665,13 +6665,13 @@
      "path": "docs/evidence/2026-12-24-all-changed-positions.md",
      "line": 7,
      "quote": "**Result.** The product page `/change-analyst` now answers a question about each of the 174 positions",
-     "sha256": "94c5364a13f90ea73978509a56ca8f649a26e3b8aa12d067c76b65766e2dd9a9"
+     "sha256": "b04e167ff5fc2156db31cebba77dd42b1dd1aed3079dc5f7471fef18cba707d7"
     },
     {
      "path": "docs/adr/037-evidence-answer.md",
      "line": 35,
      "quote": "**Product page, by default: no model call.** Code builds the answer.",
-     "sha256": "7e3ef92ddef296610da3221a1613f7bb0752a506d77a92643c83f528013f184d"
+     "sha256": "99cf43f60257a8524713b6fc1c8dca83180abc4b8bd6b84f36f3c46e3ddd43d0"
     }
    ],
    "reread_after": "freeze"
@@ -6684,7 +6684,7 @@
      "path": "docs/evidence/2026-12-24-all-changed-positions.md",
      "line": 7,
      "quote": "**Result.** The product page `/change-analyst` now answers a question about each of the 174 positions",
-     "sha256": "94c5364a13f90ea73978509a56ca8f649a26e3b8aa12d067c76b65766e2dd9a9"
+     "sha256": "b04e167ff5fc2156db31cebba77dd42b1dd1aed3079dc5f7471fef18cba707d7"
     }
    ],
    "reread_after": "freeze"
@@ -6804,7 +6804,7 @@
      "path": "apps/tarifguard/app/api/analyst/[...path]/route.ts",
      "line": 180,
      "quote": "const AGENT_TIMEOUT_MS = 900_000;",
-     "sha256": "4aec67a7d9432bc6268c4639ad9ef2f3be33ff0bc9b0f3fef1f6525c435e6d79"
+     "sha256": "9d0fad5e5f65602f77b461a99f9b46dd8639782924389910da3b1dc8c53b5bea"
     },
     {
      "path": "docs/evidence/2026-12-29-known-faults-repaired.md",
@@ -6844,7 +6844,7 @@
      "path": "docs/evidence/human-ratings.md",
      "line": 362,
      "quote": "**Ergebnis:** Die nachgelesene Antwort erhielt ein «nein».",
-     "sha256": "27326ff031058dc49c6218564920167a8cd84ddd28338d18d545247a0ada2efc"
+     "sha256": "90ab4d1ff984aa73ddebda715704c1253ab6e48d5d61e102aee5584e84f665a9"
     }
    ],
    "reread_after": "freeze"
@@ -6999,93 +6999,93 @@
    "sources": [
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 15,
+     "line": 17,
      "quote": "| false acceptance at most 0.2, over the 20 answers rated `nein` | 14 of 20: 0.70 (0.46 to 0.88) | 12 of 20: 0.60 (0.36 to 0.81) | 12 of 20: 0.60 (0.36 to 0.81) | **clearly missed** |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     },
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 18,
+     "line": 20,
      "quote": "False acceptance counts a `nein` of the author that the judge gave a `ja` or a `teilweise`; a full `ja` it gave to 3, 3 and 3 of the 20.",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
-    },
-    {
-     "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 26,
-     "quote": "| all rated answers, with the reserve | 160 | 82 | 58 | 20 |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
-    },
-    {
-     "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 104,
-     "quote": "| gpt-6.3-astra, V1, pass 1 | 0.56 (0.42 to 0.71) | 0.60 (0.49 to 0.70) | 10 of 20 (0.27 to 0.73) | 2 |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
-    },
-    {
-     "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 105,
-     "quote": "| gpt-6.3-astra, V1, pass 2 | 0.61 (0.46 to 0.75) | 0.66 (0.55 to 0.75) | 7 of 20 (0.15 to 0.59) | 2 |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
-    },
-    {
-     "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 106,
-     "quote": "| gpt-6.3-astra, V1, pass 3 | 0.61 (0.45 to 0.75) | 0.66 (0.55 to 0.75) | 8 of 20 (0.19 to 0.64) | 2 |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
-    },
-    {
-     "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 108,
-     "quote": "0.00 (-0.09 to 0.10) | 11 of 20 (0.32 to 0.77)",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
-    },
-    {
-     "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 107,
-     "quote": "-0.09 (-0.18 to 0.00) | 13 of 20 (0.41 to 0.85)",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     },
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
      "line": 28,
-     "quote": "| all rated answers, December's strict reading | 160 | 82 | 22 | 56 |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "quote": "| all rated answers, with the reserve | 160 | 82 | 58 | 20 |",
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     },
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 118,
-     "quote": "0.30 (0.21 to 0.40) | 48 of 56 (0.74 to 0.94) |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "line": 106,
+     "quote": "| gpt-6.3-astra, V1, pass 1 | 0.56 (0.42 to 0.71) | 0.60 (0.49 to 0.70) | 10 of 20 (0.27 to 0.73) | 2 |",
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     },
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 119,
-     "quote": "0.32 (0.23 to 0.42) | 46 of 56 (0.70 to 0.91) |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "line": 107,
+     "quote": "| gpt-6.3-astra, V1, pass 2 | 0.61 (0.46 to 0.75) | 0.66 (0.55 to 0.75) | 7 of 20 (0.15 to 0.59) | 2 |",
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
+    },
+    {
+     "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
+     "line": 108,
+     "quote": "| gpt-6.3-astra, V1, pass 3 | 0.61 (0.45 to 0.75) | 0.66 (0.55 to 0.75) | 8 of 20 (0.19 to 0.64) | 2 |",
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
+    },
+    {
+     "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
+     "line": 110,
+     "quote": "0.00 (-0.09 to 0.10) | 11 of 20 (0.32 to 0.77)",
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
+    },
+    {
+     "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
+     "line": 109,
+     "quote": "-0.09 (-0.18 to 0.00) | 13 of 20 (0.41 to 0.85)",
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     },
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
      "line": 30,
-     "quote": "| claude-opus-5-5, all rated answers | 61 | 34 | 27 | 0 |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "quote": "| all rated answers, December's strict reading | 160 | 82 | 22 | 56 |",
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
+    },
+    {
+     "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
+     "line": 120,
+     "quote": "0.30 (0.21 to 0.40) | 48 of 56 (0.74 to 0.94) |",
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
+    },
+    {
+     "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
+     "line": 121,
+     "quote": "0.32 (0.23 to 0.42) | 46 of 56 (0.70 to 0.91) |",
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     },
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
      "line": 32,
-     "quote": "| qwen3.5:9b-q4_K_M, all rated answers | 99 | 48 | 31 | 20 |",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "quote": "| claude-opus-5-5, all rated answers | 61 | 34 | 27 | 0 |",
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     },
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
-     "line": 42,
+     "line": 34,
+     "quote": "| qwen3.5:9b-q4_K_M, all rated answers | 99 | 48 | 31 | 20 |",
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
+    },
+    {
+     "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
+     "line": 44,
      "quote": "the author chose a finer criterion on 28 December, before any of these answers existed.",
-     "sha256": "b901ab438a641e6163bf7ac83f61b427edf22250afb19481e8a81d412dad2d79"
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     },
     {
      "path": "docs/evidence/human-ratings.md",
      "line": 1420,
      "quote": "### 49 · 160 neue Antworten und die Aussagen dazu (29. Dezember 2026)",
-     "sha256": "27326ff031058dc49c6218564920167a8cd84ddd28338d18d545247a0ada2efc"
+     "sha256": "90ab4d1ff984aa73ddebda715704c1253ab6e48d5d61e102aee5584e84f665a9"
     }
    ],
    "reread_after": "freeze"
@@ -7119,25 +7119,25 @@
      "path": "docs/evidence/2026-12-29-position-check/README.md",
      "line": 183,
      "quote": "| Claude | 179 | 167 | 2 | 0 | 10 |",
-     "sha256": "44295f832c78a6214fb75546552ba65a612dc61d8db85ff9c6bc9f1ec398cb13"
+     "sha256": "0e02b30f2222cd8f9be189c96010fa0c10e0ff5a22110de56d82ed7535893013"
     },
     {
      "path": "docs/evidence/2026-12-29-position-check/README.md",
      "line": 184,
      "quote": "| local | 106 | 85 | 7 | 2 | 12 |",
-     "sha256": "44295f832c78a6214fb75546552ba65a612dc61d8db85ff9c6bc9f1ec398cb13"
+     "sha256": "0e02b30f2222cd8f9be189c96010fa0c10e0ff5a22110de56d82ed7535893013"
     },
     {
      "path": "docs/evidence/2026-12-29-position-check/README.md",
      "line": 186,
      "quote": "- Of the 46 statements that do not apply, the checks in use withheld 37: 6 of 8 on the Claude route, 31 of 38 on the local one.",
-     "sha256": "44295f832c78a6214fb75546552ba65a612dc61d8db85ff9c6bc9f1ec398cb13"
+     "sha256": "0e02b30f2222cd8f9be189c96010fa0c10e0ff5a22110de56d82ed7535893013"
     },
     {
      "path": "docs/evidence/2026-12-29-position-check/README.md",
      "line": 178,
      "quote": "The rule asks, per route, for at least 10 statements",
-     "sha256": "44295f832c78a6214fb75546552ba65a612dc61d8db85ff9c6bc9f1ec398cb13"
+     "sha256": "0e02b30f2222cd8f9be189c96010fa0c10e0ff5a22110de56d82ed7535893013"
     }
    ],
    "reread_after": "freeze"
@@ -7150,7 +7150,7 @@
      "path": "docs/evidence/2026-12-28-ai-engineering-console.md",
      "line": 56,
      "quote": "| Claude (`claude-opus-5-5`) | 4700.00 mit 1368.00 | 69.5 s | USD 0.74 | 14 | 9 |",
-     "sha256": "41f0c06689f73ee45c3de1346f4d6160c8874a4f0827fd98f6b49a5e8436fdf4"
+     "sha256": "794c411413dcbc81f724c490a58336e2ed55676b8bf78cc7ce6a18417fce63b3"
     },
     {
      "path": "docs/evidence/2026-12-29-known-faults-repaired.md",
@@ -7174,7 +7174,7 @@
      "path": "docs/evidence/2026-12-28-ai-engineering-console.md",
      "line": 1,
      "quote": "# 28. Dezember 2026",
-     "sha256": "41f0c06689f73ee45c3de1346f4d6160c8874a4f0827fd98f6b49a5e8436fdf4"
+     "sha256": "794c411413dcbc81f724c490a58336e2ed55676b8bf78cc7ce6a18417fce63b3"
     },
     {
      "path": "docs/evidence/2026-12-29-known-faults-repaired.md",
@@ -7686,25 +7686,25 @@
      "path": "docs/journey.md",
      "line": 29,
      "quote": "| Pull requests landed | 142, 119 of them from 30 November on |",
-     "sha256": "1aa71268ddc0e43931e01bb31d59bea8e5d4ec5e1706273d7a8fca9218b0d6bb"
+     "sha256": "5a4e677bd9262ea8965b4dfb4347879fbc9f0496ac0db5d1a8ff1e6fbe04af49"
     },
     {
      "path": "docs/journey.md",
      "line": 30,
      "quote": "| Lines of code | 121,585 (base: 14,821) |",
-     "sha256": "1aa71268ddc0e43931e01bb31d59bea8e5d4ec5e1706273d7a8fca9218b0d6bb"
+     "sha256": "5a4e677bd9262ea8965b4dfb4347879fbc9f0496ac0db5d1a8ff1e6fbe04af49"
     },
     {
      "path": "docs/journey.md",
      "line": 31,
      "quote": "| Lines of tests | 103,984 (base: 10,057) |",
-     "sha256": "1aa71268ddc0e43931e01bb31d59bea8e5d4ec5e1706273d7a8fca9218b0d6bb"
+     "sha256": "5a4e677bd9262ea8965b4dfb4347879fbc9f0496ac0db5d1a8ff1e6fbe04af49"
     },
     {
      "path": "docs/journey.md",
      "line": 25,
      "quote": "Counted from the inherited base (commit 530f850) to commit e493352e of 27 December 2026",
-     "sha256": "1aa71268ddc0e43931e01bb31d59bea8e5d4ec5e1706273d7a8fca9218b0d6bb"
+     "sha256": "5a4e677bd9262ea8965b4dfb4347879fbc9f0496ac0db5d1a8ff1e6fbe04af49"
     }
    ],
    "reread_after": "freeze"
@@ -7806,7 +7806,7 @@
      "path": "docs/adr/037-evidence-answer.md",
      "line": 14,
      "quote": "On 19 December the author judged 71 statements the gate had let through, its second check included: 36 supported, 31 partly, 4 not, so 35 of 71 were not fully supported",
-     "sha256": "7e3ef92ddef296610da3221a1613f7bb0752a506d77a92643c83f528013f184d"
+     "sha256": "99cf43f60257a8524713b6fc1c8dca83180abc4b8bd6b84f36f3c46e3ddd43d0"
     },
     {
      "path": "docs/evidence/2026-12-20-agent-live/sheet-erhan.md",
@@ -7824,9 +7824,9 @@
     },
     {
      "path": "docs/architecture/10-quality-and-evaluation.md",
-     "line": 1055,
+     "line": 1060,
      "quote": "| Entry 14, judged on 19 December 2026 | six selections of positions | both routes;",
-     "sha256": "54eb1da4cc817db9c0146e238167ffd8f65d3289c1f98df2b423e26482ffbd19"
+     "sha256": "6d813cdda323cc728d3fc3aec1419ef471b0b73e0190dc6692ecb7f8c6e9b415"
     }
    ],
    "reread_after": "freeze"
@@ -7998,9 +7998,9 @@
     },
     {
      "path": "docs/architecture/10-quality-and-evaluation.md",
-     "line": 952,
+     "line": 957,
      "quote": "The answers held more approved sentences than on 21 December",
-     "sha256": "54eb1da4cc817db9c0146e238167ffd8f65d3289c1f98df2b423e26482ffbd19"
+     "sha256": "6d813cdda323cc728d3fc3aec1419ef471b0b73e0190dc6692ecb7f8c6e9b415"
     },
     {
      "path": "docs/evidence/2026-12-21-search-ways/README.md",
@@ -8058,9 +8058,9 @@
     },
     {
      "path": "docs/architecture/10-quality-and-evaluation.md",
-     "line": 137,
+     "line": 142,
      "quote": "by astra's verdicts B 19, A 18, C 16 `ja` of 20; no difference shown | 9 and 10 December 2026",
-     "sha256": "54eb1da4cc817db9c0146e238167ffd8f65d3289c1f98df2b423e26482ffbd19"
+     "sha256": "6d813cdda323cc728d3fc3aec1419ef471b0b73e0190dc6692ecb7f8c6e9b415"
     }
    ],
    "reread_after": "freeze"

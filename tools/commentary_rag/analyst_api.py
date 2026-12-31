@@ -1,4 +1,4 @@
-"""Change Analyst API (ADR-030): the change brief of ADR-029 behind a read-only HTTP API.
+"""Change Analyst API (ADR-030): the change brief of ADR-029 over HTTP; only an import writes tariff records (ADR-035).
 
 This is the server half of the browser journey of the CAS AI Engineering project (Zwischenbericht
 1, UC1, goal Z7): a tariff catalogue user selects two editions of the BAG Analysenliste and some
@@ -3217,7 +3217,7 @@ def comparison_position(
 # --------------------------------------------------------------------------- #
 # The evidence answer (Belegantwort): built by code from stored, checked evidence. No provider,
 # no release gate, no judge and no language model is on this path; the second step's simple
-# search embeds its query with the e5 model of the passage index and decides nothing shown.
+# search ranks with the recorded vector of the question and decides nothing shown.
 # --------------------------------------------------------------------------- #
 
 _EVIDENCE_APPROVALS = (

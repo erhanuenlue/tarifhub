@@ -150,7 +150,7 @@ ADR-022 concerned build checks of an installation that was removed on 13 Dec 202
 ## Sources
 
 - The decision records ADR-020 to ADR-037, each one linked in the register above.
-- [The 71 released statements, entry 14 of the ratings page](../evidence/human-ratings.md#14-71-freigegebene-aussagen-bogen-zu-paar-b-19-dezember-2026), in German
+- [The 71 released statements, entry 14 of the ratings page](../evidence/human-ratings.md#14--71-freigegebene-aussagen-bogen-zu-paar-b-19-dezember-2026), in German
 - [The evidence answer of 20 December 2026](../evidence/2026-12-20-evidence-answer.md), in German
 - [Simple search and agent on the product page](../evidence/2026-12-21-search-ways/README.md), in German
 - [The change of the local model](../evidence/2026-12-24-local-model-switch.md)

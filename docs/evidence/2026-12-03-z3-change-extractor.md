@@ -221,7 +221,7 @@ The BAG's website links its legal notice in the footer ("Rechtliches") to the no
 
 What this leaves open: the assessment is the author's and was not checked by a lawyer. Whether a single commentary qualifies as a report under letter c was not checked document by document. The adapters and the dataset files stay unpublished as before (the weights and the JSONL files are not committed; the records are rebuilt from the public documents by `tools/commentary_rag/probe_records/`).
 
-Added 2026-12-23: Erhan decided to hand in unchanged copies of the seven BAG files the product reads on the university's GitLab only, not on GitHub; there is no written consent of the BAG.
+Added 2026-12-27: On 23 December 2026 Erhan decided to hand in unchanged copies of the seven BAG files the product reads on the university's GitLab only, not on GitHub; there is no written consent of the BAG.
 
 ## Where each part is
 

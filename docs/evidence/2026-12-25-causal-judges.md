@@ -9,7 +9,7 @@ of the two Erhan had found fully supported, the other only partly.
 | Question | Is a statement stopped when the reason it gives is not the one the BAG commentary gives for this change? |
 | Checks | Those of the comparison page (`/change-analyst/vergleichsarm`) with the product's settings, nothing changed |
 | Material | 51 statements constructed for [#214](2026-12-18-true-reason.md#known-limit-causal-support-constructed-214): 40 with a false reason, 11 controls |
-| Reference | Erhan's own verdicts of 18 December 2026, against the printed passages ([entry 16](human-ratings.md#16-51-begründungen-einer-tarifänderung-18-dezember-2026), in German) |
+| Reference | Erhan's own verdicts of 18 December 2026, against the printed passages ([entry 16](human-ratings.md#16--51-begründungen-einer-tarifänderung-18-dezember-2026), in German) |
 | Rule | [plan.md](2026-12-25-causal-judges/plan.md), committed and pushed before the first call, not changed since |
 | Run | 25 December 2026, 3 passes, 153 final answers per check, none missing, USD 8.30 at the recorded prices |
 
@@ -184,7 +184,7 @@ not name who acts. For those 20 this run does not show that the false reason alo
 ## Limits
 
 - **Constructed statements.** A session that knew the code wrote them. They are no sample of what a model writes, and the shares say nothing
-  about how often a false reason occurs. In [entry 31](human-ratings.md#31-45-aussagen-des-neuen-lokalen-modells-blatt-45-24-dezember-2026),
+  about how often a false reason occurs. In [entry 31](human-ratings.md#31--45-aussagen-des-neuen-lokalen-modells-blatt-45-24-dezember-2026),
   on sentences a model did write, V1b let through 2, 1 and 2 of 7 that were only partly supported.
 - **One change, one commentary, one rater** who builds the system. 51 rows hold 50 different texts: b10 and b43 cite different passages.
 - **The code is not independent of these statements.** Nine of the 40 stand on the page about its own rule for reasons.

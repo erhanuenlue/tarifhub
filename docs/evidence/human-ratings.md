@@ -308,7 +308,7 @@ Erhan.
 
 ### 6 · Referenz E1 (11. Dezember 2026)
 
-- **Datei:** [Z4-Lauf, Abschnitte 1, 3 und 8](2026-12-11-z4-primary-run.md#1-each-judge-against-e1-n-20). Die Einzelurteile
+- **Datei:** [Z4-Lauf, Abschnitte 1, 3 und 8](2026-12-11-z4-primary-run.md#1-each-judge-against-e1-n--20). Die Einzelurteile
   liegen lokal.
 - **Umfang:** 20 Antworten, eine je Frage. Das Paket zeigte die Variante nicht.
 - **Kriterien:** `tools/commentary_rag/z4/BEWERTUNGSANLEITUNG.md`. «ja»: jede Pflichtaussage stimmt und die Quellen tragen die
@@ -895,7 +895,7 @@ Erhan.
   Der Schlüssel ist seit dem 17. Dezember öffentlich, und Erhan baut das System. Die Zahlen je Route stehen seit dem Tag in diesem
   Repository, an dem dieser Eintrag auf `main` kam. Den Blindbogen zu #201 und #202 hatte Erhan da noch nicht beurteilt. Er wurde
   gebeten, die Zahlen vorher nicht zu lesen.
-- **Nachtrag vom 24. Dezember 2026:** Der Bogen zu #202 ist beurteilt, an Aussagen des neuen Modells der lokalen Route: [Eintrag 31](#31-45-aussagen-des-neuen-lokalen-modells-blatt-45-24-dezember-2026)
+- **Nachtrag vom 24. Dezember 2026:** Der Bogen zu #202 ist beurteilt, an Aussagen des neuen Modells der lokalen Route: [Eintrag 31](#31--45-aussagen-des-neuen-lokalen-modells-blatt-45-24-dezember-2026)
   und [Evidenzseite](2026-12-24-local-model-switch.md). #201 wird nicht durchgeführt (Erhan, 23. Dezember 2026).
 
 ## Nach den Entscheiden zu Abschnitt 2.5
@@ -1467,7 +1467,7 @@ Erhan.
 - **Kriterien:** korrekt, vollständig für die gestellte Frage, brauchbar. Bestanden heisst dreimal «Ja». Die Regel stand vor dem Bogen fest. Neben jeder Kurzantwort lagen die Originale des BAG.
 - **Ergebnis:** Runde 1: korrekt 6 von 6, vollständig 2 von 6, brauchbar 2 von 6, bestanden 2 von 6. Runde 2: korrekt 4 von 4, vollständig 4 von 4, brauchbar 3 von 4, bestanden 3 von 4. Runde 3: 4700.00 korrekt, vollständig und brauchbar, also bestanden.
 - **Folge:** Vier Kurzantworten zeigten vom Kommentar nur den Satz zum Inkrafttreten. Seither zeigt der Code zuerst die freigegebenen Sätze, die den Grund nennen oder die Änderung beschreiben ([Behebung](2026-12-30-short-answer-reasons.md)). In Runde 2 war 4700.00 noch nicht brauchbar: Der Grund für die Kürzung um CHF 5 stand erst nach der früheren Empfehlung von CHF 10. Seither steht der Punkt der Aufzählung, der die Auftragstaxe nennt, zuerst. Die frühere Empfehlung und die Punkte zu anderen Analysen stehen nur noch in der ganzen Antwort. Auf die übrigen Punkte weist ein Satz unter der Aufzählung hin, auf die frühere Empfehlung nicht. In Runde 3 nennt er als freiwilligen Vorschlag, den Entscheid des EDI ebenfalls dorthin zu verschieben. Das wurde nicht umgesetzt. Spätere Urteile stehen neben den früheren und ersetzen sie nicht.
-- **Grenzen:** Ein Urteil, vom Autor, der die Sätze selbst freigegeben hat und in den Runden 2 und 3 wusste, was geändert war. Seine erste Bemerkung nennt eine «KI-Vorprüfung aller sechs Kurzantworten». Die Kurzantworten zu 1012.00 und 1745.00 sind fast gleich, darum sind es nicht sechs unabhängige Fälle.
+- **Grenzen:** Ein Urteil, vom Autor, der die Sätze selbst freigegeben hat und in den Runden 2 und 3 wusste, was geändert war. Die Kurzantworten zu 1012.00 und 1745.00 sind fast gleich, darum sind es nicht sechs unabhängige Fälle.
 
 ## Der Versuch mit dem eigenen Abschnitt zuerst
 

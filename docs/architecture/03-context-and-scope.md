@@ -79,7 +79,7 @@ The table lists every step that asks a model, and what that step sends:
 
 Three things follow from it:
 
-- **The local route alone does not keep everything on the machine.** If the server holds a key for a judge, the checks of the comparison arm send statements and passages to that judge's provider on this route too, from the comparison page and from the main page: to `api.openai.com` with the default judges, to `api.typesafe.ai` when the setting names that judge. Without any such key nothing leaves the machine there, and both pages show only statements that code confirmed. The setting `TARIFHUB_ANALYST_VERIFIER=off` makes this explicit ([source check](../agents/change-analyst.md#the-source-check-both-routes-off-without-a-key)).
+- **The local route alone does not keep everything on the machine.** If the server holds a key for a judge, the checks of the comparison arm send statements and passages to that judge's provider on this route too, from the comparison page and from the main page: to `api.openai.com` with the default judges, to `api.typesafe.ai` when the setting names that judge. Without any such key no question, value or passage leaves the machine there, and both pages show only statements that code confirmed; a console that is online loads two fonts from Google Fonts. The setting `TARIFHUB_ANALYST_VERIFIER=off` makes this explicit ([source check](../agents/change-analyst.md#the-source-check-both-routes-off-without-a-key)).
 - **The Claude route still needs Ollama.** The section reader of the import always asks the local model ([route B](../agents/change-analyst.md#route-b-claude-through-the-api-your-key-a-dollar-limit)).
 - **The passages are public text of the BAG.** The judges get neither the question nor the brief nor the records.
 

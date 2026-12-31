@@ -6,4 +6,5 @@ Fonts of this page, bundled so that it loads nothing from the net. Latin subset,
   jetbrainsmono-latin.woff2  JetBrains Mono
                              Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
 
-Both are licensed under the SIL Open Font License, Version 1.1. Full text: https://openfontlicense.org
+Both are licensed under the SIL Open Font License, Version 1.1. Full texts beside this file: OFL-inter.txt and
+OFL-jetbrainsmono.txt.

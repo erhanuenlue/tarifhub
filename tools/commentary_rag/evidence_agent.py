@@ -1,8 +1,8 @@
 """The evidence-seeking agent's loop for one question (ADR-026), and the comparison conditions.
 
-Every call is accounted. The loop has called the provider in one live run (dev case D1,
-2026-11-20, two calls), which verified the request shape and usage those calls exercised; its
-error, timeout and deadline paths and the fixed conditions are tested offline only. Its callers
+Every call is accounted. The loop first called the provider in the live run of dev case D1
+(2026-11-20, two calls); the comparisons of November and the product have run it live since, the
+fixed conditions too (ADR-026). Its error, timeout and deadline paths have offline tests. Its callers
 are the one-question runner ``run_question.py``, the comparison runner ``run_comparison.py`` and
 the Change Analyst API (``analyst_api.py``, ADR-030), which books its fresh answers in product books
 of their own (``ProductBooks``, outside ``BOOKS``), on a local model or Claude; the research books

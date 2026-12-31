@@ -401,13 +401,13 @@ Quelle: [Bewertungen, Eintrag 25](../docs/evidence/human-ratings.md)
 
 ## F41 · Welche Daten gehen an welchen Anbieter?
 
-Nur öffentliches Material des BAG. An Anthropic gehen Frage, Werte und Passagen, wenn Claude sucht, den Entwurf schreibt oder Sätze ordnet. Die Prüfmodelle, bei OpenAI und auf Wunsch bei TypeSafe, bekommen die Aussagen mit ihren Passagen. Google bekam solches Material nur in Auswertungen, nie im Produkt. Personendaten oder Patientendaten gibt es in TarifHub nicht.
+Öffentliches Material des BAG und was darüber geschrieben wurde: Fragen, Aussagen und Antworten der Modelle, in Auswertungen auch die Pflichtaussagen, zum Teil in meinen Worten. An Anthropic gehen Frage, Werte und Passagen, wenn Claude sucht, den Entwurf schreibt oder Sätze ordnet. Die Prüfmodelle, bei OpenAI und auf Wunsch bei TypeSafe, bekommen die Aussagen mit ihren Passagen. Google bekam solches Material nur in Auswertungen, nie im Produkt. Personendaten oder Patientendaten gibt es in TarifHub nicht.
 
 Quelle: [README.md](../README.md), Abschnitt «Models used»; [Architektur, Kapitel 3](../docs/architecture/03-context-and-scope.md); [zweite Prüfung](../docs/evidence/2026-12-16-judge-v2.md)
 
 ## F42 · Läuft es ohne Cloud?
 
-Ja. Die gültige Antwort braucht gar kein Sprachmodell. Für das Nachsuchen gibt es ein lokales Modell, Qwen3.5-9B, das über Ollama auf meinem Mac läuft. Ohne Schlüssel für die Prüfmodelle verlässt dann nichts den Rechner. Vom Entwurf zeigt die Seite in diesem Fall nur, was der Code selbst bestätigen kann.
+Ja. Die gültige Antwort braucht gar kein Sprachmodell. Für das Nachsuchen gibt es ein lokales Modell, Qwen3.5-9B, das über Ollama auf meinem Mac läuft. Ohne Schlüssel für die Prüfmodelle verlässt dann keine Frage, kein Wert und keine Passage den Rechner. Vom Entwurf zeigt die Seite in diesem Fall nur, was der Code selbst bestätigen kann.
 
 Quelle: [README.md](../README.md), Abschnitte «Models used» und «Evaluation»
 

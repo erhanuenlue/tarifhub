@@ -158,6 +158,10 @@ nav:
 hooks:
   - ../tools/docs_hook.py
 
+# a link to a heading that the site does not have fails the strict build
+validation:
+  anchors: warn
+
 plugins:
   - search
   - enumerate-headings:

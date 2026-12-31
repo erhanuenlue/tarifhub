@@ -28,8 +28,8 @@ allowed). Never add `--disable-socket` to a shared configuration: the ingestion 
 
 ## diagram-design (CAS project diagrams)
 
-- **What was made with it:** five drawings of 22 November to 12 December 2026 that stay in `docs/diagrams/`
-  (`agent-search-answer-loop`, `architecture-overview`, `commentary-pilot-components`, `commentary-pilot-run`, `z4-evaluation`), with
+- **What was made with it:** five drawings of 22 November to 12 December 2026 in `docs/diagrams/`: `z4-evaluation` and, on GitHub only,
+  `agent-search-answer-loop`, `architecture-overview`, `commentary-pilot-components` and `commentary-pilot-run`, with
   the official `cathrynlavery/diagram-design` Claude plugin. They show the state of their day. Each keeps its form and its
   editable HTML source beside the SVG. Delivered reports and their figures stay as they are. A new picture uses
   `tools/drawings/` (next section).
@@ -37,7 +37,7 @@ allowed). Never add `--disable-socket` to a shared configuration: the ingestion 
   `~/.local/share/claude-plugins-pinned/diagram-design`. A session that cannot load the plugin reads
   `skills/diagram-design/SKILL.md` from that checkout and says so. The skin is the plugin's default until Erhan chooses another.
 - **Inherited drawings:** two drawings of the inherited base (commit 530f850) were replaced on 11 December 2026
-  (#129), `c4-container` in `docs/diagrams/` and `four-layer-architecture` in `docs/img/diagrams/`.
+  (#129), `c4-container` in `docs/diagrams/` and `four-layer-architecture` in `docs/img/diagrams/`, both on GitHub only.
   The other drawings are unchanged, byte for byte. A new or revised drawing uses `tools/drawings/` (next section),
   diagram-design or Archify, never eraser.io.
 
@@ -70,15 +70,15 @@ allowed). Never add `--disable-socket` to a shared configuration: the ingestion 
   page (light and dark theme, its own viewer and licence notices inside the file).
 - **Version and place:** 3.3.5, installed as a user skill in `~/.claude/skills/archify/` (`package.json` and the
   page's `generator` meta tag both name 3.3.5).
-- **Use in this repository:** one drawing, the Change Analyst request path: the source
-  `docs/diagrams/change-analyst-request-path.workflow.json`, the page `change-analyst-request-path.html` and the README image
-  `change-analyst-request-path.png` beside them.
+- **Use in this repository:** one drawing, the Change Analyst request path, on GitHub only: the source
+  `docs/diagrams/change-analyst-request-path.workflow.json`, the page `change-analyst-request-path.html` and the picture
+  `change-analyst-request-path.png` beside them, in README.md until 29 December 2026.
 - **Regenerate:** edit the JSON, check it with
   `node ~/.claude/skills/archify/bin/archify.mjs validate workflow docs/diagrams/change-analyst-request-path.workflow.json --quality showcase --repo-root .`,
   then write the page with
   `node ~/.claude/skills/archify/bin/archify.mjs finalize workflow docs/diagrams/change-analyst-request-path.workflow.json docs/diagrams/change-analyst-request-path.html --quality showcase --repo-root . --json`,
   both from the repository root. Check both themes of the new page, then renew the PNG (next point).
-- **PNG:** the README image is the page's own export "SVG · Light", rendered by Playwright's Chromium at 847 x 652 CSS
+- **PNG:** the picture is the page's own export "SVG · Light", rendered by Playwright's Chromium at 847 x 652 CSS
   pixels with device scale 2 and cut to the band from y = 32 to y = 594 (1694 x 1124 pixels, light theme). It needs the
   console's dependencies once: `(cd apps/tarifguard && npm ci && npx playwright install chromium)`. Then, from the
   repository root:

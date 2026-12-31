@@ -273,7 +273,7 @@ The commentary test suite deletes the three judge keys from its environment, so 
 **What leaves the machine.**
 
 - **Product page with its defaults:** nothing goes to a model provider. No key and no model is on this path.
-- **Local route without a judge key:** nothing leaves the machine.
+- **Local route without a judge key:** no question, value or passage leaves the machine. A console that is online loads two fonts from Google Fonts.
 - **Comparison arm with a judge key, on either route, from the comparison page or the main page:** each statement that is checked and its passages of the public commentary go to the provider of the judge. The question, the brief and the records do not.
 - **Route B:** the question that code builds and the passages of the commentary go to the Claude API, on the comparison arm with the checked facts of the brief. On the main page this happens with every click on «Fragen» when the Claude route is set and has its key. On the product page it still happens only with «Agent» or «Modell ordnet».
 

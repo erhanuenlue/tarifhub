@@ -8,7 +8,7 @@ import { problem, problemFromZod, upstreamProblem } from "@/lib/problem";
 
 /**
  * Server-side proxy for the Change Analyst page (ADR-030; ADR-035, accepted): forwards a FIXED
- * set of GET paths and two POSTs to the Analyst API at ANALYST_BASE_URL and relays its answer
+ * set of GET paths and six POSTs to the Analyst API at ANALYST_BASE_URL and relays its answer
  * verbatim (JSON, PDF, workbook or PNG). Nothing is computed here; a value is never parsed or changed.
  *
  * Allowed GET paths (everything else is a 404 of the BFF itself):
@@ -22,7 +22,7 @@ import { problem, problemFromZod, upstreamProblem } from "@/lib/problem";
  *   stored-runs · stored-runs/{cell} (the stored runs of 20 December 2026, read from committed
  *   files: no model, provider or judge is asked; cell P01 to P08 or V01 to V04 by its pattern)
  * Allowed POSTs: agent-runs (a fresh answer of the bounded agent), imports (start the import
- * of an approved edition; the API runs it in the background), and the two of the evidence answer
+ * of an approved edition; the API runs it in the background), and the four of the evidence answer
  * (Belegantwort, built by code, no model): evidence-answers (revision 1 of a new answer to one or
  * two positions of a stored comparison) and evidence-answers/{answer_id}/search (revision 2, the
  * simple search's ranks beside the same cards), and evidence-answers/{answer_id}/agent (the same

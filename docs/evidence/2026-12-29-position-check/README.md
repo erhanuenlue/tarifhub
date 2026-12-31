@@ -11,10 +11,10 @@ Someone asks about position 6203.56 (Hämoglobinopathien, a genetic test) and re
 Kraft.» The sentence stands in the cited passage, so both model judges released it. The commentary does not say it about 6203.56. The judges cannot see that: they get the statement and its passages, and
 nobody tells them which position was asked.
 
-Of the 71 shown statements the author judged on 18 December 2026, 35 were not fully supported ([entry 14](../human-ratings.md#14-71-freigegebene-aussagen-bogen-zu-paar-b-19-dezember-2026)), and 33 of
+Of the 71 shown statements the author judged on 18 December 2026, 35 were not fully supported ([entry 14](../human-ratings.md#14--71-freigegebene-aussagen-bogen-zu-paar-b-19-dezember-2026)), and 33 of
 these carry a remark on that tie ([where the source names the position](../2026-12-26-position-link.md)).
 
-*Correction, 31 December 2026. The author judged the 71 statements on 19 December 2026 ([entry 14](../human-ratings.md#14-71-freigegebene-aussagen-bogen-zu-paar-b-19-dezember-2026)). All three references here to a judgement on 18 December mean 19 December. The earlier date belongs to the folder of the statements.*
+*Correction, 31 December 2026. The author judged the 71 statements on 19 December 2026 ([entry 14](../human-ratings.md#14--71-freigegebene-aussagen-bogen-zu-paar-b-19-dezember-2026)). All three references here to a judgement on 18 December mean 19 December. The earlier date belongs to the folder of the statements.*
 
 ## What code finds, and what it cannot decide
 

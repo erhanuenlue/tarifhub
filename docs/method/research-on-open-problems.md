@@ -28,13 +28,15 @@ Afterwards Claude read every report in full, recomputed the figures about this p
 
 | Run | Model | Mode | Date |
 |---|---|---|---|
-| Perplexity, seven searches | not recorded | not recorded | 23 December 2026 |
+| Perplexity, seven searches | Claude Opus 5.6, high * | Deep Research of Perplexity * | 23 December 2026 |
 | Check of the papers with the arXiv tool | not recorded | Claude Desktop | 23 December 2026 |
 | GPT, extractor, first run | 6.3 Astra Pro | normal chat, so earlier conversations may have had an influence | 23 December 2026 |
-| GPT, extractor, second run | not recorded | temporary chat; counts as the independent opinion | 23 December 2026 |
-| GPT, source check and small numbers | not recorded | temporary chat | 23 December 2026 |
-| GPT, search, PDF and completeness | not recorded | temporary chat | 23 December 2026 |
-| Gemini, three reports | not recorded | not recorded; the reports cite a notebook as one of their sources | 23 December 2026 |
+| GPT, extractor, second run | GPT-6.3 Astra * | temporary chat; counts as the independent opinion | 23 December 2026 |
+| GPT, source check and small numbers | GPT-6.3 Astra * | temporary chat | 23 December 2026 |
+| GPT, search, PDF and completeness | GPT-6.3 Astra * | temporary chat | 23 December 2026 |
+| Gemini, three reports | Gemini Neon, High * | Deep Research *; the reports cite a notebook as one of their sources: Erhan's private NotebookLM collection of papers and books * | 23 December 2026 |
+
+\* Named by Erhan on 27 December 2026 for his runs of this kind. It was not noted during the run and is not given per run.
 
 The prompts asked for research and proposals. They contained no protected or frozen test question and no test sentence.
 
@@ -186,7 +188,7 @@ The local model is another one since 24 December, Qwen3.5-9B. The local results 
 
 - GPT and Gemini are not independent experts. They may have learned from the same texts, and agreement between them is not evidence.
 - The prompts described the problems in the words of this project. A gap in that description is a gap in both answers.
-- For most runs the exact model was not recorded, so they cannot be repeated exactly.
+- Most models were named afterwards, on 27 December 2026, and not noted during the run; the model of the check in Claude Desktop is not recorded. So the runs cannot be repeated exactly.
 - Several reports contained errors about this project's own figures. They were corrected here and not carried over. One chart, for example, showed no unsupported statement among the 71 released ones, where there were four.
 - Most of the checked studies use English text, larger collections or other tasks. How far they apply is said at each place.
 

@@ -19,6 +19,8 @@ import type { AgentRunResponse } from "../lib/analyst";
 const CASE = process.env.AI_PAGE_CASE ?? "claude";
 const QUESTION = process.env.AI_PAGE_QUESTION ?? "pair-a";
 const SHOTS = process.env.ANALYST_E2E_SHOTS;
+// «Antwort» shows the marked page of the BAG where the headline says why itself, and the approved sentences where it does not (e2e/ai-answer.spec.ts)
+const WHY = ["pair-a", "1368.00"].includes(QUESTION) ? "answer-mark" : "answer-sentence";
 const WHO: Record<string, string> = {
   claude: "Claude, in der Cloud", local: "Lokales Modell, auf diesem Rechner", "no-checks": "Claude, in der Cloud", "no-key": "Kein Sprachmodell eingerichtet",
 };
@@ -60,7 +62,7 @@ test(`${CASE}, ${QUESTION}: one click, the told steps, and every number of the p
   if (!answered) {
     await expect(page.getByTestId("stage")).toHaveAttribute("data-stage", "antwort");
     await expect(page.getByTestId("answer-headline")).toBeVisible({ timeout: 60_000 });
-    await expect(page.getByTestId("answer-mark").first()).toBeVisible({ timeout: 60_000 });
+    await expect(page.getByTestId(WHY).first()).toBeVisible({ timeout: 60_000 });
     for (const id of ["suche", "agent", "entwurf", "pruefung"]) await expect(page.getByTestId("tile-note-" + id)).toHaveText("nicht gelaufen");
     expect(posts).toEqual(["/api/analyst/evidence-answers"]);
     await shot(page, "01-answer");
@@ -146,7 +148,7 @@ test(`${CASE}, ${QUESTION}: one click, the told steps, and every number of the p
   }
   for (const id of ["suche", "agent", "entwurf", "antwort"]) {
     await page.getByTestId("tile-" + id).click();
-    if (id === "antwort") await expect(page.getByTestId("answer-mark").first()).toBeVisible({ timeout: 60_000 });
+    if (id === "antwort") await expect(page.getByTestId(WHY).first()).toBeVisible({ timeout: 60_000 });
     await page.waitForTimeout(500);
     expect(await faults(page), id).toEqual([]);
     await fits(id);

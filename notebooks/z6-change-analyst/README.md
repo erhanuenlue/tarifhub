@@ -19,7 +19,8 @@ and the four agent cells, each run once, do not establish an advantage over simp
 Section 16 covers the [repeated search comparison on 21 Dec](../../docs/evidence/2026-12-21-search-ways/README.md).
 The six questions ran three times per route and search way in fixed order. Simple search made no model call.
 The LIVE agent found all supporting passages for more displayed sentences in 9 of 18 Claude runs and 0 of 18
-local runs. All 36 agent runs preserved the answer. Simple search remains the default. Section 17 lists the limits.
+local runs. It also read more passages: given as many, the simple search closes 22 of the 27 gaps that Claude closed 25 of,
+and 12 of them on the local route. All 36 agent runs preserved the answer. Simple search remains the default. Section 17 lists the limits.
 
 **23 Dec 2026.** Section 9.1 adds the comparison of the LoRA adapters on data set V2, corrected by hand, with those on V1
 ([evidence](../../docs/evidence/2026-12-23-z3-dataset-v2.md)): not decidable by the rule fixed before the training. The outputs
@@ -136,7 +137,7 @@ rewrites the tracked notebook in place with the new outputs:
 Dated note (20 Dec 2026) on `demo_export.py`: it last ran on 2 Dec 2026, against the standalone installation, and wrote
 the files in `daten/demo-run/`. It has not run since and has never run against the native start. Without `--out` it
 writes into `daten/demo-run/` and replaces the files recorded on 2 Dec 2026, so try it with a scratch folder: start the
-Change Analyst natively (root `README.md`, quick start, and
+Change Analyst natively (root `README.md`, "Start", and
 [`docs/agents/change-analyst.md`](../../docs/agents/change-analyst.md), section "Start"), run the July 2026 import and its
 repetition, then run the line below from the repository root. Phoenix is optional (without it the spans are not exported
 and the run records still stand):
