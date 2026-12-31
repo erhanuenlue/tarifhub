@@ -577,7 +577,9 @@ createServer((req, res) => {
       // answers as the API does with a provider behind it (a mock one): the same recorded run,
       // without the flag, so the console labels it LIVE.
       const live = state.evidence?.liveRuns === true;
-      setTimeout(() => send(res, 200, live ? { ...answer } : { ...answer, replay: true }), 400);
+      // the runs of 4700.00 and 1368.00 are hand-written, no recording: they go out as mock
+      const origin = answer.run_id.startsWith("synthetisch-") ? { mock: true } : { replay: true };
+      setTimeout(() => send(res, 200, live ? { ...answer } : { ...answer, ...origin }), 400);
     });
     return;
   }
