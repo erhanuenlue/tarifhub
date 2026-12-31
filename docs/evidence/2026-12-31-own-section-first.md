@@ -1,6 +1,6 @@
 # Starting from the position's own section: measured and not taken over
 
-**For one question, on 4700.00 alone, the change put all four approved reasons into the first five passages. Before, none was there. Readers saw no gain.** After the product checks, Claude showed 3.50 reasons on average instead of 3.70. The local model showed none with either version. The code stays as it was.
+**For one question, on 4700.00 alone, the change put all four approved reasons into the first five passages. Before, none was there. Neither model showed more reasons on average.** After the product checks, Claude showed 3.50 reasons on average instead of 3.70. The local model showed none with either version. The code stays as it was.
 
 | | |
 | --- | --- |
