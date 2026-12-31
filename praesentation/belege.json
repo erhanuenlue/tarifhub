@@ -866,7 +866,7 @@
      "path": "README.md",
      "line": 440,
      "quote": "| run on 9 to 11 December 2026:",
-     "sha256": "0642cb9d5ff1d552909c67594bf8d6e44eb6efd76cee109e596629fc48400647"
+     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
     }
    ],
    "reread_after": "freeze"
@@ -1690,13 +1690,13 @@
      "path": "ABGRENZUNG.md",
      "line": 9,
      "quote": "- **Übernommene Basis:** der Commit `530f8501a288f8e99cb7480ace326d42bef9a9c8` vom 3. Juli 2026. Was die Kopie",
-     "sha256": "9cf971aecfa27de3715cc0c08e195e010c8e6346fa05ce01a73640788bd47b67"
+     "sha256": "bf3fe70de59db5f2ca540f1c5d3f7bfae0d1fe0dae76f54abd75c3141c499204"
     },
     {
      "path": "ABGRENZUNG.md",
      "line": 3,
      "quote": "Diese Datei trennt die **übernommene Basis (Commit 530f850)** von der **Projektarbeit**.",
-     "sha256": "9cf971aecfa27de3715cc0c08e195e010c8e6346fa05ce01a73640788bd47b67"
+     "sha256": "bf3fe70de59db5f2ca540f1c5d3f7bfae0d1fe0dae76f54abd75c3141c499204"
     }
    ],
    "reread_after": "phase 2"
@@ -1710,7 +1710,7 @@
      "path": "ABGRENZUNG.md",
      "line": 11,
      "quote": "- **Projektarbeit:** die Commits im Bereich `530f850..main`, also alles, was danach hinzukam oder geändert wurde.",
-     "sha256": "9cf971aecfa27de3715cc0c08e195e010c8e6346fa05ce01a73640788bd47b67"
+     "sha256": "bf3fe70de59db5f2ca540f1c5d3f7bfae0d1fe0dae76f54abd75c3141c499204"
     }
    ],
    "reread_after": "phase 2"
@@ -1724,7 +1724,7 @@
      "path": "ABGRENZUNG.md",
      "line": 11,
      "quote": "- **Projektarbeit:** die Commits im Bereich `530f850..main`, also alles, was danach hinzukam oder geändert wurde.",
-     "sha256": "9cf971aecfa27de3715cc0c08e195e010c8e6346fa05ce01a73640788bd47b67"
+     "sha256": "bf3fe70de59db5f2ca540f1c5d3f7bfae0d1fe0dae76f54abd75c3141c499204"
     }
    ],
    "reread_after": "phase 2"
@@ -1738,7 +1738,7 @@
      "path": "ABGRENZUNG.md",
      "line": 159,
      "quote": "git diff --shortstat --no-renames --diff-filter=AM 530f850..main -- services/mcp",
-     "sha256": "9cf971aecfa27de3715cc0c08e195e010c8e6346fa05ce01a73640788bd47b67"
+     "sha256": "bf3fe70de59db5f2ca540f1c5d3f7bfae0d1fe0dae76f54abd75c3141c499204"
     }
    ],
    "reread_after": "phase 2"
@@ -1839,7 +1839,7 @@
      "path": "README.md",
      "line": 498,
      "quote": "The console is a small demonstration without a login and without patient data. It is no billing system, and an answer is no legal advice.",
-     "sha256": "0642cb9d5ff1d552909c67594bf8d6e44eb6efd76cee109e596629fc48400647"
+     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
     }
    ],
    "reread_after": "freeze"
@@ -1853,7 +1853,7 @@
      "path": "README.md",
      "line": 334,
      "quote": "| Claude API route: agent, model order and comparison arm | `claude-opus-5-5` | the same three roles |",
-     "sha256": "0642cb9d5ff1d552909c67594bf8d6e44eb6efd76cee109e596629fc48400647"
+     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
     }
    ],
    "reread_after": "phase 2"
@@ -1867,7 +1867,7 @@
      "path": "README.md",
      "line": 333,
      "quote": "| Local route (the default): agent, model order and comparison arm | `qwen3.5:9b-q4_K_M` (Qwen3.5-9B through Ollama), since 24 December 2026",
-     "sha256": "0642cb9d5ff1d552909c67594bf8d6e44eb6efd76cee109e596629fc48400647"
+     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
     }
    ],
    "reread_after": "phase 2"
@@ -1887,7 +1887,7 @@
      "path": "README.md",
      "line": 333,
      "quote": "| Local route (the default): agent, model order and comparison arm | `qwen3.5:9b-q4_K_M` (Qwen3.5-9B through Ollama), since 24 December 2026",
-     "sha256": "0642cb9d5ff1d552909c67594bf8d6e44eb6efd76cee109e596629fc48400647"
+     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
     }
    ],
    "reread_after": "freeze"
@@ -1901,7 +1901,7 @@
      "path": "README.md",
      "line": 336,
      "quote": "| Embedding of the commentary passages | `intfloat/multilingual-e5-large`, revision",
-     "sha256": "0642cb9d5ff1d552909c67594bf8d6e44eb6efd76cee109e596629fc48400647"
+     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
     }
    ],
    "reread_after": "phase 2"
@@ -1915,7 +1915,7 @@
      "path": "README.md",
      "line": 337,
      "quote": "| First check of the comparison arm, the source check, with `OPENAI_API_KEY` | `openai/gpt-6-luna` and `openai/gpt-6.3-astra` by default, `typesafe/jev-1.14.0` on request |",
-     "sha256": "0642cb9d5ff1d552909c67594bf8d6e44eb6efd76cee109e596629fc48400647"
+     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
     },
     {
      "path": "docs/method/changes-since-interim-reports.md",
@@ -1935,7 +1935,7 @@
      "path": "README.md",
      "line": 337,
      "quote": "| First check of the comparison arm, the source check, with `OPENAI_API_KEY` | `openai/gpt-6-luna` and `openai/gpt-6.3-astra` by default, `typesafe/jev-1.14.0` on request |",
-     "sha256": "0642cb9d5ff1d552909c67594bf8d6e44eb6efd76cee109e596629fc48400647"
+     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
     }
    ],
    "reread_after": "phase 2"
@@ -1987,7 +1987,7 @@
      "path": "README.md",
      "line": 115,
      "quote": "manifests/              NEW        address and SHA-256 of every BAG document in use",
-     "sha256": "0642cb9d5ff1d552909c67594bf8d6e44eb6efd76cee109e596629fc48400647"
+     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
     }
    ],
    "reread_after": "phase 2"
@@ -2014,13 +2014,13 @@
      "path": "README.md",
      "line": 300,
      "quote": "A Swiss laboratory may bill an analysis only as the **Analysenliste** allows.",
-     "sha256": "0642cb9d5ff1d552909c67594bf8d6e44eb6efd76cee109e596629fc48400647"
+     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
     },
     {
      "path": "README.md",
      "line": 498,
      "quote": "The console is a small demonstration without a login and without patient data. It is no billing system, and an answer is no legal advice.",
-     "sha256": "0642cb9d5ff1d552909c67594bf8d6e44eb6efd76cee109e596629fc48400647"
+     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
     }
    ],
    "reread_after": "phase 2",
@@ -2129,13 +2129,13 @@
      "path": "ABGRENZUNG.md",
      "line": 9,
      "quote": "- **Übernommene Basis:** der Commit `530f8501a288f8e99cb7480ace326d42bef9a9c8` vom 3. Juli 2026. Was die Kopie",
-     "sha256": "9cf971aecfa27de3715cc0c08e195e010c8e6346fa05ce01a73640788bd47b67"
+     "sha256": "bf3fe70de59db5f2ca540f1c5d3f7bfae0d1fe0dae76f54abd75c3141c499204"
     },
     {
      "path": "ABGRENZUNG.md",
      "line": 11,
      "quote": "- **Projektarbeit:** die Commits im Bereich `530f850..main`, also alles, was danach hinzukam oder geändert wurde.",
-     "sha256": "9cf971aecfa27de3715cc0c08e195e010c8e6346fa05ce01a73640788bd47b67"
+     "sha256": "bf3fe70de59db5f2ca540f1c5d3f7bfae0d1fe0dae76f54abd75c3141c499204"
     }
    ],
    "derived": {
@@ -2172,13 +2172,13 @@
      "path": "README.md",
      "line": 302,
      "quote": "**No language model computes or changes a tariff value.** Values come from the official workbook through plain code.",
-     "sha256": "0642cb9d5ff1d552909c67594bf8d6e44eb6efd76cee109e596629fc48400647"
+     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
     },
     {
      "path": "README.md",
      "line": 374,
      "quote": "A frozen record carries a SHA-256 hash over its content, and each change adds a version. A test in CI fails as soon as code on the path of a value can import a client for a language model.",
-     "sha256": "0642cb9d5ff1d552909c67594bf8d6e44eb6efd76cee109e596629fc48400647"
+     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
     },
     {
      "path": "services/serving/tests/test_serving_boundary.py",
@@ -2955,7 +2955,7 @@
      "path": "README.md",
      "line": 338,
      "quote": "| Second check of the comparison arm, both routes, with `OPENAI_API_KEY` | `gpt-6.3-astra`, effort `high` (variant V1b) |",
-     "sha256": "0642cb9d5ff1d552909c67594bf8d6e44eb6efd76cee109e596629fc48400647"
+     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
     },
     {
      "path": "docs/evidence/human-ratings.md",
@@ -3194,7 +3194,7 @@
      "path": "README.md",
      "line": 350,
      "quote": "The providers called are Anthropic (the Claude API route; in measurements the Z4 answers, answers of the 100 new ones, both experiments, and the second reader of the import with its trial, which sent official changes and sections of the public commentary), OpenAI (both checks of the comparison arm; in measurements the third check and judges of Z4 and of the 100 new answers), TypeSafe (the first check when a setting names it; in measurements a judge of Z4 and of the 100 new answers) and Google (never in the product: a Z4 judge, two variants in the measurements of the second check, a judge in a trial run).",
-     "sha256": "0642cb9d5ff1d552909c67594bf8d6e44eb6efd76cee109e596629fc48400647"
+     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
     },
     {
      "path": "docs/evidence/human-ratings.md",
@@ -3231,19 +3231,19 @@
      "path": "README.md",
      "line": 333,
      "quote": "| Local route (the default): agent, model order and comparison arm | `qwen3.5:9b-q4_K_M` (Qwen3.5-9B through Ollama), since 24 December 2026",
-     "sha256": "0642cb9d5ff1d552909c67594bf8d6e44eb6efd76cee109e596629fc48400647"
+     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
     },
     {
      "path": "README.md",
      "line": 279,
      "quote": "both checks of the comparison arm, on either route; without it that page shows only what code confirms",
-     "sha256": "0642cb9d5ff1d552909c67594bf8d6e44eb6efd76cee109e596629fc48400647"
+     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
     },
     {
      "path": "README.md",
      "line": 350,
      "quote": "On the local route without a key for the checks no question, value or passage leaves the computer, because Ollama runs locally; a console that is online loads two fonts from Google Fonts.",
-     "sha256": "0642cb9d5ff1d552909c67594bf8d6e44eb6efd76cee109e596629fc48400647"
+     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
     }
    ],
    "reread_after": "phase 2"
@@ -3323,7 +3323,7 @@
      "path": "README.md",
      "line": 333,
      "quote": "| Local route (the default): agent, model order and comparison arm | `qwen3.5:9b-q4_K_M` (Qwen3.5-9B through Ollama), since 24 December 2026",
-     "sha256": "0642cb9d5ff1d552909c67594bf8d6e44eb6efd76cee109e596629fc48400647"
+     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
     },
     {
      "path": "docs/evidence/2026-12-24-local-model-switch.md",
@@ -3359,7 +3359,7 @@
      "path": "README.md",
      "line": 333,
      "quote": "| Local route (the default): agent, model order and comparison arm | `qwen3.5:9b-q4_K_M` (Qwen3.5-9B through Ollama), since 24 December 2026",
-     "sha256": "0642cb9d5ff1d552909c67594bf8d6e44eb6efd76cee109e596629fc48400647"
+     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
     }
    ],
    "reread_after": "phase 2"
@@ -3687,7 +3687,7 @@
      "path": "README.md",
      "line": 498,
      "quote": "The console is a small demonstration without a login and without patient data. It is no billing system, and an answer is no legal advice.",
-     "sha256": "0642cb9d5ff1d552909c67594bf8d6e44eb6efd76cee109e596629fc48400647"
+     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
     }
    ],
    "reread_after": "phase 2"
@@ -5676,7 +5676,7 @@
      "path": "README.md",
      "line": 105,
      "quote": "The documentation and literature behind a decision are cited in its ADR",
-     "sha256": "0642cb9d5ff1d552909c67594bf8d6e44eb6efd76cee109e596629fc48400647"
+     "sha256": "ff1efa734077def7c36da3e309ed11941e76019b5ac38dac2ce88a8a218e861b"
     }
    ],
    "derived": {
