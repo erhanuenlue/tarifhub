@@ -995,6 +995,12 @@ export const POSITION_LINK_NOTE =
   "Die Zeilen «Zur Quelle, nicht zur Aussage» stammen vom Code. Sie sagen nur, wo der zitierte Abschnitt die Position nennt. " +
   "Ob die Aussage stimmt oder für diese Position gilt, sagen sie nicht.";
 
+/** Stands once with every draft and every list of a model's statements: the two faults with amounts that no check
+ * finds yet (docs/architecture/11-risks-and-limits.md), and which answer is valid. */
+export const AMOUNT_NOTE =
+  "Ein Sprachmodell kann einen Betrag der falschen Position zuordnen oder einen Vorschlag als Entscheid darstellen. " +
+  "Gültig ist die Antwort, die Code baut.";
+
 /** One attempt of the Claude route (#179): the effort it asked at, how it ended, what it cost, how
  * many searches the model asked for in it (absent in a run recorded before 2026-12-23). */
 export interface AgentAttempt {
