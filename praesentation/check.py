@@ -52,14 +52,26 @@ A_FILE = re.compile(r"\.(?:json|sh|md|py|ya?ml|toml|jinja)$")
 # What a tool of the declaration in README.md did, in German, by the first words that fit. A row that fits none
 # shows the name alone.
 TOOLS = (
-    ("claude code", "Claude Code", "Programmcode, Tests, Dokumentation"),
-    ("openai codex", "OpenAI Codex", "unabhängige Prüfung, nur lesend"),
-    ("independent reviews", "Prüfung vom 19. Dezember 2026", "Codex, ChatGPT, Gemini, Perplexity"),
-    ("claude (anthropic)", "Claude", "Entwurf der Prüffragen, vom Autor geprüft"),
-    ("four z4 judges", "Vier Prüfmodelle", "Urteile über Antworten"),
-    ("diagram-design", "diagram-design, Archify", "Zeichnungen"),
-    ("eraser", "Eraser", "frühere Zeichnungen"),
-    ("context7", "Context7", "Nachschlagen in Dokumentation"),
+    ("claude code", "Claude Code", "Code, Tests, Doku, Folien"),
+    ("openai codex", "OpenAI Codex", "schrieb an dreizehn Änderungen, prüfte andere"),
+    ("a claude.ai project", "Claude-Projekt auf claude.ai", "Planung, Aufträge, Entwürfe, Skripte"),
+    ("other independent reviews", "Weitere Prüfungen und Entwürfe", "ChatGPT, Codex, Gemini, Claude, Perplexity"),
+    ("claude, readings", "Weitere Prüfungen und Entwürfe", ""),
+    ("ai pre-check", "Weitere Prüfungen und Entwürfe", ""),
+    ("proposals and drafts", "Weitere Prüfungen und Entwürfe", ""),
+    ("design feedback", "Weitere Prüfungen und Entwürfe", ""),
+    ("reading of the slides", "Weitere Prüfungen und Entwürfe", ""),
+    ("gemini, assessment", "Weitere Prüfungen und Entwürfe", ""),
+    ("research on open problems", "Recherche und Ausblick", "ChatGPT, Gemini, Perplexity, NotebookLM"),
+    ("notebooklm", "Recherche und Ausblick", ""),
+    ("advice on the outlook", "Recherche und Ausblick", ""),
+    ("questions for the evaluation", "Fragen und Fälle", "Entwurf, vom Autor freigegeben"),
+    ("four judges", "Prüfmodelle", "in Messungen und Probelauf"),
+    ("diagram-design", "diagram-design, Archify, Eraser", "Zeichnungen"),
+    ("eraser", "diagram-design, Archify, Eraser", ""),
+    ("graphify", "Graphify, Context7, OpenRig, security-guidance", "Hilfen"),
+    ("context7", "Graphify, Context7, OpenRig, security-guidance", ""),
+    ("openrig", "Graphify, Context7, OpenRig, security-guidance", ""),
 )
 
 
@@ -664,7 +676,7 @@ def tools_html(root: Path) -> str:
     rows = []
     for name, (purpose, ids) in groups.items():
         shown = " ".join(f"<code>{html.escape(i)}</code>" for i in ids)
-        note = " <span>teils ohne festgehaltene ID</span>" if name in missing else ""
+        note = " <span>teils ohne ID</span>" if name in missing else ""
         rows.append(f"<li><b>{html.escape(name)}</b> <span>{html.escape(purpose)}</span> {shown}{note}</li>")
     return "\n" + "\n".join(rows) + "\n"
 
