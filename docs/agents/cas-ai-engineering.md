@@ -1,13 +1,14 @@
 # CAS AI Engineering: the steps of the project work
 
 What belongs to the inherited base and what to the project work, and for each step the pull requests, decisions and
-evidence. The short version stands in [`README.md`](../../README.md). State: `main` at `e493352e` (27 December 2026).
+evidence. The short version stands in [`README.md`](../../README.md). State: `main` at `02a8c881` (31 December 2026) and #312, the
+pull request this page landed with.
 
 ## Inherited base and project work, one repository
 
 | | Inherited base (commit 530f850) | Project work |
 |---|---|---|
-| State | 3 July 2026 | Phase 4 closed as exploratory (2026-11-29); Change Analyst on `main` (2026-12-07); Z4 run and reported (2026-12-11); the answer that code builds on the product page (2026-12-20), for all 174 changed positions since 2026-12-24; a second person's rating of the same 20 answers of Z4 (2026-12-26) |
+| State | 3 July 2026 | Phase 4 closed as exploratory (2026-11-29); Change Analyst on `main` (2026-12-07); Z4 run and reported (2026-12-11); the answer that code builds on the product page (2026-12-20), for all 174 changed positions since 2026-12-24; a second person's rating of the same 20 answers of Z4 (2026-12-26); the main page that shows the AI steps (2026-12-28); the architecture in twelve chapters and the slides (2026-12-27, 2026-12-29) |
 | Reference point | commit `530f8501a288f8e99cb7480ace326d42bef9a9c8` | squash and merge commits on `main` after it |
 
 **Inherited** (present in `530f850`): AL import from one file (`bag_eal`), the EPL source
@@ -19,7 +20,7 @@ the project work.
 
 ## Contribution of the project work
 
-Pull requests and commits on `main`, taken from `git log --first-parent 530f850..e493352e`. Dates are the merge dates.
+Pull requests and commits on `main`, taken from `git log --first-parent 530f850..02a8c881`. Dates are the merge dates.
 Each ADR's status stands in its first lines.
 
 | Step | What | ADR | PR, commit on `main` |
@@ -61,7 +62,22 @@ Each ADR's status stands in its first lines.
 | README and boundary | README with the AI declaration, base and project split, architecture drawings; this account; the changes since the interim reports; the tool that builds the folder handed in, with `ABGRENZUNG.md` | | #113 `0832318`, #129 `5a7a112`, #142 `c84e992`, #221 `2170f88`, #231 `73a22c46` (2026-12-20), #232 `255984ea` (2026-12-21), #242 `b0db9e8f` (2026-12-22) |
 | Documentation | redrawn figures, arc42 chapter 3, ADR statuses, the LoRA evidence link, the pilot README | | #147 `5056fd5`, #155 `ad18224`, #165 `dbca968`, #168 `2ff3625`, #169 `53c6507` |
 | Decision records | ADR-037 written down, the statuses of ADR-034 and ADR-036, dated corrections on evidence pages | ADR-034, ADR-036, ADR-037 | #278 `b1190db9` (2026-12-27) |
-| Documentation of 27 December 2026 | architecture chapters of the project work, evaluation and limits, navigation, drawings, README | | |
+| Main page | one page shows preparation, question and measurement of the AI steps | ADR-030, ADR-037 | #291 `d547198f` (2026-12-28) |
+| Short answers of the main page | which approved sentences code shows there; the author's ratings, three rounds of 30 and 31 December | ADR-037 | #309 `c4c682ff`, the ratings with #311 `02a8c881` (2026-12-31) |
+| Notebook of the pipeline | one executed notebook takes a question from the PDF to the answer; its corrections came with the pictures | | #290 `40690cf0` (2026-12-28), #298 `73e25d14` (2026-12-29) |
+| Known faults | 20 faults repaired, each with a test; small repairs, and training records without the known causes of wrong labels | ADR-034 | #297 `6925c886`, #300 `f3ad6cac` (2026-12-29) |
+| Check of the text | a statement whose text is broken off is withheld, and what refers back to it | ADR-030 | #305 `4287f49f` (2026-12-30) |
+| Third check | a check that is told the asked position, built, frozen and switched off | ADR-036 | #295 `e4ff9477` (2026-12-29), its measurement with #304 `81aec54a` |
+| Reasons on the comparison page | beside every judged reason what the author found | ADR-035 | #296 `16d0805e` (2026-12-29) |
+| Second reader of the import | a larger reader with a critic, built, measured and switched off; one development trial of two revised instructions | ADR-035 | #303 `446a0d81` (2026-12-29), #308 `35653bca` (2026-12-30) |
+| Orders inside a passage | do the product's models follow an order in a commentary passage | ADR-026 | #288 `1d80d216` (2026-12-27) |
+| Judges, measured again | one judge on December's answers again; the judges on 100 new answers the author rated; the result in pages and slides | ADR-036 | #293 `cc96e0c7` (2026-12-28), #304 `81aec54a` (2026-12-29), #306 `26c62a05` (2026-12-30) |
+| First passages | starting from the position's own section: measured, not taken over | ADR-026 | #310 `361a09d8` (2026-12-31) |
+| Experiments beside the product | a reader and a critic for reasons; a line of context for the search | | #292 `3df41d11`, #294 `fd6d360a` (2026-12-29) |
+| Logic check | four faults found by a check of the whole project, corrected | ADR-026, ADR-031 | #307 `4c23b0e5` (2026-12-30) |
+| Documentation of 27 December 2026 | architecture chapters of the project work, evaluation and limits; README and project pages; the folder handed in; navigation and site; the way of the project; drawings; the chapters joined | | #280 `a23dac3b`, #281 `55379a1a`, #283 `0b1e015f`, #284 `09840294`, #285 `65c709c2`, #286 `74fb8285`, #287 `7d48327c`, #289 `34a68a2e` (2026-12-27) |
+| Documentation since | six pictures drawn and checked by scripts; the AI steps first; the new beginning of README.md; corrections after the independent checks; the declaration, the folder's view in GitLab and the console's test tools | | #298 `73e25d14`, #299 `df540ded`, #302 `6ecd452d` (2026-12-29), #311 `02a8c881` (2026-12-31), #312 |
+| Slides | the final presentation with script, question list and a source for every figure; rebuilt around the AI steps | | #282 `529ef646` (2026-12-27), #301 `0f5e724f` (2026-12-29) |
 
 Preparation and maintenance, not contribution: PR #49 (ADR-020, instruction files), the journal commits and `bb151ff`
 (a pre-registered measurement design) before #50; the agent setup and skills (#59, #71, #76, #81, #85, #107, #109,

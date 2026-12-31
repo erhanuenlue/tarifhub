@@ -171,7 +171,7 @@ and run only on Erhan's explicit authorisation.
   generation run against a mocked provider HTTP boundary, of the answer checks, and of the steps'
   refusal to overwrite earlier outputs.
 - `evidence_search.py`: the commentary search of the evidence-seeking agent (ADR-026,
-  proposed). `search_commentary(arguments, state, *, retriever, passages, limits)` runs one
+  accepted with limits). `search_commentary(arguments, state, *, retriever, passages, limits)` runs one
   search request: hybrid ranking over the question's selected editions only, at most
   `min(5, remaining capacity)` passages not yet supplied from the top 10, at most 10 passages per
   question (the fixed five included) and two search rounds (refused and failed requests use
@@ -652,7 +652,8 @@ and the words to mark). It serves the hash-checked originals, one page as PNG wi
 region, and a workbook row with each cell's stored text beside the TP value after the decimal
 contract, each from the very bytes it checked (since Round 7: read once and hashed, never the file
 opened again by its path). The brief calls no model; a fresh answer of the bounded agent (below) does. It writes a run
-record per brief or answer, the rendered pages and the product books, nothing else.
+record per brief or answer, the rendered pages and the product books, and the import of an approved edition writes tariff records
+and the store with its readings, comparisons and briefs ([ADR-035](../../docs/adr/035-edition-import-section-reading.md)).
 
 Start it natively as [`docs/agents/change-analyst.md`](../../docs/agents/change-analyst.md#start) describes in its
 section "Start": both databases (`TARIFHUB_DB_URL` and `TARIFHUB_ANALYST_STORE_URL`), the provisioning step, then the

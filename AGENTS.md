@@ -66,6 +66,7 @@ A session lands only the PR of its own branch, from its own worktree, with these
 `gh pr update-branch`, `gh pr checks --watch --required`, `gh pr merge --squash --delete-branch`. Land only when every required check
 passed on the last push, no P1 with a reproduction is open (Review) and the diff changes no tariff value, holdout or 2027 material
 without Erhan's yes for this ticket. Paid runs, FFHS submissions and source approvals stay Erhan's: leave the PR a draft and report.
+Merge only once `gh pr checks --required` lists `console` and `commentary-rag` as passed; if one is missing, run the watch again.
 If main moved and the merge is rejected, repeat `update-branch` and the check watch, at most three rounds, then stop and report.
 Never pass a PR number, `--admin` or `--repo`; never merge, close or approve another PR; never touch branch protection.
 A pull request that lands on its own rewrites `ABGRENZUNG.md` with the command named at its head as its last commit; of several that

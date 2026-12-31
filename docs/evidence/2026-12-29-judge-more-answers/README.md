@@ -2,6 +2,8 @@
 
 **On 100 new answers `gpt-6.3-astra`, asked as in December, clearly misses both thresholds: its kappa against the author is 0.26, 0.39 and 0.33 in three passes, where at least 0.6 is asked, and it accepts 14, 12 and 12 of the 20 answers he rated `nein`, where at most one in five is allowed.** The measurement was planned after the results of 11, 26 and 28 December were known. It says nothing about the product's check, which reads one statement at a time and not a whole answer.
 
+*Added on 31 December 2026:* kappa counts the 100 main answers. Of the 20 answers rated `nein`, 9 are among these and 11 among the 60 of the reserve.
+
 On 28 December the author asked: if 20 answers are too few, why not raise the number? So 100 new answers were written, he rated them blind, and the judges of December read the same answers. The [rule](rule.md) was fixed before he saw the first one. Nothing of December changes, and no figure here is added to one of December. All sums are in [results.json](results.json).
 
 ## Result

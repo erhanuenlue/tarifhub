@@ -136,7 +136,7 @@ rewrites the tracked notebook in place with the new outputs:
 Dated note (20 Dec 2026) on `demo_export.py`: it last ran on 2 Dec 2026, against the standalone installation, and wrote
 the files in `daten/demo-run/`. It has not run since and has never run against the native start. Without `--out` it
 writes into `daten/demo-run/` and replaces the files recorded on 2 Dec 2026, so try it with a scratch folder: start the
-Change Analyst natively (root `README.md`, quick start, and
+Change Analyst natively (root `README.md`, "Start", and
 [`docs/agents/change-analyst.md`](../../docs/agents/change-analyst.md), section "Start"), run the July 2026 import and its
 repetition, then run the line below from the repository root. Phoenix is optional (without it the spans are not exported
 and the run records still stand):

@@ -2,8 +2,8 @@
 
 Read this before you test or start the Change Analyst: `tools/commentary_rag/` and the console pages under `/change-analyst`,
 both started natively. It holds only the commands that cannot be guessed. The full reference is
-`tools/commentary_rag/README.md`; the decisions are ADR-029 (change brief), ADR-030 (API), ADR-033 (local models) and
-ADR-035 (edition import). Variable names are in `environment.md`.
+`tools/commentary_rag/README.md`; the decisions are ADR-029 (change brief), ADR-030 (API), ADR-033 (local models),
+ADR-035 (edition import) and ADR-037 (the answer built by code). Variable names are in `environment.md`.
 
 ## Test and lint
 
@@ -323,7 +323,8 @@ nothing. The judges, their thresholds and the default set are in
 - What leaves the machine: each judged statement and its passages as the answering model read them (edition, document title,
   page, section, table header and the verbatim text of the BAG commentary, all public), sent
   to `api.openai.com` and `api.typesafe.ai`. The question, the brief and the records are not sent. With the local
-  route and no judge key, nothing leaves the machine: set `TARIFHUB_ANALYST_VERIFIER=off` to make that explicit.
+  route and no judge key, no question, value or passage leaves the machine: set `TARIFHUB_ANALYST_VERIFIER=off` to make that explicit.
+  A console that is online loads two fonts from Google Fonts.
 - Cost and time: measured on the development set, per answer about USD 0.02 to 0.05 for astra, under USD 0.001 for luna
   and jev; astra adds about 3 to 7 s, luna and jev under 2.5 s. The run's verification records the judges that ran,
   each statement's verdict, the latency and the calculated cost (`source_check`).
@@ -751,7 +752,7 @@ Since [28 December 2026](../evidence/2026-12-28-ai-engineering-console.md), in G
 without it), `teil=` the open step of the first and the last. `components/ai/` draws, `lib/ai-*.ts` decides; the words are Erhan's: change none without asking him.
 
 **«Frage».** A click on «Fragen» starts two requests: `POST evidence-answers` (revision 1, no model) and one `POST agent-runs` over the stored comparison,
-on the route the API is set to. **On the Claude route each click costs money** (about USD 0.60 to 0.80 for the pair 4700.00 and 1368.00). Without a configured
+on the route the API is set to. **On the Claude route each click costs money** (USD 0.65 to 0.91 for the pair 4700.00 and 1368.00, three runs on 28 and 29 December). Without a configured
 model, and with the mock, only the first runs, and the four tiles before «Antwort» say «nicht gelaufen».
 
 - The agent here is the comparison arm's (`evidence_agent.py`, five passages at the start, its search words may be shown). The search way «Agent» of

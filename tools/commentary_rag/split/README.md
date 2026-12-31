@@ -86,8 +86,8 @@ What follows from it:
 - `test`: the Z3 test and the primary Z4 questions, together with the curated 2027 material once
   it exists. Never training, dev, prompt or retrieval tuning, model selection, OCR fixtures or a
   development snapshot of the passage index (Z1 indexes these sections only for the final
-  retrieval under frozen settings). The Z4 questions are written by a person who has not seen the
-  material. Showing a test family's text to a model or a person before the test is an exposure:
+  retrieval under frozen settings). Claude drafted the Z4 questions, Erhan checked and released
+  them (ADR-036). Showing a test family's text to a model or a person before the test is an exposure:
   append it to the ledger and tell Erhan.
 - `dev`: Z3 development (stopping, prompt, template and decoding checks).
 - `train`: the Z3 training records, primarily sentences with at most 3 codes.

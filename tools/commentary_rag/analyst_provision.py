@@ -16,11 +16,11 @@ and idempotent, so a second run on a provisioned copy downloads nothing:
    BAG's page lists version 2.1 only, the manifest pins 2.0). The run then goes on, says so on
    stderr and in its last line, and the record lists the handbook as absent; a file of other bytes
    at its path still refuses the run (ADR-021, note of 2026-12-23).
-2. **Database.** The permitted editions imported into a SQLite file by the ingestion's own
-   manifest import (the deterministic path: the API key is removed, so no AI step can run).
-3. **e5 model.** intfloat/multilingual-e5-large at a pinned revision into HF_HOME, only the files
+2. **e5 model.** intfloat/multilingual-e5-large at a pinned revision into HF_HOME, only the files
    sentence-transformers loads; the cache's ``main`` points at that revision, so the API loads it
    offline by name.
+3. **Database.** The permitted editions imported into a SQLite file by the ingestion's own
+   manifest import (the deterministic path: the API key is removed, so no AI step can run).
 4. **Record.** A JSON record of what was provisioned (hashes, revision, counts, seconds), by default
    tarifhub-analyst-provision.json in the system temp directory (``--record`` or
    TARIFHUB_ANALYST_PROVISION_RECORD names another file). Its folder is checked before step 1, so a
