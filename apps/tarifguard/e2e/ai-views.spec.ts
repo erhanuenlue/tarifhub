@@ -5,7 +5,7 @@ import { approvals, faults, imported, live, NAVY, openPage, runTo, runToEnd, ste
 
 /**
  * /change-analyst at every width, for all six questions, by keyboard and with reduced motion: nothing is cut, nothing overlaps, and at
- * 1280 x 720 nothing scrolls but the answer to 4700.00: the BAG gives four reasons there, and all stand whole. The views
+ * 1280 x 720 nothing scrolls but the answer to 4700.00: all four reasons remain, with the point about this position first. The views
  * «Vorbereitung» and «Messung» show committed data and ask the API for no measurement.
  */
 const QUESTIONS = ["pair-a", "pair-b", "4700.00", "1368.00", "1012.00", "1745.00"];

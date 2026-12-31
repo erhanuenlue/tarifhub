@@ -4,7 +4,7 @@ import { Fragment, useEffect, useMemo, useState } from "react";
 
 import { LEAD_LINK, LINK } from "@/components/ai/Frame";
 import { shortHash } from "@/lib/api";
-import { commentaryPlaces, excerptOf } from "@/lib/ai-answer";
+import { commentaryPlaces, excerptOf, type QuotationCard } from "@/lib/ai-answer";
 import { bffPath, longDate, type PageView } from "@/lib/analyst";
 import { type CommentaryCard, type EvidenceAnswer, type FrozenRecord, isList, LIST_NOTE, type NewCard, type Selection, type SourceRef, statementParts, type ValueCard } from "@/lib/evidence";
 import { askedPositions } from "@/lib/ai-words";
@@ -82,12 +82,15 @@ export function AnswerStage({ answer, selection, onOpen }: { answer: EvidenceAns
   );
 }
 
-/** The approved sentences of the commentary, verbatim and whole, each with its page, under the heading the answer gives their role.
+const PARTIAL_LIST_NOTE = "Aus einer Aufzählung des Kommentars: Hier steht nur der Teil zu dieser Position. Die übrigen Punkte stehen in der ganzen Antwort.";
+
+/** Verbatim quotations under the headings of the whole answer. A partial list keeps its introduction and whole points.
+ * Its link opens the same marker as the full list.
  * None of the six questions has a sentence that was approved only together with an official text, a note or a table: the full answer
  * shows those (tests/unit/ai-answer.test.ts). */
-function Sentences({ cards, asked, onOpen }: { cards: CommentaryCard[]; asked: string[]; onOpen: (source: SourceRef) => void }) {
+function Sentences({ cards, asked, onOpen }: { cards: QuotationCard[]; asked: string[]; onOpen: (source: SourceRef) => void }) {
   const heading = (c: CommentaryCard) => c.role_heading + (asked.every((p) => c.positions.includes(p)) ? "" : ", Position " + c.positions.join(", "));
-  const groups: { title: string; said: CommentaryCard[] }[] = [];
+  const groups: { title: string; said: QuotationCard[] }[] = [];
   for (const c of cards)
     if (groups.at(-1)?.title === heading(c)) groups.at(-1)!.said.push(c);
     else groups.push({ title: heading(c), said: [c] });
@@ -100,7 +103,7 @@ function Sentences({ cards, asked, onOpen }: { cards: CommentaryCard[]; asked: s
             <p className="whitespace-pre-line">
               <Quotation card={c} onOpen={onOpen} />
             </p>
-            {isList(c.text) ? <p className="text-[15px] leading-[22px]">{LIST_NOTE}</p> : null}
+            {isList(c.text) ? <p className="text-[15px] leading-[22px]">{c.partialList ? PARTIAL_LIST_NOTE : LIST_NOTE}</p> : null}
           </div>
         ))}
       </div>

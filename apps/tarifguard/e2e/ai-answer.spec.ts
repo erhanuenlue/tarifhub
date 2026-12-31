@@ -2,10 +2,10 @@ import { expect, test } from "@playwright/test";
 
 import { approvals, faults, imported, openPage } from "./ai-live";
 
-/** /change-analyst, the step «Antwort»: why something changed stands there in the approved words of the BAG, whole, with its page. */
+/** /change-analyst, the step «Antwort»: why something changed stands there in the approved words of the BAG, with whole points and the original page. */
 const WHY = [
   ["1012.00 und 1745.00", 1, ["So beschreibt der Kommentar die Änderung", "Inkrafttreten"], [3, 4]],
-  ["4700.00", 2, ["Grund der Änderung", "Vorgeschichte laut Kommentar, kein aktueller Entscheid", "Grund der Änderung", "Inkrafttreten"], [4, 4, 4, 4, 4, 5, 5]],
+  ["4700.00", 2, ["Grund der Änderung", "Inkrafttreten"], [5, 4, 4, 4, 5]],
   ["1012.00", 4, ["So beschreibt der Kommentar die Änderung", "Inkrafttreten"], [3, 4]],
   ["1745.00", 5, ["So beschreibt der Kommentar die Änderung", "Inkrafttreten"], [3, 4]],
 ] as const;

@@ -18,19 +18,20 @@ const plain = (text: string | null) => text!.replace(/\s+/g, " ");
 
 /** The approved sentences on the stage «Antwort»: the words are the answer's own, and each leads to its page. */
 describe("the sentences of the short answer", () => {
-  it("stand whole under the heading of their role, and each opens its own page", () => {
+  it("shows the selected point first but opens the marker of the entire approved list", () => {
     const { cards, opened } = show("real", "4700.00");
-    // history stands under its own heading, so nobody reads the recommended amount as the decision
-    expect(headings()).toEqual(["Grund der Änderung", "Vorgeschichte laut Kommentar, kein aktueller Entscheid", "Grund der Änderung", "Inkrafttreten"]);
+    expect(headings()).toEqual(["Grund der Änderung", "Inkrafttreten"]);
+    const due = ["Z04", "Z37", "Z38", "Z02", "Z05"].map((id) => cards.find((c) => c.approval.endsWith(":" + id))!);
     const texts = screen.getAllByTestId("answer-sentence-text").map((e) => plain(e.textContent));
-    const due = texts.map((text) => cards.find((c) => plain(c.text) === text)!);
-    expect(due.map((c) => c.role)).toEqual(["grund", "grund", "vorgeschichte", "vorgeschichte", "grund", "grund", "inkrafttreten"]);
+    expect(texts).toEqual([due[0].text.split(" • ").slice(0, 2).join(" • "), ...due.slice(1).map((c) => c.text)]);
     const places = screen.getAllByTestId("answer-place");
-    expect(places.map((e) => e.textContent)).toEqual([4, 4, 4, 4, 4, 5, 5].map((page) => `Kommentar des BAG, Seite ${page}`));
+    expect(places.map((e) => e.textContent)).toEqual([5, 4, 4, 4, 5].map((page) => `Kommentar des BAG, Seite ${page}`));
     places.forEach((e) => fireEvent.click(e));
     expect(opened).toEqual(due.map((c) => c.sources[0]));
-    // a quoted list says that it is one, as in the whole answer
-    expect(within(screen.getAllByTestId("answer-sentence")[5]).getByText(/^Ganze Aufzählung des Kommentars/)).toBeInTheDocument();
+    expect(within(screen.getAllByTestId("answer-sentence")[0]).getByText(
+      "Aus einer Aufzählung des Kommentars: Hier steht nur der Teil zu dieser Position. Die übrigen Punkte stehen in der ganzen Antwort.",
+    )).toBeInTheDocument();
+    expect(screen.queryByText(/^Ganze Aufzählung des Kommentars/)).toBeNull();
   });
 
   it("name the position where a sentence is on one of the two alone", () => {

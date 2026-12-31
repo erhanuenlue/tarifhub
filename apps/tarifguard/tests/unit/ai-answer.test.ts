@@ -30,25 +30,32 @@ describe("the excerpt of the answer", () => {
     expect(e.approved).toBe(true); // the sheet is decided: there was no history to approve
   });
 
-  it("gives every approved reason, whole and with its page, before the date of entry into force", () => {
-    const e = excerpt("real", "4700.00");
-    const reasons = cardsOf(recorded("real-4700.00")).filter((c) => c.role === "grund");
-    expect(reasons.map((c) => c.sources[0].page)).toEqual([4, 4, 4, 5]);
-    expect(e.sentences.filter((c) => c.role === "grund").map((c) => c.text)).toEqual(reasons.map((c) => c.text));
-    expect(said(e.sentences).at(-1)).toEqual(["inkrafttreten", "4700.00", 5]);
-    expect(e.proof).toBeNull(); // the sentences stand in place of the cut page
+  it("leads with the complete point on the cut and keeps all four approved reasons and the date", () => {
+    const answer = recorded("real-4700.00");
+    const original = recorded("real-4700.00");
+    const e = excerptOf(answer, ["4700.00"]);
+    const [first, second, decision, list, date] = cardsOf(original);
+    expect(e.sentences.map((c) => c.approval.split(":").at(-1))).toEqual(["Z04", "Z37", "Z38", "Z02", "Z05"]);
+    expect(e.sentences[0].text).toBe(
+      "Die Gründe für die Tarifsenkungen sind folgende: • Vorsichtig geschätzt wird, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde. Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint diesbezüglich eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht.",
+    );
+    expect(e.sentences[0].sources).toEqual(list.sources);
+    expect(e.sentences.slice(1)).toEqual([first, second, decision, date]);
+    expect(e.sentences.slice(0, 4).map((c) => c.text).join("")).toHaveLength(1394);
+    expect(e.proof).toBeNull();
+    expect(answer).toEqual(original);
   });
 
-  it("keeps the history that the commentary prints between two reasons between them, and under its own role", () => {
-    const e = excerpt("real", "4700.00");
-    expect(e.sentences.map((c) => c.role)).toEqual(["grund", "grund", "vorgeschichte", "vorgeschichte", "grund", "grund", "inkrafttreten"]);
-    // the recommendation says what the waiver has to do with the cut, and the next reason speaks of it
-    expect(e.sentences[2].text).toMatch(/^In diesem Zusammenhang empfiehlt .* nicht zu höheren Entschädigungen der Laboratorien führt\.$/);
-    expect(e.sentences[4].text).toMatch(/den Vorschlag/);
-    // history before the first reason or after the last one is not part of the explanation
+  it("leaves the recommendation, its savings and the other two points in the whole answer", () => {
     const answer = recorded("real-4700.00");
-    for (const c of cardsOf(answer)) if (c.role === "vorgeschichte") c.segments[0].passage_id = c.segments[0].passage_id.replace(/\/p\d+\//, "/p99/");
-    expect(excerptOf(answer, ["4700.00"]).sentences.map((c) => c.role)).toEqual(["grund", "grund", "grund", "grund", "inkrafttreten"]);
+    const text = excerptOf(answer, ["4700.00"]).sentences.map((c) => c.text).join(" ");
+    const cards = cardsOf(answer);
+    const history = cards.filter((c) => /:(Z01|Z39)$/.test(c.approval));
+    const other = cards.find((c) => c.approval.endsWith(":Z04"))!.text.split(" • ").slice(2);
+    expect(history).toHaveLength(2);
+    expect(other).toHaveLength(2);
+    for (const part of [...history.map((c) => c.text), ...other]) expect(text).not.toContain(part);
+    expect(text).toContain("den Vorschlag");
   });
 
   it("gives what the commentary describes where it names no reason: the document, and since when it is valid", () => {
@@ -77,7 +84,7 @@ describe("the excerpt of the answer", () => {
     // the same pair without that headline: the reasons of both positions, each its own, then what the new headline rests on
     const answer = recorded("real-pair-a");
     answer.overview!.statements = answer.overview!.statements.filter((s) => s.form !== "offset");
-    expect(new Set(excerptOf(answer, ["4700.00", "1368.00"]).sentences.map((c) => c.role + " " + c.positions))).toEqual(new Set(["grund 4700.00", "vorgeschichte 4700.00", "grund 1368.00", "inkrafttreten 1368.00"]));
+    expect(new Set(excerptOf(answer, ["4700.00", "1368.00"]).sentences.map((c) => c.role + " " + c.positions))).toEqual(new Set(["grund 4700.00", "grund 1368.00", "inkrafttreten 1368.00"]));
   });
 
   it("holds for every recorded answer: an approved explanation is never left out, and none is made up", () => {
@@ -93,13 +100,43 @@ describe("the excerpt of the answer", () => {
       const cards = cardsOf(answer);
       const ground = [...cards, ...(answer.pair?.elements ?? []).filter((c): c is CommentaryCard => c.kind === "commentary")].filter((c) => e.headline?.approvals.includes(c.approval));
       const explained = ground.some((c) => ["grund", "beschreibung", "zusammenhang"].includes(c.role));
+      expect(e.sentences.some((c) => c.role === "vorgeschichte"), name).toBe(false);
       for (const position of explained ? [] : asked) {
         const own = cards.filter((c) => c.positions.includes(position));
         const due = own.some((c) => c.role === "grund") ? "grund" : "beschreibung";
-        const shown = e.sentences.filter((c) => c.positions.includes(position) && !["inkrafttreten", "vorgeschichte"].includes(c.role));
-        expect(shown.map((c) => c.text), `${name} ${position}`).toEqual(own.filter((c) => c.role === due).map((c) => c.text));
+        const shown = e.sentences.filter((c) => c.positions.includes(position) && c.role !== "inkrafttreten");
+        const expected = own.filter((c) => c.role === due).map((c) => {
+          const [intro, ...points] = c.text.split(" • ");
+          const matches = points.filter((point) => c.bridges.some((b) =>
+            b.position === position && ((b.kind === "a" && point.includes(position)) ||
+              (b.kind === "c" && b.text?.trim() && point.includes(b.text.trim()))),
+          ));
+          const leads = due === "grund" && matches.length > 0;
+          return { leads, role: c.role, segments: c.segments, sources: c.sources, text: leads ? [intro, ...matches].join(" • ") : c.text };
+        });
+        expected.sort((a, b) => Number(b.leads) - Number(a.leads));
+        expect(shown.map(({ role, segments, sources, text }) => ({ role, segments, sources, text })), `${name} ${position}`)
+          .toEqual(expected.map(({ role, segments, sources, text }) => ({ role, segments, sources, text })));
       }
-      for (const c of e.sentences) expect(cards.some((own) => own.approval === c.approval && own.text === c.text), name).toBe(true);
+      for (const shown of e.sentences) {
+        const approved = cards.find((c) => c.approval === shown.approval)!;
+        expect(shown.role, name).toBe(approved.role);
+        expect(shown.sources, name).toEqual(approved.sources);
+        expect(shown.segments, name).toEqual(approved.segments);
+        if (shown.text === approved.text) continue;
+        // A partial quotation must be the exact introduction and a non-empty ordered subset of whole points.
+        const [intro, ...parts] = shown.text.split(" • ");
+        const [lead, ...original] = approved.text.split(" • ");
+        expect(shown.role, name).toBe("grund");
+        expect(intro, name).toBe(lead);
+        expect(parts.length, name).toBeGreaterThan(0);
+        expect(parts.length, name).toBeLessThan(original.length);
+        for (const point of parts) {
+          const at = original.indexOf(point);
+          expect(at, name).toBeGreaterThanOrEqual(0);
+          original.splice(0, at + 1);
+        }
+      }
       if (!explained && !cards.some((c) => ["grund", "beschreibung"].includes(c.role))) expect(e.sentences, name).toEqual([]);
     }
     const none = excerptOf(recorded("changed-1762.00"), ["1762.00"]);

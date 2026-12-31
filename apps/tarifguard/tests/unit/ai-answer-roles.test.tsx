@@ -5,7 +5,7 @@ import { expect, it, vi } from "vitest";
 
 import { AnswerStage } from "@/components/ai/AnswerStage";
 import { commentaryPlaces, excerptOf } from "@/lib/ai-answer";
-import { ROLE_HEADINGS, type CommentaryCard, type EvidenceAnswer, type Role } from "@/lib/evidence";
+import { LIST_NOTE, ROLE_HEADINGS, type CommentaryCard, type EvidenceAnswer, type Role } from "@/lib/evidence";
 
 // Re-read each recording so changes to a role or a place stay in one example.
 function recording(id = "pair-b"): EvidenceAnswer {
@@ -77,13 +77,14 @@ it("uses the description for the second position even when the first has a reaso
   expect(excerpt(a).sentences.slice(0, 2)).toEqual([reason, description]);
 });
 
-it("leaves out history on either side of the reasons", () => {
+it("leaves out history before, between and after the reasons", () => {
   const a = recording("4700.00");
   const [first, second, decision, last, date] = cards(a);
-  const [before, inside, after] = cards(a).filter((c) => c.role === "vorgeschichte");
+  const [before, , after] = cards(a).filter((c) => c.role === "vorgeschichte");
   move(before, 3);
   move(after, 6);
-  expect(excerpt(a).sentences).toEqual([first, second, inside, decision, last, date]);
+  last.text = "A reason without a list.";
+  expect(excerpt(a).sentences).toEqual([first, second, decision, last, date]);
 });
 
 it("keeps the entire two-page reason and opens the corresponding marker for each button", () => {
@@ -107,7 +108,7 @@ it("keeps the existing cut-out if one of two headline approvals is a reason", ()
   expect(excerpt(a)).toMatchObject({ sentences: [], proof: commentaryPlaces(statement.sources)[0] });
 });
 
-it("orders intervening history by printed place across sections including double digits", () => {
+it("keeps the answer order across sections and skips intervening history", () => {
   const a = recording("4700.00");
   const [first, last, , , date] = cards(a);
   const history = cards(a).find((c) => c.role === "vorgeschichte")!;
@@ -115,7 +116,7 @@ it("orders intervening history by printed place across sections including double
   move(history, 4, "2.9");
   move(last, 4, "2.10");
   a.positions[0].elements = [last, first, date, history];
-  expect(excerpt(a).sentences).toEqual([first, history, last, date]);
+  expect(excerpt(a).sentences).toEqual([last, first, date]);
 });
 
 it("keeps each position's own link when identical reasons are printed on different pages", () => {
@@ -159,4 +160,63 @@ it("marks the footnote separately without changing the approved quotation", () =
   expect(note.textContent).toBe(card.sources[1].find[0]);
   expect(note.closest('[data-testid="answer-sentence-text"]')?.textContent).toBe(card.text);
   expect(note.closest('[data-testid="answer-sentence"]')?.querySelectorAll("button")[1].textContent).toContain("[3]");
+});
+
+it.each([
+  ["second only", "Other. • Name here. Still here. • Another.", "Name here. Still here."],
+  ["two of three", "Name here. • Other. • Also Name.", "Name here. • Also Name."],
+  ["all", "Name here. • Also Name.", "Name here. • Also Name."],
+  ["none", "Other. • Another.", null],
+] as const)("uses the trimmed name in the points only: %s", (_, points, selected) => {
+  const a = recording("4700.00");
+  const [first, second, decision, list, date] = cards(a);
+  list.bridges[0].text = "  Name  ";
+  list.text = "Name in the introduction: • " + points;
+  const expected = selected ? ["Name in the introduction: • " + selected, first.text, second.text, decision.text, date.text]
+    : [first.text, second.text, decision.text, list.text, date.text];
+  expect(excerpt(a).sentences.map((c) => c.text)).toEqual(expected);
+  show(a);
+  const partial = selected && selected !== points;
+  expect(!!screen.queryByText(/^Aus einer Aufzählung/)).toBe(!!partial);
+  expect(!!screen.queryByText(LIST_NOTE)).toBe(!partial);
+});
+
+it("uses the number for kind a and ignores neighbouring text, blank names and another position's bridge", () => {
+  const a = recording("4700.00");
+  const list = cards(a)[3];
+  const [b] = list.bridges;
+  list.bridges = [
+    { ...b, kind: "a", text: null }, { ...b, kind: "d", text: "Other" },
+    { ...b, text: " " }, { ...b, position: "1745.00", text: "Another" },
+  ];
+  list.text = "Reasons: • Other. • 4700.00 applies. • Another.";
+  expect(excerpt(a).sentences[0].text).toBe("Reasons: • 4700.00 applies.");
+});
+
+it("selects points separately before combining identical quotations for a pair", () => {
+  const a = recording();
+  for (const i of [0, 1]) {
+    const list = cards(a, i)[0];
+    asRole(list, "grund");
+    list.text = "Reasons: • For 1012.00. • For 1745.00. • Neither.";
+  }
+  expect(excerpt(a).sentences.slice(0, 2).map((c) => [c.positions, c.text])).toEqual([
+    [["1012.00"], "Reasons: • For 1012.00."], [["1745.00"], "Reasons: • For 1745.00."],
+  ]);
+  for (const i of [0, 1]) cards(a, i)[0].text = "Reasons: • For 1012.00 and 1745.00. • Neither.";
+  const shared = excerpt(a).sentences.filter((c) => c.role === "grund");
+  expect(shared).toHaveLength(1);
+  expect(shared[0].positions).toEqual(a.question.positions);
+  expect(shared[0].text).toBe("Reasons: • For 1012.00 and 1745.00.");
+});
+
+it("keeps a second list with no matching point whole after the leading list", () => {
+  const a = recording("4700.00");
+  const [other, second, decision, list, date] = cards(a);
+  other.text = "Other reasons: • One. • Two.";
+  list.text = "Reasons: • Auftragstaxe. • Another.";
+  expect(excerpt(a).sentences.map((c) => c.text)).toEqual(["Reasons: • Auftragstaxe.", other.text, second.text, decision.text, date.text]);
+  show(a);
+  expect(screen.getByText(LIST_NOTE)).toBeInTheDocument();
+  expect(screen.getAllByText(/^Aus einer Aufzählung/)).toHaveLength(1);
 });
