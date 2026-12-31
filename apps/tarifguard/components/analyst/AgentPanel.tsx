@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { AiContent } from "@/components/brand";
 import { OpenButton } from "@/components/analyst/PositionCard";
 import {
+  AMOUNT_NOTE,
   POSITION_LINK_NOTE,
   type AgentClaim,
   type AgentPassage,
@@ -531,6 +532,7 @@ function Answer({
           <p data-testid="agent-nothing">Keine Aussage wurde übernommen.</p>
         )}
       </AiContent>
+      {claims.some((c) => c.judged) ? <p className="text-xs text-body" data-testid="agent-amount-note">{AMOUNT_NOTE}</p> : null}
       {claims.some((c) => positionLinks.has(c.index)) ? (
         <p className="text-xs text-muted" data-testid="agent-position-link-note">{POSITION_LINK_NOTE}</p>
       ) : null}

@@ -1,0 +1,61 @@
+Bogen Kurzantworten, Runde 1
+{
+ "schema": "kurzantwort-urteil/1",
+ "sheet": "kurz1-7dd15b96f740",
+ "runde": 1,
+ "stand": "35653bca6f6daf3826cc2596200902f98e4ec301",
+ "regel_sha256": "53f8cc4909f3886042447a056b1891dae61a7bd0fec0e58a559b72919b6a4870",
+ "urteil_von": "Erhan, Autor und menschliche Referenz",
+ "kopiert": "2026-12-30T19:14:29.873Z",
+ "offen": [],
+ "antworten": {
+  "pair-a": {
+   "hash": "82b856751d184de3de8398e1d53d9e978c7046458d9af2a89c0815a7e5bd63a3",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "KI-Vorprüfung aller sechs Kurzantworten. Bei Frage 1 erklärt der Ausgleich den gemeinsamen Stichtag. Die Auftragstaxe sinkt um 5 TP, das Screening steigt um 5 TP. Bei je einmaliger Verrechnung pro Auftrag bleiben es CHF 81 pro Analyse (BAG, S. 6).",
+   "zeit": "2026-12-30T18:54:47.396Z"
+  },
+  "pair-b": {
+   "hash": "b4df94fb92d040fe79ce5683b0baf866c9b0ab7c8d1dd6911155ba00c531fa78",
+   "korrekt": "ja",
+   "vollstaendig": "nein",
+   "brauchbar": "nein",
+   "bemerkung": "Beide Tarife und Daten stimmen. Wofür die Daten stehen, fehlt. Der Beleg auf S. 4 nennt nur das Inkrafttreten. Ohne S. 3, Abschnitt 2.2, bleibt der Datumswechsel unverständlich. Vorschlag für beide Positionen «Ab 1. Juli 2026 verweist die Analysenliste auf die seit 1. Februar 2026 gültige Fassung der transfusionsmedizinischen Empfehlungen. Die Tarife bleiben bei 15.4 und 6.5 TP. Einen weiteren Grund nennt das BAG nicht.»",
+   "zeit": "2026-12-30T18:55:02.438Z"
+  },
+  "4700.00": {
+   "hash": "ad39e20aa39069e6093089506351fb8474ed4d2f35d914278cd7be0c4da93974",
+   "korrekt": "ja",
+   "vollstaendig": "nein",
+   "brauchbar": "nein",
+   "bemerkung": "Die Senkung von 21.6 auf 16.6 TP stimmt. Der Ausschnitt zu transAL-2 nennt nur den Zeitpunkt. Für das Warum muss man den Kommentar nachlesen. Aus S. 4–5 ergänzen «Laboratorien verzichten auf ‹fees for service› an die Ärzteschaft. Damit sie dadurch keine höhere Entschädigung erhalten, senkt das EDI die Auftragstaxe um 5 TP.» Das BAG schätzt, dass bei rund der Hälfte der Auftragstaxen CHF 8 bis 10 vergütet wurden.",
+   "zeit": "2026-12-30T18:55:14.259Z"
+  },
+  "1368.00": {
+   "hash": "a3911ec066a305e9a46b46498d7646de790ac08c645c8799e6962d79e58d777b",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "Die Kurzantwort macht den Grund der Erhöhung sofort klar. Die zusätzlichen 5 TP bei 1368.00 gleichen die Kürzung bei 4700.00 aus. Die Rechnung mit je einer Verrechnung pro Auftrag stimmt mit S. 6 überein. Die Besonderheiten des einzigen Screening-Labors auf S. 7 können in der Langfassung bleiben.",
+   "zeit": "2026-12-30T18:55:20.258Z"
+  },
+  "1012.00": {
+   "hash": "65b5ba7129149f5e64f600657b5f115d6ac35beb3ecd0fea274375d92778d73c",
+   "korrekt": "ja",
+   "vollstaendig": "nein",
+   "brauchbar": "nein",
+   "bemerkung": "15.4 TP und der Datumswechsel stimmen. Es fehlt, worauf sich das Datum bezieht. Aus dem Zitat auf S. 4 allein lässt sich das nicht erkennen. S. 3, Abschnitt 2.2, als Hauptbeleg zeigen. Vorschlag «Bei 1012.00 verweist die Analysenliste ab 1. Juli 2026 auf die seit 1. Februar 2026 gültige Fassung der transfusionsmedizinischen Empfehlungen. Der Tarif bleibt bei 15.4 TP. Einen weiteren Grund nennt das BAG nicht.»",
+   "zeit": "2026-12-30T18:55:39.851Z"
+  },
+  "1745.00": {
+   "hash": "442b9e134225300a648e09c47e36a160cec8376c2744b51e90620174cd10159c",
+   "korrekt": "ja",
+   "vollstaendig": "nein",
+   "brauchbar": "nein",
+   "bemerkung": "6.5 TP bleiben korrekt ausgewiesen. Ohne den Hinweis auf das Referenzdokument ist der Wechsel von 01.02.2022 auf 01.02.2026 nicht einzuordnen. S. 3, Abschnitt 2.2, ergänzen. S. 4 belegt nur den Stichtag. Vorschlag «Bei 1745.00 verweist die Analysenliste ab 1. Juli 2026 auf die seit 1. Februar 2026 gültige Fassung der transfusionsmedizinischen Empfehlungen. Der Tarif bleibt bei 6.5 TP. Einen weiteren Grund nennt das BAG nicht.»",
+   "zeit": "2026-12-30T18:55:45.385Z"
+  }
+ }
+}

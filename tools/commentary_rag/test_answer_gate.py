@@ -601,7 +601,8 @@ VIOLATIONS = {  # each part of the console's sentence, with a claim every judge 
         claim("Die Passagen belegen keine Änderung der Position 4700.00.", S25_5),
         "brief_unconfirmed",
     ),
-    "ob ihr Text vollständig ist und keine technischen Zeichen enthält": (
+    "ob ihr Text vollständig ist und keine technischen Zeichen enthält, ausser bei Aussagen, "
+    "die der Code am Änderungsdokument bestätigt": (
         claim(f"{SAVES.rstrip('.')} (<passage id=", S24_3),
         "broken_text",
     ),

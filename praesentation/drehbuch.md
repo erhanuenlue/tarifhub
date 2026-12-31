@@ -56,7 +56,7 @@ Das gehört nicht zu den 11:45.
 
 ### Fenster
 
-Die Demo braucht ein Fenster von 1280 mal 720 CSS-Pixeln. Das ist ein Bildschirm in Full HD, der Browser im Vollbild und auf 150 % vergrössert (⌘ und +). Stell das in beiden Tabs ein. Ist bei «Antwort» der Satz mit «CHF 81 pro Analyse» unten abgeschnitten, nimm 125 %.
+Stell den Browser in beiden Tabs auf 100 % (⌘ und 0) und das Fenster auf Vollbild. Die Seite wird in einem grossen Fenster von selbst grösser und passt ganz hinein, solange es mindestens 1280 mal 720 CSS-Pixel hat. Vergrössere den Browser nicht, sonst kann unten etwas abgeschnitten sein. Ist auf dem Beamer trotzdem etwas abgeschnitten, verkleinere mit ⌘ und −, bis alles im Bild ist.
 
 ## Im Raum
 
@@ -128,6 +128,12 @@ Hat es nicht weitergesucht:
 
 Wurde nichts zurückgehalten, fällt der letzte Satz weg.
 
+Steht rechts neben der Überschrift, dass freigegebene Gründe fehlen:
+
+> Und Code zählt nach: Nicht alle Gründe für die Tarifänderung, die ich freigegeben habe, stehen hier.
+
+Steht die Zeile nicht da, fällt der Satz weg. Die Zahl nie vorher ankündigen, und bei Schritt 5 nicht sagen, dass dort alle Gründe stehen: Die Kachel «Antwort» zeigt einen Auszug, alle stehen unter «Ganze Antwort mit allen Belegen».
+
 ### Schritt 5 · 5:30 bis 6:15 · Antwort und Original
 
 **Klicken:** Kachel «Antwort». Rechts ist der Satz im Original schon markiert. Beim letzten Satz «Original öffnen», dann steht die ganze Seite da.
@@ -192,6 +198,8 @@ Vor dem Vortrag zwei Tabs mit der Demo öffnen. Im ersten steht die Frage da, «
 | Bei Schritt 4 läuft die Prüfung noch | «Das Modell arbeitet noch. Ich zeige so lange einen früheren Lauf.» Zum zweiten Tab wechseln. Unten steht dort GESPEICHERT mit Datum. Gleiche Kacheln, gleicher Text, Zahlen ablesen |
 | Fehlermeldung, kein Netz, kein Anbieter | auch zum zweiten Tab, dazu: «Dieser Lauf ist gespeichert, vom 20. Dezember.» Die Kachel «Antwort» braucht kein Modell |
 | Das Modell hat keine Aussage durch die Prüfung gebracht | «Diesmal ist nichts durchgekommen. Lieber keine Aussage als eine falsche.» Dann weiter zu «Antwort» |
+| Unter «Prüfung» steht eine Aussage, nach der 10 Franken Kürzung beschlossen seien | «Hier sieht man, warum das nur ein Entwurf ist: Zehn Franken waren die Empfehlung, beschlossen sind fünf. Das Modell hat beides verwechselt, und die Prüfung hat es nicht gemerkt.» Dann «Antwort» anklicken: «Hier steht der amtliche Wert, von 21.6 auf 16.6 Taxpunkte, also fünf Franken.» |
+| Dort steht, zehn Franken seien empfohlen worden | Das stimmt. Nichts sagen. Fragt jemand: «Zehn Franken hat der Runde Tisch empfohlen, beschlossen sind fünf.» |
 | Es sind mehr als 20 Aussagen, darum keine Linien | Eine Aussage anklicken: «Zu jeder Aussage nennt es die Stelle.» Die Seite lässt sich nach unten schieben |
 | Unter «Prüfung» steht ein Hinweis statt 35 von 71 | Bei Schritt 5 statt «Die Zahl dazu stand eben auf der Seite, ich komme darauf zurück» sagen: «Wie oft, zeige ich gleich.» Bei Folie 9 fällt «die Zahl von vorhin» weg |
 | Die Seite geht gar nicht auf | Folien A1.1 bis A1.3 |

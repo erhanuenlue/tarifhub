@@ -1,5 +1,5 @@
 {
- "code": "/Users/karakan/Documents/Tarif/tarifhub/.claude/worktrees/demo-core/tools/commentary_rag",
+ "code": "tools/commentary_rag",
  "passages": {
   "rebuilt": 43,
   "taken_from_the_rebuild": [

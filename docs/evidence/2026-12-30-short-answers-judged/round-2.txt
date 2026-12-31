@@ -1,0 +1,57 @@
+Bogen Kurzantworten, Runde 2
+{
+ "schema": "kurzantwort-urteil/1",
+ "sheet": "kurz2-ded7b8d969f1",
+ "runde": 2,
+ "stand": "55caba9ae80d5c8c5a27393c72bf1deb1cfbac5f",
+ "regel_sha256": "53f8cc4909f3886042447a056b1891dae61a7bd0fec0e58a559b72919b6a4870",
+ "urteil_von": "Erhan, Autor und menschliche Referenz",
+ "kopiert": "2026-12-31T07:57:47.612Z",
+ "offen": [],
+ "antworten": {
+  "pair-b": {
+   "hash": "c8383eea515b745f161fa41e9cf785ba5ef04bed246b6ac51c69d252a3f1abc4",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "Beide Positionen verweisen ab 1. Juli 2026 auf die Fassung vom 01.02.2026. Die 15.4 bzw. 6.5 TP bleiben gleich. Der Kommentar nennt keinen weiteren Grund. «SVMT» steht so im Kommentar auf S. 3, die Listen schreiben «SVTM». Im Zitat den Originalwortlaut beibehalten.",
+   "zeit": "2026-12-31T07:51:54.070Z"
+  },
+  "4700.00": {
+   "hash": "220192d5e802120d2c61b00e7bbab30d72543074f2f9dd7338b1033cc3073c1c",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "nein",
+   "bemerkung": "Der Tarifwechsel von 21.6 auf 16.6 TP ist sofort klar. Warum gerade CHF 5 gekürzt werden, erfährt man erst unter dem zweiten «Grund der Änderung», nach der früheren Empfehlung von CHF 10. Den ersten Punkt von S. 5 direkt zum Tarif stellen. Laut BAG-Schätzung wurde bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10 vergütet. Den früheren Vorschlag und die Gründe zu anderen Analysen in die ganze Antwort verschieben.",
+   "zeit": "2026-12-31T07:52:55.139Z"
+  },
+  "1012.00": {
+   "hash": "a919ca67155f46a1425692b72016f1783fcec79eb4663b9a9ef42a0d834e8c04",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "15.4 TP bleiben unverändert. In den Bemerkungen ändert sich das Datum des Referenzdokuments von 01.02.2022 auf 01.02.2026. Der Hinweis, dass das BAG in Abschnitt 2.2 keinen Grund nennt, beantwortet die Warum-Frage angemessen.",
+   "zeit": "2026-12-31T07:53:18.681Z"
+  },
+  "1745.00": {
+   "hash": "81130317996a90d20267b9ae49680ff4f56709d747b58f0c1cd1442fc6322b58",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "Die 6.5 TP bleiben gleich. Der neue Verweis in den Bemerkungen und das Inkrafttreten stimmen mit der Doppelantwort und den BAG-Quellen überein. Der Kommentar nennt auch für 1745.00 keinen gesonderten Grund.",
+   "zeit": "2026-12-31T07:53:41.633Z"
+  }
+ },
+ "wortlaut": {
+  "link": {
+   "worte": "«Kommentar des BAG, Seite 4»",
+   "darf_so_heissen": "ja",
+   "bemerkung": ""
+  },
+  "position": {
+   "worte": "«So beschreibt der Kommentar die Änderung, Position 1012.00»",
+   "darf_so_heissen": "ja",
+   "bemerkung": ""
+  }
+ }
+}

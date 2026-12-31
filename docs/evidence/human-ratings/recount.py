@@ -1,4 +1,4 @@
-"""Counts the committed sheets behind entries 9 to 17, 21 to 43 and 46 to 50 and compares them with the page.
+"""Counts the committed sheets behind entries 9 to 17, 21 to 43 and 46 to 52 and compares them with the page.
 
     python3 docs/evidence/human-ratings/recount.py
 
@@ -27,6 +27,8 @@ in his message. Entry 41 is counted from his answers to the sheet of sentences, 
 Entry 46 is counted like entry 28, from the one line of his verdict. Entry 47 is counted from his export beside the cases of the experiment.
 Entry 48 is counted from his export alone. Entry 49 is counted from his three exports with the keys of the two sheets.
 Entry 50 is counted from his export beside the cases of the measurement, whose SHA-256 the export names.
+Entry 51 is counted from his three exports, one per round. Each has to name the rule that is committed.
+Entry 52 is counted from his export with the key of the sheet, and compared with the count of its page.
 """
 
 from __future__ import annotations
@@ -68,6 +70,8 @@ CASES = EVIDENCE.parents[1] / "experiments/reason-review/data/cases.json"
 CONTEXT = EVIDENCE / "2026-12-29-context-search"
 MORE = EVIDENCE / "2026-12-29-judge-more-answers"
 LARGER = EVIDENCE / "2026-12-29-reviewed-reader"
+ROUNDS = EVIDENCE / "2026-12-30-short-answers-judged"
+OWN = EVIDENCE / "2026-12-31-own-section-first"
 PLACES = EVIDENCE / "2026-12-16-source-place"
 FRESH = EVIDENCE / "2026-12-17-judge-v2-evaluation/live"
 S2 = JUDGE / "erhan/facts-guard-mixed-erhan-final.md"
@@ -1352,7 +1356,56 @@ def entry_50():
     yield OVERLAP, f"Die {len(set(at.values()))} Abschnitte sind dieselben wie bei einem Teil von Eintrag 47"
 
 
-ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), *range(21, 44), 46, 47, 48, 49, 50)}
+def entry_51():
+    rounds = [json.loads((ROUNDS / f"round-{n}.txt").read_text(encoding="utf-8").partition("\n")[2]) for n in (1, 2, 3)]
+    rule = hashlib.sha256((ROUNDS / "rule.md").read_bytes()).hexdigest()
+    same("entry 51: the rule each export names", {r["regel_sha256"] for r in rounds}, {rule})
+    same("entry 51: the rounds, nothing left open", [(r["runde"], r["offen"]) for r in rounds], [(1, []), (2, []), (3, [])])
+    words = {"korrekt": "korrekt", "vollstaendig": "vollständig", "brauchbar": "brauchbar"}
+    shown, failed = {}, None
+    for r in rounds:
+        answers = r["antworten"]
+        # A later round holds what had not passed, and only answers whose display had changed.
+        if failed is not None:
+            same(f"entry 51: the answers of round {r['runde']}", set(answers), failed)
+            same(f"entry 51: unchanged displays in round {r['runde']}", {n for n, a in answers.items() if shown[n] == a["hash"]}, set())
+        shown |= {n: a["hash"] for n, a in answers.items()}
+        failed = {n for n, a in answers.items() if any(a[f] != "ja" for f in words)}
+        yield SECTION, f"Stand `{r['stand'][:8]}`"
+        yield SECTION, f"`{r['sheet']}`"
+        said = [f"{word} {sum(a[f] == 'ja' for a in answers.values())} von {len(answers)}" for f, word in words.items()]
+        yield ROW, f"Runde {r['runde']}: {', '.join(said)}"
+        if len(answers) > 1:
+            yield SECTION, f"Runde {r['runde']}: {', '.join(said)}, bestanden {len(answers) - len(failed)} von {len(answers)}"
+        if r["runde"] == 1:
+            yield OPENING, f"{said[0]}, {said[1]}, {said[2]}"
+        if r["runde"] == 2:
+            yield OPENING, f"In der zweiten Runde bestanden {len(answers) - len(failed)} von {len(answers)}"
+    same("entry 51: what never passed", failed, set())
+    same("entry 51: the answer of round 3", set(rounds[2]["antworten"]), {"4700.00"})
+
+
+def entry_52():
+    export, key, result = data(OWN / "judgement.json"), data(OWN / "sheet.json"), data(OWN / "result.json")
+    answers = export["antworten"]
+    same("entry 52: the sheet", export["sheet"], key["sheet"])
+    same("entry 52: the drafts on the sheet", set(answers), {d["id"] for d in key["answers"]})
+    same("entry 52: nothing left open", (export["offen"], {a[f] for a in answers.values() for f in ("korrekt", "vollstaendig", "brauchbar")} <= {"ja", "nein"}), ([], True))
+    yield SECTION, f"`{export['sheet']}`"
+    yield SECTION, f"{len(answers)} Entwürfe aus {sum(arm['runs'] for route in result['routes'].values() for arm in (route['before'], route['with_rule']))} gezählten Läufen"
+    by_model = Counter(d["route"] for d in key["answers"])
+    yield SECTION, f"{by_model['claude']} von Claude Opus 5.5, {by_model['local']} vom lokalen Modell"
+    yield ROW, f"{len(answers)} Entwürfe"
+    for route, model in (("claude", "Claude"), ("local", "lokal")):
+        for arm, version in (("before", "bisher"), ("with_rule", "geändert")):
+            own = [answers[d["id"]] for d in key["answers"] if (d["route"], d["arm"]) == (route, arm)]
+            yes = {f: sum(a[f] == "ja" for a in own) for f in ("korrekt", "vollstaendig", "brauchbar")}
+            same(f"entry 52: {model}, {version}, as its page counts it", result["judgement"][route][arm], {"answers": len(own), **yes})
+            yield SECTION, f"| {model}, {version} | " + " | ".join(f"{n} von {len(own)}" for n in yes.values()) + " |"
+            yield ROW, f"{model}, {version}: korrekt {yes['korrekt']} von {len(own)}, vollständig {yes['vollstaendig']} von {len(own)}, brauchbar {yes['brauchbar']} von {len(own)}"
+
+
+ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), *range(21, 44), 46, 47, 48, 49, 50, 51, 52)}
 
 
 # --- the comparison ----------------------------------------------------------------------------------

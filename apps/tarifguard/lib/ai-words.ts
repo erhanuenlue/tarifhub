@@ -129,6 +129,13 @@ export function checkedHeadline(released: number, all: number): string {
   return `${stand}, ${held === 1 ? "eine wird" : inWords(held) + " werden"} nicht gezeigt`;
 }
 
+/** What a draft leaves open, beside the check's result. Nothing is said where no reason is known to be missing: that is no praise. */
+export function missingReasons({ open, all }: { open: number; all: number }): string | null {
+  if (!open) return null;
+  if (open === all) return all === 1 ? "Hier fehlt der freigegebene Grund." : `Hier fehlen alle ${all} freigegebenen Gründe.`;
+  return `Hier ${open === 1 ? "fehlt" : "fehlen"} mindestens ${open} von ${all} freigegebenen Gründen.`;
+}
+
 /** Which shown statements rest on a passage. */
 export function restOnPassage(numbers: number[]): string {
   if (!numbers.length) return "Keine gezeigte Aussage hat diese Stelle als Beleg.";

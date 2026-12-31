@@ -23,6 +23,8 @@ skips the check of the text. The comparison page introduces the list with «bei 
 does not spell out this exception. A simulation of a live answer shows the product list even when the mock
 uses earlier data. A stored run marked as a replay lists only the earlier checks.
 
+*Added on 31 December 2026. The comparison page now names the exception in the seventh check. A stored run still lists only the earlier checks.*
+
 ## Development evidence
 
 Before the change, a test with scripted providers and judges that confirm everything showed both a broken

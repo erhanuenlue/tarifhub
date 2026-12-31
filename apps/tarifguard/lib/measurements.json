@@ -22,7 +22,7 @@
   },
   {
    "path": "docs/evidence/2026-12-11-z4-primary-run.md",
-   "sha256": "01eda7bff4e5a2973c56849ca2bf17a6a4561addb754a4120540ef15ae94a18a"
+   "sha256": "84ba02b4d382ded104a6446646bac79357e1c67a4fe5d67f2503eb586bab8641"
   },
   {
    "path": "docs/evidence/2026-12-26-second-rating/summen.json",
@@ -54,7 +54,7 @@
   },
   {
    "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
-   "sha256": "4bad6cd02b76c06bab7557d67bc578252a678fdc216f4a2d2d0f5abd1ff07ae7"
+   "sha256": "1710ee6e09dcb700eda98d2ccc7879e4e45ff6ec169d35ec207aebe7a203df7c"
   },
   {
    "path": "docs/evidence/human-ratings.md",

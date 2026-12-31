@@ -8,6 +8,7 @@ import {
   type PassageHow,
   withoutPlace,
 } from "@/lib/analyst";
+import type { EvidenceAnswer } from "@/lib/evidence";
 import type { ProgressStep } from "@/lib/run-progress";
 
 /**
@@ -279,3 +280,31 @@ export function costOf(run: AgentRunResponse): number {
 }
 
 export const originOf = (run: Pick<AgentRunResponse, "mock" | "replay">): RunOrigin => (run.mock ? "MOCK" : run.replay ? "GESPEICHERT" : "LIVE");
+
+/** The commentary tells one decision of the EDI in two sections: the later one points back with «siehe Abschnitt 2.4». */
+const DECISION = "hat das EDI entschieden";
+const REFERENCE = /siehe Abschnitt (\d+(?:\.\d+)*)/;
+type Told = { id: string; text: string };
+const pointsTo = (a: Told, b: Told) => {
+  const section = REFERENCE.exec(a.text)?.[1];
+  return section !== undefined && b.id.includes(`/s${section}/`) && a.text.includes(DECISION) && b.text.includes(DECISION);
+};
+
+/**
+ * What a draft leaves open: the approved reasons that no shown statement can rest on. A reason counts as named as soon as a
+ * statement cites one of its passages, or the other passage that tells the same decision. A sentence that code confirmed at the
+ * amendment has a fixed form, the change alone, so it names no reason. What is left is a lower bound: a statement can cite the
+ * passage and still not name the reason. So nothing here ever says that a draft holds everything. A reason that explains both
+ * positions counts once.
+ */
+export function reasonGap(answer: EvidenceAnswer, statements: Statement[]): { open: number; all: number } {
+  const cited: Told[] = statements.flatMap((s) => (s.released && !s.amendment ? s.sources.map((p) => ({ id: p.passage_id, text: p.text })) : []));
+  const reasons = new Map<string, boolean>(); // the place of its words: is it named
+  for (const card of answer.positions.flatMap((block) => block.elements)) {
+    if (card.kind !== "commentary" || card.role !== "grund") continue;
+    const told = card.segments.map((s) => ({ id: s.passage_id, text: card.text }));
+    const named = told.some((t) => cited.some((c) => c.id === t.id || pointsTo(t, c) || pointsTo(c, t)));
+    reasons.set(JSON.stringify(card.segments.map((s) => [s.passage_id, s.start, s.end])), named);
+  }
+  return { open: [...reasons.values()].filter((named) => !named).length, all: reasons.size };
+}

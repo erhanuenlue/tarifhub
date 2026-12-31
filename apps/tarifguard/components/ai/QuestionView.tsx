@@ -13,12 +13,12 @@ import { EvidenceSourceViewer } from "@/components/analyst/EvidenceSourceViewer"
 import { SourceViewer } from "@/components/analyst/SourceViewer";
 import { type AnswerExcerpt, excerptOf } from "@/lib/ai-answer";
 import type { Health } from "@/lib/ai-health";
-import { costOf, firstStatement, linesOf, originOf, passagesOf, type RunView, shownWithFound } from "@/lib/ai-run";
+import { costOf, firstStatement, linesOf, originOf, passagesOf, reasonGap, type RunView, shownWithFound } from "@/lib/ai-run";
 import {
-  AGAIN, agentHeadline, askedPositions, checkedHeadline, checkers, checkingHeadline, codeFinds, dollars, draftHeadline, ENOUGH, inWords, modelPlace,
+  AGAIN, agentHeadline, askedPositions, checkedHeadline, checkers, checkingHeadline, codeFinds, dollars, draftHeadline, ENOUGH, inWords, missingReasons, modelPlace,
   NONE_LEFT, NOT_RUN, reads, restsOnSearch, searchHeadline, seconds, whoAnswers, WRITING,
 } from "@/lib/ai-words";
-import { type Anchor, type ComparisonInfo, longDate } from "@/lib/analyst";
+import { AMOUNT_NOTE, type Anchor, type ComparisonInfo, longDate } from "@/lib/analyst";
 import type { Selection, SourceRef } from "@/lib/evidence";
 import { MEASURED } from "@/lib/measurements";
 import rules from "@/lib/model-rules.json";
@@ -227,6 +227,7 @@ export function QuestionView({
         ) : null}
         {stage === null ? <Idle stored={stored} /> : stage === "antwort" ? <Answer answer={answer} selection={selection} stored={stored} off={run.state === "off"} onOpen={(source) => setOriginal({ source })} /> : (
           <Stage
+            answer={answer}
             stage={stage}
             run={run}
             positions={selection.positions}
@@ -248,7 +249,7 @@ export function QuestionView({
       </section>
       <Announce>{announcement(run, said)}</Announce>
       <Footer>
-        <FooterWords stage={stage} run={run} onTrace={() => setPanel("trace")} />
+        <FooterWords stage={stage} run={run} mock={health?.mock === true} onTrace={() => setPanel("trace")} />
       </Footer>
       {panel === "given" ? <GivenPanel sent={sent} onClose={() => setPanel(null)} /> : null}
       {panel === "trace" && response ? <TracePanel run={response} of={runOf(run)} onClose={() => setPanel(null)} /> : null}
@@ -331,8 +332,9 @@ function Answer({ answer, selection, stored, off, onOpen }: { answer: CodeAnswer
 
 /** One of the four steps around the run: a headline, a line below it, and the picture with its column. */
 function Stage({
-  stage, run, positions, health, comparison, pick, opened, drawing, stacked, sent, stored, onPart, onPassage, onOpen, onPanel, go,
+  answer, stage, run, positions, health, comparison, pick, opened, drawing, stacked, sent, stored, onPart, onPassage, onOpen, onPanel, go,
 }: {
+  answer: CodeAnswer;
   stage: Exclude<StageId, "antwort">;
   run: ModelRun;
   positions: string[];
@@ -360,7 +362,7 @@ function Stage({
         {stored ? <p className="mt-8">{stored}</p> : null}
       </div>
     );
-  const { headline, lead } = words({ stage, run, view, positions, health, stacked, toMeasured: () => go("messung", "entwurf") });
+  const { headline, lead, noted } = words({ stage, run, view, positions, health, stacked, toMeasured: () => go("messung", "entwurf") });
   const failure = run.state === "failed" && (stage === "entwurf" || stage === "pruefung" || (stage === "agent" && view.chose !== "chose")) ? run : null;
   const passage = pick && "passage" in pick ? passagesOf(view).find((p) => p.passage_id === pick.passage) : undefined;
   const statement = view.statements?.find((s) => s.number === (pick && "statement" in pick ? pick.statement : firstStatement(view.statements ?? [], positions)));
@@ -374,15 +376,21 @@ function Stage({
     : stage === "entwurf" || failure ? <DraftColumn view={view} sent={sent} onPanel={onPanel} />
     : statement ? <StatementDetail statement={statement} onPassage={onPassage} onOpen={onOpen} />
     : <CheckingColumn replies={view.replies} />;
-  // a notice of the service takes two lines; its page moves closer together and still fits the window
-  const long = (failure ? (failure.detail ?? "").length + (stored ? 40 : 0) : typeof lead === "string" ? lead.length : 0) > 145;
+  // a notice of the service or the note takes a second line; the page moves closer together and still fits the window
+  const note = noted && !failure;
+  const missing = stage === "pruefung" && !failure && view.statements && answer.state === "ready" ? missingReasons(reasonGap(answer.answer, view.statements)) : null;
+  const long = note || (failure ? (failure.detail ?? "").length + (stored ? 40 : 0) : typeof lead === "string" ? lead.length : 0) > 145;
   return (
-    <div data-testid={"stage-" + stage} className={long ? "wide:-mt-2" : ""}>
-      <h2 className={HEADLINE} data-testid="headline">{failure ? failure.title : headline}</h2>
-      <p className={"mt-0.5 min-h-6 text-base text-body " + (long ? "leading-6 wide:leading-5" : "leading-6")} data-testid="lead">
+    <div data-testid={"stage-" + stage} className={long ? "wide:-mt-2.5" : ""}>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6">
+        <h2 className={HEADLINE} data-testid="headline">{failure ? failure.title : headline}</h2>
+        {missing ? <p className="text-[15px] leading-[22px] text-navy" data-testid="missing-reasons">{missing}</p> : null}
+      </div>
+      <p className={"mt-0.5 min-h-6 text-base text-body " + (long ? "leading-6 wide:min-h-5 wide:leading-5" : "leading-6")} data-testid="lead">
         {failure ? <>{failure.detail ? failure.detail + " " : null}{stored}</> : lead}
       </p>
-      <div className={long ? "wide:-mt-2" : ""}>
+      {note ? <p className="mt-1 text-[15px] leading-[22px] text-body wide:mt-0 wide:leading-5" data-testid="amount-note">{AMOUNT_NOTE}</p> : null}
+      <div className={long ? "wide:-mt-1.5" : ""}>
         <Picture view={view} stage={stage} chosen={opened ?? pick} onChoose={onPart} stacked={stacked} draw={drawing}>
           {column}
         </Picture>
@@ -394,10 +402,11 @@ function Stage({
 /** Of all statements that had passed both checks, those the author judged as not fully supported (lib/why-panel.json). */
 const NOT_FULL = WHY_PANEL.pair_b.teilweise + WHY_PANEL.pair_b.nicht_belegt;
 
-/** Headline and line below it of one step, from what is known of the run. */
+/** Headline and line below it of one step, from what is known of the run, and whether AMOUNT_NOTE belongs to it: at a draft, and
+ * at released statements that a passage carries. Without the check models only what code confirmed at the amendment is shown. */
 function words({ stage, run, view, positions, health, stacked, toMeasured }: {
   stage: Exclude<StageId, "antwort">; run: ModelRun; view: RunView; positions: string[]; health: Health | null; stacked: boolean; toMeasured: () => void;
-}): { headline: string; lead: ReactNode } {
+}): { headline: string; lead: ReactNode; noted?: boolean } {
   if (stage === "suche") return { headline: searchHeadline(view, positions), lead: "Code und Suchmodell, lokal" };
   const response = "response" in run ? run.response : null;
   const model = response?.provider ?? (health?.model && health.route ? { model: health.model, route: health.route } : null);
@@ -424,7 +433,7 @@ function words({ stage, run, view, positions, health, stacked, toMeasured }: {
   if (stage === "entwurf") {
     if (view.written === null) return { headline: WRITING, lead: who + "." };
     const drawn = !stacked && linesOf(view).length > 0;
-    return { headline: draftHeadline(view.written), lead: `${who}${cost(false)}.${drawn ? " Jede Linie führt von einer Stelle zu einer Aussage, die sie als Beleg hat." : ""}` };
+    return { headline: draftHeadline(view.written), lead: `${who}${cost(false)}.${drawn ? " Jede Linie führt von einer Stelle zu einer Aussage, die sie als Beleg hat." : ""}`, noted: view.written > 0 };
   }
   if (!view.statements) return { headline: checkingHeadline(view.written ?? 0), lead: checkers(view.checkModels) };
   const headline = checkedHeadline(view.statements.filter((s) => s.released).length, view.statements.length);
@@ -433,6 +442,7 @@ function words({ stage, run, view, positions, health, stacked, toMeasured }: {
   if (checks?.notice && (checks.source_check?.status !== "ran" || checks.second_check?.status === "failed")) return { headline, lead: checks.notice };
   return {
     headline,
+    noted: view.statements.some((s) => s.released && s.sources.length > 0),
     lead: (
       <>
         <b className="font-semibold text-navy">Bestanden heisst nicht sicher belegt.</b> Bei einer Kontrolle waren {NOT_FULL} von {WHY_PANEL.pair_b.released} bestandenen
@@ -455,8 +465,9 @@ function runOf(run: ModelRun): string {
   return `Lauf von ${String(run.asked.getHours()).padStart(2, "0")}:${String(run.asked.getMinutes()).padStart(2, "0")} Uhr`;
 }
 
-function FooterWords({ stage, run, onTrace }: { stage: StageId | null; run: ModelRun; onTrace: () => void }) {
-  if (stage === "antwort") return <>Diese Antwort baut Code bei jeder Frage neu, ohne Modellaufruf.</>;
+function FooterWords({ stage, run, mock, onTrace }: { stage: StageId | null; run: ModelRun; mock: boolean; onTrace: () => void }) {
+  if (stage === "antwort")
+    return mock ? <>Diese Antwort hat Code gebaut. Im Mock-Modus kommt sie aus einer Aufzeichnung.</> : <>Diese Antwort baut Code bei jeder Frage neu, ohne Modellaufruf.</>;
   const tag = (text: string) => <span className="mr-2.5 inline-block rounded bg-navy px-[9px] text-sm font-semibold tracking-[0.02em] text-white" data-testid="run-tag">{text}</span>;
   if (run.state === "running")
     return <>{tag("LIVE")}{run.silent ? "Der Server meldet keine Zwischenschritte." : "Jede Bewegung folgt einer Meldung des Servers."}</>;

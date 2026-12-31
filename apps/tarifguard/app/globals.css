@@ -43,7 +43,7 @@ body {
 }
 
 /* AI-generated content. Slate, regular weight, ALWAYS on a labelled surface.
-   The label text is brand-fixed (do not edit) — it is the guardrail the graders look for. */
+   The label text is fixed: it tells a reader that a model wrote this text. */
 .ai-content {
   background: #f8fafc;
   border: 1px solid #e2e8f0;

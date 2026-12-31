@@ -69,6 +69,7 @@ Die Läufe zeigen, dass die Seite dem Server folgt. Sie sagen nichts über die Q
 wartend und ohne Meldungen des Servers. Vor dem Ende eines Laufs steht nie ein Satz des Modells, eine Linie oder ein Zeichen auf der Seite, welche Aussage zurückgehalten wird, auch nicht in den Attributen.
 Am Ende sind die Linien genau die Belege der Antwort. Alle sechs Fragen passen bei 1280 x 720 Pixel ohne Schieben ins Fenster; geprüft sind auch 1024, 768 und 390 Pixel Breite und die Einstellung für
 weniger Bewegung. Zwei gleichzeitige Läufe sehen nichts voneinander.
+*Nachtrag vom 31. Dezember 2026:* Seit die Kurzantworten den Grund zeigen, muss man bei 4700.00 schieben ([Evidenzseite](2026-12-30-short-answer-reasons.md#limits)).
 
 ## Ist das System dasselbe?
 
@@ -81,7 +82,8 @@ weniger Bewegung. Zwei gleichzeitige Läufe sehen nichts voneinander.
 
 - **Ob eine Person ohne Vorwissen die Seite versteht, wurde nicht getestet.**
 - **Den Ausschnitt der Antwort auf der neuen Seite hat niemand beurteilt.** Erhans Urteil «brauchbar» vom [27. Dezember](2026-12-27-plain-console.md#erhans-urteil) gilt der ganzen Antwort, die jetzt unter
-  `/change-analyst/alle-aenderungen` steht.
+  `/change-analyst/alle-aenderungen` steht. *Nachtrag vom 31. Dezember 2026:* Seither hat Erhan alle sechs Ausschnitte beurteilt, vier davon nach einer Änderung ein zweites
+  und einen ein drittes Mal ([Evidenzseite](2026-12-30-short-answers-judged.md)).
 - **Die Messungen unter «Messung» sind nicht neu.** Die Seite zeigt abgeschlossene Auswertungen und startet keine. Ein Test findet jede Zahl in ihrer Quelle.
 
 ## Grenzen

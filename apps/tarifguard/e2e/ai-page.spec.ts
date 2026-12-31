@@ -12,6 +12,12 @@ const RUN = v02.served.run;
 const WORDING = RUN.answer.claims.map((c) => c.text);
 const stage = (page: Page) => page.getByTestId("stage");
 const note = (page: Page, id: string) => page.getByTestId("tile-note-" + id);
+/** Where a draft or a statement of a model stands, the page says once how it can be wrong and which answer is valid. */
+const AMOUNTS =
+  "Ein Sprachmodell kann einen Betrag der falschen Position zuordnen oder einen Vorschlag als Entscheid darstellen. Gültig ist die Antwort, die Code baut.";
+const amounts = (page: Page) => page.getByTestId("amount-note").allTextContents();
+/** At «Prüfung» code says how many of the approved reasons no shown statement rests on; it never says that none is missing. */
+const missing = (page: Page) => page.getByTestId("missing-reasons").allTextContents();
 
 /** Every window of a statement's wording that is no wording of the BAG, looked for in the page with its attributes. */
 const OFFICIAL = RUN.passages.map((p) => p.text).join(" ").replace(/\s+/g, " ");
@@ -164,16 +170,16 @@ test("a run by itself within a few seconds: every movement follows the server", 
   await expect(page.locator("[data-testid=statement][aria-pressed=true]")).toHaveAttribute("data-number", "13", { timeout: 5_000 });
 });
 
-const CASES: [string, { statements: number; released: number; passages: number; agent: string; headline: string; form: string }][] = [
+const CASES: [string, { statements: number; released: number; passages: number; agent: string; headline: string; form: string; missing?: string }][] = [
   ["twenty", { statements: 20, released: 16, passages: 10, agent: "sucht weiter", headline: "16 Aussagen bestehen, vier werden nicht gezeigt", form: "lines" }],
   ["twenty-three", { statements: 23, released: 19, passages: 10, agent: "sucht weiter", headline: "19 Aussagen bestehen, vier werden nicht gezeigt", form: "stacked" }],
   ["code-confirmed", { statements: 15, released: 12, passages: 10, agent: "sucht weiter", headline: "Zwölf Aussagen bestehen, drei werden nicht gezeigt", form: "lines" }],
-  ["no-search", { statements: 15, released: 7, passages: 5, agent: "reicht aus", headline: "Sieben Aussagen bestehen, acht werden nicht gezeigt", form: "lines" }],
+  ["no-search", { statements: 15, released: 7, passages: 5, agent: "reicht aus", headline: "Sieben Aussagen bestehen, acht werden nicht gezeigt", form: "lines", missing: "Hier fehlen mindestens 5 von 7 freigegebenen Gründen." }],
   ["two-searches", { statements: 15, released: 12, passages: 10, agent: "sucht weiter", headline: "Zwölf Aussagen bestehen, drei werden nicht gezeigt", form: "lines" }],
-  ["none-left", { statements: 15, released: 7, passages: 5, agent: "keine Suche frei", headline: "Sieben Aussagen bestehen, acht werden nicht gezeigt", form: "lines" }],
+  ["none-left", { statements: 15, released: 7, passages: 5, agent: "keine Suche frei", headline: "Sieben Aussagen bestehen, acht werden nicht gezeigt", form: "lines", missing: "Hier fehlen mindestens 5 von 7 freigegebenen Gründen." }],
   ["lost", { statements: 15, released: 12, passages: 10, agent: "sucht weiter", headline: "Zwölf Aussagen bestehen, drei werden nicht gezeigt", form: "lines" }],
-  ["nothing", { statements: 4, released: 0, passages: 10, agent: "sucht weiter", headline: "Keine Aussage besteht", form: "lines" }],
-  ["single", { statements: 1, released: 1, passages: 10, agent: "sucht weiter", headline: "Eine Aussage besteht", form: "lines" }],
+  ["nothing", { statements: 4, released: 0, passages: 10, agent: "sucht weiter", headline: "Keine Aussage besteht", form: "lines", missing: "Hier fehlen alle 7 freigegebenen Gründe." }],
+  ["single", { statements: 1, released: 1, passages: 10, agent: "sucht weiter", headline: "Eine Aussage besteht", form: "lines", missing: "Hier fehlen mindestens 5 von 7 freigegebenen Gründen." }],
   ["queued", { statements: 15, released: 12, passages: 10, agent: "sucht weiter", headline: "Zwölf Aussagen bestehen, drei werden nicht gezeigt", form: "lines" }],
 ];
 for (const [name, want] of CASES) {
@@ -223,6 +229,8 @@ for (const [name, want] of CASES) {
       await page.getByTestId("tile-" + id).click();
       await page.waitForTimeout(350);
       expect(await faults(page), id).toEqual([]);
+      expect(await amounts(page), id).toEqual(id === "entwurf" || (id === "pruefung" && want.released) ? [AMOUNTS] : []);
+      expect(await missing(page), id).toEqual(id === "pruefung" && want.missing ? [want.missing] : []);
     }
     await page.getByTestId("tile-pruefung").click();
     if (name === "nothing") await expect(page.getByTestId("statement-detail")).toHaveAttribute("data-state", "withheld");
@@ -306,6 +314,7 @@ test("a refused run names the service's title, and the answer of code is there a
   await expect(page.getByTestId("open-stored")).toBeVisible();
   await page.getByTestId("tile-antwort").click();
   await expect(page.getByTestId("answer-headline")).toHaveText("Die Erhöhung gleicht die tiefere Auftragstaxe aus");
+  await expect(page.getByTestId("footer")).toHaveText("Diese Antwort baut Code bei jeder Frage neu, ohne Modellaufruf.");
 });
 
 test("without progress the tiles stand still, the seconds run, and the footer says why", async ({ page }) => {
@@ -332,6 +341,8 @@ test("without check models the page says so in today's words and shows what code
   await runToEnd(page);
   await expect(page.getByTestId("lead")).toContainText("Übernommen ist nur, was der Code am amtlichen Änderungsdokument bestätigt");
   await expect(note(page, "pruefung")).toHaveText("2 von 15");
+  expect(await amounts(page)).toEqual([]); // no check model has passed anything: code confirmed what is shown
+  expect(await missing(page)).toEqual(["Hier fehlen alle 7 freigegebenen Gründe."]);
   expect(await faults(page)).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(720);
   await page.getByTestId("tile-agent").click();
@@ -355,11 +366,13 @@ test("the mock without the switch: the answer from code, four steps not run, and
   for (const id of ["suche", "agent", "entwurf", "pruefung"]) {
     await page.getByTestId("tile-" + id).click();
     await expect(page.getByTestId("footer")).toHaveText("GESPEICHERTLauf vom 20. Dezember 2026, 62.6 Sekunden, USD 0.76. Trace und Kosten");
+    expect(await amounts(page), id).toEqual(id === "entwurf" || id === "pruefung" ? [AMOUNTS] : []);
+    expect(await missing(page), id).toEqual([]); // each of the seven has a shown statement on its passage
   }
   await expectTheCitations(page, RUN.answer.claims, RUN.passages, 15);
   await page.getByTestId("tile-antwort").click();
   await expect(page.getByTestId("run-tag")).toHaveCount(0);
-  await expect(page.getByTestId("footer")).toHaveText("Diese Antwort baut Code bei jeder Frage neu, ohne Modellaufruf.");
+  await expect(page.getByTestId("footer")).toHaveText("Diese Antwort hat Code gebaut. Im Mock-Modus kommt sie aus einer Aufzeichnung.");
   expect(asked.filter((a) => a.includes("agent-runs"))).toEqual([]);
 });
 

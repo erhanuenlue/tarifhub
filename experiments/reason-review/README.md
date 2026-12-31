@@ -19,7 +19,7 @@ change + section ──> reader ──> code ──> critic ──> person
 | Critic | `claude-sonnet-5-6` | tries to refute every marked sentence; it can only strike one, never add one |
 | Person | you | has the last word; without a decision a run stays «wartet auf dich» |
 
-Every step is saved to SQLite before the next one starts, so a killed run goes on where it stopped and asks no model twice.
+Each completed step is saved to SQLite before the next one starts. A killed run resumes after the last saved step. It repeats a call interrupted in the middle and skips calls whose results were saved.
 That saved state is the only memory: no agent learns from an earlier case.
 
 A program ([GEPA](https://github.com/gepa-ai/gepa)) then rewrites the reader's instruction from its own mistakes. Whether the larger
@@ -38,6 +38,7 @@ date and duration. A stored run is open, it cannot be decided there.
 **Live:** with Ollama running, from this folder:
 
 ```bash
+unset UV_PYTHON  # This experiment needs Python 3.12 even if the repository tests selected 3.14.
 uv sync --frozen
 uv run --no-sync python -m reason_review.server
 ```
@@ -81,6 +82,7 @@ git worktree add --detach ../tarifhub-292 FETCH_HEAD
 cd ../tarifhub-292/experiments/reason-review
 mkdir ../../../answers-292
 mv ../../docs/evidence/2026-12-28-reason-review/answers/*.jsonl ../../../answers-292/
+unset UV_PYTHON  # This experiment needs Python 3.12 even if the repository tests selected 3.14.
 uv sync --frozen
 uv run --no-sync python -m reason_review.runner S
 ```

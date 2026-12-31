@@ -47,9 +47,9 @@ async function shot(name, clip) {
 }
 
 /** From the top of the first element to the bottom of the last, over the width of the content. */
-async function band(name, first, last, foot = 10) {
+async function band(name, first, last, foot = 10, head = 8) {
   const [a, b] = [await first.boundingBox(), await last.boundingBox()];
-  await shot(name, { x: 20, y: a.y - 8, width: 984, height: b.y + b.height - a.y + 8 + foot });
+  await shot(name, { x: 20, y: a.y - head, width: 984, height: b.y + b.height - a.y + head + foot });
 }
 
 await page.goto(`${base}/change-analyst`);
@@ -69,7 +69,8 @@ await tile("Prüfung").click();
 await pause();
 await page.getByRole("button", { name: /(^|\D)3(\D|$)/ }).first().click();
 await pause();
-await band("pruefung.png", heading(/Aussagen bestehen/), lastPassage);
+// this step says more below its headline, so the headline stands closer to the tiles
+await band("pruefung.png", heading(/Aussagen bestehen/), lastPassage, 10, 3);
 
 await tile("Antwort").click();
 await pause(2000);

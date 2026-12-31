@@ -35,6 +35,22 @@ two data sets were built from it before the freeze:
 
 ## Commands
 
+**First step, added on 31 December 2026.** Cache the base model before running offline. From any folder, download
+the revision used here (about 2.3 GB). `run.sh` asks for the model without a revision, so the offline lookup needs
+the cache's `main` reference. The second step sets it to this revision even if the Hub's branch has moved.
+Use a separate `HF_HOME` for all steps including `run.sh` if you want to keep an existing reference.
+
+```bash
+REV=50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b
+uvx --python 3.12 --from huggingface-hub==2.8.0 hf download mlx-community/Qwen3-4B-Instruct-2507-4bit --revision "$REV"
+R="${HF_HOME:-$HOME/.cache/huggingface}/hub/models--mlx-community--Qwen3-4B-Instruct-2507-4bit"
+mkdir -p "$R/refs" && printf %s "$REV" > "$R/refs/main"
+shasum -a 256 "$R/snapshots/$REV/model.safetensors"
+```
+
+Check the SHA-256 against the one above. With an empty cache the download matched it and the offline lookup
+found this revision after the reference was set.
+
 `<runs>` is a folder outside the repository that holds `data-v1/` and `data-v2/` (built as the evidence page says).
 
 ```bash

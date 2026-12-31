@@ -14,6 +14,8 @@ nobody tells them which position was asked.
 Of the 71 shown statements the author judged on 18 December 2026, 35 were not fully supported ([entry 14](../human-ratings.md#14-71-freigegebene-aussagen-bogen-zu-paar-b-19-dezember-2026)), and 33 of
 these carry a remark on that tie ([where the source names the position](../2026-12-26-position-link.md)).
 
+*Correction, 31 December 2026. The author judged the 71 statements on 19 December 2026 ([entry 14](../human-ratings.md#14-71-freigegebene-aussagen-bogen-zu-paar-b-19-dezember-2026)). All three references here to a judgement on 18 December mean 19 December. The earlier date belongs to the folder of the statements.*
+
 ## What code finds, and what it cannot decide
 
 `position_tie.py` looks for the place where the commentary ties the cited passages to the asked position. It never reads the statement. Its class beside the author's verdict of 18 December:

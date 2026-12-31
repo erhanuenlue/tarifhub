@@ -62,7 +62,9 @@ Wenn jemand fragt, was fehlte: Bei 33 der 35 fehlte der Bezug zur gefragten Posi
 
 Wenn jemand fragt, von welchem Modell sie waren: von Claude und vom damaligen lokalen Modell, Qwen3-4B. Seit dem 24. Dezember schreibt lokal Qwen3.5-9B.
 
-Quelle: [Bewertungen, Eintrag 14](../docs/evidence/human-ratings.md), [ADR-037](../docs/adr/037-evidence-answer.md)
+Wenn jemand fragt, warum dem Entwurf Gründe fehlen und ob sie in der Antwort stehen: Entweder schreibt das Modell einen Grund nicht, oder die Prüfung hält den Satz zurück. Gemessen habe ich das am 31. Dezember an der Frage nach 4700.00 allein. Mit den ersten Stellen, die heute verwendet werden, schrieb Claude in allen zehn Läufen die vier Gründe, gezeigt wurden im Mittel 3.7. Das lokale Modell schrieb keinen. Den anderen Anfang aus dem Versuch habe ich nicht übernommen. In der gültigen Antwort fehlt keiner, den ich freigegeben habe: Die Kachel «Antwort» zeigt beim Paar nur den Kern, alle Gründe stehen unter «Ganze Antwort mit allen Belegen». «Mindestens» steht dort, weil Code nur sieht, welche Stelle eine Aussage nennt, nicht, ob sie den Grund auch sagt.
+
+Quelle: [Bewertungen, Eintrag 14](../docs/evidence/human-ratings.md), [ADR-037](../docs/adr/037-evidence-answer.md), [Messung vom 31. Dezember](../docs/evidence/2026-12-31-own-section-first.md)
 
 ## F9 · Wozu braucht es das Sprachmodell noch, wenn Code antwortet?
 
@@ -74,11 +76,11 @@ Quelle: [ADR-037](../docs/adr/037-evidence-answer.md), [README.md](../README.md)
 
 Vier Dinge. Den Auftrag mit seinen Regeln, auf Englisch. Die Frage. Angaben von Code, auf Deutsch: die zwei Tarifänderungen, je mit einem fertigen Satz, den es wörtlich übernehmen soll, welche Stelle das Datum und welche den Zusammenhang nennt, und ein paar Schreibregeln. Und die Stellen aus dem Kommentar, zuerst fünf, nach seiner Suche höchstens zehn. Das Fachwort dafür ist Prompt Augmentation. Die Sätze zu den Werten sind also vorgegeben, die übrigen formuliert das Modell selbst.
 
-Wenn jemand fragt, nach welcher Regel Code die ersten fünf wählt: Je Position zuerst Stellen mit Sätzen, die das kleine Modell beim Import mit der Änderung verknüpft hat, dann Stellen, die ihren Tarifschritt, ihre Nummer oder ihre Bezeichnung nennen. Eine Stelle jeder Position und die Stellen mit dem Datum haben Vorrang, freie Plätze füllen weitere solche Stellen und die Rangliste der Suche. Wie stark eine falsche Verknüpfung dort wirkt, habe ich nicht gemessen. Das Modell darf danach selbst weitersuchen, und was es schreibt, wird geprüft.
+Wenn jemand fragt, nach welcher Regel Code die ersten fünf wählt: Je Position zuerst Stellen mit Sätzen, die das kleine Modell beim Import mit der Änderung verknüpft hat, dann Stellen, die ihren Tarifschritt, ihre Nummer oder ihre Bezeichnung nennen. Eine Stelle jeder Position und die Stellen mit dem Datum haben Vorrang, freie Plätze füllen weitere solche Stellen und die Rangliste der Suche. Eine falsche Verknüpfung kann dort Gründe verdrängen: Bei der Frage nach 4700.00 allein steht unter diesen fünf keiner der vier Gründe, die ich freigegeben habe. Fragt man jede der 174 geänderten Positionen allein, sind es 188 von 212 Gründen, 132-mal ist das aber derselbe Satz. Am 31. Dezember habe ich einen anderen Anfang gemessen, der alle vier bringt. Weder bei Claude noch beim lokalen Modell zeigten die Entwürfe damit im Mittel mehr Gründe. Darum verwende ich diesen anderen Anfang nicht. Das Modell darf danach selbst weitersuchen, und was es schreibt, wird geprüft.
 
 Zeigen: Kachel «Entwurf», rechts «Was das Modell dafür bekommt», und «Alles im Wortlaut ansehen».
 
-Quelle: [Auftrag an das Modell](../tools/commentary_rag/generation.py), [product_evidence.py](../tools/commentary_rag/product_evidence.py), [ADR-026](../docs/adr/026-commentary-evidence-search.md)
+Quelle: [Auftrag an das Modell](../tools/commentary_rag/generation.py), [product_evidence.py](../tools/commentary_rag/product_evidence.py), [ADR-026](../docs/adr/026-commentary-evidence-search.md), [Messung vom 31. Dezember](../docs/evidence/2026-12-31-own-section-first.md)
 
 ## F71 · Im gespeicherten Lauf kamen 12 von 15 Aussagen durch. Welche davon ist falsch?
 
@@ -96,11 +98,11 @@ Quelle: [README.md](../README.md), Abschnitte «What TarifHub does» und «Archi
 
 Mit den amtlichen Dateien und mit meinen Freigaben stimmen sie überein, 174 von 174. Das hat ein eigenes Programm geprüft, das die Dateien des BAG selbst liest und keinen Code mit der Antwort teilt. Nicht für jede Antwort beurteilt ist, ob sie vollständig und brauchbar ist. Ich habe Sätze und Formen für Gruppen von Positionen freigegeben und nicht jede Antwort einzeln beurteilt. In einer Stichprobe vom 25. Dezember waren in der ersten Runde 19 von 20 korrekt, 16 vollständig und 14 brauchbar. Was ich beanstandete, ist korrigiert. Die Auswahl war bewusst, über alle 174 sagt sie nichts.
 
-Wenn jemand fragt, ob ich auch die Seite der Demo beurteilt habe: Beurteilt habe ich die ganze Antwort auf der Produktseite. Die Hauptseite zeigt davon einen Auszug, den habe ich nicht eigens beurteilt.
+Wenn jemand fragt, ob ich auch die Seite der Demo beurteilt habe: Beurteilt habe ich die ganze Antwort auf der Produktseite. Die Hauptseite zeigt davon einen Auszug, die Kurzantwort. Alle sechs habe ich am 30. Dezember beurteilt: Alle waren korrekt, vier noch nicht vollständig und brauchbar. Bei 4700.00 fehlte der Grund, bei den drei anderen, worauf sich das neue Datum bezieht. Das ist behoben, und ich habe diese vier noch einmal beurteilt: 3 von 4 bestanden. Die letzte, 4700.00, bestand am 31. Dezember nach einer zweiten Korrektur.
 
 Wenn jemand fragt, wer das Programm schrieb: Es kam mit demselben Pull Request wie die Antwort. Geprüft ist es mit 73 absichtlich verdorbenen Antworten, es bemerkte alle, und Codex hat die Änderung geprüft.
 
-Quelle: [Zweite Runde](../docs/evidence/2026-12-25-second-round-fixes.md), [Antworten des Produkts](../docs/evidence/2026-12-26-product-answers/README.md), [Architektur, Kapitel 10](../docs/architecture/10-quality-and-evaluation.md)
+Quelle: [Zweite Runde](../docs/evidence/2026-12-25-second-round-fixes.md), [Antworten des Produkts](../docs/evidence/2026-12-26-product-answers/README.md), [Kurzantworten der Hauptseite](../docs/evidence/2026-12-30-short-answers-judged.md), [Architektur, Kapitel 10](../docs/architecture/10-quality-and-evaluation.md)
 
 ## F12 · Würde die Suche allein die richtigen Sätze finden?
 
@@ -186,7 +188,7 @@ Quelle: [Suchfragen](../docs/evidence/2026-12-25-search-questions/README.md)
 
 ## F65 · Und bei schwierigeren Fragen?
 
-Dafür gab es einen eigenen Versuch, Contextual Retrieval. Eine einzelne Stelle sagt oft nicht, wovon sie handelt: Wird ein Antrag abgelehnt, fehlen in der Stelle vielleicht die Untersuchung und das Jahr. Darum liest ein Modell einmal den ganzen Kommentar und schreibt zu jeder Stelle eine Zeile dazu. Die Suche liest beides, als Beleg zählt nur das Original. Gezählt habe ich, wie viele Stellen man lesen muss, bis alles da ist, an 59 Fragen über neun Kommentare zusammen. Mit der Zeile stand das Nötige bei 25 Fragen früher da, bei 27 gleich und bei 7 später. Die Regel stand fest, bevor die Fragen ins Programm kamen, und nach ihr ist der Vorteil gezeigt. Er hält auch, wenn ich Fragen, die über eine mögliche Belegstelle miteinander verbunden sind, als eine zähle. Das habe ich nachträglich gerechnet. Gegen eine einfache Überschrift, die Code ohne Modell davorsetzt, waren es 19 Fragen früher, 30 gleich, 10 später. Nach der Regel war auch das gezeigt, aber knapp, und bei der strengeren Zählung hält es nicht. Ob es dafür ein Modell braucht, ist also offen. Mehr als 30 Stellen zählen dabei als 30.
+Dafür gab es einen eigenen Versuch, Contextual Retrieval. Eine einzelne Stelle sagt oft nicht, wovon sie handelt: Wird ein Antrag abgelehnt, fehlen in der Stelle vielleicht die Untersuchung und das Jahr. Darum bekommt ein Modell zu jeder Stelle den ganzen Kommentar mit und schreibt eine Zeile dazu. Die Suche liest beides, als Beleg zählt nur das Original. Gezählt habe ich, wie viele Stellen man lesen muss, bis alles da ist, an 59 Fragen über neun Kommentare zusammen. Mit der Zeile stand das Nötige bei 25 Fragen früher da, bei 27 gleich und bei 7 später. Die Regel stand fest, bevor die Fragen ins Programm kamen, und nach ihr ist der Vorteil gezeigt. Er hält auch, wenn ich Fragen, die über eine mögliche Belegstelle miteinander verbunden sind, als eine zähle. Das habe ich nachträglich gerechnet. Gegen eine einfache Überschrift, die Code ohne Modell davorsetzt, waren es 19 Fragen früher, 30 gleich, 10 später. Nach der Regel war auch das gezeigt, aber knapp, und bei der strengeren Zählung hält es nicht. Ob es dafür ein Modell braucht, ist also offen. Mehr als 30 Stellen zählen dabei als 30.
 
 Die Grenzen: Die Arten von Fragen sind so gewählt, dass die heutige Suche Mühe damit hat. Das Ergebnis gilt für diese Mischung, nicht für den Alltag. Die meisten schlug ein Modell vor, 15 schrieb ich selbst. Beurteilt habe nur ich.
 
@@ -216,7 +218,7 @@ Quelle: [Suchbibliothek](../docs/evidence/2026-12-23-search-library.md)
 
 Aus Gründen, die in den Zwischenberichten stehen. Kurze Passagen erlauben ein Zitat genau auf die Seite, und das Suchmodell liest höchstens 512 Tokens. Mit fünf Passagen bleibt der Text, den das Modell bekommt, prüfbar. Bei 73 von 76 Suchfragen standen alle Belege darin, die Fragen waren für diese Suche allerdings leicht. Der Preis: In einem Entwicklungsfall lag der Beleg auf Rang 6 und 7. Rang 8 liegt im Bereich, der laut Fachbuch oft genügt, und stand vor dem ersten Lauf fest. Nach der besten Kombination habe ich nicht gesucht.
 
-Nicht festgehalten ist, warum diese Lernrate, dieser Faktor und drei Epochen, und warum e5 und kein anderes Suchmodell. Wenn jemand fragt: genau das sagen.
+Nicht festgehalten ist, warum diese Lernrate, dieser Faktor und drei Epochen, und warum e5 und kein anderes Suchmodell. Wenn jemand fragt: genau das sagen. Dazu gehört: Rang und Faktor sind zugleich die Vorgabewerte der Trainingsbibliothek, die Lernrate ist zehnmal so hoch wie deren Vorgabe.
 
 Quelle: Zwischenbericht 2, Tabelle 2, und Zwischenbericht 4, Abschnitt 4.4 (Huyen 2025, S. 343), beide nicht im Repository; [Passagenindex](../docs/evidence/2026-12-03-z1-passage-index.md), [LoRA, V1](../docs/evidence/2026-12-03-z3-change-extractor.md)
 
@@ -264,7 +266,7 @@ Quelle: [Versuch mit Leser und Gegenleser](../docs/evidence/2026-12-28-reason-re
 
 ## F67 · Was ist GEPA?
 
-Ein Programm, das eine Anweisung an ein Modell verbessern soll. Es lässt den Leser lesen, sieht die Fehler und lässt ein grosses Modell eine neue Anweisung schreiben. Welche gewinnt, entscheiden andere Übungsfälle. Ob sie wirklich besser ist, zeigen erst Fälle, die dabei niemand verwendet hat. Bei mir schrieb es 22 neue. Keine schnitt bei der Auswahl besser ab als die von Hand, darum kam keine in die Messung. Das Programm fand nichts Besseres.
+Ein Programm, das eine Anweisung an ein Modell verbessern soll. Es lässt den Leser lesen, sieht die Fehler und lässt ein grosses Modell eine neue Anweisung schreiben. Welche gewinnt, entscheiden andere Übungsfälle. Ob sie wirklich besser ist, zeigen erst Fälle, die dabei niemand verwendet hat. Bei mir schrieb es 38 neue, 22 davon kamen in die Auswahl. Keine schnitt dort besser ab als die von Hand, darum kam keine in die Messung. Das Programm fand nichts Besseres.
 
 Quelle: [Versuch mit Leser und Gegenleser](../docs/evidence/2026-12-28-reason-review.md)
 
@@ -304,7 +306,7 @@ Quelle: [40 Sätze, davon 32 zum zweiten Mal](../docs/evidence/2026-12-26-forty-
 
 ## F32 · Was hast du selbst beurteilt?
 
-Alles, was als menschliches Urteil gezählt wird, mit einer Ausnahme: der zweiten Beurteilung durch die Fachperson, sie stimmte bei 14 von 20 Antworten mit mir überein. Das Verzeichnis hat 50 Einträge, jeder mit Datum, Umfang und Ergebnis, alle in docs/evidence/human-ratings.md. Das sind Antworten, einzelne Aussagen, Trainingsdaten, Suchfragen und die Sätze, die das Produkt zeigen darf. Die Einträge überschneiden sich, darum zähle ich sie nie zusammen. 19 der 60 Antworten aus der Auswertung mit den 20 Fragen hat niemand beurteilt. Die 60 schrieb eine frühere Fassung im Dezember, noch ohne die Prüfung danach. Sie sind nicht der Entwurf aus der Demo. 40 davon beurteilte ich nach einer Ziehung: 29 ja, 6 teilweise, 5 nein. Die Fachperson urteilte bei denselben 40 strenger: 21, 9 und 10. Eine weitere las ich gezielt nach, sie war «nein» und zählt hier nicht mit.
+Alles, was als menschliches Urteil gezählt wird, mit einer Ausnahme: der zweiten Beurteilung durch die Fachperson, sie stimmte bei 14 von 20 Antworten mit mir überein. Das Verzeichnis hat 52 Einträge, jeder mit Datum, Umfang und Ergebnis, alle in docs/evidence/human-ratings.md. Das sind Antworten, einzelne Aussagen, Trainingsdaten, Suchfragen und die Sätze, die das Produkt zeigen darf. Die Einträge überschneiden sich, darum zähle ich sie nie zusammen. 19 der 60 Antworten aus der Auswertung mit den 20 Fragen hat niemand beurteilt. Die 60 schrieb eine frühere Fassung im Dezember, noch ohne die Prüfung danach. Sie sind nicht der Entwurf aus der Demo. 40 davon beurteilte ich nach einer Ziehung: 29 ja, 6 teilweise, 5 nein. Die Fachperson urteilte bei denselben 40 strenger: 21, 9 und 10. Eine weitere las ich gezielt nach, sie war «nein» und zählt hier nicht mit.
 
 Am 29. Dezember kamen 100 neue Antworten dazu, von zwei Modellen, nach Los verteilt, und ich sah nicht, welches welche schrieb: 57 ja, 34 teilweise, 9 nein. Danach 60 weitere, nur damit genug falsche darunter sind: 25 ja, 24 teilweise, 11 nein. Wie oft ein Modell falsch antwortet, sagt das nicht. Auf 42 der 160 gibt der Kommentar absichtlich keine Antwort.
 
@@ -349,7 +351,9 @@ Quelle: [Auswertung mit 20 Fragen](../docs/evidence/2026-12-11-z4-primary-run.md
 
 Das betrifft den Entwurf des Modells und den Weg, der ihn prüft. Von 40 Aussagen mit einem falschen Grund oder einer falschen Zuordnung, gebaut für diesen Test, nahm ein einzelnes Modell drei mindestens einmal an, alle Prüfungen zusammen keine. Auch von Sätzen mit umgedrehtem Sinn, je 20 auf dem Weg mit Claude und dem lokalen, kam in drei Durchgängen keiner durch. Dafür hielten sie auch wahre zurück, mit Claude 3, 3 und 5 von 17, lokal 2, 2 und 2 von 15. Bei Sätzen, die wirklich ein Modell schrieb, war es früher schlechter: Am 19. Dezember waren von 71 Sätzen aus sechs Auswahlen, welche die Freigabe durchliess, 35 nicht voll belegt. Darum baut heute Code die gültige Antwort.
 
-Quelle: [Falsche Gründe](../docs/evidence/2026-12-25-causal-judges.md), [Umgedrehter Sinn](../docs/evidence/2026-12-26-reversed-meaning.md), [Bewertungen, Eintrag 14](../docs/evidence/human-ratings.md)
+Wenn jemand fragt, ob es zehn oder fünf Franken sind: Beides steht im Kommentar. Zehn hat der Runde Tisch für die Auftragstaxe empfohlen, fünf hat das Eidgenössische Departement des Innern beschlossen, kurz EDI. Stellt eine Aussage des Modells die zehn als beschlossen dar, ist sie falsch. Dieser Fehler ist bekannt und offen. Drei Anläufe, ihn mit Code abzufangen, genügten nicht: Beim letzten hielt der Code auch richtige Aussagen zurück, und die Gegenprüfung fand sieben Wege daran vorbei. Darum ist keiner davon eingebaut. Die gültige Antwort trifft der Fehler nicht, dort steht der Wert aus der amtlichen Liste: von 21.6 auf 16.6 Taxpunkte.
+
+Quelle: [Falsche Gründe](../docs/evidence/2026-12-25-causal-judges.md), [Umgedrehter Sinn](../docs/evidence/2026-12-26-reversed-meaning.md), [Bewertungen, Eintrag 14](../docs/evidence/human-ratings.md), [Zwei offene Fehler mit Beträgen](../docs/evidence/2026-12-29-text-and-amounts.md#two-faults-with-amounts-remain-open)
 
 ## F36 · Euer Prüfmodell luna hat die eigene Schwelle verfehlt. Warum prüft es trotzdem?
 
@@ -507,7 +511,7 @@ Quelle: [ADR-033](../docs/adr/033-local-models.md)
 
 ## F57 · Eine einfache Textregel findet 17 von 17. Wozu dann ein trainiertes Modell?
 
-Die Regel gibt jede Positionsnummer zurück, die im Satz steht, und die Referenz besteht aus genau diesen Nummern. Darum findet sie zwangsläufig alle. Was sich ändert, sagt sie nie: Die Art der Änderung nennt sie in keinem Fall. 17 von 17 misst also nicht, ob jemand den Satz versteht. Das Experiment fragte etwas anderes: ob ein LoRA-Training das kleine Modell bei dieser Aufgabe verbessert. Das blieb nicht entscheidbar. Nachträglich fiel eine Schwäche meiner Regel auf: Auch reines Abschreiben hätte sie «besser» genannt. Am Ergebnis ändert das nichts, denn der erste Lauf verlor auch dann, wenn Nummer und Art zusammen stimmen müssen. Im Produkt läuft kein Adapter.
+Die Regel gibt jede Positionsnummer zurück, die im Satz steht, und jede Nummer der Referenz steht im Satz. Darum findet sie zwangsläufig alle, und dazu eine zu viel. Bei keinem dieser 17 Einträge nennt sie die Art der Änderung. Sie erkennt nur die Art «tarif», und auch das nur, wenn im Satz genau eine Positionsnummer und genau ein Wertepaar «von X auf Y» stehen. 17 von 17 misst also nicht, ob jemand den Satz versteht. Das Experiment fragte etwas anderes: ob ein LoRA-Training das kleine Modell bei dieser Aufgabe verbessert. Das blieb nicht entscheidbar. Nachträglich fiel eine Schwäche meiner Regel auf: Auch reines Abschreiben hätte sie «besser» genannt. Am Ergebnis ändert das nichts, denn der erste Lauf verlor auch dann, wenn Nummer und Art zusammen stimmen müssen. Im Produkt läuft kein Adapter.
 
 Quelle: [LoRA, V2](../docs/evidence/2026-12-23-z3-dataset-v2.md)
 

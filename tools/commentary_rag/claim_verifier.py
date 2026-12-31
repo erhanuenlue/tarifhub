@@ -346,7 +346,8 @@ def run_judges(
         try:
             run, finished = future.result(timeout=max(0.0, deadline - time.monotonic()))
             if finished > deadline:  # done while an earlier judge was awaited: still late
-                raise FutureTimeout
+                # no reading counts, so every call has failed; what the calls cost is known and stays
+                run.readings, run.failed = _failed(judge, batch, "timeout", 0).readings, max(1, run.calls)
             runs.append(run)
         except FutureTimeout:
             future.cancel()

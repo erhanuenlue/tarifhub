@@ -214,6 +214,8 @@ recorded cost of a late call is too low. AGENTS.md allows no further round: the 
 
 *Added on 26 December 2026, from that pull request:* both runs used `gpt-6.3-astra` at effort `ultra`, read-only, with Codex CLI 0.177.1. The text lists this P2 as open, for Erhan to sort. It records no decision on it.
 
+*Fixed on 31 December 2026. If the late reply has arrived, the record now keeps its cost, latency and call count. All those calls count as failed and their readings remain timeouts. A call that never returned still has no known cost. The recorded measurement is unchanged.*
+
 ## Reproduce
 
 The report recomputes offline from the raw readings; collecting them needs the keys and the local run records of

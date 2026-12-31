@@ -17,6 +17,8 @@
 
 A passage taken out of its document often does not say what it is about. In this experiment a model reads a whole commentary once and writes one line per passage that says where it belongs. The search reads the line and the passage; a reader is only ever shown the original. The method is Contextual Retrieval, published by Anthropic in September 2024. The product, its index and its answers did not change.
 
+*Correction, 31 December 2026. The model gets the whole commentary with each passage, one request per passage. This also corrects “once” in the [frozen rule](2026-12-29-context-search/rule.md). A click on the experiment page shows the line and the original passage. Only the original counts as evidence.*
+
 By starting this work on 28 December 2026 Erhan admitted the commentary of 1 August 2022 for this experiment only, not for the product's index.
 
 ## The two comparisons

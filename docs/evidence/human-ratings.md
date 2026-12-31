@@ -3,7 +3,7 @@
 Diese Seite zeigt die Bewertungen, Prüfungen und Freigaben von Erhan Ünlü, auf die sich das Produkt und seine Auswertung
 stützen. Zu jedem Eintrag steht, was er beurteilte, in welcher Datei, in welchem Umfang, nach welchen Kriterien, mit welchem
 Ergebnis und Nenner, was daraus folgte und wo die Grenzen sind. Erhan ist der Autor des Projekts. Jedes Urteil in diesem
-Inventar ist von ihm, ausser in Eintrag 45: Dort urteilt eine Fachperson mit Tariferfahrung. Stand: 29. Dezember 2026.
+Inventar ist von ihm, ausser in Eintrag 45: Dort urteilt eine Fachperson mit Tariferfahrung. Stand: 31. Dezember 2026.
 
 ## Was die Bewertungen zeigen
 
@@ -93,6 +93,10 @@ Nachweis, und die feste Reihenfolge bleibt die Vorgabe. Das stand vor der ersten
 Korrektur fand Erhan dort keine Lücke mehr, und auch an sechs neu gezeigten Antworten keinen Mangel.» (Einträge 39, 40 und 42, die sechs Antworten vom Vortag in Eintrag 38.)
 Die Antworten sind bewusst ausgewählt, und beurteilt hat sie der Autor, der die Sätze selbst freigab und ab der zweiten Runde den Befund kannte. Es geht um ein Paar von Fassungen.
 Über die 174 Positionen sagt das nichts. Die sechs sind zwei Gruppen mit eigenem Nenner, 5 von 5 und 1 von 1, jede Antwort mit dreimal «ja». Zu 1314.00 schrieb er trotzdem eine Bemerkung (Eintrag 42). Jede Runde mit seinen Worten steht auf der [Evidenzseite](2026-12-26-product-answers/README.md).
+
+**In vier der sechs Kurzantworten der Hauptseite fehlte zuerst etwas.** Bei 4700.00 war es der Grund, bei 1012.00, 1745.00 und den beiden zusammen, worauf sich das geänderte Datum bezieht. Am 30. Dezember beurteilte Erhan alle sechs (Eintrag 51): korrekt 6 von 6, vollständig 2 von 6, brauchbar 2 von 6. Seither zeigt
+der Code die freigegebenen Sätze dazu. In der zweiten Runde bestanden 3 von 4, und 4700.00 bestand nach einer weiteren Korrektur in der dritten. Jede Runde steht für sich, und er wusste ab der zweiten, was geändert war
+([Evidenzseite](2026-12-30-short-answers-judged.md)).
 
 **Kleine Abstände zwischen Prüfmodellen werden nicht gedeutet.** Am 26. Dezember beurteilte Erhan 32 Sätze aus Eintrag 14 ein zweites Mal (Eintrag 43). «Bei 32 wiederholten Sätzen
 fiel das Urteil 23-mal gleich aus und 9-mal anders. Unterschiede zwischen Prüfmodellen, die kleiner sind als diese Abweichung, werden nicht gedeutet.» So verlangt es die Regel, die vorher feststand.
@@ -217,6 +221,8 @@ belegt», die Stufe ist dieselbe. Die Zahlen der Einträge lassen sich nicht add
 | 48 | 28. Dez. | Fragen und Belegsätze für den Versuch mit der Kontextzeile | 60 Fragen zu neun Kommentaren, 143 markierte Belegsätze | 59 von 60 Fragen zählen; 45 Vorschläge: 34 unverändert, 10 umformuliert, 1 gestrichen | Messung |
 | 49 | 29. Dez. | neue Antworten auf 100 Fragen, als Massstab für die Prüfmodelle, blind; dazu Aussagen des Produkts und ein Zusatz | 100 und 60 Antworten mit 372 und 142 Aussagen, 34 Antworten des Produkts mit 195 Aussagen, 40 konstruierte Aussagen; Zusatz: 14 Antworten mit 95 Aussagen | die 100: 57 ja, 34 teilweise, 9 nein; die 60: 25 ja, 24 teilweise, 11 nein | Messung |
 | 50 | 29. Dez. | Gründe im Kommentar zu neuen Änderungen, als Massstab für den grösseren Leser im Import | 16 Fälle, 100 Paare aus Satz und Änderung | 9 Gründe in 5 von 16 Fällen; 0 nicht entscheidbar | Messung |
+| 51 | 30. und 31. Dez. | die Kurzantworten der Hauptseite, in drei Runden | alle 6, dann die 4 geänderten, dann 4700.00 | Runde 1: korrekt 6 von 6, vollständig 2 von 6, brauchbar 2 von 6; Runde 2: korrekt 4 von 4, vollständig 4 von 4, brauchbar 3 von 4; Runde 3: korrekt 1 von 1, vollständig 1 von 1, brauchbar 1 von 1 | Produkt |
+| 52 | 31. Dez. | Entwürfe des Vergleichswegs zu 4700.00 allein, zwei Fassungen der ersten Textstellen, gemischt | 6 Entwürfe | Claude, bisher: korrekt 2 von 2, vollständig 2 von 2, brauchbar 2 von 2; Claude, geändert: korrekt 2 von 2, vollständig 1 von 2, brauchbar 2 von 2; lokal, bisher: korrekt 1 von 1, vollständig 0 von 1, brauchbar 0 von 1; lokal, geändert: korrekt 1 von 1, vollständig 0 von 1, brauchbar 0 von 1 | Entwicklung |
 
 ## Antworten lesen während der Entwicklung
 
@@ -319,7 +325,10 @@ Erhan.
 | luna (`gpt-6-luna`) | 0.40 | 0.13 | 0 |
 
 - **Folge:** Nur astra erfüllt die beiden vorab festgelegten Schwellen, Kappa mindestens 0.6 und falsche Annahme höchstens 0.2.
-  Die Werte der anderen drei gelten als nicht validiert. Das Produkt verwendet die neuere Version `gpt-6.3-astra`.
+  Die Werte der anderen drei gelten als nicht validiert. Am 26. Dezember 2026 kam eine zweite Beurteilung dazu:
+  Gemessen an den Urteilen der Fachperson erfüllt auch astra die Schwelle nicht (Kappa 0.36, Eintrag 45).
+  Das Produkt verwendet die neuere Version `gpt-6.3-astra`. An 100 neuen Antworten vom 29. Dezember 2026 verfehlt
+  sie beide Schwellen klar (Eintrag 49).
 - **Grenzen:** Eine Antwort verschiebt die Übereinstimmung um 5 Prozentpunkte. E1 lehnte keine Antwort ab, darum lässt sich
   die falsche Annahme daran nicht messen. Dafür gibt es Eintrag 7.
 
@@ -1449,6 +1458,36 @@ Erhan.
 - **Grenzen:** Ein Urteil, vom Autor, der diese Kommentare schon für andere Fragen gelesen hat. Alle 9 Gründe stammen aus einem Abschnitt, dessen Thema schon in Eintrag 47 vorkam. Es sind nur Änderungen eines Textes, keine
   neue Position und keine Änderung der Taxpunkte. In den 4 Fällen, in denen der Import nach dem richtigen Abschnitt nicht fragt, kann kein Modell den Grund zeigen.
 
+## Die Kurzantworten der Hauptseite
+
+### 51 · Die sechs Kurzantworten der Hauptseite, drei Runden (30. und 31. Dezember 2026)
+
+- **Datei:** seine Exporte, unverändert: [Runde 1](2026-12-30-short-answers-judged/round-1.txt), [Runde 2](2026-12-30-short-answers-judged/round-2.txt) und [Runde 3](2026-12-30-short-answers-judged/round-3.txt), [die Regel](2026-12-30-short-answers-judged/rule.md) und die [Evidenzseite](2026-12-30-short-answers-judged.md). Bögen `kurz1-7dd15b96f740`, `kurz2-ded7b8d969f1` und `kurz3-cbe14a4c8914`.
+- **Umfang:** Runde 1: alle sechs Fragen der Hauptseite, keine Stichprobe, Stand `35653bca`. Runde 2: die vier Kurzantworten, deren Anzeige sich danach geändert hat, Stand `55caba9a`. Runde 3: 4700.00, die einzige Kurzantwort, die sich nach Runde 2 noch geändert hat, Stand `48535a36`.
+- **Kriterien:** korrekt, vollständig für die gestellte Frage, brauchbar. Bestanden heisst dreimal «Ja». Die Regel stand vor dem Bogen fest. Neben jeder Kurzantwort lagen die Originale des BAG.
+- **Ergebnis:** Runde 1: korrekt 6 von 6, vollständig 2 von 6, brauchbar 2 von 6, bestanden 2 von 6. Runde 2: korrekt 4 von 4, vollständig 4 von 4, brauchbar 3 von 4, bestanden 3 von 4. Runde 3: 4700.00 korrekt, vollständig und brauchbar, also bestanden.
+- **Folge:** Vier Kurzantworten zeigten vom Kommentar nur den Satz zum Inkrafttreten. Seither zeigt der Code zuerst die freigegebenen Sätze, die den Grund nennen oder die Änderung beschreiben ([Behebung](2026-12-30-short-answer-reasons.md)). In Runde 2 war 4700.00 noch nicht brauchbar: Der Grund für die Kürzung um CHF 5 stand erst nach der früheren Empfehlung von CHF 10. Seither steht der Punkt der Aufzählung, der die Auftragstaxe nennt, zuerst. Die frühere Empfehlung und die Punkte zu anderen Analysen stehen nur noch in der ganzen Antwort. Auf die übrigen Punkte weist ein Satz unter der Aufzählung hin, auf die frühere Empfehlung nicht. In Runde 3 nennt er als freiwilligen Vorschlag, den Entscheid des EDI ebenfalls dorthin zu verschieben. Das wurde nicht umgesetzt. Spätere Urteile stehen neben den früheren und ersetzen sie nicht.
+- **Grenzen:** Ein Urteil, vom Autor, der die Sätze selbst freigegeben hat und in den Runden 2 und 3 wusste, was geändert war. Seine erste Bemerkung nennt eine «KI-Vorprüfung aller sechs Kurzantworten». Die Kurzantworten zu 1012.00 und 1745.00 sind fast gleich, darum sind es nicht sechs unabhängige Fälle.
+
+## Der Versuch mit dem eigenen Abschnitt zuerst
+
+### 52 · Sechs Entwürfe zu 4700.00, zwei Fassungen der ersten Textstellen (31. Dezember 2026)
+
+- **Datei:** [sein Export im Wortlaut](2026-12-31-own-section-first/judgement.json), [der Schlüssel des Bogens](2026-12-31-own-section-first/sheet.json), [die Regel](2026-12-31-own-section-first/rule.md) und die [Evidenzseite](2026-12-31-own-section-first.md). Bogen `entwurf1-4ec2652dbf9f`.
+- **Umfang:** 6 Entwürfe aus 30 gezählten Läufen zur Frage nach 4700.00 allein, auf dem Vergleichsweg: 4 von Claude Opus 5.5, 2 vom lokalen Modell `qwen3.5:9b-q4_K_M`. Die Hälfte entstand mit den ersten Textstellen, die das Modell bisher bekommt, die Hälfte mit einer Änderung: Stellen aus Abschnitten, deren Überschrift nur andere Positionen nennt, kommen zuletzt. Welche Läufe auf den Bogen kommen, stand vorher in der Regel.
+- **Kriterien:** korrekt, vollständig und brauchbar, je für den ganzen Entwurf, so wie er nach allen Prüfungen angezeigt wird. Neben jedem Entwurf lagen die Seiten des BAG. Die Reihenfolge war gemischt, und der Bogen nannte weder Fassung noch Route noch Modell.
+- **Ergebnis:** Jede Zeile steht für sich, die Routen werden nicht zusammengezählt.
+
+  | Entwürfe | korrekt | vollständig | brauchbar |
+  |---|---|---|---|
+  | Claude, bisher | 2 von 2 | 2 von 2 | 2 von 2 |
+  | Claude, geändert | 2 von 2 | 1 von 2 | 2 von 2 |
+  | lokal, bisher | 1 von 1 | 0 von 1 | 0 von 1 |
+  | lokal, geändert | 1 von 1 | 0 von 1 | 0 von 1 |
+
+- **Folge:** Die ersten Textstellen des Modells bleiben, wie sie waren. Die Regel verlangte unter anderem, dass er mit der Änderung auf keiner Route mehr Entwürfe findet, die nicht korrekt sind. Das hielt. Die Änderung scheiterte an der Zählung: Auf keiner Route zeigten die Entwürfe im Mittel mehr der vier freigegebenen Gründe. Am selben Tag entschied er, dass die Hauptseite bei «Prüfung» sagt, wie viele freigegebene Gründe einem Entwurf mindestens fehlen. Diese Zeile zählt Code, sie ist in keinem Eintrag beurteilt.
+- **Grenzen:** Ein Urteil, vom Autor, der das System gebaut hat und den Kommentar und die Änderung kannte. Der Wortlaut konnte ihm nahelegen, welche Fassung er las. Eine Frage und höchstens zwei Entwürfe je Zeile sind Beispiele und keine Rate.
+
 ## Was in keinem Eintrag beurteilt ist
 
 - **19 der 60 Antworten aus Z4:** Die Einträge 6, 8 und 44 umfassen 41. Eintrag 45 betrifft 40 davon noch einmal.
@@ -1488,6 +1527,8 @@ Die Zahlen der Einträge dürfen nicht zusammengezählt werden:
 - Eintrag 48 enthält neue Fragen, aber auch Abschnitte aus den sechs Kommentaren der Einträge 35 und 36. Dort zählte eine Frage nur in ihrer Ausgabe, hier sucht der Versuch über alle neun.
 - Eintrag 49 stellt 79 Fragen aus den Einträgen 35 und 36, dort ging es um ihre Belegsätze, hier um neue Antworten darauf. Teil 2 beantwortet Fragen aus Teil 1 ein zweites Mal, mit dem anderen Modell.
 - Eintrag 50 betrifft andere Paare aus Änderung und Abschnitt als die Einträge 30 und 47. Die 5 Abschnitte sind dieselben wie bei einem Teil von Eintrag 47, er hatte ihre Sätze also schon gelesen.
+- Eintrag 51 betrifft Auszüge aus Antworten, die schon in den Einträgen 15, 21 bis 23, 26 bis 28, 38 bis 40 und 46 vorkommen. Runde 2 beurteilt vier der sechs Kurzantworten ein zweites Mal, mit mehr Sätzen, Runde 3 die zu 4700.00 ein drittes Mal, mit weniger Sätzen.
+- Eintrag 52 betrifft neue Entwürfe, keiner stand vorher auf einem Bogen. Dieselbe Position 4700.00 kommt auch in anderen Einträgen vor, zuletzt mit der Kurzantwort in Eintrag 51.
 - Eintrag 31 enthält keine Aussage, die mit denselben Worten und Zitaten schon in den Einträgen 9 bis 16, 24 oder 25 steht. Gefragt wurde teils nach denselben
   Positionen, und die Passagen stammen aus demselben Kommentar.
 - Eintrag 33 stellt fünf Fragen aus Eintrag 32 noch einmal. Mit N8 entscheidet er auch zwei Zeilen aus Eintrag 17 neu, Z26 und Z28, nur in der Rolle.
@@ -1537,11 +1578,13 @@ hat nur die Antworten in Eintrag 45 beurteilt.
 | 34 | ja, nein, unsicher, oder eine von zwei Fassungen | dem genauen Wortlaut, seiner Stelle und den Positionen |
 | 35 und 36 | übernommen, umformuliert oder gestrichen, dazu die markierten Sätze | dem Abschnitt des BAG-Kommentars, aus dem die Frage stammt |
 | 37 | A, B, kein Unterschied, nicht entscheidbar | der anderen Fassung mit denselben Sätzen |
+| 51 | ja, nein oder nicht entscheidbar zu drei Fragen, für die Kurzantwort; «vollständig» gemessen an der gestellten Frage | der angezeigten Kurzantwort und den Originalen des BAG |
+| 52 | ja, nein oder nicht entscheidbar zu drei Fragen, für den ganzen Entwurf | dem angezeigten Entwurf und den Seiten des BAG |
 | 38 bis 40 und 42 | ja oder nein zu drei Fragen, für die ganze Antwort | der angezeigten Antwort und den Originalen des BAG |
 | 41 | ja, nein, oder eine von zwei Fassungen | dem Satz, seiner Rolle und den Positionen, bei denen er erscheinen soll |
 | 43 | dieselben Stufen wie 14, auf dem Bogen erklärt | den gezeigten Belegen, mit Frage, Position und aufklappbarer ganzer Seite |
 
-**Kleine, verwandte Mengen.** Die Einträge 9 bis 17, 21 bis 28, 30 bis 34, 37 bis 43 und 46 betreffen alle dieselbe Änderung vom 1. Januar zum 1. Juli 2026.
+**Kleine, verwandte Mengen.** Die Einträge 9 bis 17, 21 bis 28, 30 bis 34, 37 bis 43, 46, 51 und 52 betreffen alle dieselbe Änderung vom 1. Januar zum 1. Juli 2026.
 Die Zahlen beschreiben die gelesenen Fälle und lassen sich nicht auf andere Fragen übertragen. Die Einträge 35 und 36 betreffen sechs Kommentare von 2022 bis 2026. Eintrag 47 betrifft zehn Kommentare von 2021 bis 2026. Eintrag 48 betrifft neun Kommentare von 2022 bis 2026. Eintrag 49 betrifft
 die sechs Kommentare der Einträge 35 und 36, seine Aussagen des Produkts nur die Änderung vom Juli 2026. Eintrag 50 betrifft die Kommentare vom Januar und vom Juli 2026.
 
@@ -1549,7 +1592,7 @@ die sechs Kommentare der Einträge 35 und 36, seine Aussagen des Produkts nur di
 
 Das Skript zählt die eingecheckten Bögen der Einträge 9 bis 17 und 21 bis 28, zu Eintrag 16 auch das Protokoll der drei Durchgänge vom
 25. Dezember samt der [Evidenzseite](2026-12-25-causal-judges.md), die Markendatei zu Eintrag 29, die Antworten zu Eintrag 30, die
-Urteile zu Eintrag 31 mit den Antworten der zweiten Prüfung, die drei Bögen der Einträge 32 bis 34, die zwei Exporte der Einträge 35 und 36, das Ergebnis zu Eintrag 37, die vier Exporte der Einträge 38 bis 40 und 42, die Antworten zu Eintrag 41, den Export zu Eintrag 43, den Wortlaut zu Eintrag 46 und den Export zu Eintrag 47, ebenso den Export zu Eintrag 48 und die drei Exporte zu Eintrag 49, dazu den Export zu Eintrag 50, und vergleicht das Ergebnis mit dieser Seite. Es braucht nur Python ab 3.10. Weicht ein Kreuz oder eine gezählte Zahl ab, endet es mit 1. Was nicht in
+Urteile zu Eintrag 31 mit den Antworten der zweiten Prüfung, die drei Bögen der Einträge 32 bis 34, die zwei Exporte der Einträge 35 und 36, das Ergebnis zu Eintrag 37, die vier Exporte der Einträge 38 bis 40 und 42, die Antworten zu Eintrag 41, den Export zu Eintrag 43, den Wortlaut zu Eintrag 46 und den Export zu Eintrag 47, ebenso den Export zu Eintrag 48 und die drei Exporte zu Eintrag 49, dazu den Export zu Eintrag 50, die drei Exporte zu Eintrag 51 und den Export mit dem Schlüssel zu Eintrag 52, und vergleicht das Ergebnis mit dieser Seite. Es braucht nur Python ab 3.10. Weicht ein Kreuz oder eine gezählte Zahl ab, endet es mit 1. Was nicht in
 diesen Dateien steht, zählt es nicht, zum Beispiel die Annahmen der Prüfmodelle zu den Einträgen 7 bis 14.
 
 ```bash

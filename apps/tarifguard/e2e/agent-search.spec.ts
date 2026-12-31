@@ -431,25 +431,31 @@ test("the product page links the marked comparison page, and its panel gives the
   expect(first).toHaveLength(1);
 });
 
-async function openRun(page: Page) {
+async function openRun(page: Page, position: string) {
   await page.goto("/change-analyst/vergleichsarm");
   const comparison = page.getByTestId("comparison");
   await expect(comparison).toBeVisible({ timeout: 15_000 });
-  await comparison.getByLabel("Position suchen").fill("4700.00");
-  await comparison.getByTestId("row-4700.00").click();
+  await comparison.getByLabel("Position suchen").fill(position);
+  await comparison.getByTestId("row-" + position).click();
   await page.getByTestId("agent-start").click();
   const run = page.getByTestId("agent-run");
   await expect(run).toBeVisible();
   return run;
 }
 
-for (const [origin, live] of [["GESPEICHERT", false], ["LIVE", true]] as const) {
-  test(`a run of the comparison page is labelled ${origin} with route, model, date and run ID`, async ({ page }) => {
+// The mock's runs of 4700.00 and 1368.00 are hand-written: they say MOCK, never GESPEICHERT.
+for (const [position, origin, shown, live] of [
+  ["6107.35", "GESPEICHERT", "GESPEICHERT", false],
+  ["4700.00", "MOCK", "MOCK (Testdaten)", false],
+  ["1368.00", "MOCK", "MOCK (Testdaten)", false],
+  ["6107.35", "LIVE", "LIVE", true],
+] as const) {
+  test(`a run of the comparison page for ${position} is labelled ${origin} with route, model, date and run ID`, async ({ page }) => {
     await evidenceCase({ variant: "test", live_runs: live });
-    const run = await openRun(page);
+    const run = await openRun(page, position);
     const label = run.getByTestId("run-label");
     await expect(label).toHaveAttribute("data-origin", origin);
-    await expect(label.getByTestId("run-origin")).toHaveText(origin);
+    await expect(label.getByTestId("run-origin")).toHaveText(shown);
     await expect(label.getByTestId("run-route")).toHaveText(/^(Claude API|lokales Modell)$/);
     await expect(label.getByTestId("run-model")).toHaveText(await run.getByTestId("agent-provider").evaluate((el) => el.textContent!.replace(/^[^:]+: /, "")));
     await expect(label.getByTestId("run-date")).toHaveText(/^\d{1,2}\. [A-Za-zä]+ \d{4}$/);

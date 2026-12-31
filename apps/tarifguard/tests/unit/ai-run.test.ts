@@ -1,8 +1,13 @@
-import { firstStatement, inDocumentOrder, linesOf, names, passagesOf, runFromResponse, runFromSteps, shownWithFound, whyRead } from "@/lib/ai-run";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+
+import { firstStatement, inDocumentOrder, linesOf, names, passagesOf, reasonGap, runFromResponse, runFromSteps, shownWithFound, whyRead } from "@/lib/ai-run";
 import type { AgentRunResponse } from "@/lib/analyst";
+import { parseEvidenceAnswer } from "@/lib/evidence";
 import { parseProgress, type ProgressStep } from "@/lib/run-progress";
 
 import SOURCE_LINES from "../fixtures/analyst-source-lines.json";
+import V01 from "../fixtures/stored-runs/V01.json";
 import V02 from "../fixtures/stored-runs/V02.json";
 import { LIVE_RUNS, liveRun } from "../mock-live.mjs";
 
@@ -136,5 +141,54 @@ describe("a run that still goes on", () => {
     expect(parseProgress({ elapsed_ms: 5, steps: [...steps, { step: "written", at_ms: 9, statements: 2, text: "Ein Satz." }] })).toBeNull();
     expect(parseProgress({ elapsed_ms: 5, steps: [{ step: "verdict", at_ms: 1 }] })).toBeNull();
     expect(parseProgress({ elapsed_ms: 5, steps, total: 27 })).toBeNull();
+  });
+});
+
+/** Counted by code against the reasons the author approved: a lower bound, never a word on a complete draft. */
+describe("the approved reasons a draft leaves open", () => {
+  const recorded = (id: string) => parseEvidenceAnswer(JSON.parse(readFileSync(path.join(__dirname, `../fixtures/evidence/real-${id}.json`), "utf8"))[0])!;
+  const pair = recorded("pair-a");
+  const claude = runFromResponse(RUN).statements!;
+  const local = runFromResponse(V01.served.run as unknown as AgentRunResponse).statements!;
+  /** a shown statement that cites these passages, with the words the card of the commentary has for them */
+  const cards = pair.positions.flatMap((b) => b.elements).flatMap((e) => (e.kind === "commentary" ? [e] : []));
+  const wordsAt = (id: string) => cards.filter((c) => c.segments.some((s) => s.passage_id === id)).map((c) => c.text).join(" ");
+  const citing = (...ids: string[]) => ({ ...claude.find((s) => s.released)!, amendment: null, sources: ids.map((id) => ({ ...passagesOf(runFromResponse(RUN))[0], passage_id: "2026-07-01/" + id, text: wordsAt("2026-07-01/" + id) })) }) as (typeof claude)[number];
+
+  it("are none for the stored run of Claude and six of seven for the stored local run", () => {
+    expect(reasonGap(pair, claude)).toEqual({ open: 0, all: 7 });
+    expect(reasonGap(pair, local)).toEqual({ open: 6, all: 7 });
+    expect(reasonGap(recorded("4700.00"), local)).toEqual({ open: 4, all: 4 });
+  });
+
+  it("are all of them where nothing is shown, or only what code confirmed at the amendment", () => {
+    expect(reasonGap(pair, [])).toEqual({ open: 7, all: 7 });
+    expect(reasonGap(pair, claude.filter((s) => !s.released || s.amendment))).toEqual({ open: 7, all: 7 });
+  });
+
+  it("do not include a reason that spans two passages once a shown statement cites one of them", () => {
+    const wide = cards.filter((c) => c.role === "grund" && c.segments.length > 1).map((c) => c.segments.map((s) => s.passage_id.slice(11)));
+    expect(wide[0]).toEqual(["p6/s2.5/5", "p7/s2.5/1"]);
+    expect(reasonGap(pair, [citing("p7/s2.5/1")]).open).toBe(6);
+    expect(reasonGap(pair, [citing("p6/s2.5/5")]).open).toBe(5); // the other reason of that passage too
+    expect(reasonGap(pair, [citing("p7/s2.5/1"), citing("p6/s2.5/5")]).open).toBe(5);
+    expect(reasonGap(pair, [citing("p9/s4.1/1")])).toEqual({ open: 7, all: 7 });
+  });
+
+  it("count the one decision of the EDI as named, whichever of its two sections a shown statement cites", () => {
+    const decision = cards.filter((c) => c.role === "grund" && c.text.includes("hat das EDI entschieden")).map((c) => c.segments[0].passage_id.slice(11));
+    expect([...new Set(decision)].sort()).toEqual(["p4/s2.4/2", "p6/s2.5/4"]);
+    expect(reasonGap(pair, [citing("p4/s2.4/2")]).open).toBe(5);
+    expect(reasonGap(pair, [citing("p6/s2.5/4")]).open).toBe(5);
+    expect(reasonGap(pair, [citing("p4/s2.4/2"), citing("p6/s2.5/4")]).open).toBe(5);
+    // another reason of that section is not the decision
+    expect(reasonGap(pair, [citing("p4/s2.4/1")]).open).toBe(5); // two reasons stand in that passage, neither is the decision
+    // 1368.00 alone has only the later telling among its reasons
+    expect(reasonGap(recorded("1368.00"), [citing("p4/s2.4/2")])).toEqual({ open: 2, all: 3 });
+    expect(reasonGap(recorded("1368.00"), [citing("p4/s2.4/1")])).toEqual({ open: 3, all: 3 });
+  });
+
+  it("are not spoken of where the author approved none", () => {
+    for (const id of ["1012.00", "1745.00"]) expect(reasonGap(recorded(id), [])).toEqual({ open: 0, all: 0 });
   });
 });
