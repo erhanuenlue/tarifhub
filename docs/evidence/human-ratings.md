@@ -325,7 +325,10 @@ Erhan.
 | luna (`gpt-6-luna`) | 0.40 | 0.13 | 0 |
 
 - **Folge:** Nur astra erfüllt die beiden vorab festgelegten Schwellen, Kappa mindestens 0.6 und falsche Annahme höchstens 0.2.
-  Die Werte der anderen drei gelten als nicht validiert. Das Produkt verwendet die neuere Version `gpt-6.3-astra`.
+  Die Werte der anderen drei gelten als nicht validiert. Am 26. Dezember 2026 kam eine zweite Beurteilung dazu:
+  Gemessen an den Urteilen der Fachperson erfüllt auch astra die Schwelle nicht (Kappa 0.36, Eintrag 45).
+  Das Produkt verwendet die neuere Version `gpt-6.3-astra`. An 100 neuen Antworten vom 29. Dezember 2026 verfehlt
+  sie beide Schwellen klar (Eintrag 49).
 - **Grenzen:** Eine Antwort verschiebt die Übereinstimmung um 5 Prozentpunkte. E1 lehnte keine Antwort ab, darum lässt sich
   die falsche Annahme daran nicht messen. Dafür gibt es Eintrag 7.
 

@@ -83,7 +83,7 @@ weniger Bewegung. Zwei gleichzeitige Läufe sehen nichts voneinander.
 - **Ob eine Person ohne Vorwissen die Seite versteht, wurde nicht getestet.**
 - **Den Ausschnitt der Antwort auf der neuen Seite hat niemand beurteilt.** Erhans Urteil «brauchbar» vom [27. Dezember](2026-12-27-plain-console.md#erhans-urteil) gilt der ganzen Antwort, die jetzt unter
   `/change-analyst/alle-aenderungen` steht. *Nachtrag vom 31. Dezember 2026:* Seither hat Erhan alle sechs Ausschnitte beurteilt, vier davon nach einer Änderung ein zweites
-  und eine ein drittes Mal ([Evidenzseite](2026-12-30-short-answers-judged.md)).
+  und einen ein drittes Mal ([Evidenzseite](2026-12-30-short-answers-judged.md)).
 - **Die Messungen unter «Messung» sind nicht neu.** Die Seite zeigt abgeschlossene Auswertungen und startet keine. Ein Test findet jede Zahl in ihrer Quelle.
 
 ## Grenzen

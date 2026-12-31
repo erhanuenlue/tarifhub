@@ -8,7 +8,7 @@ import { expectedCards, type ExpectedSource, mismatches, openAll, readCards, typ
 import { controlsWithoutName, sideways } from "../tests/page-checks";
 
 /**
- * The evidence answer (Belegantwort) on a REAL installation: the product page /change-analyst of
+ * The evidence answer (Belegantwort) on a REAL installation: the product page /change-analyst/alle-aenderungen of
  * a console connected to the real Analyst API and the BAG originals (the native start of
  * docs/agents/change-analyst.md). Each of the six questions, and from the list below them one position of each
  * kind of the other changed ones, is asked once in the stored current

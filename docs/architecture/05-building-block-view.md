@@ -367,6 +367,10 @@ Each module stands once in the table. The third column shortens the first senten
 | Edition import | `analyst_provision.py` | sets up an installation from public sources only |
 | Edition import | `holdout.py` | the holdout lock as the product enforces it |
 | Edition import | `judged_reading.py` | whether a stored comparison holds the reading the author judged on 24 December 2026 |
+| Edition import | `import_reader.py` | decides which reader the import asks: the small local model, or the larger model with a critic |
+| Edition import | `reviewed_reader.py` | the larger reader, which reads one official change at a time, and the critic, which can only strike its reasons |
+| Edition import | `reviewed_change.py` | tells an official change word by word for that reader, by code |
+| Edition import | `shown_sentence.py` | shows a commentary sentence without the heading lines and footnote digits the parser left in it |
 | LoRA extractor | `change_extractor.py` | the contract of the extractor: request, strict reading, variant with fixed patterns |
 | LoRA extractor | `extractor_dataset.py` | training and development data from the frozen split |
 | LoRA extractor | `extractor_dataset_v2.py` | the second version of the data, with the author's corrections |

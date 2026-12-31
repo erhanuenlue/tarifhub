@@ -28,7 +28,7 @@ import {
 
 /**
  * "Modell schreibt (Vergleichsweg)": the old answer path of the Change Analyst, kept as the
- * comparison arm of the evidence answer (the product page /change-analyst answers with the
+ * comparison arm of the evidence answer (the product page /change-analyst/alle-aenderungen answers with the
  * Belegantwort, which no model writes, and links here). This page is the Change Analyst as it stood
  * before (ADR-030; ADR-035, accepted; UC1 of Zwischenbericht 1, goal Z7): what changed between two
  * editions of the BAG Analysenliste, why, and where it stands. Its behaviour is unchanged; each run

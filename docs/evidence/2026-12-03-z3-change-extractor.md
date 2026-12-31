@@ -79,7 +79,7 @@ Primary: the 11 dev sentences with at most 3 codes, 17 gold entries, all of kind
 | LoRA seed 2 | 11/11 (11/11) | 1/17 · 1/1 | 1 · 1 · 1 · 1 | 0.06 | 0.06 | 0.11 | 0.00 | n/a | 1/17 · 0.00 · 0 | 1/1 | 1.4 |
 | regex | 11/11 (11/11) | 17/17 · 17/18 | 0 · 17 · 17 · 17 | 0.75 | 0.67 | 0.00 | 0.15 | 127.6 (n=17) | 13/17 · 0.00 · 0 | 0/1 | 0 |
 
-No arm invented a position or a number. The regex arm's recall is 1 by construction (the gold positions are the written codes); its field accuracy comes from the input date and from null TP values, which are right for every dev gold entry; it never names a kind.
+No arm invented a position or a number. The regex arm's recall is 1 by construction (the gold positions are the written codes); its field accuracy comes from the input date and from null TP values, which are right for every dev gold entry; it never names a kind. *Correction, 31 December 2026. This holds for these 17 entries. In general the rule names `tarif` when a sentence contains exactly one position code and one pair of values ("von X auf Y").*
 
 **Diagnostic, not the frozen contract:** read with `art` as a one-element list where the model wrote a string, the base is contract-valid on 9 of 11 and finds 4 of 17 positions (fields right 1 · 4 · 4 · 4, FA 0.19, macro-F1 0.11, evidence-span F1 0.01, one invented reason); the adapters are unchanged. Under that reading the base is ahead of every seed in positions found and field accuracy; its macro-F1 (0.11) is level with seeds 0 and 2.
 

@@ -36,8 +36,9 @@ allowed). Never add `--disable-socket` to a shared configuration: the ingestion 
 - **Pin:** commit `d7b0176` (version 2.6.170), installed at user scope from the local checkout
   `~/.local/share/claude-plugins-pinned/diagram-design`. A session that cannot load the plugin reads
   `skills/diagram-design/SKILL.md` from that checkout and says so. The skin is the plugin's default until Erhan chooses another.
-- **Inherited drawings:** the drawings of the base `530f850` (the `.eraser` files in `docs/diagrams/` with their `.svg`,
-  and `docs/img/diagrams/`) stay as they are, byte for byte. A new or revised drawing uses `tools/drawings/` (next section),
+- **Inherited drawings:** two drawings of the inherited base (commit 530f850) were replaced on 11 December 2026
+  (#129), `c4-container` in `docs/diagrams/` and `four-layer-architecture` in `docs/img/diagrams/`.
+  The other drawings are unchanged, byte for byte. A new or revised drawing uses `tools/drawings/` (next section),
   diagram-design or Archify, never eraser.io.
 
 ## Drawings of the AI steps (tools/drawings)

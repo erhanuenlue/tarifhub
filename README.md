@@ -214,7 +214,7 @@ Each «Fragen» on the main page is then paid (single runs, no forecast): with b
 - **Do not set it much lower.** Before asking, the comparison arm sets aside one attempt's worst case, USD 4.4352; with less left it refuses every question.
 - **Keep the value.** The cost books remember the first limit; with another, no model is asked («Kostengrenze geändert, die Kostenbücher gelten noch für die alte»). A new limit needs a new folder: `TARIFHUB_ANALYST_BOOKS=$HOME/.local/share/tarifhub/books-2`.
 
-For AI checks on the local route use `scripts/analyst --env-file .env start`. Without the Claude key, or with a limit of 0, the comparison arm answers «Claude nicht freigegeben»; code's answer still works.
+For AI checks on the local route use `scripts/analyst --env-file .env start`. On the Claude route, without its key or with a limit of 0, the comparison arm answers «Claude nicht freigegeben»; code's answer still works.
 
 Details: [commands](docs/agents/change-analyst.md#start) and [variables](docs/agents/environment.md).
 

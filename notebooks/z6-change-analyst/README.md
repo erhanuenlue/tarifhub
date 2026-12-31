@@ -25,12 +25,20 @@ local runs. All 36 agent runs preserved the answer. Simple search remains the de
 ([evidence](../../docs/evidence/2026-12-23-z3-dataset-v2.md)): not decidable by the rule fixed before the training. The outputs
 of all other cells are the ones of 21 Dec, except that section 0 now counts 138 data files instead of 137.
 
+**31 Dec 2026.** Sections 7 and 13 now distinguish runs from answers and section 13 also gives the LoRA results on V2.
+The notes clarify the spans, judge calls, missing verdicts and second rating, the search comparison at equal passage counts
+and the measurements since 21 Dec. Sections 0 and 14 show the new names of the two evidence copies.
+After execution the outputs of all other cells are unchanged.
+
+The two copies end in `.txt` because their relative links lead to pages beside the originals. To follow the links, open the
+[Z4 record](../../docs/evidence/2026-12-11-z4-primary-run.md) or the [LIVE record](../../docs/evidence/2026-12-20-agent-live/README.md).
+
 - `daten/native-runs/` and `daten/standalone-runs/` hold one record per run as the Change Analyst API writes it
   (`TARIFHUB_ANALYST_RUNS/<run_id>.json`). The 2 Dec 2026 records come from native TarifHub and from
   the standalone installation, removed on 13 Dec 2026 ([ADR-030](../../docs/adr/030-change-analyst-api.md) addendum).
 - `daten/agent-live-2026-12-20/` contains byte copies from the [evidence folder](../../docs/evidence/2026-12-20-agent-live/README.md).
   Section 0 verifies all twelve `answers/*.json` files and `manifest.json` against their SHA-256 entries in
-  `stored-runs.json`. Section 15 checks the cell table and both judgement tables against the archived `README.md`
+  `stored-runs.json`. Section 15 checks the cell table and both judgement tables against the archived `README.md.txt`
   and counts Erhan's ticks in `sheet-erhan.md` using `sheet-key.json`. A repeated unit carries the same judgement.
   Erhan knew the system and was the only rater. The sheet was not blinded.
   The server calculated USD 1.299791 from reported usage at the prices in `tools/commentary_rag/pricing.json`.
@@ -67,7 +75,7 @@ of all other cells are the ones of 21 Dec, except that section 0 now counts 138 
   2026-12-03 (the reason roles, the content link, the per-change status), with the local model's saved
   readings of 2 December instead of a model call; a regression check of the rules, not a measurement of a
   model. Section 10 of the notebook reads it; sections 7 and 8 carry dated corrections of that day.
-- `daten/z4/2026-12-11-z4-primary-run.md`: a byte copy of `docs/evidence/2026-12-11-z4-primary-run.md`, the
+- `daten/z4/2026-12-11-z4-primary-run.md.txt`: a byte copy of `docs/evidence/2026-12-11-z4-primary-run.md`, the
   published aggregates of the protected Z4 run and of the control of planted errors. Sections 11 to 14 read its
   run, judge, variant, usage and cost tables and name the line each value comes from; they read no per-family range
   and no per-question count.
