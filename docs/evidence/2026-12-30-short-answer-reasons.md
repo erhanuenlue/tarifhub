@@ -1,6 +1,6 @@
 # The short answer on the main page says why
 
-**On `/change-analyst` the step «Antwort» shows why a position changed. When a point in a list of reasons names the position, that list comes first. The excerpt keeps its introduction and the whole points about that position. History and the other points remain in the whole answer.**
+**On `/change-analyst` the step «Antwort» shows why a position changed. A headline based on a reason, description or link between positions keeps its page cut-out. Otherwise, lists of reasons with a point naming the position come first. The excerpt keeps their introductions and the whole matching points. History and the other points remain in the whole answer.**
 
 | | |
 |---|---|
