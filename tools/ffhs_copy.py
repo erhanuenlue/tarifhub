@@ -204,9 +204,9 @@ EXCLUDE = {
 # The groups of "Nicht in diesem Ordner" in ABGRENZUNG.md: title, reason, entries. Every entry of EXCLUDE is in one.
 LEFT_BASE = "Seiten, Nachweise und Zeichnungsquellen der Basis"
 ABSENT = (
-    (LEFT_BASE, "Beschreiben die übernommene Basis; die Projektarbeit steht in eigenen Seiten unter `docs/`.", (*BASE_DOCS, *BASE_REMAINS)),
-    ("Vortrag und Berichte der Basis", "Gehören zum Abschluss der Basis und sagen nichts über die Projektarbeit.", BASE_REPORTS),
-    ("Arbeitsmaterial der Basis", "Aufträge, Notizen und Werkzeuge, mit denen die Basis entstand; das Produkt braucht nichts davon.", BASE_MATERIAL),
+    (LEFT_BASE, "Gehören zur übernommenen Basis oder führen deren Unterlagen fort; die Projektarbeit steht in eigenen Seiten unter `docs/`.", (*BASE_DOCS, *BASE_REMAINS)),
+    ("Vortrag und Berichte der Basis", "Vortrag, Berichte und Gliederungen zur übernommenen Basis.", BASE_REPORTS),
+    ("Arbeitsmaterial der Basis", "Aufträge, Notizen und Werkzeuge aus der Arbeit an der Basis; das Produkt braucht nichts davon.", BASE_MATERIAL),
     ("Platzhalter der Basis", "Zwei angefangene Apps der Basis, nicht Teil der Projektarbeit; keine Seite der Projektarbeit braucht sie.", PLACEHOLDERS),
     ("Messplan vom 2. August 2026", "Vorbereitung und kein Beitrag: Er plant eine Messung der Agenten-Einrichtung, und keine Seite verlinkt ihn.", (MEASUREMENT_PLAN,)),
     ("Skills, Einstellungen und Notizen der Programmieragenten", "Arbeitsmittel der Entwicklungssitzungen, nicht Teil des Produkts.",
@@ -2074,8 +2074,8 @@ def abgrenzung_text(repo: Path, commit: str, self_text: str | None = None) -> st
         "",
         *absent_table(repo, commit),
         "",
-        "Kommentare in unverändertem Code der Basis nennen noch einige dieser Dateien. Kein Test, kein Import und kein Befehl",
-        "dieses Ordners liest eine davon.",
+        "Kommentare in unverändertem Code der Basis nennen noch einige dieser Dateien. Kein Test, kein Import und kein Befehl,",
+        "der in diesem Ordner läuft, liest eine davon.",
         "",
         "## Nachprüfen",
         "",
