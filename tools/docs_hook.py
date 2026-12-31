@@ -6,13 +6,15 @@ a repository's file view, which shows them as they are, and the site, which has 
 - A relative link to a file or folder that is in the repository and not on the site leads to the repository on GitHub:
   <repo_url>/blob/main/<path>, tree/ for a folder. A link to something that does not exist stays a warning, so
   `--strict` fails; MkDocs itself only mentions such a link when its target has no file extension.
-- An anchor with an umlaut, the way GitLab and GitHub name a heading, loses it on the site, whose anchors are ASCII.
+- An anchor stands in the pages the way GitLab and GitHub name a heading. The site's anchors are ASCII and never hold two
+  hyphens in a row, so an umlaut and a doubled hyphen go: #14--für becomes #14-fur.
 
 Pictures are left to MkDocs: one that the site does not hold cannot be shown there.
 """
 
 import logging
 import posixpath
+import re
 import unicodedata
 import urllib.parse
 from pathlib import Path
@@ -68,6 +70,7 @@ def target(url, page, files, config):
     if parts.scheme or parts.netloc or url.startswith(("/", "\\")) or AMP_SUBSTITUTE in url:
         return url
     anchor = unicodedata.normalize("NFKD", urllib.parse.unquote(parts.fragment)).encode("ascii", "ignore").decode()
+    anchor = re.sub("-+", "-", anchor)
     if not parts.path:
         return parts._replace(fragment=anchor).geturl()
     path = urllib.parse.unquote(parts.path)

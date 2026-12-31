@@ -9,7 +9,7 @@ ones do (counted on the rows that landed with #274). So the line confirms nothin
 |---|---|
 | Page | `/change-analyst/vergleichsarm`, below the mark and the source buttons of each statement shown |
 | Written by | Code (`tools/commentary_rag/position_link.py`), from the cited passages, the positions asked about and the whole commentary. It is never given the statement's text |
-| Why | The judges read a statement beside its passages and are not told which position was asked about. Of the 35 statements that Erhan did not judge «belegt» in [entry 14](human-ratings.md#14-71-freigegebene-aussagen-bogen-zu-paar-b-19-dezember-2026), 33 have a remark on that tie |
+| Why | The judges read a statement beside its passages and are not told which position was asked about. Of the 35 statements that Erhan did not judge «belegt» in [entry 14](human-ratings.md#14--71-freigegebene-aussagen-bogen-zu-paar-b-19-dezember-2026), 33 have a remark on that tie |
 | What stays | The release gate, its thresholds, the judges, the 174 answers of the product page and every stored run. The line is made after the gate, from what the gate released |
 
 ## What the line says

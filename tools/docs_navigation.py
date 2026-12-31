@@ -6,7 +6,8 @@ is the one source for which pages belong to the documentation and in which order
 pages. A new page needs a nav entry and one run of this script. Standard library only, no git.
 
     python3 tools/docs_navigation.py            # write the blocks
-    python3 tools/docs_navigation.py --check    # write nothing, name every missing or stale block, exit 1
+    python3 tools/docs_navigation.py --check    # write nothing, name every missing or stale block and every link to a
+                                                # heading that GitLab and GitHub do not find, exit 1
 
 Every block stands between two comment lines, <!-- NAME:start --> and <!-- NAME:end -->:
 
@@ -28,6 +29,7 @@ from __future__ import annotations
 import argparse
 import dataclasses
 import fnmatch
+import functools
 import posixpath
 import re
 import sys
@@ -44,6 +46,8 @@ REQUIRED = {CONTENTS: ("chapters", "contents"), CHAPTER_LIST: ("chapters",), REG
 MARKER = re.compile(rf"^<!-- ({'|'.join(BLOCKS)}):(start|end) -->\s*$")
 FENCE = re.compile(r"^[ \t>]*(`{3,}|~{3,})")
 HEADING = re.compile(r"^ {0,3}(#{1,6})[ \t]+(.*?)(?:[ \t]+#+)?\s*$")
+# Fixed before a measurement, its SHA-256 stands in the results: one link of it opens its page at the top.
+SEALED = ("evidence/2026-12-25-causal-judges/plan.md",)
 LINK = re.compile(r"\]\(\s*<?([^)\s>]+)|^ {0,3}\[[^\]]+\]:\s*<?([^\s>]+)")
 
 
@@ -188,18 +192,21 @@ def plain(markdown: str) -> str:
     return re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", markdown).strip()
 
 
+def gitlab(heading: str) -> str:
+    """The anchor GitLab and GitHub give a heading. Punctuation goes and every space becomes a hyphen: 14 · 71 is 14--71."""
+    text = re.sub(r"<[^>]+>|[`*]", "", plain(heading)).strip().lower()
+    slug = re.sub(r"[^\w\- ]", "", text).replace(" ", "-")
+    return f"anchor-{slug}" if slug.isdigit() else slug
+
+
 def anchor(headings: list[str], n: int) -> str:
     """The anchor of the n-th heading, or "" when GitLab and the site give it different ones."""
     def of(rule) -> str:
-        before = [rule(re.sub(r"[`*]", "", plain(h))) for h in headings[: n + 1]]
+        before = [rule(h) for h in headings[: n + 1]]
         return before[-1] if before[-1] not in before[:-1] else ""  # repeated: -1 in GitLab, _1 on the site
 
-    def gitlab(text: str) -> str:
-        slug = re.sub(r"-+", "-", re.sub(r"[^\w\- ]", "", text.strip().lower()).replace(" ", "-"))
-        return f"anchor-{slug}" if slug.isdigit() else slug
-
-    def site(text: str) -> str:
-        bare = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+    def site(heading: str) -> str:
+        bare = unicodedata.normalize("NFKD", re.sub(r"[`*]", "", plain(heading))).encode("ascii", "ignore").decode()
         return re.sub(r"[-\s]+", "-", re.sub(r"[^\w\s-]", "", bare).strip().lower())
 
     return of(gitlab) if of(gitlab) == of(site) else ""
@@ -422,10 +429,45 @@ def plan(docs: Path) -> tuple[list[tuple[Path, str]], list[str]]:
     return changes, wrong
 
 
+def lost_anchors(docs: Path) -> list[tuple[Path, int, str, str]]:
+    """Links to a heading that GitLab and GitHub do not find: file, line, anchor, and the right one if it is certain.
+    They open the page at its top and say nothing. The site is no witness: docs_hook.py translates anchors for it."""
+    def shown(file: Path) -> list[tuple[int, str]]:
+        lines = file.read_text(encoding="utf-8", errors="surrogateescape").split("\n")
+        return [(n, line) for n, (line, text) in enumerate(zip(lines, prose(lines)), start=1) if text]
+
+    @functools.cache
+    def anchors(file: Path) -> set[str]:
+        found: dict[str, int] = {}
+        for name in (gitlab(m.group(2)) for _, line in shown(file) if (m := HEADING.match(line))):
+            found[name] = found.get(name, -1) + 1
+        own = {name for _, line in shown(file) for name in re.findall(r"<[^>]*\b(?:id|name)=\"([^\"]+)\"", line)}
+        return own | set(found) | {f"{name}-{i}" for name, times in found.items() for i in range(1, times + 1)}
+
+    lost = []
+    for file in [*sorted(docs.parent.glob("*.md")), *sorted(docs.rglob("*.md"))]:
+        if file.relative_to(docs.parent).as_posix() in {f"{docs.name}/{path}" for path in SEALED}:
+            continue
+        for n, line in shown(file):
+            for match in LINK.finditer(re.sub(r"(`+)(?!`).*?(?<!`)\1(?!`)", "", line)):
+                url = urllib.parse.urlsplit(match.group(1) or match.group(2))
+                target = (file.parent / urllib.parse.unquote(url.path)).resolve() if url.path else file
+                if url.scheme or url.netloc or not url.fragment or target.suffix != ".md" or not target.is_file():
+                    continue
+                names, name = anchors(target), urllib.parse.unquote(url.fragment)
+                if name not in names:
+                    alike = [other for other in names if re.sub("-+", "-", other) == re.sub("-+", "-", name)]
+                    lost.append((file, n, url.fragment, alike[0] if len(alike) == 1 else ""))
+    return lost
+
+
 def problems(docs: Path = DOCS) -> list[str]:
     """What `--check` reports, for the hook of the site."""
     try:
-        return plan(docs)[1]
+        return plan(docs)[1] + [
+            f"{file.relative_to(docs.parent).as_posix()}:{n}: GitLab and GitHub find no heading #{name}" + (f", write #{right}" if right else "")
+            for file, n, name, right in lost_anchors(docs)
+        ]
     except Unusable as error:
         return [str(error)]
 
@@ -435,14 +477,15 @@ def main(argv: list[str] | None = None, docs: Path = DOCS) -> int:
     parser.add_argument("--check", action="store_true", help="write nothing, name every missing or stale block, exit 1")
     check = parser.parse_args(argv).check
     try:
-        changes, wrong = plan(docs)
+        changes, _ = plan(docs)
     except Unusable as error:
         print(f"docs_navigation: {error}. Nothing was written.", file=sys.stderr)
         return 1
     if check:
+        wrong = problems(docs)
         for problem in wrong:
             print(problem)
-        print(f"docs_navigation: {len(wrong)} block(s) missing or stale" + (", run python3 tools/docs_navigation.py" if wrong else ""))
+        print(f"docs_navigation: {len(wrong)} finding(s)" + (", python3 tools/docs_navigation.py writes the blocks" if wrong else ""))
         return 1 if wrong else 0
     for file, text in changes:
         with file.open("w", encoding="utf-8", errors="surrogateescape", newline="") as handle:

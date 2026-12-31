@@ -48,11 +48,11 @@ Many tokens, many lines and many tests prove no quality. What the product can do
 
 ### An agent may search again
 
-On 15 November [all 5 missing required statements](evidence/2026-11-15-commentary-generation.md#human-review-completed-2026-11-15), of 19 in all, belonged to one development case; its evidence lay behind the five passages the model had received. So an agent, a model that may search again, was built, within limits set by code ([ADR-026](adr/026-commentary-evidence-search.md)). By 22 November it had a full yes in [5 of 5 main cases](evidence/human-ratings.md#3-drei-suchvarianten-in-phase-3-verblindet-21-und-22-november-2026), a plain search with ten passages in 4. With one run per case and one rater, plain search stayed the recommendation.
+On 15 November [all 5 missing required statements](evidence/2026-11-15-commentary-generation.md#human-review-completed-2026-11-15), of 19 in all, belonged to one development case; its evidence lay behind the five passages the model had received. So an agent, a model that may search again, was built, within limits set by code ([ADR-026](adr/026-commentary-evidence-search.md)). By 22 November it had a full yes in [5 of 5 main cases](evidence/human-ratings.md#3--drei-suchvarianten-in-phase-3-verblindet-21-und-22-november-2026), a plain search with ten passages in 4. With one run per case and one rater, plain search stayed the recommendation.
 
 ### An extension without a gain
 
-The agent then had to state which parts of a question were covered. In one run, rated on 29 November, it solved [18 of 19 development cases](evidence/human-ratings.md#4-drei-suchvarianten-in-phase-4-verblindet-25-und-29-november-2026), and so did both other variants. The author closed this as exploratory, not adopted ([ADR-027](adr/027-coverage-decision.md)).
+The agent then had to state which parts of a question were covered. In one run, rated on 29 November, it solved [18 of 19 development cases](evidence/human-ratings.md#4--drei-suchvarianten-in-phase-4-verblindet-25-und-29-november-2026), and so did both other variants. The author closed this as exploratory, not adopted ([ADR-027](adr/027-coverage-decision.md)).
 
 ### A training that is not decidable
 
@@ -64,7 +64,7 @@ On 9 and 10 December four models judged another model's 60 answers to 20 frozen 
 
 ### Code builds the answer
 
-On 15 December the author decided to show [only statements that the checks confirm](evidence/2026-12-15-verify-display.md). On 19 December he found [35 of 71 released statements](evidence/human-ratings.md#14-71-freigegebene-aussagen-bogen-zu-paar-b-19-dezember-2026) not fully supported: development questions, one reader, withheld statements not judged. Most lacked a clear link to the position asked about, which the checking models had not been told. He decided that code builds the answer, from official values and sentences he approves one by one ([ADR-037](adr/037-evidence-answer.md)).
+On 15 December the author decided to show [only statements that the checks confirm](evidence/2026-12-15-verify-display.md). On 19 December he found [35 of 71 released statements](evidence/human-ratings.md#14--71-freigegebene-aussagen-bogen-zu-paar-b-19-dezember-2026) not fully supported: development questions, one reader, withheld statements not judged. Most lacked a clear link to the position asked about, which the checking models had not been told. He decided that code builds the answer, from official values and sentences he approves one by one ([ADR-037](adr/037-evidence-answer.md)).
 
 ### Simple search stays the default
 
@@ -72,7 +72,7 @@ On 21 December [the shown answer stayed the same](evidence/2026-12-21-search-way
 
 ### Supported, complete, useful
 
-On 21 December the author judged six answers: all 27 units with a source were supported and 6 of 6 answers useful, but [only 3 of 6 complete](evidence/human-ratings.md#21-einfache-suche-und-agent-21-dezember-2026). On 23 December the page still called position 1368.00 «Vollständig geprüft» (completely checked), although 11 of the 20 whole sentences of the commentary's section 2.5 had [never been put before him](evidence/2026-12-23-section-2-5.md) for it. After that he judged two of these answers three times the same day, the one on 1368.00 and the one on 4700.00 together with 1368.00:
+On 21 December the author judged six answers: all 27 units with a source were supported and 6 of 6 answers useful, but [only 3 of 6 complete](evidence/human-ratings.md#21--einfache-suche-und-agent-21-dezember-2026). On 23 December the page still called position 1368.00 «Vollständig geprüft» (completely checked), although 11 of the 20 whole sentences of the commentary's section 2.5 had [never been put before him](evidence/2026-12-23-section-2-5.md) for it. After that he judged two of these answers three times the same day, the one on 1368.00 and the one on 4700.00 together with 1368.00:
 
 | What had changed before | Complete | Useful |
 |---|---|---|
@@ -104,8 +104,8 @@ Code builds the line only between two positions named in the question ([`tools/c
 
 ## Challenges
 
-- **Statements of a model were often not fully supported.** Of 45 statements of Qwen3.5-9B, 36 that the source check had released and 9 others, the author [objected to 12](evidence/human-ratings.md#31-45-aussagen-des-neuen-lokalen-modells-blatt-45-24-dezember-2026) on 24 December, 11 of them as [partly supported](evidence/2026-12-24-local-model-switch/blind-sheet.md): the core holds, but an essential detail is missing, sharpened or tied to the wrong thing.
-- **The models that check had to be checked themselves.** Against the whole commentary the author found [3 of 25 shown statements](evidence/human-ratings.md#10-25-gezeigte-aussagen-bogen-s4-15-dezember-2026) partly supported on 15 December; both checking models had confirmed all three.
+- **Statements of a model were often not fully supported.** Of 45 statements of Qwen3.5-9B, 36 that the source check had released and 9 others, the author [objected to 12](evidence/human-ratings.md#31--45-aussagen-des-neuen-lokalen-modells-blatt-45-24-dezember-2026) on 24 December, 11 of them as [partly supported](evidence/2026-12-24-local-model-switch/blind-sheet.md): the core holds, but an essential detail is missing, sharpened or tied to the wrong thing.
+- **The models that check had to be checked themselves.** Against the whole commentary the author found [3 of 25 shown statements](evidence/human-ratings.md#10--25-gezeigte-aussagen-bogen-s4-15-dezember-2026) partly supported on 15 December; both checking models had confirmed all three.
 - **Suitable training material was scarce.** The LoRA comparison rests on [17 development entries](evidence/2026-12-23-z3-dataset-v2.md), all of one kind of change.
 
 ## Lessons

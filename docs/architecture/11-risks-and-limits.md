@@ -142,7 +142,7 @@ The two findings come from the [audit of the agent loops](../evidence/2026-12-22
 None of this is planned, agreed or built. The five steps follow from the limits above.
 
 1. **Write down when a sentence of the commentary holds for a position.** Of the 35 statements that the author did not find fully supported, 33 carry his remark on a missing or unclear tie to the position asked about
-   ([entry 14, in German](../evidence/human-ratings.md#14-71-freigegebene-aussagen-bogen-zu-paar-b-19-dezember-2026)), and no model that is switched on checks this today ([limits](../evidence/2026-12-26-position-link.md#limits)).
+   ([entry 14, in German](../evidence/human-ratings.md#14--71-freigegebene-aussagen-bogen-zu-paar-b-19-dezember-2026)), and no model that is switched on checks this today ([limits](../evidence/2026-12-26-position-link.md#limits)).
    The measure would be how often two people who apply the written rule to the same cases, blind, reach the same verdict.
 2. **Account for the whole commentary.** Every sentence would be assigned to a position, left out with a reason, or marked as open. Today only the sections that an answer quotes are walked through;
    35 sentences that name no position number, in four other sections, are on no approval sheet ([limits](../evidence/2026-12-25-second-round-fixes.md#limits)).

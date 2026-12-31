@@ -467,9 +467,9 @@ def test_the_guard_reads_every_cell_of_the_notebook_by_what_it_shows(cell, store
 # --- what is stored ------------------------------------------------------------------------------------
 
 # Corrections of pipeline.py after the stored runs of 28 December 2026, now and then: two sentences for rare cases that
-# did not occur in them, the type every output goes out as, and the table the index got later. The tests below hold that
-# nothing else changed and that the notebook shows exactly what this code makes of the stored steps. The next stored run
-# empties this table.
+# did not occur in them, the type every output goes out as, the table the index got later, and the colours that a dark page
+# made unreadable. The tests below hold that nothing else changed and that the notebook shows exactly what this code makes
+# of the stored steps. The next stored run empties this table.
 CORRECTED_SINCE = (
     ('"Code; ein KI-Modell trug diesmal nichts bei"', '"Code; Vektoren und Lesungen waren schon da"'),
     (
@@ -513,6 +513,17 @@ _LATER = {f"{_INDEX}stated_date": "jedes Datum, das je für ein Dokument angegeb
         '''for name, what in others.items()], ("Tabelle", "Wozu", "Zeilen"), f"Die übrigen {rest} Tabellen")''',
         '''for name, what in OTHERS.items()], ("Tabelle", "Wozu", "Zeilen"), "Die übrigen acht Tabellen")''',
     ),
+    (
+        '''# HTML with a plain text beside it. GitHub drops the colours, so nothing is said by a colour alone. GitLab keeps them, on a
+# light or a dark page, so what sets a colour sets its ground too. The colours are those of docs/brand/tokens.css.
+''',
+        '''# HTML with a plain text beside it: GitLab and GitHub show the first and drop its colours, so nothing is said
+# by a colour alone. The colours are those of docs/brand/tokens.css.
+''',
+    ),
+    ('<code style="background:{GROUND};color:{NAVY};font-weight:600">', '<code style="color:{NAVY};font-weight:600">'),
+    ('f"<em>{text}</em>"', """f'<span style="color:{SLATE}"><em>{text}</em></span>'"""),
+    ("background:{GROUND};color:{SLATE};border:1px", "background:{GROUND};border:1px"),
 )
 
 
@@ -546,6 +557,13 @@ def _without_the_moment(label: dict[str, str]) -> dict[str, str]:
     """A label without its time, system and run ID, which are those of the process that made it."""
     moment = r"\d\d\.\d\d\.\d{4}, \d\d:\d\d Uhr \(UTC[+-]\d\d:\d\d\) · [^·<\n]+?(?= · )"
     return {kind: re.sub(r"Lauf-ID: [\w-]+", "Lauf-ID", re.sub(moment, "Zeit · System", text)) for kind, text in label.items()}
+
+
+def test_what_sets_a_colour_sets_its_ground():
+    """GitLab shows the notebook on a light or a dark page: a colour without a ground, or a ground without one, is lost there."""
+    styles = re.findall(r'style="([^"]*)"', "".join("".join(o["data"].get("text/markdown", "")) for c in CODE for o in c["outputs"]))
+    set_here = [{rule.partition(":")[0].strip() for rule in style.split(";")} & {"color", "background"} for style in styles]
+    assert {"color", "background"} in set_here and all(len(both) != 1 for both in set_here)
 
 
 def test_the_notebook_shows_exactly_what_this_code_makes_of_the_stored_steps(monkeypatch):

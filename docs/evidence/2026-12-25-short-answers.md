@@ -53,7 +53,7 @@ named there out of the new answer and gets the old one back, for all 176. So not
 ## Who approved what
 
 Erhan is the only rater and the author of the system. He answered 16 questions on the sheet `kurzfassung-c14d8c4e507b` ([entry 34 of his
-ratings](human-ratings.md#34-kurzfassungen-am-anfang-der-antworten-25-dezember-2026)): 12 «ja», version B at P8, both sentences at P9, and «nein» at P13 and P14.
+ratings](human-ratings.md#34--kurzfassungen-am-anfang-der-antworten-25-dezember-2026)): 12 «ja», version B at P8, both sentences at P9, and «nein» at P13 and P14.
 
 He worded five texts himself, in a message of the same day. Both refused texts stay on record as refused beside his own:
 

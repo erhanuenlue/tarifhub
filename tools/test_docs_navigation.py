@@ -60,7 +60,7 @@ PAGES = {
     "evidence/2026-01-03-code.md": "# Only in code\n",
     "evidence/2026-01-04-nobody.md": "# Nobody links it\n",
     "evidence/2026-01-09-left-out.md": "# Out\n",
-    "evidence/human-ratings.md": "# Ratings\n",
+    "evidence/human-ratings.md": "# Ratings\n\n## A\n",
     "method/deep/page.md": "# Deep page\n\nEnd without a line break",
 }
 
@@ -224,6 +224,26 @@ class Check(Case):
 
     def test_text_beside_a_line_counts_as_stale(self) -> None:
         self.finds("adr/020-first.md", "\n\n<!-- page-navigation-top:end -->", "\nmine\n\n<!-- page-navigation-top:end -->", "page-navigation-top is stale")
+
+    def test_a_link_to_a_heading_as_gitlab_and_github_name_it(self) -> None:
+        self.write("evidence/human-ratings.md", '# Ratings\n\n## 14 · 71 Sätze, `a_b`\n\n## A\n\n## Twice\n\n## Twice\n\n<a id="own"></a>\n\n```\n## code\n```\n')
+        for name, told in (
+            ("14--71-sätze-a_b", ""), ("14--71-s%C3%A4tze-a_b", ""), ("twice", ""), ("twice-1", ""), ("own", ""),
+            ("14-71-sätze-a_b", ", write #14--71-sätze-a_b"), ("14--71-satze-a_b", ""), ("twice_1", ""), ("twice-2", ""), ("code", ""),
+        ):
+            with self.subTest(name):
+                self.write("evidence/2026-01-03-code.md", f"# Page\n\n`[no](human-ratings.md#gone)` [a](human-ratings.md#{name}) [b](gone.md#x) [c](#page)\n")
+                code, out = self.run_script("--check")
+                good = name in ("14--71-sätze-a_b", "14--71-s%C3%A4tze-a_b", "twice", "twice-1", "own")
+                self.assertEqual(code, 0 if good else 1, out)
+                if not good:
+                    self.assertIn(f"docs/evidence/2026-01-03-code.md:3: GitLab and GitHub find no heading #{name}{told}\n", out)
+
+    def test_the_sealed_page_and_the_readme_beside_the_docs(self) -> None:
+        self.write(nav.SEALED[0], "# Plan\n\n[a](#gone)\n")
+        self.assertEqual(self.run_script("--check")[0], 0)
+        self.write("../README.md", "# Top\n\n[a](docs/adr/README.md#gone)\n")
+        self.assertIn("README.md:3: GitLab and GitHub find no heading #gone\n", self.run_script("--check")[1])
 
 
 class Refuses(Case):

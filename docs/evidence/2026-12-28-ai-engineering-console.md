@@ -37,7 +37,7 @@ dieselben ([Vergleich](#ist-das-system-dasselbe)). Die bisherige Seite steht gan
 ## Was eine Linie heisst
 
 Eine Linie heisst: Das Modell nennt diese Stelle als Beleg für diese Aussage, und die Aussage hat die ganze Prüfung bestanden. Sie heisst nicht, dass die Aussage stimmt.
-Von 71 Aussagen, die alle Prüfungen bestanden hatten, waren nach dem Urteil des Autors 35 nicht voll belegt ([Eintrag 14](human-ratings.md#14-71-freigegebene-aussagen-bogen-zu-paar-b-19-dezember-2026)). Das sagt auch die Seite, unter
+Von 71 Aussagen, die alle Prüfungen bestanden hatten, waren nach dem Urteil des Autors 35 nicht voll belegt ([Eintrag 14](human-ratings.md#14--71-freigegebene-aussagen-bogen-zu-paar-b-19-dezember-2026)). Das sagt auch die Seite, unter
 «Messung», «Entwurf». Zu einer zurückgehaltenen Aussage stehen nur ihre Nummer und der Grund: Was sie zitiert hat, sagt die Antwort der API nicht.
 
 Während des Laufs meldet der Server nur, was geschehen ist: gefundene Stellen, die Suchwörter des Modells, wie viele Aussagen geschrieben sind, wie viele Antworten der Prüfmodelle da sind.

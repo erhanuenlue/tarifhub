@@ -685,8 +685,8 @@ def statements(run: Mapping) -> list[dict]:
 
 
 # --- showing -------------------------------------------------------------------------------------------
-# HTML with a plain text beside it: GitLab and GitHub show the first and drop its colours, so nothing is said
-# by a colour alone. The colours are those of docs/brand/tokens.css.
+# HTML with a plain text beside it. GitHub drops the colours, so nothing is said by a colour alone. GitLab keeps them, on a
+# light or a dark page, so what sets a colour sets its ground too. The colours are those of docs/brand/tokens.css.
 
 NAVY, SKY, SLATE, LINE, GROUND = "#0C4A6E", "#0EA5E9", "#475569", "#E2E8F0", "#F8FAFC"
 
@@ -760,11 +760,11 @@ def cell(value) -> str:
     """One cell: a frozen value and a model's text are marked in words or type, never by colour alone."""
     text = html.escape(str(value)).replace("\n", "<br>")
     if isinstance(value, Frozen):
-        return f'<code style="color:{NAVY};font-weight:600">{text}</code>'
+        return f'<code style="background:{GROUND};color:{NAVY};font-weight:600">{text}</code>'
     if _PASSAGE_ID.fullmatch(text):
         return f'<span style="white-space:nowrap">{text}</span>'
     if isinstance(value, ByModel):
-        return f'<span style="color:{SLATE}"><em>{text}</em></span>'
+        return f"<em>{text}</em>"
     return text
 
 
@@ -788,7 +788,7 @@ def text(title: str, content: str, *, by_model: bool = False) -> None:
     name = f"{title} (Text der KI)" if by_model else title
     emit(
         f"<p><strong>{html.escape(name)}</strong></p>"
-        f'<pre style="white-space:pre-wrap;word-break:normal;background:{GROUND};border:1px solid {LINE};padding:8px 12px">{html.escape(content)}</pre>',
+        f'<pre style="white-space:pre-wrap;word-break:normal;background:{GROUND};color:{SLATE};border:1px solid {LINE};padding:8px 12px">{html.escape(content)}</pre>',
         f"{name}\n{content}",
     )
 

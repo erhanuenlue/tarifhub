@@ -44,11 +44,11 @@ PAGES = {
     "docs/architecture/README.md": "# Architecture\n\n<!-- chapters:start -->\n<!-- chapters:end -->\n",
     "docs/architecture/01-goals.md": "# Goals\n\n[readme](../../README.md)\n\n## Aim\n",
     "docs/adr/README.md": "# Register\n\n<!-- adr-register:start -->\n<!-- adr-register:end -->\n",
-    "docs/evidence/README.md": "# Records\n\n<!-- evidence-records:start -->\n<!-- evidence-records:end -->\n\n## Für alle\n",
+    "docs/evidence/README.md": "# Records\n\n<!-- evidence-records:start -->\n<!-- evidence-records:end -->\n\n## Für alle\n\n## 14 · 71 für x\n",
     "docs/evidence/raw/data.json": "{}\n",
     "docs/evidence/raw/film.mp4": "film",
     "docs/evidence/raw/a b.json": "{}\n",
-    "docs/arc42/old.md": "# Old\n",
+    "docs/arc42/old.md": "# Old\n\n## Für x\n",
     "docs/picture.png": "png",
     "docs/page.md": "# Page\n\nText.\n",
     "README.md": "# Top\n",
@@ -85,7 +85,7 @@ class Site(unittest.TestCase):
 
     def link(self, written: str) -> str:
         """The address on the site for a link of docs/page.md."""
-        code, log = self.build(f"# Page\n\nHere is [the link]({written}).\n")
+        code, log = self.build(f"# Page\n\nHere is [the link]({written}).\n\n## Für\n")
         self.assertEqual(code, 0, log)
         return re.search(r'<a href="([^"]*)">the link</a>', self.html("page/index.html")).group(1)
 
@@ -109,6 +109,7 @@ class Site(unittest.TestCase):
             ("adr/README.md", "../adr/"), ("adr/", "../adr/"), ("evidence", "../evidence/"), ("picture.png", "../picture.png"),
             ("architecture/01-goals.md#aim", "../architecture/01-goals/#aim"), ("#für", "#fur"),
             ("evidence/README.md#für-alle", "../evidence/#fur-alle"), ("evidence/README.md#f%C3%BCr-alle", "../evidence/#fur-alle"),
+            ("evidence/README.md#14--71-für-x", "../evidence/#14-71-fur-x"),
             ("https://example.org/a.json", "https://example.org/a.json"), ("mailto:a@example.org", "mailto:a@example.org"),
         ):
             with self.subTest(written):

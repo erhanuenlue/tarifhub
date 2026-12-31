@@ -308,7 +308,7 @@ Erhan.
 
 ### 6 · Referenz E1 (11. Dezember 2026)
 
-- **Datei:** [Z4-Lauf, Abschnitte 1, 3 und 8](2026-12-11-z4-primary-run.md#1-each-judge-against-e1-n-20). Die Einzelurteile
+- **Datei:** [Z4-Lauf, Abschnitte 1, 3 und 8](2026-12-11-z4-primary-run.md#1-each-judge-against-e1-n--20). Die Einzelurteile
   liegen lokal.
 - **Umfang:** 20 Antworten, eine je Frage. Das Paket zeigte die Variante nicht.
 - **Kriterien:** `tools/commentary_rag/z4/BEWERTUNGSANLEITUNG.md`. «ja»: jede Pflichtaussage stimmt und die Quellen tragen die
@@ -895,7 +895,7 @@ Erhan.
   Der Schlüssel ist seit dem 17. Dezember öffentlich, und Erhan baut das System. Die Zahlen je Route stehen seit dem Tag in diesem
   Repository, an dem dieser Eintrag auf `main` kam. Den Blindbogen zu #201 und #202 hatte Erhan da noch nicht beurteilt. Er wurde
   gebeten, die Zahlen vorher nicht zu lesen.
-- **Nachtrag vom 24. Dezember 2026:** Der Bogen zu #202 ist beurteilt, an Aussagen des neuen Modells der lokalen Route: [Eintrag 31](#31-45-aussagen-des-neuen-lokalen-modells-blatt-45-24-dezember-2026)
+- **Nachtrag vom 24. Dezember 2026:** Der Bogen zu #202 ist beurteilt, an Aussagen des neuen Modells der lokalen Route: [Eintrag 31](#31--45-aussagen-des-neuen-lokalen-modells-blatt-45-24-dezember-2026)
   und [Evidenzseite](2026-12-24-local-model-switch.md). #201 wird nicht durchgeführt (Erhan, 23. Dezember 2026).
 
 ## Nach den Entscheiden zu Abschnitt 2.5
