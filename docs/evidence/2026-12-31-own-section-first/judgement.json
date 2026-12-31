@@ -1,0 +1,51 @@
+{
+ "schema": "entwurf-urteil/1",
+ "sheet": "entwurf1-4ec2652dbf9f",
+ "urteil_von": "Erhan, Autor und menschliche Referenz",
+ "kopiert": "2026-12-31T14:16:24.557Z",
+ "offen": [],
+ "antworten": {
+  "E1": {
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "Empfehlung (CHF 10) und EDI-Entscheid (CHF 5) sind klar getrennt. Der Entwurf ordnet die Frist bis 30. Juni 2028 richtig dem Screening zu. Für den schnellen Überblick würde ich «Auftragstaxe» direkt neben 4700.00 nennen.",
+   "zeit": "2026-12-31T14:06:06.728Z"
+  },
+  "E2": {
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "Die Aufteilung der erwarteten Einsparungen auf zwei Massnahmen ist nachvollziehbar. Beim Screening bleibt erkennbar, dass der Verzicht des einzigen Anbieters auf solche Zahlungen eine Annahme ist. Als Beleg für die beiden Beträge von je CHF 42,5 Mio. ist S. 4 entscheidend.",
+   "zeit": "2026-12-31T14:06:30.483Z"
+  },
+  "E3": {
+   "korrekt": "ja",
+   "vollstaendig": "nein",
+   "brauchbar": "nein",
+   "bemerkung": "Tarifwerte und Empfehlung stimmen. Warum aus dem Vorschlag von CHF 10 eine Kürzung um CHF 5 wurde, bleibt offen. Es fehlen der EDI-Entscheid mit Aufteilung auf zwei Massnahmen, das Inkrafttreten des Beschlusses, die Folgen für Zuschläge und Screening sowie das Monitoring (S. 4–7).",
+   "zeit": "2026-12-31T14:06:50.379Z"
+  },
+  "E4": {
+   "korrekt": "ja",
+   "vollstaendig": "nein",
+   "brauchbar": "nein",
+   "bemerkung": "Die Werte und der Vorgriff auf transAL-2 stimmen. Der Text erklärt weder den Wegfall der «fees for service» noch die Höhe der Kürzung. Inkrafttreten und Monitoring findet man erst im Beleg auf S. 5. Die Folgen für Zuschläge und Screening fehlen ebenfalls.",
+   "zeit": "2026-12-31T14:07:01.406Z"
+  },
+  "E5": {
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "Die Schätzung zu den bisherigen Zahlungen erklärt die Höhe der Kürzung. Der Ausgleich beim Screening lässt sich direkt nachrechnen. Ich würde das Inkrafttreten am 1. Juli 2026 direkt bei der Erhöhung von 1368.00 nennen, damit es eindeutig von der späteren Neuberechnung getrennt ist.",
+   "zeit": "2026-12-31T14:07:15.983Z"
+  },
+  "E6": {
+   "korrekt": "ja",
+   "vollstaendig": "nein",
+   "brauchbar": "ja",
+   "bemerkung": "Entscheid, Folgen und Fristen sind verständlich. Warum gerade CHF 5 sachgerecht sind, fehlt (S. 5, Abschn. 2.4). Laut vorsichtiger Schätzung wurden bei rund der Hälfte der abgerechneten Auftragstaxen CHF 8 bis 10 vergütet. Das BAG begründet die Kürzung damit sowie mit Wirtschaftlichkeit und Billigkeit.",
+   "zeit": "2026-12-31T14:07:31.298Z"
+  }
+ }
+}

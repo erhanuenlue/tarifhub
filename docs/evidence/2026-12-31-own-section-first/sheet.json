@@ -1,0 +1,53 @@
+{
+ "sheet": "entwurf1-4ec2652dbf9f",
+ "answers": [
+  {
+   "id": "E1",
+   "route": "claude",
+   "arm": "with_rule",
+   "round": 1,
+   "attempt": 1,
+   "run_id": "ca-20261231T103458Z-b2f69056"
+  },
+  {
+   "id": "E2",
+   "route": "claude",
+   "arm": "before",
+   "round": 1,
+   "attempt": 4,
+   "run_id": "ca-20261231T103407Z-4fe2a040"
+  },
+  {
+   "id": "E3",
+   "route": "local",
+   "arm": "with_rule",
+   "round": 1,
+   "attempt": 1,
+   "run_id": "ca-20261231T105311Z-f75be59e"
+  },
+  {
+   "id": "E4",
+   "route": "local",
+   "arm": "before",
+   "round": 1,
+   "attempt": 1,
+   "run_id": "ca-20261231T105214Z-2def53bd"
+  },
+  {
+   "id": "E5",
+   "route": "claude",
+   "arm": "before",
+   "round": 2,
+   "attempt": 1,
+   "run_id": "ca-20261231T103638Z-698b8974"
+  },
+  {
+   "id": "E6",
+   "route": "claude",
+   "arm": "with_rule",
+   "round": 2,
+   "attempt": 1,
+   "run_id": "ca-20261231T103547Z-be06bf69"
+  }
+ ]
+}

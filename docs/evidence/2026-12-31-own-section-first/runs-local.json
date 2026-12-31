@@ -1,0 +1,1525 @@
+{
+ "route": "local",
+ "runs": [
+  {
+   "round": 1,
+   "arm": "before",
+   "attempt": 1,
+   "status": 200,
+   "technical": [],
+   "run_id": "ca-20261231T105214Z-2def53bd",
+   "created_at": "2026-12-31T10:52:14+00:00",
+   "outcome": "answer",
+   "detail": null,
+   "provider": {
+    "route": "local",
+    "model": "qwen3.5:9b-q4_K_M",
+    "think": false,
+    "temperature": 0,
+    "seed": 0,
+    "num_ctx": 16384,
+    "max_output": 8192,
+    "schema_hint": "schema"
+   },
+   "returned_models": [
+    "qwen3.5:9b-q4_K_M"
+   ],
+   "attempts": [],
+   "started": [
+    "2026-07-01/p6/s2.5/3",
+    "2026-07-01/p6/s2.5/4",
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p7/s2.5/1",
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "found": [],
+   "searches": [],
+   "written": [
+    {
+     "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+     "citations": [
+      "2026-07-01/p5/s2.4/3"
+     ],
+     "shown": true,
+     "cause": null
+    },
+    {
+     "text": "Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+     "citations": [
+      "2026-07-01/p5/s2.4/3"
+     ],
+     "shown": false,
+     "cause": "judges_disagree"
+    },
+    {
+     "text": "Die Änderung ist eine im Verhältnis zu transAL-2 vorgezogene Massnahme.",
+     "citations": [
+      "2026-07-01/p5/s2.4/3"
+     ],
+     "shown": true,
+     "cause": null
+    },
+    {
+     "text": "Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen, die Auftragstaxe um CHF 10.- zu reduzieren und so CHF 85 Millionen jährlich einzusparen.",
+     "citations": [
+      "2026-07-01/p6/s2.5/3"
+     ],
+     "shown": false,
+     "cause": "judges_disagree"
+    },
+    {
+     "text": "Das EDI entschied, den Tarif der Auftragstaxe um 5 TP zu reduzieren.",
+     "citations": [
+      "2026-07-01/p6/s2.5/4"
+     ],
+     "shown": false,
+     "cause": "judges_disagree"
+    },
+    {
+     "text": "Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen.",
+     "citations": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "shown": false,
+     "cause": "foreign_reason"
+    },
+    {
+     "text": "Der Tarif der Position 4700.00 beträgt ursprünglich 21.6 TP.",
+     "citations": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "shown": false,
+     "cause": "judges_disagree"
+    }
+   ],
+   "shown": [
+    {
+     "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+     "citations": [],
+     "anchors": [
+      {
+       "claim": "official_amendment",
+       "edition": "2026-07-01",
+       "page": 25,
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441"
+      }
+     ]
+    },
+    {
+     "text": "Die Änderung ist eine im Verhältnis zu transAL-2 vorgezogene Massnahme.",
+     "citations": [
+      "2026-07-01/p5/s2.4/3"
+     ],
+     "notes": [
+      "Zur Quelle, nicht zur Aussage: Abschnitt 2.4 nennt 4700.00 an einer anderen Stelle (S. 4, mit dem Namen «Auftragstaxe»), nicht an der zitierten (S. 5)."
+     ]
+    }
+   ],
+   "source_check": {
+    "status": "ran",
+    "reason": null
+   },
+   "judges": [
+    {
+     "name": "luna",
+     "model": "openai/gpt-6-luna",
+     "calls": 4,
+     "failed": 0,
+     "cost_usd": 0.000323
+    },
+    {
+     "name": "astra",
+     "model": "openai/gpt-6.3-astra",
+     "calls": 1,
+     "failed": 0,
+     "cost_usd": 0.031112
+    }
+   ],
+   "second_check": {
+    "mode": "enforced",
+    "variant": "V1b",
+    "model": "gpt-6.3-astra",
+    "asked": 2,
+    "withheld": 0,
+    "failed": 0,
+    "unusable": 0,
+    "cost_usd": 0.057704
+   },
+   "position_check": {
+    "mode": "baseline",
+    "model": null,
+    "status": null,
+    "cost_usd": null
+   },
+   "tokens": {
+    "input_tokens": 3675,
+    "output_tokens": 396
+   },
+   "cost_usd": 0.089139,
+   "seconds": 57.5
+  },
+  {
+   "round": 1,
+   "arm": "with_rule",
+   "attempt": 1,
+   "status": 200,
+   "technical": [],
+   "run_id": "ca-20261231T105311Z-f75be59e",
+   "created_at": "2026-12-31T10:53:11+00:00",
+   "outcome": "answer",
+   "detail": null,
+   "provider": {
+    "route": "local",
+    "model": "qwen3.5:9b-q4_K_M",
+    "think": false,
+    "temperature": 0,
+    "seed": 0,
+    "num_ctx": 16384,
+    "max_output": 8192,
+    "schema_hint": "schema"
+   },
+   "returned_models": [
+    "qwen3.5:9b-q4_K_M"
+   ],
+   "attempts": [],
+   "started": [
+    "2026-07-01/p4/s2.4/1",
+    "2026-07-01/p4/s2.4/2",
+    "2026-07-01/p4/s2.4/3",
+    "2026-07-01/p5/s2.4/2",
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "found": [],
+   "searches": [],
+   "written": [
+    {
+     "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+     "citations": [],
+     "shown": true,
+     "cause": null
+    },
+    {
+     "text": "Diese Änderung ist im Zusammenhang mit der Empfehlung des Runden Tisches zur Kostendämpfung erfolgt, wonach ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird.",
+     "citations": [
+      "2026-07-01/p4/s2.4/1"
+     ],
+     "shown": false,
+     "cause": "judge_partly"
+    },
+    {
+     "text": "Der Runde Tisch Kostendämpfung empfiehlt, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.",
+     "citations": [
+      "2026-07-01/p4/s2.4/1"
+     ],
+     "shown": true,
+     "cause": null
+    },
+    {
+     "text": "Das EDI hat den Vorschlag aufgenommen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-.",
+     "citations": [
+      "2026-07-01/p4/s2.4/2"
+     ],
+     "shown": false,
+     "cause": "judge_partly"
+    },
+    {
+     "text": "Die Gründe für die Tarifsenkung sind, dass vorsichtig geschätzt wird, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde.",
+     "citations": [
+      "2026-07-01/p5/s2.4/2"
+     ],
+     "shown": false,
+     "cause": "judges_disagree"
+    },
+    {
+     "text": "Die Änderung tritt per 1. Juli 2026 in Kraft.",
+     "citations": [
+      "2026-07-01/p5/s2.4/3"
+     ],
+     "shown": false,
+     "cause": "judges_disagree"
+    }
+   ],
+   "shown": [
+    {
+     "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+     "citations": [],
+     "anchors": [
+      {
+       "claim": "official_amendment",
+       "edition": "2026-07-01",
+       "page": 25,
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441"
+      }
+     ]
+    },
+    {
+     "text": "Der Runde Tisch Kostendämpfung empfiehlt, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.",
+     "citations": [
+      "2026-07-01/p4/s2.4/1"
+     ],
+     "notes": [
+      "Zur Quelle, nicht zur Aussage: Abschnitt 2.4 (S. 4) nennt 4700.00 an der zitierten Stelle, mit dem Namen «Auftragstaxe»."
+     ]
+    }
+   ],
+   "source_check": {
+    "status": "ran",
+    "reason": null
+   },
+   "judges": [
+    {
+     "name": "luna",
+     "model": "openai/gpt-6-luna",
+     "calls": 5,
+     "failed": 0,
+     "cost_usd": 0.000435
+    },
+    {
+     "name": "astra",
+     "model": "openai/gpt-6.3-astra",
+     "calls": 1,
+     "failed": 0,
+     "cost_usd": 0.029528
+    }
+   ],
+   "second_check": {
+    "mode": "enforced",
+    "variant": "V1b",
+    "model": "gpt-6.3-astra",
+    "asked": 3,
+    "withheld": 2,
+    "failed": 0,
+    "unusable": 0,
+    "cost_usd": 0.127904
+   },
+   "position_check": {
+    "mode": "baseline",
+    "model": null,
+    "status": null,
+    "cost_usd": null
+   },
+   "tokens": {
+    "input_tokens": 3113,
+    "output_tokens": 441
+   },
+   "cost_usd": 0.157867,
+   "seconds": 56.1
+  },
+  {
+   "round": 2,
+   "arm": "with_rule",
+   "attempt": 1,
+   "status": 200,
+   "technical": [],
+   "run_id": "ca-20261231T105407Z-dec1253a",
+   "created_at": "2026-12-31T10:54:07+00:00",
+   "outcome": "answer",
+   "detail": null,
+   "provider": {
+    "route": "local",
+    "model": "qwen3.5:9b-q4_K_M",
+    "think": false,
+    "temperature": 0,
+    "seed": 0,
+    "num_ctx": 16384,
+    "max_output": 8192,
+    "schema_hint": "schema"
+   },
+   "returned_models": [
+    "qwen3.5:9b-q4_K_M"
+   ],
+   "attempts": [],
+   "started": [
+    "2026-07-01/p4/s2.4/1",
+    "2026-07-01/p4/s2.4/2",
+    "2026-07-01/p4/s2.4/3",
+    "2026-07-01/p5/s2.4/2",
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "found": [],
+   "searches": [],
+   "written": [
+    {
+     "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+     "citations": [],
+     "shown": true,
+     "cause": null
+    },
+    {
+     "text": "Diese Änderung ist im Zusammenhang mit der Empfehlung des Runden Tisches zur Kostendämpfung erfolgt, wonach ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird.",
+     "citations": [
+      "2026-07-01/p4/s2.4/1"
+     ],
+     "shown": false,
+     "cause": "judge_partly"
+    },
+    {
+     "text": "Der Runde Tisch Kostendämpfung empfiehlt, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.",
+     "citations": [
+      "2026-07-01/p4/s2.4/1"
+     ],
+     "shown": true,
+     "cause": null
+    },
+    {
+     "text": "Das EDI hat den Vorschlag aufgenommen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-.",
+     "citations": [
+      "2026-07-01/p4/s2.4/2"
+     ],
+     "shown": false,
+     "cause": "judge_partly"
+    },
+    {
+     "text": "Die Gründe für die Tarifsenkung sind, dass vorsichtig geschätzt wird, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde.",
+     "citations": [
+      "2026-07-01/p5/s2.4/2"
+     ],
+     "shown": false,
+     "cause": "judges_disagree"
+    },
+    {
+     "text": "Die Änderung tritt per 1. Juli 2026 in Kraft.",
+     "citations": [
+      "2026-07-01/p5/s2.4/3"
+     ],
+     "shown": false,
+     "cause": "judges_disagree"
+    }
+   ],
+   "shown": [
+    {
+     "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+     "citations": [],
+     "anchors": [
+      {
+       "claim": "official_amendment",
+       "edition": "2026-07-01",
+       "page": 25,
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441"
+      }
+     ]
+    },
+    {
+     "text": "Der Runde Tisch Kostendämpfung empfiehlt, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.",
+     "citations": [
+      "2026-07-01/p4/s2.4/1"
+     ],
+     "notes": [
+      "Zur Quelle, nicht zur Aussage: Abschnitt 2.4 (S. 4) nennt 4700.00 an der zitierten Stelle, mit dem Namen «Auftragstaxe»."
+     ]
+    }
+   ],
+   "source_check": {
+    "status": "ran",
+    "reason": null
+   },
+   "judges": [
+    {
+     "name": "luna",
+     "model": "openai/gpt-6-luna",
+     "calls": 5,
+     "failed": 0,
+     "cost_usd": 0.000435
+    },
+    {
+     "name": "astra",
+     "model": "openai/gpt-6.3-astra",
+     "calls": 1,
+     "failed": 0,
+     "cost_usd": 0.029528
+    }
+   ],
+   "second_check": {
+    "mode": "enforced",
+    "variant": "V1b",
+    "model": "gpt-6.3-astra",
+    "asked": 3,
+    "withheld": 2,
+    "failed": 0,
+    "unusable": 0,
+    "cost_usd": 0.136424
+   },
+   "position_check": {
+    "mode": "baseline",
+    "model": null,
+    "status": null,
+    "cost_usd": null
+   },
+   "tokens": {
+    "input_tokens": 3113,
+    "output_tokens": 441
+   },
+   "cost_usd": 0.166387,
+   "seconds": 44.7
+  },
+  {
+   "round": 2,
+   "arm": "before",
+   "attempt": 1,
+   "status": 200,
+   "technical": [],
+   "run_id": "ca-20261231T105452Z-7d62ea45",
+   "created_at": "2026-12-31T10:54:52+00:00",
+   "outcome": "answer",
+   "detail": null,
+   "provider": {
+    "route": "local",
+    "model": "qwen3.5:9b-q4_K_M",
+    "think": false,
+    "temperature": 0,
+    "seed": 0,
+    "num_ctx": 16384,
+    "max_output": 8192,
+    "schema_hint": "schema"
+   },
+   "returned_models": [
+    "qwen3.5:9b-q4_K_M"
+   ],
+   "attempts": [],
+   "started": [
+    "2026-07-01/p6/s2.5/3",
+    "2026-07-01/p6/s2.5/4",
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p7/s2.5/1",
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "found": [],
+   "searches": [],
+   "written": [
+    {
+     "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+     "citations": [
+      "2026-07-01/p5/s2.4/3"
+     ],
+     "shown": true,
+     "cause": null
+    },
+    {
+     "text": "Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+     "citations": [
+      "2026-07-01/p5/s2.4/3"
+     ],
+     "shown": false,
+     "cause": "judges_disagree"
+    },
+    {
+     "text": "Die Änderung ist eine im Verhältnis zu transAL-2 vorgezogene Massnahme.",
+     "citations": [
+      "2026-07-01/p5/s2.4/3"
+     ],
+     "shown": true,
+     "cause": null
+    },
+    {
+     "text": "Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen, die Auftragstaxe um CHF 10.- zu reduzieren und so CHF 85 Millionen jährlich einzusparen.",
+     "citations": [
+      "2026-07-01/p6/s2.5/3"
+     ],
+     "shown": false,
+     "cause": "judges_disagree"
+    },
+    {
+     "text": "Das EDI entschied, den Tarif der Auftragstaxe um 5 TP zu reduzieren.",
+     "citations": [
+      "2026-07-01/p6/s2.5/4"
+     ],
+     "shown": false,
+     "cause": "judges_disagree"
+    },
+    {
+     "text": "Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen.",
+     "citations": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "shown": false,
+     "cause": "foreign_reason"
+    },
+    {
+     "text": "Der Tarif der Position 4700.00 beträgt ursprünglich 21.6 TP.",
+     "citations": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "shown": false,
+     "cause": "judges_disagree"
+    }
+   ],
+   "shown": [
+    {
+     "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+     "citations": [],
+     "anchors": [
+      {
+       "claim": "official_amendment",
+       "edition": "2026-07-01",
+       "page": 25,
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441"
+      }
+     ]
+    },
+    {
+     "text": "Die Änderung ist eine im Verhältnis zu transAL-2 vorgezogene Massnahme.",
+     "citations": [
+      "2026-07-01/p5/s2.4/3"
+     ],
+     "notes": [
+      "Zur Quelle, nicht zur Aussage: Abschnitt 2.4 nennt 4700.00 an einer anderen Stelle (S. 4, mit dem Namen «Auftragstaxe»), nicht an der zitierten (S. 5)."
+     ]
+    }
+   ],
+   "source_check": {
+    "status": "ran",
+    "reason": null
+   },
+   "judges": [
+    {
+     "name": "luna",
+     "model": "openai/gpt-6-luna",
+     "calls": 4,
+     "failed": 0,
+     "cost_usd": 0.000323
+    },
+    {
+     "name": "astra",
+     "model": "openai/gpt-6.3-astra",
+     "calls": 1,
+     "failed": 0,
+     "cost_usd": 0.031112
+    }
+   ],
+   "second_check": {
+    "mode": "enforced",
+    "variant": "V1b",
+    "model": "gpt-6.3-astra",
+    "asked": 2,
+    "withheld": 0,
+    "failed": 0,
+    "unusable": 0,
+    "cost_usd": 0.057144
+   },
+   "position_check": {
+    "mode": "baseline",
+    "model": null,
+    "status": null,
+    "cost_usd": null
+   },
+   "tokens": {
+    "input_tokens": 3675,
+    "output_tokens": 396
+   },
+   "cost_usd": 0.088579,
+   "seconds": 34.3
+  },
+  {
+   "round": 3,
+   "arm": "before",
+   "attempt": 1,
+   "status": 200,
+   "technical": [],
+   "run_id": "ca-20261231T105526Z-64ea89b2",
+   "created_at": "2026-12-31T10:55:26+00:00",
+   "outcome": "answer",
+   "detail": null,
+   "provider": {
+    "route": "local",
+    "model": "qwen3.5:9b-q4_K_M",
+    "think": false,
+    "temperature": 0,
+    "seed": 0,
+    "num_ctx": 16384,
+    "max_output": 8192,
+    "schema_hint": "schema"
+   },
+   "returned_models": [
+    "qwen3.5:9b-q4_K_M"
+   ],
+   "attempts": [],
+   "started": [
+    "2026-07-01/p6/s2.5/3",
+    "2026-07-01/p6/s2.5/4",
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p7/s2.5/1",
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "found": [],
+   "searches": [],
+   "written": [
+    {
+     "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+     "citations": [
+      "2026-07-01/p5/s2.4/3"
+     ],
+     "shown": true,
+     "cause": null
+    },
+    {
+     "text": "Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+     "citations": [
+      "2026-07-01/p5/s2.4/3"
+     ],
+     "shown": false,
+     "cause": "judges_disagree"
+    },
+    {
+     "text": "Die Änderung ist eine im Verhältnis zu transAL-2 vorgezogene Massnahme.",
+     "citations": [
+      "2026-07-01/p5/s2.4/3"
+     ],
+     "shown": true,
+     "cause": null
+    },
+    {
+     "text": "Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen, die Auftragstaxe um CHF 10.- zu reduzieren und so CHF 85 Millionen jährlich einzusparen.",
+     "citations": [
+      "2026-07-01/p6/s2.5/3"
+     ],
+     "shown": false,
+     "cause": "judges_disagree"
+    },
+    {
+     "text": "Das EDI entschied, den Tarif der Auftragstaxe um 5 TP zu reduzieren.",
+     "citations": [
+      "2026-07-01/p6/s2.5/4"
+     ],
+     "shown": false,
+     "cause": "judges_disagree"
+    },
+    {
+     "text": "Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen.",
+     "citations": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "shown": false,
+     "cause": "foreign_reason"
+    },
+    {
+     "text": "Der Tarif der Position 4700.00 beträgt ursprünglich 21.6 TP.",
+     "citations": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "shown": false,
+     "cause": "judges_disagree"
+    }
+   ],
+   "shown": [
+    {
+     "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+     "citations": [],
+     "anchors": [
+      {
+       "claim": "official_amendment",
+       "edition": "2026-07-01",
+       "page": 25,
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441"
+      }
+     ]
+    },
+    {
+     "text": "Die Änderung ist eine im Verhältnis zu transAL-2 vorgezogene Massnahme.",
+     "citations": [
+      "2026-07-01/p5/s2.4/3"
+     ],
+     "notes": [
+      "Zur Quelle, nicht zur Aussage: Abschnitt 2.4 nennt 4700.00 an einer anderen Stelle (S. 4, mit dem Namen «Auftragstaxe»), nicht an der zitierten (S. 5)."
+     ]
+    }
+   ],
+   "source_check": {
+    "status": "ran",
+    "reason": null
+   },
+   "judges": [
+    {
+     "name": "luna",
+     "model": "openai/gpt-6-luna",
+     "calls": 4,
+     "failed": 0,
+     "cost_usd": 0.000323
+    },
+    {
+     "name": "astra",
+     "model": "openai/gpt-6.3-astra",
+     "calls": 1,
+     "failed": 0,
+     "cost_usd": 0.031112
+    }
+   ],
+   "second_check": {
+    "mode": "enforced",
+    "variant": "V1b",
+    "model": "gpt-6.3-astra",
+    "asked": 2,
+    "withheld": 0,
+    "failed": 0,
+    "unusable": 0,
+    "cost_usd": 0.055624
+   },
+   "position_check": {
+    "mode": "baseline",
+    "model": null,
+    "status": null,
+    "cost_usd": null
+   },
+   "tokens": {
+    "input_tokens": 3675,
+    "output_tokens": 396
+   },
+   "cost_usd": 0.087059,
+   "seconds": 35.1
+  },
+  {
+   "round": 3,
+   "arm": "with_rule",
+   "attempt": 1,
+   "status": 200,
+   "technical": [],
+   "run_id": "ca-20261231T105601Z-41b0b058",
+   "created_at": "2026-12-31T10:56:01+00:00",
+   "outcome": "answer",
+   "detail": null,
+   "provider": {
+    "route": "local",
+    "model": "qwen3.5:9b-q4_K_M",
+    "think": false,
+    "temperature": 0,
+    "seed": 0,
+    "num_ctx": 16384,
+    "max_output": 8192,
+    "schema_hint": "schema"
+   },
+   "returned_models": [
+    "qwen3.5:9b-q4_K_M"
+   ],
+   "attempts": [],
+   "started": [
+    "2026-07-01/p4/s2.4/1",
+    "2026-07-01/p4/s2.4/2",
+    "2026-07-01/p4/s2.4/3",
+    "2026-07-01/p5/s2.4/2",
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "found": [],
+   "searches": [],
+   "written": [
+    {
+     "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+     "citations": [],
+     "shown": true,
+     "cause": null
+    },
+    {
+     "text": "Diese Änderung ist im Zusammenhang mit der Empfehlung des Runden Tisches zur Kostendämpfung erfolgt, wonach ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird.",
+     "citations": [
+      "2026-07-01/p4/s2.4/1"
+     ],
+     "shown": false,
+     "cause": "judge_partly"
+    },
+    {
+     "text": "Der Runde Tisch Kostendämpfung empfiehlt, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.",
+     "citations": [
+      "2026-07-01/p4/s2.4/1"
+     ],
+     "shown": true,
+     "cause": null
+    },
+    {
+     "text": "Das EDI hat den Vorschlag aufgenommen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-.",
+     "citations": [
+      "2026-07-01/p4/s2.4/2"
+     ],
+     "shown": false,
+     "cause": "judge_partly"
+    },
+    {
+     "text": "Die Gründe für die Tarifsenkung sind, dass vorsichtig geschätzt wird, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde.",
+     "citations": [
+      "2026-07-01/p5/s2.4/2"
+     ],
+     "shown": false,
+     "cause": "judges_disagree"
+    },
+    {
+     "text": "Die Änderung tritt per 1. Juli 2026 in Kraft.",
+     "citations": [
+      "2026-07-01/p5/s2.4/3"
+     ],
+     "shown": false,
+     "cause": "judges_disagree"
+    }
+   ],
+   "shown": [
+    {
+     "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+     "citations": [],
+     "anchors": [
+      {
+       "claim": "official_amendment",
+       "edition": "2026-07-01",
+       "page": 25,
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441"
+      }
+     ]
+    },
+    {
+     "text": "Der Runde Tisch Kostendämpfung empfiehlt, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.",
+     "citations": [
+      "2026-07-01/p4/s2.4/1"
+     ],
+     "notes": [
+      "Zur Quelle, nicht zur Aussage: Abschnitt 2.4 (S. 4) nennt 4700.00 an der zitierten Stelle, mit dem Namen «Auftragstaxe»."
+     ]
+    }
+   ],
+   "source_check": {
+    "status": "ran",
+    "reason": null
+   },
+   "judges": [
+    {
+     "name": "luna",
+     "model": "openai/gpt-6-luna",
+     "calls": 5,
+     "failed": 0,
+     "cost_usd": 0.000435
+    },
+    {
+     "name": "astra",
+     "model": "openai/gpt-6.3-astra",
+     "calls": 1,
+     "failed": 0,
+     "cost_usd": 0.029528
+    }
+   ],
+   "second_check": {
+    "mode": "enforced",
+    "variant": "V1b",
+    "model": "gpt-6.3-astra",
+    "asked": 3,
+    "withheld": 2,
+    "failed": 0,
+    "unusable": 0,
+    "cost_usd": 0.132464
+   },
+   "position_check": {
+    "mode": "baseline",
+    "model": null,
+    "status": null,
+    "cost_usd": null
+   },
+   "tokens": {
+    "input_tokens": 3113,
+    "output_tokens": 441
+   },
+   "cost_usd": 0.162427,
+   "seconds": 42.8
+  },
+  {
+   "round": 4,
+   "arm": "with_rule",
+   "attempt": 1,
+   "status": 200,
+   "technical": [],
+   "run_id": "ca-20261231T105644Z-cf561849",
+   "created_at": "2026-12-31T10:56:44+00:00",
+   "outcome": "answer",
+   "detail": null,
+   "provider": {
+    "route": "local",
+    "model": "qwen3.5:9b-q4_K_M",
+    "think": false,
+    "temperature": 0,
+    "seed": 0,
+    "num_ctx": 16384,
+    "max_output": 8192,
+    "schema_hint": "schema"
+   },
+   "returned_models": [
+    "qwen3.5:9b-q4_K_M"
+   ],
+   "attempts": [],
+   "started": [
+    "2026-07-01/p4/s2.4/1",
+    "2026-07-01/p4/s2.4/2",
+    "2026-07-01/p4/s2.4/3",
+    "2026-07-01/p5/s2.4/2",
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "found": [],
+   "searches": [],
+   "written": [
+    {
+     "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+     "citations": [],
+     "shown": true,
+     "cause": null
+    },
+    {
+     "text": "Diese Änderung ist im Zusammenhang mit der Empfehlung des Runden Tisches zur Kostendämpfung erfolgt, wonach ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird.",
+     "citations": [
+      "2026-07-01/p4/s2.4/1"
+     ],
+     "shown": false,
+     "cause": "judge_partly"
+    },
+    {
+     "text": "Der Runde Tisch Kostendämpfung empfiehlt, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.",
+     "citations": [
+      "2026-07-01/p4/s2.4/1"
+     ],
+     "shown": true,
+     "cause": null
+    },
+    {
+     "text": "Das EDI hat den Vorschlag aufgenommen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-.",
+     "citations": [
+      "2026-07-01/p4/s2.4/2"
+     ],
+     "shown": false,
+     "cause": "judge_partly"
+    },
+    {
+     "text": "Die Gründe für die Tarifsenkung sind, dass vorsichtig geschätzt wird, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde.",
+     "citations": [
+      "2026-07-01/p5/s2.4/2"
+     ],
+     "shown": false,
+     "cause": "judges_disagree"
+    },
+    {
+     "text": "Die Änderung tritt per 1. Juli 2026 in Kraft.",
+     "citations": [
+      "2026-07-01/p5/s2.4/3"
+     ],
+     "shown": false,
+     "cause": "judges_disagree"
+    }
+   ],
+   "shown": [
+    {
+     "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+     "citations": [],
+     "anchors": [
+      {
+       "claim": "official_amendment",
+       "edition": "2026-07-01",
+       "page": 25,
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441"
+      }
+     ]
+    },
+    {
+     "text": "Der Runde Tisch Kostendämpfung empfiehlt, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.",
+     "citations": [
+      "2026-07-01/p4/s2.4/1"
+     ],
+     "notes": [
+      "Zur Quelle, nicht zur Aussage: Abschnitt 2.4 (S. 4) nennt 4700.00 an der zitierten Stelle, mit dem Namen «Auftragstaxe»."
+     ]
+    }
+   ],
+   "source_check": {
+    "status": "ran",
+    "reason": null
+   },
+   "judges": [
+    {
+     "name": "luna",
+     "model": "openai/gpt-6-luna",
+     "calls": 5,
+     "failed": 0,
+     "cost_usd": 0.000435
+    },
+    {
+     "name": "astra",
+     "model": "openai/gpt-6.3-astra",
+     "calls": 1,
+     "failed": 0,
+     "cost_usd": 0.029528
+    }
+   ],
+   "second_check": {
+    "mode": "enforced",
+    "variant": "V1b",
+    "model": "gpt-6.3-astra",
+    "asked": 3,
+    "withheld": 2,
+    "failed": 0,
+    "unusable": 0,
+    "cost_usd": 0.131944
+   },
+   "position_check": {
+    "mode": "baseline",
+    "model": null,
+    "status": null,
+    "cost_usd": null
+   },
+   "tokens": {
+    "input_tokens": 3113,
+    "output_tokens": 441
+   },
+   "cost_usd": 0.161907,
+   "seconds": 43.4
+  },
+  {
+   "round": 4,
+   "arm": "before",
+   "attempt": 1,
+   "status": 200,
+   "technical": [],
+   "run_id": "ca-20261231T105728Z-883a9b71",
+   "created_at": "2026-12-31T10:57:28+00:00",
+   "outcome": "answer",
+   "detail": null,
+   "provider": {
+    "route": "local",
+    "model": "qwen3.5:9b-q4_K_M",
+    "think": false,
+    "temperature": 0,
+    "seed": 0,
+    "num_ctx": 16384,
+    "max_output": 8192,
+    "schema_hint": "schema"
+   },
+   "returned_models": [
+    "qwen3.5:9b-q4_K_M"
+   ],
+   "attempts": [],
+   "started": [
+    "2026-07-01/p6/s2.5/3",
+    "2026-07-01/p6/s2.5/4",
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p7/s2.5/1",
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "found": [],
+   "searches": [],
+   "written": [
+    {
+     "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+     "citations": [
+      "2026-07-01/p5/s2.4/3"
+     ],
+     "shown": true,
+     "cause": null
+    },
+    {
+     "text": "Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+     "citations": [
+      "2026-07-01/p5/s2.4/3"
+     ],
+     "shown": false,
+     "cause": "judges_disagree"
+    },
+    {
+     "text": "Die Änderung ist eine im Verhältnis zu transAL-2 vorgezogene Massnahme.",
+     "citations": [
+      "2026-07-01/p5/s2.4/3"
+     ],
+     "shown": true,
+     "cause": null
+    },
+    {
+     "text": "Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen, die Auftragstaxe um CHF 10.- zu reduzieren und so CHF 85 Millionen jährlich einzusparen.",
+     "citations": [
+      "2026-07-01/p6/s2.5/3"
+     ],
+     "shown": false,
+     "cause": "judges_disagree"
+    },
+    {
+     "text": "Das EDI entschied, den Tarif der Auftragstaxe um 5 TP zu reduzieren.",
+     "citations": [
+      "2026-07-01/p6/s2.5/4"
+     ],
+     "shown": false,
+     "cause": "judges_disagree"
+    },
+    {
+     "text": "Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen.",
+     "citations": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "shown": false,
+     "cause": "foreign_reason"
+    },
+    {
+     "text": "Der Tarif der Position 4700.00 beträgt ursprünglich 21.6 TP.",
+     "citations": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "shown": false,
+     "cause": "judges_disagree"
+    }
+   ],
+   "shown": [
+    {
+     "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+     "citations": [],
+     "anchors": [
+      {
+       "claim": "official_amendment",
+       "edition": "2026-07-01",
+       "page": 25,
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441"
+      }
+     ]
+    },
+    {
+     "text": "Die Änderung ist eine im Verhältnis zu transAL-2 vorgezogene Massnahme.",
+     "citations": [
+      "2026-07-01/p5/s2.4/3"
+     ],
+     "notes": [
+      "Zur Quelle, nicht zur Aussage: Abschnitt 2.4 nennt 4700.00 an einer anderen Stelle (S. 4, mit dem Namen «Auftragstaxe»), nicht an der zitierten (S. 5)."
+     ]
+    }
+   ],
+   "source_check": {
+    "status": "ran",
+    "reason": null
+   },
+   "judges": [
+    {
+     "name": "luna",
+     "model": "openai/gpt-6-luna",
+     "calls": 4,
+     "failed": 0,
+     "cost_usd": 0.000323
+    },
+    {
+     "name": "astra",
+     "model": "openai/gpt-6.3-astra",
+     "calls": 1,
+     "failed": 0,
+     "cost_usd": 0.031112
+    }
+   ],
+   "second_check": {
+    "mode": "enforced",
+    "variant": "V1b",
+    "model": "gpt-6.3-astra",
+    "asked": 2,
+    "withheld": 0,
+    "failed": 0,
+    "unusable": 0,
+    "cost_usd": 0.056464
+   },
+   "position_check": {
+    "mode": "baseline",
+    "model": null,
+    "status": null,
+    "cost_usd": null
+   },
+   "tokens": {
+    "input_tokens": 3675,
+    "output_tokens": 396
+   },
+   "cost_usd": 0.087899,
+   "seconds": 34.2
+  },
+  {
+   "round": 5,
+   "arm": "before",
+   "attempt": 1,
+   "status": 200,
+   "technical": [],
+   "run_id": "ca-20261231T105802Z-bbf0f19f",
+   "created_at": "2026-12-31T10:58:02+00:00",
+   "outcome": "answer",
+   "detail": null,
+   "provider": {
+    "route": "local",
+    "model": "qwen3.5:9b-q4_K_M",
+    "think": false,
+    "temperature": 0,
+    "seed": 0,
+    "num_ctx": 16384,
+    "max_output": 8192,
+    "schema_hint": "schema"
+   },
+   "returned_models": [
+    "qwen3.5:9b-q4_K_M"
+   ],
+   "attempts": [],
+   "started": [
+    "2026-07-01/p6/s2.5/3",
+    "2026-07-01/p6/s2.5/4",
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p7/s2.5/1",
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "found": [],
+   "searches": [],
+   "written": [
+    {
+     "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+     "citations": [
+      "2026-07-01/p5/s2.4/3"
+     ],
+     "shown": true,
+     "cause": null
+    },
+    {
+     "text": "Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+     "citations": [
+      "2026-07-01/p5/s2.4/3"
+     ],
+     "shown": false,
+     "cause": "judges_disagree"
+    },
+    {
+     "text": "Die Änderung ist eine im Verhältnis zu transAL-2 vorgezogene Massnahme.",
+     "citations": [
+      "2026-07-01/p5/s2.4/3"
+     ],
+     "shown": true,
+     "cause": null
+    },
+    {
+     "text": "Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen, die Auftragstaxe um CHF 10.- zu reduzieren und so CHF 85 Millionen jährlich einzusparen.",
+     "citations": [
+      "2026-07-01/p6/s2.5/3"
+     ],
+     "shown": false,
+     "cause": "judges_disagree"
+    },
+    {
+     "text": "Das EDI entschied, den Tarif der Auftragstaxe um 5 TP zu reduzieren.",
+     "citations": [
+      "2026-07-01/p6/s2.5/4"
+     ],
+     "shown": false,
+     "cause": "judges_disagree"
+    },
+    {
+     "text": "Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen.",
+     "citations": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "shown": false,
+     "cause": "foreign_reason"
+    },
+    {
+     "text": "Der Tarif der Position 4700.00 beträgt ursprünglich 21.6 TP.",
+     "citations": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "shown": false,
+     "cause": "judges_disagree"
+    }
+   ],
+   "shown": [
+    {
+     "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+     "citations": [],
+     "anchors": [
+      {
+       "claim": "official_amendment",
+       "edition": "2026-07-01",
+       "page": 25,
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441"
+      }
+     ]
+    },
+    {
+     "text": "Die Änderung ist eine im Verhältnis zu transAL-2 vorgezogene Massnahme.",
+     "citations": [
+      "2026-07-01/p5/s2.4/3"
+     ],
+     "notes": [
+      "Zur Quelle, nicht zur Aussage: Abschnitt 2.4 nennt 4700.00 an einer anderen Stelle (S. 4, mit dem Namen «Auftragstaxe»), nicht an der zitierten (S. 5)."
+     ]
+    }
+   ],
+   "source_check": {
+    "status": "ran",
+    "reason": null
+   },
+   "judges": [
+    {
+     "name": "luna",
+     "model": "openai/gpt-6-luna",
+     "calls": 4,
+     "failed": 0,
+     "cost_usd": 0.000323
+    },
+    {
+     "name": "astra",
+     "model": "openai/gpt-6.3-astra",
+     "calls": 1,
+     "failed": 0,
+     "cost_usd": 0.031112
+    }
+   ],
+   "second_check": {
+    "mode": "enforced",
+    "variant": "V1b",
+    "model": "gpt-6.3-astra",
+    "asked": 2,
+    "withheld": 0,
+    "failed": 0,
+    "unusable": 0,
+    "cost_usd": 0.060544
+   },
+   "position_check": {
+    "mode": "baseline",
+    "model": null,
+    "status": null,
+    "cost_usd": null
+   },
+   "tokens": {
+    "input_tokens": 3675,
+    "output_tokens": 396
+   },
+   "cost_usd": 0.091979,
+   "seconds": 36.0
+  },
+  {
+   "round": 5,
+   "arm": "with_rule",
+   "attempt": 1,
+   "status": 200,
+   "technical": [],
+   "run_id": "ca-20261231T105838Z-d9164067",
+   "created_at": "2026-12-31T10:58:38+00:00",
+   "outcome": "answer",
+   "detail": null,
+   "provider": {
+    "route": "local",
+    "model": "qwen3.5:9b-q4_K_M",
+    "think": false,
+    "temperature": 0,
+    "seed": 0,
+    "num_ctx": 16384,
+    "max_output": 8192,
+    "schema_hint": "schema"
+   },
+   "returned_models": [
+    "qwen3.5:9b-q4_K_M"
+   ],
+   "attempts": [],
+   "started": [
+    "2026-07-01/p4/s2.4/1",
+    "2026-07-01/p4/s2.4/2",
+    "2026-07-01/p4/s2.4/3",
+    "2026-07-01/p5/s2.4/2",
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "found": [],
+   "searches": [],
+   "written": [
+    {
+     "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+     "citations": [],
+     "shown": true,
+     "cause": null
+    },
+    {
+     "text": "Diese Änderung ist im Zusammenhang mit der Empfehlung des Runden Tisches zur Kostendämpfung erfolgt, wonach ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird.",
+     "citations": [
+      "2026-07-01/p4/s2.4/1"
+     ],
+     "shown": false,
+     "cause": "judge_partly"
+    },
+    {
+     "text": "Der Runde Tisch Kostendämpfung empfiehlt, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.",
+     "citations": [
+      "2026-07-01/p4/s2.4/1"
+     ],
+     "shown": true,
+     "cause": null
+    },
+    {
+     "text": "Das EDI hat den Vorschlag aufgenommen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-.",
+     "citations": [
+      "2026-07-01/p4/s2.4/2"
+     ],
+     "shown": false,
+     "cause": "judge_partly"
+    },
+    {
+     "text": "Die Gründe für die Tarifsenkung sind, dass vorsichtig geschätzt wird, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde.",
+     "citations": [
+      "2026-07-01/p5/s2.4/2"
+     ],
+     "shown": false,
+     "cause": "judges_disagree"
+    },
+    {
+     "text": "Die Änderung tritt per 1. Juli 2026 in Kraft.",
+     "citations": [
+      "2026-07-01/p5/s2.4/3"
+     ],
+     "shown": false,
+     "cause": "judges_disagree"
+    }
+   ],
+   "shown": [
+    {
+     "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+     "citations": [],
+     "anchors": [
+      {
+       "claim": "official_amendment",
+       "edition": "2026-07-01",
+       "page": 25,
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441"
+      }
+     ]
+    },
+    {
+     "text": "Der Runde Tisch Kostendämpfung empfiehlt, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.",
+     "citations": [
+      "2026-07-01/p4/s2.4/1"
+     ],
+     "notes": [
+      "Zur Quelle, nicht zur Aussage: Abschnitt 2.4 (S. 4) nennt 4700.00 an der zitierten Stelle, mit dem Namen «Auftragstaxe»."
+     ]
+    }
+   ],
+   "source_check": {
+    "status": "ran",
+    "reason": null
+   },
+   "judges": [
+    {
+     "name": "luna",
+     "model": "openai/gpt-6-luna",
+     "calls": 5,
+     "failed": 0,
+     "cost_usd": 0.000435
+    },
+    {
+     "name": "astra",
+     "model": "openai/gpt-6.3-astra",
+     "calls": 1,
+     "failed": 0,
+     "cost_usd": 0.029528
+    }
+   ],
+   "second_check": {
+    "mode": "enforced",
+    "variant": "V1b",
+    "model": "gpt-6.3-astra",
+    "asked": 3,
+    "withheld": 2,
+    "failed": 0,
+    "unusable": 0,
+    "cost_usd": 0.132624
+   },
+   "position_check": {
+    "mode": "baseline",
+    "model": null,
+    "status": null,
+    "cost_usd": null
+   },
+   "tokens": {
+    "input_tokens": 3113,
+    "output_tokens": 441
+   },
+   "cost_usd": 0.162587,
+   "seconds": 41.8
+  }
+ ]
+}
