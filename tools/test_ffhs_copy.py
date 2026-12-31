@@ -1408,7 +1408,7 @@ class Abgrenzung(Case):
         rows = dict(re.findall(r"^\| ([^|]+?) \| (\d+) \|", section, re.MULTILINE))
         self.assertEqual(sum(map(int, rows.values())), 2 * len(tracked - set(fc.copied(repo, "HEAD"))))  # the groups and their sum
         self.assertEqual((rows[fc.LEFT_BASE], rows["Arbeitsmaterial der Basis"]), ("2", "3"))
-        self.assertIn("`docs/adr/template.md`, `docs/summary.md` |", section)
+        self.assertIn("`docs/summary.md`, `docs/adr/template.md` |", section)
         self.assertIn("`vault/` (2), ohne Namen (1) |", section)
         self.assertNotIn(STACK.lower(), section)
         self.assertNotIn(SHORT.lower(), section)
