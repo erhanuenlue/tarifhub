@@ -447,20 +447,12 @@ def _priority(position: Mapping, anchor: Mapping, text: str) -> int:
     )
 
 
-def _of_others(code: str, record: Mapping) -> bool:
-    """Whether the passage stands in a section whose heading names positions, but not this one. A
-    heading that names no position belongs to nobody else."""
-    named = re.findall(r"\b\d{4}\.\d{2}\b", record.get("section_title") or "")
-    return bool(named) and code not in named
-
-
-def seed(  # noqa: PLR0913 - the positions, their passages and two ways to order them
+def seed(
     positions: Sequence[Mapping],
     records: Mapping[str, Mapping],
     editions: Sequence[str],
     limit: int = MAX_INITIAL,
     first: Sequence[Sequence[str]] | None = None,
-    own_first: bool = False,
 ) -> list[str]:
     """The commentary passages to start from, taken one position at a time until `limit`, so
     every selected position keeps its own evidence within the budget whatever the order.
@@ -468,12 +460,7 @@ def seed(  # noqa: PLR0913 - the positions, their passages and two ways to order
     Per position: first the passages in `first` (a persisted comparison's reason and statement
     sentences, from the section reading), then the brief's anchors, best first: a sentence stating
     the position's own step, then one the brief notes, then by number before designation and
-    sentence before heading.
-
-    `own_first` keeps that order and puts the passages of sections headed with other positions
-    behind the rest. The section reading links a sentence to every position it states a reason for,
-    so for 4700.00 it linked three of section 2.5, «Position 1368.00», and they took the places of
-    section 2.4, where the reasons for 4700.00 stand."""
+    sentence before heading."""
     queues = []
     for n, position in enumerate(positions):
         best: dict[str, tuple] = {}
@@ -493,10 +480,7 @@ def seed(  # noqa: PLR0913 - the positions, their passages and two ways to order
             best[pid] = min(best.get(pid, key), key)
         anchored = [pid for pid, _ in sorted(best.items(), key=lambda item: item[1])]
         given = [pid for pid in (first[n] if first else ()) if pid in records]
-        queue = list(dict.fromkeys([*given, *anchored]))
-        if own_first:
-            queue.sort(key=lambda pid: _of_others(position["bag_code"], records[pid]))
-        queues.append(queue)
+        queues.append(list(dict.fromkeys([*given, *anchored])))
     chosen: list[str] = []
     while len(chosen) < limit and any(queues):
         for queue in queues:

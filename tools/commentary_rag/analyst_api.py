@@ -2328,14 +2328,7 @@ def _agent_run(
         seeded, dated = [], []
         if body.evidence == "brief":
             seeded = product_evidence.seed(
-                placed,
-                records,
-                editions,
-                product_evidence.CANDIDATES,
-                first=first,
-                # one position alone: its own section before those headed with others. Of several, a
-                # section headed with one is often what links them, so their order stays as it was
-                own_first=first is not None and len(placed) == 1,
+                placed, records, editions, product_evidence.CANDIDATES, first=first
             )
             dated = [
                 found
