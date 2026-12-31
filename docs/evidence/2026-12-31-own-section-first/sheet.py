@@ -54,7 +54,7 @@ def statement(shown: dict, texts: dict) -> dict:
             raise SystemExit("STOP: missing commentary citation on the sheet")
         p = texts[pid]
         places.append({"page": p["page"], "section": p["section"], "title": p["section_title"], "text": p["text"]})
-    return {"text": shown["text"], "places": places, "amendments": amendments}
+    return {"text": shown["text"], "places": places, "amendments": amendments, "notes": shown.get("notes", [])}
 
 
 def pages(pdf: Path, wanted: list[int], digest: str) -> dict[int, str]:

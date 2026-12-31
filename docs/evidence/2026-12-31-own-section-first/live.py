@@ -25,6 +25,7 @@ ROUNDS = {"claude": 10, "local": 5}
 ARMS = ("before", "with_rule")
 MODELS = {"claude": "claude-opus-5-5", "local": "qwen3.5:9b-q4_K_M"}
 JUDGES = {"luna": "openai/gpt-6-luna", "astra": "openai/gpt-6.3-astra"}
+LOCAL = {"think": False, "temperature": 0, "seed": 0, "num_ctx": 16384, "max_output": 8192, "schema_hint": "schema"}
 BROKEN = ("provider_error", "persistence_error")  # what the rule calls a technical reason
 ATTEMPTS, IN_A_ROW, PAUSE_S = 5, 3, 30  # of one run; broken ones before the program stops; before a repetition
 ASKED = {"positions": ["4700.00"], "from": "2026-01-01", "to": "2026-07-01"}
@@ -64,12 +65,27 @@ def technical(status: int, record: dict | None) -> list[str]:
     return why
 
 
+def shown_claims(record: dict) -> list[dict]:
+    """Keep the amendment pages and the service's source notes beside each released statement."""
+    notes = {p["index"]: [line["text"] for line in p["lines"]] for p in record.get("position_links") or []}
+    claims = []
+    for c in ((record.get("shown") or {}).get("answer") or {}).get("claims") or []:
+        claim = {"text": c["text"], "citations": c["citations"]}
+        if c.get("anchors"):
+            claim["anchors"] = [{k: a[k] for k in ("claim", "edition", "page", "document_sha256")} for a in c["anchors"]]
+        if c.get("index") in notes:
+            claim["notes"] = notes[c["index"]]
+        claims.append(claim)
+    return claims
+
+
 def extract(record: dict) -> dict:
     """What stays of a run record: everything the count, the sheet and a reader of the page need, in the record's words."""
     gate = {s["index"]: s for s in record["gate"]["statements"] if s["where"] == "claims"} if record.get("gate") else {}
     written = (record.get("answer") or {}).get("claims") or []
     source = (record.get("verification") or {}).get("source_check") or {}
     second = record.get("second_check") or {}
+    third = record.get("position_check") or {}
     judges = [{k: j.get(k) for k in ("name", "model", "calls", "failed", "cost_usd")} for j in source.get("judges") or []]
     calls = record.get("calls") or []
     return {
@@ -77,7 +93,7 @@ def extract(record: dict) -> dict:
         "created_at": record["created_at"],
         "outcome": record["outcome"],
         "detail": record.get("detail"),
-        "provider": {k: record["provider"].get(k) for k in ("route", "model", "think", "temperature", "seed", "num_ctx", "max_output") if k in record["provider"]},
+        "provider": {k: record["provider"][k] for k in ("route", "model", *LOCAL) if k in record["provider"]},
         "returned_models": sorted({c.get("returned_model") for c in (record.get("record") or {}).get("calls") or [] if c.get("returned_model")}),
         "attempts": [{k: a.get(k) for k in ("effort", "outcome", "detail")} for a in record.get("attempts") or []],
         "started": [p["passage_id"] for p in record["passages"] if p["how"] != "search"],
@@ -87,17 +103,13 @@ def extract(record: dict) -> dict:
             {"text": c["text"], "citations": c["citations"], "shown": bool(gate.get(n, {}).get("released")), "cause": gate.get(n, {}).get("cause")}
             for n, c in enumerate(written)
         ],
-        "shown": [
-            {"text": c["text"], "citations": c["citations"], **({"anchors": [
-                {k: a[k] for k in ("claim", "edition", "page", "document_sha256")} for a in c["anchors"]
-            ]} if c.get("anchors") else {})}
-            for c in ((record.get("shown") or {}).get("answer") or {}).get("claims") or []
-        ],
+        "shown": shown_claims(record),
         "source_check": {k: source.get(k) for k in ("status", "reason")},
         "judges": judges,
         "second_check": {k: second.get(k) for k in ("mode", "variant", "model", "asked", "withheld", "failed", "unusable", "cost_usd")},
+        "position_check": {k: third.get(k) for k in ("mode", "model", "status", "cost_usd")},
         "tokens": {k: sum((c.get("usage") or {}).get(k) or 0 for c in calls) for k in ("input_tokens", "output_tokens")},
-        "cost_usd": round((record.get("cost_usd") or 0) + (source.get("cost_usd") or 0) + (second.get("cost_usd") or 0), 6),
+        "cost_usd": round(sum(r.get("cost_usd") or 0 for r in (record, source, second, third)), 6),
         "seconds": round((record.get("elapsed_ms") or 0) / 1000, 1),
     }
 
@@ -140,9 +152,7 @@ def request_once(url: str, key: str, pending: Path) -> tuple[int, dict]:
     return status, reply
 
 
-def one(  # noqa: PLR0913 - which run it is, and where its interface runs
-    route: str, arm: str, url: str, pending: Path, key: str, starts: dict[str, list[str]]
-) -> dict:
+def one(url: str, pending: Path, key: str) -> dict:
     """One question to one arm, as it is kept."""
     status, answer = request_once(url, key, pending)
     file = pending.parent / f"{answer.get('run_id')}.json"
@@ -159,21 +169,37 @@ def one(  # noqa: PLR0913 - which run it is, and where its interface runs
     if status != 200:
         kept["undelivered"], kept["shown"] = kept["shown"], []
         kept["error"] = answer.get("detail") or answer.get("title")
-    if (kept["provider"]["route"], kept["provider"]["model"]) != (route, MODELS[route]):
-        raise SystemExit(f"STOP: {url} answers with {kept['provider']}, not with {MODELS[route]}")
-    if kept["started"] != starts[arm]:
-        raise SystemExit(f"STOP: {url} is not the arm «{arm}»: its start is not the one of part A")
+    return kept
+
+
+def matches_provider(provider: dict, route: str) -> bool:
+    expected = {"route": route, "model": MODELS[route]}
+    if route == "local":
+        expected.update(LOCAL)
+    return all(provider.get(k) == v for k, v in expected.items())
+
+
+def mismatch(kept: dict, route: str, starts: dict[str, list[str]]) -> str | None:
+    """A setup error belongs in the record, outside the two arms. Stop for a repair."""
+    if "provider" not in kept:
+        return None  # no reply
+    if not matches_provider(kept["provider"], route):
+        return f"answers with {kept['provider']}, not with {MODELS[route]} and its settings"
+    if kept["started"] != starts[kept["arm"]]:
+        return f"is not the arm «{kept['arm']}»: its start is not the one of part A"
     # «not_checked» is no reason to stop: without an answer, or with every statement withheld by code, no judge is asked
     status_check = kept["source_check"]["status"]
     judges = {j["name"]: j["model"] for j in kept["judges"]}
     second = kept["second_check"]
     if status_check == "off":
-        raise SystemExit(f"STOP: {url} runs without the checking models, so nearly nothing would be shown")
+        return "runs without the checking models"
+    if kept["position_check"]["mode"] != "baseline":
+        return "differs from the product's checking models (position check)"
     if (status_check != "not_checked" and judges != JUDGES) or (
         second["mode"], second["variant"], second["model"]
     ) != ("enforced", "V1b", "gpt-6.3-astra"):
-        raise SystemExit(f"STOP: {url} does not use the product's checking models")
-    return kept
+        return "does not use the product's checking models"
+    return None
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -208,8 +234,14 @@ def main(argv: list[str] | None = None) -> None:
                 if attempt > 1:
                     time.sleep(PAUSE_S)
                 url, runs = where[arm]
-                pending = Path(runs) / f".{args.route}-{number}-{arm}-{attempt}.pending"
-                run = {"round": number, "arm": arm, "attempt": attempt, **one(args.route, arm, url, pending, args.key, starts)}
+                rejected = len(kept.get("setup_errors", []))
+                pending = Path(runs) / f".{args.route}-{number}-{arm}-{attempt}-{rejected}.pending"
+                run = {"round": number, "arm": arm, "attempt": attempt, **one(url, pending, args.key)}
+                if problem := mismatch(run, args.route, starts):
+                    kept.setdefault("setup_errors", []).append({**run, "problem": problem})
+                    save(args.out, kept)
+                    pending.unlink()
+                    raise SystemExit(f"STOP: {url} {problem}. Record saved under setup_errors")
                 kept["runs"].append(run)
                 save(args.out, kept)
                 pending.unlink()

@@ -26,6 +26,12 @@ The valid answer on the page is built by code from approved sentences and does n
   passage of section 2.4 (`p4/s2.4/1`), which today's start does not. All five drafts of Claude name all four reasons,
   because Claude searched further. All four drafts of the local model of that time name none of them and give a reason that
   section 2.5 states for another position. That local model has been replaced since.
+- The review before part B also identified earlier runs with the five passages of `before`. The
+  [record of 16 December](../2026-12-16-facts-guard.md#per-question) reports 25 Claude runs on 4700.00 alone under
+  two wordings. On 24 December `qwen3.5:9b-q4_K_M` wrote identical statements with identical citations on this question
+  in [one comparison](../2026-12-24-local-model-switch/runs-comparison.json) and
+  [one further run](../2026-12-24-local-model-switch/runs-rule.json). Neither cited any of the three passages below.
+  These records give advance information about the starting condition. None enters the measurement.
 
 So the expectation is: little or no difference with Claude, a better draft with the local model. No difference on either
 route is possible too, and then the change is not taken over.
@@ -63,13 +69,17 @@ repeated too, up to five attempts; the last attempt counts, whatever it brings. 
 program stops, so that the cause can be found. All broken attempts stay on record, and the page says how many each version had.
 No other run is repeated and none is left out; an answer whose time ran out (`deadline`) is what a user gets and counts as a run
 that shows nothing. Where no question was asked at all (no interface, a missing key, a cost limit reached), the program stops
-and goes on after the repair.
+and goes on after the repair. A refusal after a model call within a run counts, even if a cost limit prevents the
+product from trying again after an incomplete generation. Wrong settings or a different start stop the program.
+Such a reply is kept separately under `setup_errors` because it is from neither of the specified conditions for that request.
 
 A failed check means a failure or error recorded by a source judge or a missing answer counted in `second_check.failed`.
 A verdict against a statement or a quotation rejected by code is still an answer. A pause between blocks does not
 clear the sequence of failures. After an interrupted request, a unique new record in that API's own directory recovers
 the attempt. If the interface failed to deliver an answer, nothing was shown. Any record already saved is kept with that
-technical failure. The tables describe the attempts that count. The overall cost includes any earlier attempts as well.
+technical failure. With neither a reply nor a unique record the program stops. Until the API records or books resolve
+whether a call was made, the measurement is incomplete. The tables describe the attempts that count and give a separate
+cost including earlier attempts. The overall cost also includes any recorded setup errors.
 
 ### What is counted
 
@@ -118,8 +128,12 @@ The change is taken over if all four hold:
    answer he cannot decide counts as not correct.
 
 If one of them fails, the code stays as it is on main, and this page with every run lands alone. No second attempt, no other
-threshold, no other pattern. If a reader of the shown statements finds one that the pattern counts wrongly, the page lists it
-and says what the count would be; if the decision would then be another, the change is not taken over.
+threshold, no other pattern. The decision in `result.json` is the result of applying the fixed patterns. After the author's
+judgement and the count, Codex reads every shown statement against the four approved reasons and their cited passages.
+It checks any further finding from the final review before landing. The evidence page lists each miscount with the
+statement, run, reason and the count it would give, keeping the recorded count unchanged. The same four points are
+applied to that comparison. If the decision would differ, the code stays as it was. Only agreement on taking over
+the change permits it to land.
 
 ## What this cannot show
 

@@ -68,7 +68,9 @@ function build(){
   const box=el('div',{className:'statement'},el('p',{textContent:s.text})),links=el('div',{className:'row'});
   for(const n of s.amendments){const label='Änderung S. '+n,b=el('button',{type:'button',className:'place',textContent:label});b.onclick=()=>page(label);links.append(b)}
   for(const p of s.places.filter((x,i,all)=>all.findIndex(y=>y.page===x.page&&y.section===x.section)===i)){const b=el('button',{type:'button',className:'place',textContent:`Seite ${p.page}, Abschnitt ${p.section}`});b.onclick=()=>page('Seite '+p.page);links.append(b)}
-  box.append(links);if(s.places.length)box.append(el('details',{},el('summary',{textContent:'Die Stelle als Text'}),...s.places.map(p=>el('p',{className:'quote',textContent:`Seite ${p.page}: «${p.text}»`}))));left.append(box)}
+  box.append(links);for(const text of s.notes)box.append(el('p',{className:'quote',textContent:text}));
+  if(s.places.length)box.append(el('details',{},el('summary',{textContent:'Die Stelle als Text'}),...s.places.map(p=>el('p',{className:'quote',textContent:`Seite ${p.page}: «${p.text}»`}))));left.append(box)}
+ if(t.statements.some(s=>s.notes.length))left.append(el('p',{className:'quote',textContent:'Die Zeilen «Zur Quelle, nicht zur Aussage» stammen vom Code. Sie sagen nur, wo der zitierte Abschnitt die Position nennt. Ob die Aussage stimmt oder für diese Position gilt, sagen sie nicht.'}));
  const right=el('section',{className:'card'},el('h2',{textContent:'Belege des BAG'})),bar=el('div',{className:'row'});tabs=[];
  for(const n of Object.keys(D.pages)){const b=el('button',{type:'button',textContent:n});b.dataset.page=n;b.onclick=()=>page(n);tabs.push(b);bar.append(b)}
  paper=el('div',{className:'paper',tabIndex:0});paper.setAttribute('role','region');paper.setAttribute('aria-label','Seite des BAG');right.append(bar,el('p'),paper);

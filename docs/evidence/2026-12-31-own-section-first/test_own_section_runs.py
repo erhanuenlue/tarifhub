@@ -230,6 +230,7 @@ class Handler(BaseHTTPRequestHandler):
             "shown": {"answer": {"claims": [SAID["Z38"]]}},
             "verification": {"source_check": {"status": "off" if wrong == "unchecked" else "ran", "judges": [] if wrong == "unchecked" else judges, "cost_usd": 0.01}},
             "second_check": {"mode": "enforced", "variant": "V1b", "model": "gpt-6.3-astra", "cost_usd": 0.02},
+            "position_check": {"mode": "baseline"},
             "cost_usd": 0.3, "elapsed_ms": 1500, "calls": [] if wrong == "refused" else [{"usage": {"input_tokens": 5, "output_tokens": 7}}],
         }  # fmt: skip
         (api.folder / f"{run_id}.json").write_text(json.dumps(record))
@@ -318,7 +319,11 @@ def test_a_wrong_setting_stops_before_a_run_is_kept(bench, setting, told):
     _, _, out, ask = bench(**setting)
     with pytest.raises(SystemExit, match=re.escape(told)):
         ask()
-    assert not out.exists()
+    if told == "asks no model":
+        assert not out.exists()
+    else:
+        data = json.loads(out.read_text())
+        assert not data["runs"] and len(data["setup_errors"]) == 1
 
 
 def test_it_pauses_between_two_rounds_and_goes_on(bench):
@@ -568,3 +573,76 @@ def test_a_response_recorded_by_the_api_is_kept_when_the_connection_breaks(bench
     assert first["technical"] == ["http 0"] and first["run_id"] == "a-1"
     assert first["shown"] == [] and first["undelivered"] == [SAID["Z38"]]
     assert first["cost_usd"] == pytest.approx(0.33) and len(a.asked) == 3
+
+
+def test_a_setup_stop_keeps_the_rejected_record_but_can_resume_after_repair(bench):
+    a, _, out, ask = bench(model="different")
+    with pytest.raises(SystemExit, match="not with"):
+        ask()
+    a.model = "claude-opus-5-5"
+    ask()
+    kept = json.loads(out.read_text())
+    assert kept["setup_errors"][0]["run_id"] == "a-1"
+    assert kept["runs"][0]["run_id"] == "a-2" and len(kept["runs"]) == 4
+
+
+def test_a_refusal_after_a_paid_call_is_not_a_refusal_to_start(bench, monkeypatch):
+    def after_thinking(self, status, body, reply=Handler.reply):
+        file = self.server.folder / f"{body['run_id']}.json"
+        if body["run_id"] == "a-1":
+            record = json.loads(file.read_text())
+            record.update(outcome="refused", detail="admission_budget", answer=None, shown=None)
+            file.write_text(json.dumps(record))
+        reply(self, status, body)
+
+    monkeypatch.setattr(Handler, "reply", after_thinking)
+    a, _, out, ask = bench()
+    ask()
+    first = json.loads(out.read_text())["runs"][0]
+    assert first["outcome"] == "refused" and not first["technical"] and not first["shown"] and len(a.asked) == 2
+
+
+def test_a_third_check_would_change_the_experiment(bench, monkeypatch):
+    def altered(self, status, body, reply=Handler.reply):
+        file = self.server.folder / f"{body['run_id']}.json"
+        record = json.loads(file.read_text())
+        record["position_check"] = {"mode": "enforced", "cost_usd": 0.02}
+        file.write_text(json.dumps(record))
+        reply(self, status, body)
+
+    monkeypatch.setattr(Handler, "reply", altered)
+    _, _, _, ask = bench()
+    with pytest.raises(SystemExit, match="checking models"):
+        ask()
+
+
+@pytest.mark.parametrize("setting", ["think", "temperature", "max_output", "num_ctx", "seed", "schema_hint"])
+def test_the_same_local_settings_are_required_on_both_arms(setting):
+    provider = {"route": "local", "model": "qwen3.5:9b-q4_K_M", "think": False, "temperature": 0, "max_output": 8192,
+                "num_ctx": 16384, "seed": 0, "schema_hint": "schema"}
+    assert live.matches_provider(provider, "local")
+    assert not live.matches_provider({**provider, setting: "changed"}, "local")
+
+
+def test_the_product_note_belongs_with_its_shown_statement():
+    line = "Zur Quelle, nicht zur Aussage: Abschnitt 2.4 (S. 4) nennt 4700.00 an der zitierten Stelle."
+    record = {"run_id": "id", "created_at": "now", "provider": {}, "outcome": "answer", "passages": [],
+              "position_links": [{"index": 4, "lines": [{"text": line}]}],
+              "shown": {"answer": {"claims": [{"index": 4, **SAID["Z37"]}]}}}
+    claim = live.extract(record)["shown"][0]
+    texts = {P1: {"text": "Wortlaut", "section": "2.4", "section_title": "Auftragstaxe", "page": 4}}
+    assert sheet.statement(claim, texts)["notes"] == [line]
+    assert count.named([claim]) == ["Z37"]
+
+
+def test_total_cost_includes_broken_attempts_but_the_score_does_not(folder):
+    at = folder()
+    path = at / "runs-claude.json"
+    kept = json.loads(path.read_text())
+    kept["runs"][:1] = [run(1, "before", (), technical=["http 0"], cost_usd=0.4), run(1, "before", ALL, attempt=2)]
+    path.write_text(json.dumps(kept))
+    made = count.result(at)
+    arm = made["routes"]["claude"]["before"]
+    assert arm["cost_usd"] == 1.0 and arm["reasons_shown"] == [4] * 10
+    assert arm["all_attempts_usd"] == 1.4 and made["total_usd"] == 3.4
+    assert "Cost including earlier attempts, USD" in count.tables(made)

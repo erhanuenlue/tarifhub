@@ -133,10 +133,15 @@ def result(folder: Path = HERE) -> dict:
     if not starts and not any((folder / f"runs-{route}.json").exists() for route in ROUNDS):
         return {"points": {first: False}, "decision": "leave as it is"}  # part B is not run then
     routes = {}
+    total = 0.0
     for route, rounds in ROUNDS.items():
-        runs = read(f"runs-{route}.json")["runs"]
+        kept = read(f"runs-{route}.json")
+        runs = kept["runs"]
+        total += sum(r.get("cost_usd") or 0 for r in runs + kept.get("setup_errors", []))
         arms = complete(route, runs)
         tables = {arm: arm_table(arms[arm]) for arm in ARMS}
+        for arm, cell in tables.items():
+            cell["all_attempts_usd"] = round(sum(r.get("cost_usd") or 0 for r in runs if r["arm"] == arm), 2)
         b, w = tables["before"], tables["with_rule"]
         # answers that repeat each other are one observation, so there is nothing to test
         one_each = all(a["different_answers"] == 1 and a["same_reasons"] for a in (b, w))
@@ -156,7 +161,7 @@ def result(folder: Path = HERE) -> dict:
         "2 a benefit on at least one route": any(r["benefit"] for r in routes.values()),
         "3 no harm in the count on either route": all(r["no_harm"] for r in routes.values()),
     }
-    out = {"routes": routes, "points": points}
+    out = {"routes": routes, "points": points, "total_usd": round(total, 2)}
     if (folder / "judgement.json").is_file():
         out["judgement"] = judged(read("sheet.json"), read("judgement.json"))
         points["4 no harm in the author's judgement"] = all(
@@ -187,7 +192,8 @@ def tables(made: dict) -> str:
         ("Searches of the model, all runs", lambda r, a: of(r, a, "searches")),
         ("Different answers", lambda r, a: of(r, a, "different_answers")),
         ("Seconds per run, mean", lambda r, a: of(r, a, "mean_seconds")),
-        ("Cost of all runs, USD", lambda r, a: f"{of(r, a, 'cost_usd'):.2f}"),
+        ("Cost of counted runs, USD", lambda r, a: f"{of(r, a, 'cost_usd'):.2f}"),
+        ("Cost including earlier attempts, USD", lambda r, a: f"{of(r, a, 'all_attempts_usd'):.2f}"),
     ]
     head = ["", *(f"{names[route]}, {'before' if arm == 'before' else 'with the change'}" for route, arm in cells)]
     lines = [head, ["---", *["---:"] * len(cells)], *([name, *(str(cell(*c)) for c in cells)] for name, cell in rows)]
