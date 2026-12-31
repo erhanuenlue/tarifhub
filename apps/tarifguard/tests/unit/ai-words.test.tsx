@@ -114,7 +114,7 @@ describe("trace and cost", () => {
 it("the logo in the page is that of the brand's file, stroke for stroke", () => {
   const { container } = render(<Logo />);
   const shapes = (svg: Element) =>
-    Array.from(svg.querySelectorAll("path,circle,rect,line,text,tspan")).map((e) => ({
+    Array.from(svg.querySelectorAll("*")).filter((e) => e.matches("path,circle,rect,line,text,tspan")).map((e) => ({
       tag: e.tagName, words: e.children.length ? "" : e.textContent, ...Object.fromEntries(Array.from(e.attributes).map((a) => [a.name, a.value]).sort()),
     }));
   const file = new DOMParser().parseFromString(readFileSync(path.join(process.cwd(), "public/logo-primary.svg"), "utf8"), "image/svg+xml").documentElement;
