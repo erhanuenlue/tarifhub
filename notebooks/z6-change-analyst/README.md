@@ -31,6 +31,13 @@ The notes clarify the spans, judge calls, missing verdicts and second rating, th
 and the measurements since 21 Dec. Sections 0 and 14 show the new names of the two evidence copies.
 After execution the outputs of all other cells are unchanged.
 
+**1 Jan 2027.** Sections 0, 1, 3, 5, 7 and 17 now separate the 37 agent runs of 2 Dec from the 36 that called a model and the 27
+that ended with an answer; one local run was refused before its model call. Section 3 gives the times of all runs and of those
+with an answer. Section 7 says how it counts the 12 runs recorded before the check existed. Sections 8.1 and 8.4 look for duplicates
+in the second and the fourth import; until then only the fourth was checked. The start explains the words used most, and some headings
+and notes on origin are corrected. No recorded value changed, and after execution the outputs of all cells outside sections 0, 1, 2, 3,
+5, 8.1, 8.4 and 13 are unchanged.
+
 The two copies end in `.txt` because their relative links lead to pages beside the originals. To follow the links, open the
 [Z4 record](../../docs/evidence/2026-12-11-z4-primary-run.md) or the [LIVE record](../../docs/evidence/2026-12-20-agent-live/README.md).
 
