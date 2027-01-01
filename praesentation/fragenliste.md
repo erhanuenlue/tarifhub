@@ -78,7 +78,7 @@ Vier Dinge. Den Auftrag mit seinen Regeln, auf Englisch. Die Frage. Angaben von 
 
 Wenn jemand fragt, nach welcher Regel Code die ersten fünf wählt: Je Position zuerst Stellen mit Sätzen, die das kleine Modell beim Import mit der Änderung verknüpft hat, dann Stellen, die ihren Tarifschritt, ihre Nummer oder ihre Bezeichnung nennen. Eine Stelle jeder Position und die Stellen mit dem Datum haben Vorrang, freie Plätze füllen weitere solche Stellen und die Rangliste der Suche. Eine falsche Verknüpfung kann dort Gründe verdrängen: Bei der Frage nach 4700.00 allein steht unter diesen fünf keiner der vier Gründe, die ich freigegeben habe. Fragt man jede der 174 geänderten Positionen allein, sind es 188 von 212 Gründen, 132-mal ist das aber derselbe Satz. Am 31. Dezember habe ich einen anderen Anfang gemessen, der alle vier bringt. Weder bei Claude noch beim lokalen Modell zeigten die Entwürfe damit im Mittel mehr Gründe. Darum verwende ich diesen anderen Anfang nicht. Das Modell darf danach selbst weitersuchen, und was es schreibt, wird geprüft.
 
-Zeigen: Kachel «Entwurf», rechts «Was das Modell dafür bekommt», und «Alles im Wortlaut ansehen».
+Zeigen: Kachel «Entwurf», rechts «Was das Modell dafür bekommt», und «Alles im Wortlaut ansehen». Ohne Demo: A5.1.
 
 Quelle: [Auftrag an das Modell](../tools/commentary_rag/generation.py), [product_evidence.py](../tools/commentary_rag/product_evidence.py), [ADR-026](../docs/adr/026-commentary-evidence-search.md), [Messung vom 31. Dezember](../docs/evidence/2026-12-31-own-section-first.md)
 
@@ -160,6 +160,8 @@ Der Grund steht im Zwischenbericht 2: Eine Positionsnummer wie 1368.00 findet di
 
 Wenn jemand fragt, wo Wörter versagen: Eine Frage sagt «Magenbakterium», der Kommentar «Helicobacter pylori». Das ist eine Lesart der Fälle, keine eigene Messung.
 
+Zeigen: A5.1, unten.
+
 Quelle: [Suchfragen](../docs/evidence/2026-12-25-search-questions/README.md), [Suchbibliothek](../docs/evidence/2026-12-23-search-library.md); Zwischenbericht 2, Tabelle 2 (nicht im Repository)
 
 ## F20 · Warum sucht ihr überhaupt, wenn der ganze Kommentar in eine Anfrage passt?
@@ -192,11 +194,11 @@ Dafür gab es einen eigenen Versuch, Contextual Retrieval. Eine einzelne Stelle 
 
 Die Grenzen: Die Arten von Fragen sind so gewählt, dass die heutige Suche Mühe damit hat. Das Ergebnis gilt für diese Mischung, nicht für den Alltag. Die meisten schlug ein Modell vor, 15 schrieb ich selbst. Beurteilt habe nur ich.
 
-Wenn jemand nach dem Beispiel auf A8 fragt: Es ist die mittlere der 25 Fragen, bei denen die Zeile half, nicht die beste. Bei ihr hätte auch die einfache Überschrift genügt, ebenfalls nach drei Stellen.
+Wenn jemand ein Beispiel will: «Was wurde im Juli 2022 bei den Enzymtests und im Januar 2026 bei den Gentests auf seltene Krankheiten angepasst?» Drei Stellen sind nötig. Heute sind alle drei nach 10 Stellen da, mit der Zeile nach 3. Es ist die mittlere der 25 Fragen, bei denen die Zeile half, nicht die beste. Bei ihr hätte auch die einfache Überschrift genügt, ebenfalls nach drei Stellen.
 
 Wenn jemand fragt, warum das nicht im Produkt ist: Die Seite sucht nur im Kommentar der gewählten Fassung, und dort standen bei 73 von 76 leichteren Fragen schon alle Belege unter den ersten fünf. Mit der Zeile ist das dort nicht gemessen. Sie wäre ein neuer Index, und dessen Messungen müsste ich zuerst wiederholen.
 
-Zeigen: A8.
+Zeigen: A4.
 
 Quelle: [Suche mit Kontextzeile](../docs/evidence/2026-12-29-context-search.md), [ADR-031](../docs/adr/031-passage-index.md)
 
@@ -260,7 +262,7 @@ Wenn jemand fragt, ob nach meinem Urteil noch etwas geändert wurde: Ja, die Art
 
 Wenn jemand fragt, ob das wirklich Agenten sind: Im engen Sinn nicht ganz. Jeder hat eine eigene Aufgabe und eine eigene Anweisung, und der Gegenleser entscheidet, was wegfällt. Den Ablauf dazwischen bestimmt aber der Code, nicht das Modell.
 
-Zeigen: A8.
+Zeigen: Folie 10.
 
 Quelle: [Versuch mit Leser und Gegenleser](../docs/evidence/2026-12-28-reason-review.md), [Leser mit Gegenleser im Import](../docs/evidence/2026-12-29-reviewed-reader.md), [Seite des Versuchs](../experiments/reason-review/README.md), [ADR-026](../docs/adr/026-commentary-evidence-search.md), [Entwicklungsversuch mit zwei ergänzten Regeln](../docs/evidence/2026-12-30-reader-history.md)
 
@@ -316,7 +318,7 @@ Quelle: [Bewertungen](../docs/evidence/human-ratings.md)
 
 In der Auswertung mit den 20 Fragen stimmte eines von vier Prüfmodellen genug mit mir überein, astra mit Kappa 0.69, verlangt waren 0.6. Gemessen an der Fachperson, die bei 14 von 20 Antworten gleich urteilte wie ich, kommt astra nur auf 0.36. Es stimmt also mit einem bestimmten Leser überein. Geprüft wurde dort am 11. Dezember `gpt-6.2-astra`. Die neuere Version `gpt-6.3-astra` habe ich am 28. Dezember an denselben 20 Antworten nachgemessen, in drei Durchgängen: Kappa 0.83, 0.69 und 0.69. Beide Grenzen, Kappa ab 0.6 und höchstens 4 von 20 eingebauten Fehlern angenommen, hielt sie in drei von drei ein. Von nur fünf weiteren Antworten, die ich falsch fand, nannte sie aber in keinem Durchgang eine falsch. Die ersten Ergebnisse kannte ich da schon. Welche Version besser ist, sagt das nicht, dafür sind 20 Antworten zu wenig.
 
-Darum habe ich am 29. Dezember neue Antworten beurteilt und die neuere Version daran gemessen, wieder in drei Durchgängen. An 100 Antworten kommt sie auf Kappa 0.26, 0.39 und 0.33. Auch mit der Unsicherheit gerechnet liegt sie in allen drei unter 0.6. An den 20 Antworten vom Dezember hielt sie die Grenze, an den neuen nicht. Die Zahlen vom Dezember ersetzt das nicht, es sind andere Fragen. Wie viele falsche Antworten sie nicht erkannte, zeigt A2.5.
+Darum habe ich am 29. Dezember neue Antworten beurteilt und die neuere Version daran gemessen, wieder in drei Durchgängen. An 100 Antworten kommt sie auf Kappa 0.26, 0.39 und 0.33. Auch mit der Unsicherheit gerechnet liegt sie in allen drei unter 0.6. An den 20 Antworten vom Dezember hielt sie die Grenze, an den neuen nicht. Die Zahlen vom Dezember ersetzt das nicht, es sind andere Fragen. Wie viele falsche Antworten sie nicht erkannte, zeigen Folie 7 und A2.3.
 
 Das betrifft die Prüfung im Produkt nicht. Dort lesen `gpt-6-luna` und `gpt-6.3-astra` den Entwurf des Modells, jede Aussage einzeln neben ihrer Textstelle. Das ist eine andere Aufgabe mit eigenen Messungen. Auf die gültige Antwort haben sie keinen Einfluss, die baut Code.
 
@@ -342,8 +344,9 @@ Wenn jemand nach den fünf alten fragt: `gpt-6.2-astra` sagte zu allen fünf «j
 Wenn jemand fragt, ob ich den Massstab geändert habe: Ja, an einer Stelle, am 28. Dezember, bevor es eine der neuen Antworten gab. Bei Fragen ohne Antwort im Kommentar galt im Dezember jede Auskunft als «nein». Neu ist es «teilweise», wenn die Antwort sagt, dass die Auskunft fehlt, und nur Belegtes dazuschreibt. Nach der strengen Lesart sind es 56 falsche, davon nicht erkannt 48, 46 und 46.
 Wenn jemand nach den anderen Prüfmodellen fragt: luna erkannte 13 der 20 nicht, jev 11, je ein Durchgang. Bei den eingebauten Fehlern sagte astra zweimal «teilweise», jev und luna je viermal. carbon gab nur bei 17 ein Urteil ab und nahm keine davon an.
 Wenn jemand fragt, welches Modell die 20 schrieb: alle das lokale, `qwen3.5:9b`. Von Claude waren 61 der 160, keine davon «nein». Ein Vergleich der beiden ist das nicht: Die Reserve ist auf falsche Antworten angelegt.
+Wenn jemand nach dem Beispiel auf Folie 7 fragt: Gefragt war, ab welchem Wert ein Test auf freie Metanephrine auffällig ist. Der Kommentar vom 1. Juli 2022 nennt keinen, und die Antwort sagt das. Sie nennt aber zwei Positionen für diesen Test, und eine davon gehört zu einem anderen. Das Prüfmodell bekam dazu keine Textstelle zu sehen, weil die Antwort keine einzelne Aussage enthält. Mit der einen Regel mehr sagte es dreimal «nein».
 
-Zeigen: A2.4 und A2.5.
+Zeigen: Folie 7 und A2.3.
 
 Quelle: [Auswertung mit 20 Fragen](../docs/evidence/2026-12-11-z4-primary-run.md), [Nachmessung](../docs/evidence/2026-12-28-judge-remeasure/README.md), [Zweite Beurteilung](../docs/evidence/2026-12-26-second-rating/README.md), [Neue Antworten vom 29. Dezember](../docs/evidence/2026-12-29-judge-more-answers/README.md)
 
@@ -351,7 +354,7 @@ Quelle: [Auswertung mit 20 Fragen](../docs/evidence/2026-12-11-z4-primary-run.md
 
 Das betrifft den Entwurf des Modells und den Weg, der ihn prüft. Von 40 Aussagen mit einem falschen Grund oder einer falschen Zuordnung, gebaut für diesen Test, nahm ein einzelnes Modell drei mindestens einmal an, alle Prüfungen zusammen keine. Auch von Sätzen mit umgedrehtem Sinn, je 20 auf dem Weg mit Claude und dem lokalen, kam in drei Durchgängen keiner durch. Dafür hielten sie auch wahre zurück, mit Claude 3, 3 und 5 von 17, lokal 2, 2 und 2 von 15. Bei Sätzen, die wirklich ein Modell schrieb, war es früher schlechter: Am 19. Dezember waren von 71 Sätzen aus sechs Auswahlen, welche die Freigabe durchliess, 35 nicht voll belegt. Darum baut heute Code die gültige Antwort.
 
-Wenn jemand fragt, ob es zehn oder fünf Franken sind: Beides steht im Kommentar. Zehn hat der Runde Tisch für die Auftragstaxe empfohlen, fünf hat das Eidgenössische Departement des Innern beschlossen, kurz EDI. Stellt eine Aussage des Modells die zehn als beschlossen dar, ist sie falsch. Dieser Fehler ist bekannt und offen. Drei Anläufe, ihn mit Code abzufangen, genügten nicht: Beim letzten hielt der Code auch richtige Aussagen zurück, und die Gegenprüfung fand sieben Wege daran vorbei. Darum ist keiner davon eingebaut. Die gültige Antwort trifft der Fehler nicht, dort steht der Wert aus der amtlichen Liste: von 21.6 auf 16.6 Taxpunkte.
+Wenn jemand fragt, ob es zehn oder fünf Franken sind: Beides steht im Kommentar. Zehn hat der Runde Tisch für die Auftragstaxe empfohlen, fünf hat das Eidgenössische Departement des Innern beschlossen, kurz EDI. Stellt eine Aussage des Modells die zehn als beschlossen dar, ist sie falsch. Dieser Fehler ist bekannt und offen. Drei Anläufe, ihn mit Code abzufangen, genügten nicht: Beim letzten hielt der Code auch richtige Aussagen zurück, und die Gegenprüfung fand sieben Wege daran vorbei. Darum ist keiner davon eingebaut. Die gültige Antwort trifft der Fehler nicht, dort steht der Wert aus der amtlichen Liste: von 21.6 auf 16.6 Taxpunkte. Auf Seite 4 empfiehlt der Runde Tisch die zehn mit dem Vorbehalt «etwa mittels», auf Seite 6 steht die Empfehlung ohne ihn. Folie 1 stützt sich auf Seite 6.
 
 Quelle: [Falsche Gründe](../docs/evidence/2026-12-25-causal-judges.md), [Umgedrehter Sinn](../docs/evidence/2026-12-26-reversed-meaning.md), [Bewertungen, Eintrag 14](../docs/evidence/human-ratings.md), [Zwei offene Fehler mit Beträgen](../docs/evidence/2026-12-29-text-and-amounts.md#two-faults-with-amounts-remain-open)
 

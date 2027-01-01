@@ -76,8 +76,4 @@ await tile("Antwort").click();
 await pause(2000);
 // the whole step: the code's sentence and values, and beside them the marked sentence of the original
 await band("antwort.png", page.getByText("Code, ohne Sprachmodell", { exact: false }).first(), page.getByText("Verrechnet das Labor pro Auftrag").first(), 14);
-
-// the marked sentence again, as the step shows it, at a size that can be read from the back of a room
-const passage = await page.getByTestId("answer-original").locator("xpath=../preceding-sibling::*[1]").boundingBox();
-await shot("original.png", passage);
 await browser.close();

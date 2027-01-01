@@ -67,7 +67,7 @@ footer .weg i { display: block; height: 100%; background: var(--quiet); }
 .titel .wer { position: absolute; left: 64px; top: 548px; margin: 0; font-size: 20px; line-height: 30px; }
 .titel .wer b { font-size: 28px; line-height: 40px; font-weight: 600; color: var(--ink); }
 
-/* 6: three excerpts of the code, each filled: it is code */
+/* 5 and A9: excerpts of the code, each filled: it is code */
 .auszug { position: absolute; left: 64px; width: 1152px; }
 .auszug p { margin: 0 0 8px; font-size: 22px; line-height: 28px; font-weight: 600; color: var(--ink); }
 .auszug pre { margin: 0; padding: 10px 20px; border-radius: 10px; background: var(--fill); font: 500 19px/27px "JetBrains Mono", monospace; letter-spacing: -.035em; color: var(--ink); white-space: pre; }
@@ -76,7 +76,7 @@ footer .weg i { display: block; height: 100%; background: var(--quiet); }
 
 /* 12 */
 .werkzeuge { position: absolute; left: 64px; top: 134px; width: 736px; margin: 0; padding: 0; list-style: none; }
-.werkzeuge li { padding: 7px 0 6px; border-bottom: 1px solid var(--hair); font-size: 18px; line-height: 25px; }
+.werkzeuge li { padding: 5px 0 4px; border-bottom: 1px solid var(--hair); font-size: 18px; line-height: 25px; }
 .werkzeuge b { font-weight: 600; font-size: 20px; color: var(--ink); margin-right: 6px; }
 .werkzeuge code { font: 500 16px/24px "JetBrains Mono", monospace; letter-spacing: -.02em; white-space: nowrap; margin-right: 12px; color: var(--ink); }
 .quellen { position: absolute; left: 848px; top: 138px; width: 368px; padding-left: 24px; border-left: 1px solid var(--hair); font-size: 18px; line-height: 26px; }
@@ -109,3 +109,161 @@ th:last-child, td:last-child { padding-right: 0; }
 .foto img { display: block; max-width: 100%; border: 1px solid var(--hair); border-radius: 6px; }
 .foto figcaption { margin-top: 10px; font-size: 20px; line-height: 26px; }
 .gespeichert { display: inline-block; padding: 0 9px; border-radius: 4px; font-weight: 600; color: #fff; background: var(--ink); }
+
+/* Talk, pages 1 to 11. One mark per item. Dark fields separate independent data. */
+.vortrag h2 { z-index: 1; }
+.vortrag .zeichnung { font-variant-numeric: tabular-nums; }
+.vortrag .zeichnung text { font-size: 24px; letter-spacing: -.015em; }
+.vortrag .zeichnung .mono { letter-spacing: 0; }
+.vortrag .zeichnung .words { font-variant-numeric: normal; }
+.vortrag .zeichnung .key { font-weight: 600; fill: var(--ink); }
+.vortrag .zeichnung .bold { font-weight: 600; }
+.vortrag .zeichnung .white { fill: white; }
+.vortrag .zeichnung .ice { fill: var(--half); }
+.vortrag .zeichnung .dcode { fill: #2E6382; }
+.vortrag .zeichnung .llm { fill: none; stroke: var(--text); stroke-width: 1.2; stroke-dasharray: 6 5; }
+.vortrag .zeichnung .hell { stroke: var(--half); }
+.vortrag .zeichnung path { stroke-linecap: butt; stroke-linejoin: miter; }
+.vortrag .zeichnung .fine { stroke-width: 1.25; }
+.vortrag .zeichnung .small { font-size: 20px; letter-spacing: 0; }
+.vortrag .zeichnung .stat { font-size: 32px; letter-spacing: -.025em; }
+.vortrag .zeichnung .large { font-size: 42px; letter-spacing: -.025em; }
+.vortrag .zeichnung .big { font-weight: 600; letter-spacing: -.04em; font-variant-numeric: normal; }
+.vortrag .zeichnung .result rect { rx: 0; }
+.vortrag .zeichnung .result .leer { fill: var(--line); stroke: none; }
+.vortrag .zeichnung .poster .voll { fill: white; }
+.vortrag .zeichnung .poster .leer { fill: var(--ink); stroke: var(--half); stroke-width: 3; }
+
+/* Stored run. Neither the draft nor the checked statements feed the answer. */
+.vortrag[data-nr="4"] h2 { top: 39px; width: 560px; white-space: normal; line-height: 1.08; }
+.vortrag[data-nr="4"] footer .nr { color: var(--half); }
+.vortrag[data-nr="4"] .kante { stroke-width: 3; }
+.vortrag[data-nr="4"] .through { stroke: white; }
+
+/* Statements and complete answers use different shapes and scales. */
+.vortrag[data-nr="8"] h2 { color: white; }
+.vortrag[data-nr="8"] .zeichnung text { font-size: 20px; letter-spacing: 0; }
+.vortrag[data-nr="8"] .zeichnung .big { font-size: 256px; letter-spacing: -.04em; }
+.vortrag[data-nr="8"] .zeichnung .stat { font-size: 32px; letter-spacing: -.025em; }
+.vortrag[data-nr="8"] .field .voll { fill: white; }
+.vortrag[data-nr="8"] .field .leer { fill: var(--ink); stroke: var(--half); stroke-width: 2.5; }
+.vortrag[data-nr="8"] .answer .leer { fill: var(--line); stroke: none; }
+.vortrag[data-nr="8"] .zeichnung .ending { font-size: 20px; font-weight: 400; letter-spacing: 0; }
+
+/* Cover. The two cuts have the same origin and the same price per pixel. */
+.vortrag.titel .marke { top: 48px; font-size: 32px; }
+.vortrag.titel h1 { top: 208px; font-size: 76px; line-height: 1.08; letter-spacing: -.04em; }
+.vortrag.titel .unter { top: 328px; font-size: 32px; line-height: 1.28; letter-spacing: -.025em; }
+.vortrag.titel .wer { top: 536px; font-size: 24px; line-height: 32px; letter-spacing: -.015em; }
+.vortrag.titel .wer b { font-size: inherit; line-height: 40px; }
+.vortrag.titel .zeichnung .big { font-size: 200px; }
+.vortrag.titel footer .nr { color: var(--half); }
+.vortrag[data-nr="2"] .amount { font-size: 88px; letter-spacing: -.04em; }
+
+.vortrag[data-nr="2"] .change { stroke-width: 2.5; }
+
+/* The source stays verbatim. Line spacing leaves room for the two leaders. */
+.vortrag .auszug { top: 144px; z-index: 1; }
+.vortrag .auszug pre { background: transparent; padding: 20px 0; font-size: 28px; line-height: 64px; letter-spacing: 0; border-radius: 0; }
+.vortrag .auszug .ort { position: absolute; top: 480px; margin: 0; font-size: 20px; line-height: 32px; }
+.vortrag .zeichnung .dark .voll { fill: white; }
+.vortrag .zeichnung .dark .leer { fill: #2E6382; stroke: var(--half); stroke-width: 1.25; }
+.vortrag[data-nr="7"] .zeichnung .big { font-size: 116px; }
+
+/* Only the additional entries in each after-row are gains. */
+.vortrag[data-nr="9"] .arrow { stroke-width: 2; }
+.vortrag[data-nr="9"] [data-beleg="s9-m2-nach"] .voll,
+.vortrag[data-nr="9"] [data-beleg="s9-m3-nach"] .voll:not(:first-child) { fill: var(--mark); }
+.vortrag[data-nr="9"] [data-beleg="s9-m1-nach"] .leer:nth-child(-n+2) { fill: white; stroke: var(--ink); stroke-width: 1.5; }
+
+/* Shared scale for the human and model comparisons. */
+.anhang[data-nr="A2.2"] h2 { z-index: 1; color: white; }
+.anhang[data-nr="A2.2"] .zeichnung text { font-size: 24px; letter-spacing: -.015em; }
+.anhang[data-nr="A2.2"] .zeichnung .hell { fill: var(--half); }
+.anhang[data-nr="A2.2"] .zeichnung .weiss { fill: white; }
+.anhang[data-nr="A2.2"] .zeichnung .klein { font-size: 20px; letter-spacing: 0; }
+.anhang[data-nr="A2.2"] .zeichnung .ergebnis { font-size: 80px; letter-spacing: -.04em; }
+
+.anhang[data-nr="A2.2"] .zeichnung .rest { stroke: #2E6382; stroke-width: 24px; stroke-linecap: butt; }
+.anhang[data-nr="A2.2"] .zeichnung .wert { font-variant-numeric: tabular-nums; }
+
+/* The change in scope leads. Each of the six other changes reads from top to bottom. */
+.anhang[data-nr="A7"] h2 { z-index: 1; color: white; }
+.anhang[data-nr="A7"] .zeichnung text { fill: white; font-size: 20px; letter-spacing: -.015em; }
+.anhang[data-nr="A7"] .zeichnung .umfang { font-size: 96px; font-weight: 600; letter-spacing: -.04em; }
+.anhang[data-nr="A7"] .zeichnung .vorher { fill: var(--half); }
+.anhang[data-nr="A7"] .aenderungen {
+  position: absolute; top: 272px; left: 64px; margin: 0; padding: 0; list-style: none;
+  display: grid; grid-template-columns: 388px 332px 344px; column-gap: 44px; row-gap: 28px;
+}
+.anhang[data-nr="A7"] li { display: grid; align-content: start; row-gap: 8px; line-height: 26px; letter-spacing: -.015em; }
+.anhang[data-nr="A7"] li span:first-child { color: var(--quiet); }
+.anhang[data-nr="A7"] li strong { font-size: 24px; line-height: 32px; letter-spacing: -.025em; color: var(--ink); font-weight: 600; }
+.anhang[data-nr="A7"] > p { position: absolute; top: 632px; left: 64px; margin: 0; color: var(--quiet); }
+
+/* Appendix. Only the new pages use these rules. */
+.anhang.beilage h2 { z-index: 1; }
+.anhang.beilage .zeichnung text { font-size: 24px; letter-spacing: -.015em; }
+.anhang.beilage .zeichnung .klein { font-size: 20px; letter-spacing: 0; }
+.anhang.beilage .zeichnung .gross { font-size: 32px; letter-spacing: -.025em; }
+.anhang.beilage .zeichnung .leitwert { font-size: var(--leitwert, 80px); font-weight: 600; letter-spacing: -.04em; }
+.anhang.beilage .zeichnung .zahl { font-variant-numeric: tabular-nums; }
+.anhang.beilage .zeichnung .hell { fill: var(--half); }
+.anhang.beilage .zeichnung .weiss { fill: white; }
+.anhang.beilage .zeichnung path { stroke-linecap: butt; stroke-linejoin: miter; }
+.anhang.beilage .punkte rect { rx: 0; }
+.anhang.beilage .punkte .leer { fill: var(--line); stroke: none; }
+.anhang.beilage .negativ .voll { fill: white; }
+.anhang.beilage .negativ .leer { fill: #2E6382; stroke: var(--half); stroke-width: 1.25px; }
+
+.anhang[data-nr="A1"] .ausschnitt { position: absolute; }
+.anhang[data-nr="A1"] .originalbild { position: absolute; left: 64px; top: 440px; width: 1152px; }
+.anhang[data-nr="A2.1"] { --leitwert: 112px; }
+.anhang[data-nr="A2.3"] { --leitwert: 42px; }
+.anhang[data-nr="A2.3"] .zeichnung .zeit { letter-spacing: -.026em; }
+
+.anhang[data-nr="A2.4"] .vergleich { fill: #2E6382; }
+.anhang[data-nr="A2.5"] h2 { color: white; }
+.anhang[data-nr="A2.5"] { --leitwert: 88px; }
+.anhang[data-nr="A2.5"] .rest { fill: #2E6382; }
+.anhang[data-nr="A2.6"] { --leitwert: 76px; }
+
+.anhang[data-nr="A3"] { --leitwert: 88px; }
+.anhang[data-nr="A3"] h2 { color: white; }
+.anhang[data-nr="A4"] .verteilung path { stroke-dasharray: 14.6 5; }
+.anhang[data-nr="A4"] .spaeter { stroke: var(--text); }
+.anhang[data-nr="A4"] .gleich { stroke: var(--line); }
+.anhang[data-nr="A4"] .frueher { stroke: var(--ink); }
+
+.anhang[data-nr="A5.1"] h2 { color: white; }
+.anhang.beilage .auszug p { font-size: 24px; line-height: 32px; letter-spacing: -.015em; }
+.anhang.beilage .auszug pre { background: none; padding: 0; border-radius: 0; line-height: 26px; letter-spacing: 0; color: var(--text); }
+.anhang.beilage .auszug .ort { font-size: 20px; letter-spacing: -.015em; line-height: 28px; }
+.anhang.beilage .auszug b { font-weight: 500; color: var(--ink); }
+.anhang.beilage .auszug:first-of-type p { color: white; }
+.anhang.beilage .auszug:first-of-type pre, .anhang.beilage .auszug:first-of-type .ort { color: var(--half); }
+.anhang.beilage .auszug:first-of-type b { color: white; }
+
+.anhang[data-nr="A5.2"] .modell { stroke: var(--text); stroke-width: 1.25; stroke-dasharray: 6 5; fill: none; }
+.anhang[data-nr="A5.2"] .modell.suche { fill: var(--fill); }
+.anhang[data-nr="A6"] { --leitwert: 76px; }
+.anhang[data-nr="A8"] { --leitwert: 96px; }
+
+.anhang[data-nr="A9"] .werkzeuge { top: 136px; width: 772px; }
+.anhang[data-nr="A9"] .werkzeuge li {
+  border: none; font-size: 20px; letter-spacing: -.027em; line-height: 28px; padding: 0 0 7px;
+}
+.anhang[data-nr="A9"] .werkzeuge .modelle { margin-top: 24px; padding: 0; }
+.anhang[data-nr="A9"] .modelle b, .anhang[data-nr="A9"] .modelle span { display: block; }
+.anhang[data-nr="A9"] .modelle b { margin-bottom: 6px; }
+.anhang[data-nr="A9"] .modelle span { margin-top: 6px; }
+.anhang[data-nr="A9"] .werkzeuge code { color: var(--text); margin-right: 8px; }
+.anhang[data-nr="A9"] .quellen {
+  left: 888px; top: 53px; width: 328px; color: white; padding: 0; border: none;
+  font-size: 20px; line-height: 27px; letter-spacing: -.015em;
+}
+.anhang[data-nr="A9"] .quellen h3 { color: white; font-size: 42px; line-height: 48px; font-weight: 600; letter-spacing: -.021em; margin: 0 0 35px; }
+.anhang[data-nr="A9"] .quellen p { margin-bottom: 44px; }
+.anhang[data-nr="A9"] .quellen p:last-child { margin: 0; }
+.anhang[data-nr="A9"] .quellen .adresse { margin-top: 8px; color: var(--half); white-space: normal; line-height: 22px; }
+.anhang[data-nr="A9"] .nr { color: var(--half); }
