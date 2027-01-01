@@ -238,7 +238,7 @@ Quelle: [Läufe vom 20. Dezember](../docs/evidence/2026-12-20-agent-live/README.
 
 Beim Finden manchmal, an der gezeigten Antwort ändert er nichts. An vier Fragen, je ein Lauf, lagen dem Modell mit ihm alle 13 nötigen Belege vor, mit zehn festen Stellen elf. In zwei grösseren Messungen mit 19 und 20 Fragen war kein Vorteil zu sehen.
 
-Eine andere Messung, am 21. Dezember, mit einem Agenten, der nur sucht und mit zehn Stellen beginnt, nicht mit dem der Demo: Mit Claude fand er an sechs Fragen, je dreimal gefragt, 112 von 114 Sätzen, die einfache Suche 87. Er bekam aber mehr zu lesen. Mit gleich vielen Stellen findet die einfache Suche 109.
+Eine andere Messung, am 21. Dezember, mit einem Agenten, der nur sucht und mit zehn Stellen beginnt, nicht mit dem der Demo: Mit Claude fand er an sechs Fragen, je dreimal gefragt, 112 von 114 Sätzen, die einfache Suche 87. Er holte aber auch mehr Stellen. Mit gleich vielen Stellen findet die einfache Suche 109.
 
 Wenn jemand nach der Erweiterung fragt: Das Modell musste zuerst aufschreiben, was die Frage verlangt und was davon noch fehlt. Am 29. November löste es so in einem Lauf 18 von 19 Fällen, gleich viele wie ohne diesen Schritt und wie die einfache Suche mit zehn Stellen. Ob es damit seltener unnötig sucht, hat der Lauf nicht geklärt. Darum ist die Erweiterung nicht im Produkt.
 
@@ -284,7 +284,7 @@ Quelle: [Audit der Agent-Schleifen](../docs/evidence/2026-12-22-harness-audit.md
 
 Geplant waren 30 Fragen in mindestens 8 Familien. Eine Familie sind vier Fragen zum selben Abschnitt eines Kommentars. Nur fünf Familien kamen vorher in keinem aufgezeichneten Modelllauf vor. Text aus zwei der fünf Abschnitte stand allerdings schon vorher im Code. Für mehr hätte ich Text nehmen müssen, der in der Entwicklung schon vorkam. Die Folge: fünf Fallstudien, kein Nachweis eines Unterschieds. Der Text der Kommentare ist öffentlich, ein Modell kann ihn aus dem Training kennen.
 
-Für eine andere Frage, wie gut ein Prüfmodell urteilt, kamen am 29. Dezember neue Antworten dazu, zu 100 anderen Fragen. 79 davon stammen aus meinen Suchfragen vom 24. und 25. Dezember. Auf 21 weitere gibt der Kommentar absichtlich keine Antwort, die hat Claude entworfen, und ich habe sie bestätigt. Das ersetzt die geplanten 30 nicht: Mehr Familien, die kein aufgezeichneter Lauf gesehen hatte, gab es nicht.
+Für eine andere Frage, wie gut ein Prüfmodell urteilt, kamen am 29. Dezember neue Antworten dazu, zu 100 anderen Fragen. 79 davon stammen aus den Suchfragen vom 24. und 25. Dezember: 67 hat Claude entworfen und ich geprüft, 12 sind mit KI formuliert, die Belegstellen habe ich markiert. Auf 21 weitere gibt der Kommentar absichtlich keine Antwort, die hat Claude entworfen, und ich habe sie bestätigt. Das ersetzt die geplanten 30 nicht: Mehr Familien, die kein aufgezeichneter Lauf gesehen hatte, gab es nicht.
 
 Quelle: [Änderungen gegenüber den Zwischenberichten](../docs/method/changes-since-interim-reports.md), [ADR-036](../docs/adr/036-evaluation-data-and-judges.md), [Neue Antworten vom 29. Dezember](../docs/evidence/2026-12-29-judge-more-answers/README.md)
 
