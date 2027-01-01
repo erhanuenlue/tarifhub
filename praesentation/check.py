@@ -52,14 +52,17 @@ A_FILE = re.compile(r"\.(?:json|sh|md|py|ya?ml|toml|jinja)$")
 # What a tool of the declaration in README.md did, in German, by the first words that fit. A row that fits none
 # shows the name alone.
 TOOLS = (
-    ("claude code", "Claude Code", "Code, Tests, Doku, Folien"),
-    ("openai codex", "OpenAI Codex", "schrieb an dreizehn Änderungen, prüfte andere"),
+    ("claude code", "Claude Code", "Code, Tests, Doku, frühere Folien"),
+    ("openai codex", "OpenAI Codex", "schrieb an vierzehn Änderungen, zeichnete die Folien, prüfte andere"),
     ("a claude.ai project", "Claude-Projekt auf claude.ai", "Planung, Aufträge, Entwürfe, Skripte"),
     ("other independent reviews", "Weitere Prüfungen und Entwürfe", "ChatGPT, Codex, Gemini, Claude, Perplexity"),
     ("claude, readings", "Weitere Prüfungen und Entwürfe", ""),
     ("proposals and drafts", "Weitere Prüfungen und Entwürfe", ""),
     ("design feedback", "Weitere Prüfungen und Entwürfe", ""),
     ("reading of the slides", "Weitere Prüfungen und Entwürfe", ""),
+    ("presentations made", "Weitere Prüfungen und Entwürfe", ""),
+    ("drawings of the slides", "Weitere Prüfungen und Entwürfe", ""),
+    ("last check of the folder", "Weitere Prüfungen und Entwürfe", ""),
     ("gemini, assessment", "Weitere Prüfungen und Entwürfe", ""),
     ("research on open problems", "Recherche und Ausblick", "ChatGPT, Gemini, Perplexity, NotebookLM"),
     ("notebooklm", "Recherche und Ausblick", ""),
@@ -68,9 +71,10 @@ TOOLS = (
     ("four judges", "Prüfmodelle", "in Messungen und Probelauf"),
     ("diagram-design", "diagram-design, Archify, Eraser", "Zeichnungen"),
     ("eraser", "diagram-design, Archify, Eraser", ""),
-    ("graphify", "Graphify, Context7, OpenRig, security-guidance", "Hilfen"),
-    ("context7", "Graphify, Context7, OpenRig, security-guidance", ""),
-    ("openrig", "Graphify, Context7, OpenRig, security-guidance", ""),
+    ("graphify", "Graphify, Understand-Anything, Context7, OpenRig, security-guidance", "Hilfen"),
+    ("understand-anything", "Graphify, Understand-Anything, Context7, OpenRig, security-guidance", ""),
+    ("context7", "Graphify, Understand-Anything, Context7, OpenRig, security-guidance", ""),
+    ("openrig", "Graphify, Understand-Anything, Context7, OpenRig, security-guidance", ""),
 )
 
 
