@@ -289,13 +289,13 @@
      "path": "ABGRENZUNG.md",
      "line": 9,
      "quote": "- **Übernommene Basis:** der Commit `530f8501a288f8e99cb7480ace326d42bef9a9c8` vom 3. Juli 2026. Was die Kopie",
-     "sha256": "8f3021421835c3351abbcc47d2dee2baf79fb879f653d0ff1a58fced7114efa0"
+     "sha256": "e194282169a1a55cbc6d317c557cf2e11708cb653cc786ef55e33b946ae51943"
     },
     {
      "path": "ABGRENZUNG.md",
      "line": 11,
      "quote": "- **Projektarbeit:** die Commits im Bereich `530f850..main`, also alles, was danach hinzukam oder geändert wurde.",
-     "sha256": "8f3021421835c3351abbcc47d2dee2baf79fb879f653d0ff1a58fced7114efa0"
+     "sha256": "e194282169a1a55cbc6d317c557cf2e11708cb653cc786ef55e33b946ae51943"
     }
    ],
    "derived": {
@@ -381,7 +381,7 @@
      "path": "docs/architecture/10-quality-and-evaluation.md",
      "line": 17,
      "quote": "The answers of the product page were judged on the page that now stands at `/change-analyst/alle-aenderungen`. The six excerpts on the main page were judged apart from them.",
-     "sha256": "6e43f16173b20d3ff5ce11f8ebba07521a94bb30ea0b49745c0c8e6840840d29"
+     "sha256": "67fae8fc2c4f3eb741a2c20d5bd71b5f3db556f0c0fbc84c001ec6988a8d6085"
     },
     {
      "path": "docs/evidence/human-ratings.md",
@@ -2726,19 +2726,19 @@
      "path": "docs/evidence/2026-12-21-search-ways/README.md",
      "line": 56,
      "quote": "- **H1 bestätigt.** Für jede Frage dient die erste lokale einfache Suche als Referenz. Alle 36 von 36 einfachen",
-     "sha256": "726db4e3407ebd884cb585f058f663ec852d08967e6d2e473fc203f73121bbdd"
+     "sha256": "cc5f8e9aa9b59710a0dfbf0366ca6cfc4780b01b48c31ad1ae51c23a54e4d43b"
     },
     {
      "path": "docs/evidence/2026-12-21-search-ways/README.md",
      "line": 57,
      "quote": "Antworten und 36 von 36 Agent-Antworten stimmen damit überein, einschliesslich der sechs Referenzen selbst.",
-     "sha256": "726db4e3407ebd884cb585f058f663ec852d08967e6d2e473fc203f73121bbdd"
+     "sha256": "cc5f8e9aa9b59710a0dfbf0366ca6cfc4780b01b48c31ad1ae51c23a54e4d43b"
     },
     {
      "path": "docs/evidence/2026-12-21-search-ways/README.md",
      "line": 71,
      "quote": "- **H4 beschreibt Aufwand und Zeit.** Auf beiden Routen dauerte die Antwort mit Agent im Median länger.",
-     "sha256": "726db4e3407ebd884cb585f058f663ec852d08967e6d2e473fc203f73121bbdd"
+     "sha256": "cc5f8e9aa9b59710a0dfbf0366ca6cfc4780b01b48c31ad1ae51c23a54e4d43b"
     },
     {
      "path": "docs/evidence/2026-12-26-product-answers/README.md",
@@ -2756,7 +2756,7 @@
      "path": "docs/evidence/2026-12-21-search-ways/README.md",
      "line": 358,
      "quote": "Die Browserzeit läuft vom Aufruf der Seite bis zur fertigen Ansicht.",
-     "sha256": "726db4e3407ebd884cb585f058f663ec852d08967e6d2e473fc203f73121bbdd"
+     "sha256": "cc5f8e9aa9b59710a0dfbf0366ca6cfc4780b01b48c31ad1ae51c23a54e4d43b"
     }
    ],
    "reread_after": "freeze"
@@ -3011,6 +3011,18 @@
      "line": 35,
      "quote": "which ran on 2026-11-29: 19 of 19 cases complete",
      "sha256": "92a2cae13b608396bbab508681c7cab4d48cf20e09916f7d97f36127c5469812"
+    },
+    {
+     "path": "docs/architecture/10-quality-and-evaluation.md",
+     "line": 407,
+     "quote": "| T3 | D searches less often without need than C, by a fixed margin | met |",
+     "sha256": "67fae8fc2c4f3eb741a2c20d5bd71b5f3db556f0c0fbc84c001ec6988a8d6085"
+    },
+    {
+     "path": "docs/architecture/10-quality-and-evaluation.md",
+     "line": 408,
+     "quote": "| T4 | D does not miss more useful searches than C, within a fixed margin | not assessable |",
+     "sha256": "67fae8fc2c4f3eb741a2c20d5bd71b5f3db556f0c0fbc84c001ec6988a8d6085"
     }
    ],
    "reread_after": "freeze"
@@ -3023,19 +3035,19 @@
      "path": "docs/evidence/2026-12-21-search-ways/README.md",
      "line": 56,
      "quote": "- **H1 bestätigt.** Für jede Frage dient die erste lokale einfache Suche als Referenz. Alle 36 von 36 einfachen",
-     "sha256": "726db4e3407ebd884cb585f058f663ec852d08967e6d2e473fc203f73121bbdd"
+     "sha256": "cc5f8e9aa9b59710a0dfbf0366ca6cfc4780b01b48c31ad1ae51c23a54e4d43b"
     },
     {
      "path": "docs/evidence/2026-12-21-search-ways/README.md",
      "line": 57,
      "quote": "Antworten und 36 von 36 Agent-Antworten stimmen damit überein, einschliesslich der sechs Referenzen selbst.",
-     "sha256": "726db4e3407ebd884cb585f058f663ec852d08967e6d2e473fc203f73121bbdd"
+     "sha256": "cc5f8e9aa9b59710a0dfbf0366ca6cfc4780b01b48c31ad1ae51c23a54e4d43b"
     },
     {
      "path": "docs/evidence/2026-12-21-search-ways/README.md",
      "line": 71,
      "quote": "- **H4 beschreibt Aufwand und Zeit.** Auf beiden Routen dauerte die Antwort mit Agent im Median länger.",
-     "sha256": "726db4e3407ebd884cb585f058f663ec852d08967e6d2e473fc203f73121bbdd"
+     "sha256": "cc5f8e9aa9b59710a0dfbf0366ca6cfc4780b01b48c31ad1ae51c23a54e4d43b"
     }
    ],
    "reread_after": "freeze"
@@ -3440,13 +3452,13 @@
      "path": "docs/architecture/10-quality-and-evaluation.md",
      "line": 1465,
      "quote": "| API use up to 31 December 2026 | about CHF 600 including VAT |",
-     "sha256": "6e43f16173b20d3ff5ce11f8ebba07521a94bb30ea0b49745c0c8e6840840d29"
+     "sha256": "67fae8fc2c4f3eb741a2c20d5bd71b5f3db556f0c0fbc84c001ec6988a8d6085"
     },
     {
      "path": "docs/architecture/10-quality-and-evaluation.md",
      "line": 1466,
      "quote": "| Subscriptions, not added | about CHF 360 a month |",
-     "sha256": "6e43f16173b20d3ff5ce11f8ebba07521a94bb30ea0b49745c0c8e6840840d29"
+     "sha256": "67fae8fc2c4f3eb741a2c20d5bd71b5f3db556f0c0fbc84c001ec6988a8d6085"
     },
     {
      "path": "docs/evidence/2026-12-31-recorded-model-cost.md",
@@ -3754,9 +3766,9 @@
     },
     {
      "path": "docs/evidence/2026-12-21-search-ways/README.md",
-     "line": 389,
+     "line": 391,
      "quote": "durchsuchte Kommentar hat 31 Passagen",
-     "sha256": "726db4e3407ebd884cb585f058f663ec852d08967e6d2e473fc203f73121bbdd"
+     "sha256": "cc5f8e9aa9b59710a0dfbf0366ca6cfc4780b01b48c31ad1ae51c23a54e4d43b"
     },
     {
      "path": "docs/evidence/2026-12-03-z1-passage-index.md",
@@ -4110,7 +4122,7 @@
      "path": "docs/architecture/10-quality-and-evaluation.md",
      "line": 1061,
      "quote": "| Entry 14, judged on 19 December 2026 | six selections of positions | both routes;",
-     "sha256": "6e43f16173b20d3ff5ce11f8ebba07521a94bb30ea0b49745c0c8e6840840d29"
+     "sha256": "67fae8fc2c4f3eb741a2c20d5bd71b5f3db556f0c0fbc84c001ec6988a8d6085"
     }
    ],
    "reread_after": "freeze"
@@ -4129,7 +4141,7 @@
      "path": "docs/evidence/2026-12-21-search-ways/README.md",
      "line": 378,
      "quote": "| Claude API, `claude-opus-5-5` | 13 bis 22, Median 17.5 | 87/114 | 112/114 | 109/114 | 114/114 |",
-     "sha256": "726db4e3407ebd884cb585f058f663ec852d08967e6d2e473fc203f73121bbdd"
+     "sha256": "cc5f8e9aa9b59710a0dfbf0366ca6cfc4780b01b48c31ad1ae51c23a54e4d43b"
     },
     {
      "path": "docs/evidence/2026-12-24-local-model-switch.md",
@@ -4582,7 +4594,7 @@
      "path": "docs/architecture/10-quality-and-evaluation.md",
      "line": 1061,
      "quote": "| Entry 14, judged on 19 December 2026 | six selections of positions | both routes; the sheet did not show the route | 35 of the 71 statements shown (31 partly, 4 not) | not measured: withheld stateme",
-     "sha256": "6e43f16173b20d3ff5ce11f8ebba07521a94bb30ea0b49745c0c8e6840840d29"
+     "sha256": "67fae8fc2c4f3eb741a2c20d5bd71b5f3db556f0c0fbc84c001ec6988a8d6085"
     }
    ],
    "reread_after": "freeze"
@@ -4915,7 +4927,7 @@
      "path": "docs/architecture/10-quality-and-evaluation.md",
      "line": 1465,
      "quote": "| API use up to 31 December 2026 | about CHF 600 including VAT |",
-     "sha256": "6e43f16173b20d3ff5ce11f8ebba07521a94bb30ea0b49745c0c8e6840840d29"
+     "sha256": "67fae8fc2c4f3eb741a2c20d5bd71b5f3db556f0c0fbc84c001ec6988a8d6085"
     }
    ],
    "reread_after": "freeze"
@@ -5714,7 +5726,7 @@
      "path": "docs/evidence/2026-12-21-search-ways/README.md",
      "line": 378,
      "quote": "| Claude API, `claude-opus-5-5` | 13 bis 22, Median 17.5 | 87/114 | 112/114 | 109/114 | 114/114 |",
-     "sha256": "726db4e3407ebd884cb585f058f663ec852d08967e6d2e473fc203f73121bbdd"
+     "sha256": "cc5f8e9aa9b59710a0dfbf0366ca6cfc4780b01b48c31ad1ae51c23a54e4d43b"
     },
     {
      "path": "docs/evidence/2026-12-24-local-model-switch.md",
@@ -5726,7 +5738,7 @@
      "path": "docs/evidence/2026-12-21-search-ways/README.md",
      "line": 50,
      "quote": "Die 114 Satzvorkommen je Zeile ergeben sich aus 38 angezeigten Kommentarsätzen über sechs Fragen, dreimal",
-     "sha256": "726db4e3407ebd884cb585f058f663ec852d08967e6d2e473fc203f73121bbdd"
+     "sha256": "cc5f8e9aa9b59710a0dfbf0366ca6cfc4780b01b48c31ad1ae51c23a54e4d43b"
     }
    ],
    "reread_after": "freeze",
@@ -5743,7 +5755,7 @@
      "path": "docs/evidence/2026-12-21-search-ways/README.md",
      "line": 378,
      "quote": "| Claude API, `claude-opus-5-5` | 13 bis 22, Median 17.5 | 87/114 | 112/114 | 109/114 | 114/114 |",
-     "sha256": "726db4e3407ebd884cb585f058f663ec852d08967e6d2e473fc203f73121bbdd"
+     "sha256": "cc5f8e9aa9b59710a0dfbf0366ca6cfc4780b01b48c31ad1ae51c23a54e4d43b"
     }
    ],
    "reread_after": "freeze",
@@ -5764,7 +5776,7 @@
      "path": "docs/evidence/2026-12-21-search-ways/README.md",
      "line": 378,
      "quote": "| Claude API, `claude-opus-5-5` | 13 bis 22, Median 17.5 | 87/114 | 112/114 | 109/114 | 114/114 |",
-     "sha256": "726db4e3407ebd884cb585f058f663ec852d08967e6d2e473fc203f73121bbdd"
+     "sha256": "cc5f8e9aa9b59710a0dfbf0366ca6cfc4780b01b48c31ad1ae51c23a54e4d43b"
     }
    ],
    "reread_after": "freeze",
@@ -5785,7 +5797,7 @@
      "path": "docs/evidence/2026-12-21-search-ways/README.md",
      "line": 378,
      "quote": "| Claude API, `claude-opus-5-5` | 13 bis 22, Median 17.5 | 87/114 | 112/114 | 109/114 | 114/114 |",
-     "sha256": "726db4e3407ebd884cb585f058f663ec852d08967e6d2e473fc203f73121bbdd"
+     "sha256": "cc5f8e9aa9b59710a0dfbf0366ca6cfc4780b01b48c31ad1ae51c23a54e4d43b"
     }
    ],
    "reread_after": "freeze",
@@ -5806,7 +5818,7 @@
      "path": "docs/evidence/2026-12-21-search-ways/README.md",
      "line": 378,
      "quote": "| Claude API, `claude-opus-5-5` | 13 bis 22, Median 17.5 | 87/114 | 112/114 | 109/114 | 114/114 |",
-     "sha256": "726db4e3407ebd884cb585f058f663ec852d08967e6d2e473fc203f73121bbdd"
+     "sha256": "cc5f8e9aa9b59710a0dfbf0366ca6cfc4780b01b48c31ad1ae51c23a54e4d43b"
     },
     {
      "path": "docs/evidence/2026-12-24-local-model-switch.md",
@@ -5818,7 +5830,7 @@
      "path": "docs/evidence/2026-12-21-search-ways/README.md",
      "line": 50,
      "quote": "Die 114 Satzvorkommen je Zeile ergeben sich aus 38 angezeigten Kommentarsätzen über sechs Fragen, dreimal",
-     "sha256": "726db4e3407ebd884cb585f058f663ec852d08967e6d2e473fc203f73121bbdd"
+     "sha256": "cc5f8e9aa9b59710a0dfbf0366ca6cfc4780b01b48c31ad1ae51c23a54e4d43b"
     }
    ],
    "reread_after": "freeze",
@@ -6087,7 +6099,7 @@
      "path": "docs/architecture/10-quality-and-evaluation.md",
      "line": 800,
      "quote": "- Round 1 (entry 39, commit `cb954a80`, after the approvals of 24 December): 20 answers. Four he knew already: 1012.00, 1745.00, their pair and the pair 4700.00 with 1368.00. 15 others stand for one kind of change each among the other 170 positions. A kind is the set of changed columns together with the approved sentences and their roles. Two of the 15 were fixed beforehand, because the BAG's files contradict each other there; where another kind has several positions, a fixed random start drew one. The twentieth is no answer but the notice at the list of positions that explains why 6299.50 is not among the 174.",
-     "sha256": "6e43f16173b20d3ff5ce11f8ebba07521a94bb30ea0b49745c0c8e6840840d29"
+     "sha256": "67fae8fc2c4f3eb741a2c20d5bd71b5f3db556f0c0fbc84c001ec6988a8d6085"
     }
    ],
    "reread_after": "freeze",
@@ -6466,13 +6478,13 @@
      "path": "ABGRENZUNG.md",
      "line": 9,
      "quote": "- **Übernommene Basis:** der Commit `530f8501a288f8e99cb7480ace326d42bef9a9c8` vom 3. Juli 2026. Was die Kopie",
-     "sha256": "8f3021421835c3351abbcc47d2dee2baf79fb879f653d0ff1a58fced7114efa0"
+     "sha256": "e194282169a1a55cbc6d317c557cf2e11708cb653cc786ef55e33b946ae51943"
     },
     {
      "path": "ABGRENZUNG.md",
      "line": 3,
      "quote": "Diese Datei trennt die **übernommene Basis (Commit 530f850)** von der **Projektarbeit**.",
-     "sha256": "8f3021421835c3351abbcc47d2dee2baf79fb879f653d0ff1a58fced7114efa0"
+     "sha256": "e194282169a1a55cbc6d317c557cf2e11708cb653cc786ef55e33b946ae51943"
     }
    ],
    "reread_after": "phase 2"
@@ -6486,7 +6498,7 @@
      "path": "ABGRENZUNG.md",
      "line": 11,
      "quote": "- **Projektarbeit:** die Commits im Bereich `530f850..main`, also alles, was danach hinzukam oder geändert wurde.",
-     "sha256": "8f3021421835c3351abbcc47d2dee2baf79fb879f653d0ff1a58fced7114efa0"
+     "sha256": "e194282169a1a55cbc6d317c557cf2e11708cb653cc786ef55e33b946ae51943"
     }
    ],
    "reread_after": "phase 2"
@@ -6500,7 +6512,7 @@
      "path": "ABGRENZUNG.md",
      "line": 11,
      "quote": "- **Projektarbeit:** die Commits im Bereich `530f850..main`, also alles, was danach hinzukam oder geändert wurde.",
-     "sha256": "8f3021421835c3351abbcc47d2dee2baf79fb879f653d0ff1a58fced7114efa0"
+     "sha256": "e194282169a1a55cbc6d317c557cf2e11708cb653cc786ef55e33b946ae51943"
     }
    ],
    "reread_after": "phase 2"

@@ -962,7 +962,7 @@ On 24 December 2026 the local route changed its model (see [Local models](#local
 | `qwen3.5:9b-q4_K_M` | 36 of 36 | 2 of 3 | 24 of 81 | 0 of 9 runs | 18 | 12.8 s |
 | `qwen3:4b-instruct-2507-q4_K_M` | 36 of 36 | 0 of 3 | 0 of 81 | 0 of 9 runs | 33 | 8.2 s |
 
-With as many passages as the agent received (11 to 15 per run, a median of 13.5), the simple search finds 177 of 210 sentences, against 153 for the agent with Qwen3.5-9B: it closes 48 of the 81 gaps, the agent 24. For Qwen3-4B it is 165 against 129 ([addendum](../evidence/2026-12-24-local-model-switch.md)).
+With as many passages as the agent fetched (11 to 15 per run, a median of 13.5), the simple search finds 177 of 210 sentences, against 153 for the agent with Qwen3.5-9B: it closes 48 of the 81 gaps, the agent 24. For Qwen3-4B it is 165 against 129 ([addendum](../evidence/2026-12-24-local-model-switch.md)).
 
 - The 36 runs of each model hold both search ways; 18 of them are agent runs.
 - The closed gaps belong to 4700.00 and to its pair with 1368.00. For 1368.00 alone neither model found one.

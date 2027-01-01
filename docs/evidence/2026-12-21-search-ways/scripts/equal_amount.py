@@ -1,14 +1,14 @@
-"""Simple search with as many passages as the agent received, from the stored runs.
+"""Simple search with as many passages as the agent fetched, from the stored runs.
 
-The page compares the agent with the first ten passages of the simple search. The agent received
+The page compares the agent with the first ten passages of the simple search. The agent fetched
 more than ten. This script counts, for every stored agent run, how many different passages it
-received, and how many approved sentences the simple search finds with the same number of passages.
+fetched, and how many approved sentences the simple search finds with the same number of passages.
 It reads files of docs/evidence/ only, calls no model and writes nothing.
 
     python3 docs/evidence/2026-12-21-search-ways/scripts/equal_amount.py [path of docs/evidence]
 
-A sentence counts as found when every passage that holds a part of it is among the passages looked
-at, as in metrics.py. Rankings beyond the tenth place are those of rankings.json (21 December).
+A sentence counts as found when every passage that holds a part of it is among the passages
+fetched, as in metrics.py. Rankings beyond the tenth place are those of rankings.json (21 December).
 """
 
 from __future__ import annotations

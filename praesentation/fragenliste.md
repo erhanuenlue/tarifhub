@@ -240,13 +240,13 @@ Beim Finden manchmal, an der gezeigten Antwort ändert er nichts. An vier Fragen
 
 Eine andere Messung, am 21. Dezember, mit einem Agenten, der nur sucht und mit zehn Stellen beginnt, nicht mit dem der Demo: Mit Claude fand er an sechs Fragen, je dreimal gefragt, 112 von 114 Sätzen, die einfache Suche 87. Er holte aber auch mehr Stellen. Mit gleich vielen Stellen findet die einfache Suche 109.
 
-Wenn jemand nach der Erweiterung fragt: Das Modell musste zuerst aufschreiben, was die Frage verlangt und was davon noch fehlt. Am 29. November löste es so in einem Lauf 18 von 19 Fällen, gleich viele wie ohne diesen Schritt und wie die einfache Suche mit zehn Stellen. Ob es damit seltener unnötig sucht, hat der Lauf nicht geklärt. Darum ist die Erweiterung nicht im Produkt.
+Wenn jemand nach der Erweiterung fragt: Das Modell musste zuerst aufschreiben, was die Frage verlangt und was davon noch fehlt. Am 29. November löste es so in einem Lauf 18 von 19 Fällen, gleich viele wie ohne diesen Schritt und wie die einfache Suche mit zehn Stellen. In diesem Lauf suchte es mit dem zusätzlichen Schritt seltener unnötig. Offen blieb, ob es dafür mehr nützliche Suchen ausliess. Ein Vorteil insgesamt ist damit nicht belegt. Die Erweiterung ist nicht im Produkt.
 
 Wenn jemand sagt «Gleiche Antwort in 36 von 36 Läufen, das ist doch logisch»: Ja, so ist es gebaut, Code setzt die Antwort zusammen. Die Messung prüft, ob es im Betrieb auch stimmt.
 
 Wenn jemand nach dem lokalen Agenten fragt: Am 24. Dezember fand Qwen3.5-9B 153 von 210 Sätzen, die einfache Suche mit gleich vielen Stellen 177. Das ist nachträglich gerechnet, an denselben sechs Entwicklungsfragen.
 
-Quelle: [Vergleich der Suchwege](../docs/evidence/2026-12-21-search-ways/README.md), [Wechsel des lokalen Modells](../docs/evidence/2026-12-24-local-model-switch.md), [Fall-Vergleich vom 21. November](../docs/evidence/2026-11-21-phase3-E-comparison.md), [ADR-027](../docs/adr/027-coverage-decision.md)
+Quelle: [Vergleich der Suchwege](../docs/evidence/2026-12-21-search-ways/README.md), [Wechsel des lokalen Modells](../docs/evidence/2026-12-24-local-model-switch.md), [Fall-Vergleich vom 21. November](../docs/evidence/2026-11-21-phase3-E-comparison.md), [ADR-027](../docs/adr/027-coverage-decision.md), [Vergleich mit und ohne Erweiterung](../docs/architecture/10-quality-and-evaluation.md#phase-4-extension)
 
 ## F66 · Warum läuft das Produkt ohne LangGraph und mit einem einzigen Agenten?
 
