@@ -37,7 +37,8 @@ Rules, by the id the report prints:
                    byte copy of another file from where that file lies
   readme           README.md at the top; its first heading the declaration, its second the folder structure
   candidates       no material folder, and no old version or copy that nothing uses, unless confirmed (KEEP)
-  slides           a subfolder holds the slides PDF (--allow-missing-slides until they exist)
+  slides           a subfolder holds the slides PDF (--allow-missing-slides until they exist), and the check of the slides,
+                   run inside the folder, finds nothing: a source can be on main and not in the copy
   abgrenzung       ABGRENZUNG.md agrees with git for the exported commit
 
 What a rule lets through on a decision (a link to an issue, an old version in use, a rewritten page of the
@@ -107,6 +108,7 @@ SKILLS = ".claude/skills"
 BASE = "530f850"
 BASE_FULL = "530f8501a288f8e99cb7480ace326d42bef9a9c8"
 SLIDES = "4_Uenlue_Erhan_Praesentation.pdf"
+SLIDES_CHECK = "praesentation/check.py"
 ABGRENZUNG = "ABGRENZUNG.md"
 OWNER, PROJECT = "erhanuenlue", "tarifhub"
 # Interim report 1 names a local copy by this id; it is a commit on main three commits after the base.
@@ -1724,14 +1726,24 @@ def rule_readme(copy: Copy) -> list[Finding]:
     return found
 
 
-def rule_slides(copy: Copy, allow_missing: bool) -> list[Finding]:
+def rule_slides(copy: Copy, allow_missing: bool, *, run_check: bool = True) -> list[Finding]:
     placed = [f for f in copy.files if f.rsplit("/", 1)[-1] == SLIDES]
     in_folder = [f for f in placed if "/" in f]
     found = [Finding("slides", f, 0, "the slides lie at the top, not in a subfolder") for f in placed if "/" not in f]
     found += [Finding("slides", f, 0, "the slides file is not a PDF") for f in in_folder if not copy.read(f).startswith(b"%PDF-")]
     if not in_folder and not allow_missing:
         found.append(Finding("slides", "", 0, f"no subfolder holds {SLIDES} (use --allow-missing-slides before the slides exist)"))
-    return found
+    return found + (run_slides_check(copy) if run_check and SLIDES_CHECK in copy.files else [])
+
+
+def run_slides_check(copy: Copy) -> list[Finding]:
+    """What `check.py --final` says when a reader runs it in the folder, without the words it quotes."""
+    run = subprocess.run([sys.executable, "-I", "-B", "-X", "utf8", str(copy.root.resolve() / SLIDES_CHECK), "--final"], cwd=copy.root,
+                         capture_output=True, text=True, encoding="utf-8", check=False)
+    said = [re.split(r""": ['"]""", line)[0] for line in run.stdout.splitlines() if line.startswith("FINDING ")]
+    if run.returncode and not said:
+        said = [f"ended with exit {run.returncode} and named no finding"]
+    return [Finding("slides", SLIDES_CHECK, 0, f"run in the folder: {line.removeprefix('FINDING ')}") for line in said]
 
 
 # secret scan -------------------------------------------------------------------------------------------------
@@ -1795,11 +1807,13 @@ def rule_abgrenzung(copy: Copy) -> list[Finding]:
 
 def run_rules(copy: Copy, programs: Programs, allow_missing_slides: bool) -> tuple[list[Finding], Notes]:
     notes = Notes()
+    # A folder passed to check can have a replaced script or extra files it would load.
+    files = rule_excluded(copy) + rule_originals(copy) + rule_protected(copy) + rule_inventory(copy)
     return (
-        rule_excluded(copy) + rule_originals(copy) + rule_protected(copy) + rule_inventory(copy) + rule_secret_scan(copy, programs) + rule_course_name(copy, programs)
+        files + rule_secret_scan(copy, programs) + rule_course_name(copy, programs)
         + rule_container_tools(copy, programs) + rule_inherited_docs(copy, notes) + rule_architecture(copy)
         + rule_file_view(copy, notes) + rule_links(copy, notes) + rule_readme(copy) + rule_candidates(copy, notes)
-        + rule_slides(copy, allow_missing_slides) + rule_abgrenzung(copy)
+        + rule_slides(copy, allow_missing_slides, run_check=not files) + rule_abgrenzung(copy)
     ), notes
 
 

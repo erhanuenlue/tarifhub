@@ -1,7 +1,7 @@
 # CAS AI Engineering: the steps of the project work
 
 What belongs to the inherited base and what to the project work, and for each step the pull requests, decisions and
-evidence. The short version stands in [`README.md`](../../README.md). State: `main` at `27d8a6ca` (31 December 2026) and #313, the
+evidence. The short version stands in [`README.md`](../../README.md). State: `main` at `b9dcd117` (1 January 2027) and #314, the
 pull request this page landed with.
 
 ## Inherited base and project work, one repository
@@ -76,8 +76,8 @@ Each ADR's status stands in its first lines.
 | Experiments beside the product | a reader and a critic for reasons; a line of context for the search | | #292 `3df41d11`, #294 `fd6d360a` (2026-12-29) |
 | Logic check | four faults found by a check of the whole project, corrected | ADR-026, ADR-031 | #307 `4c23b0e5` (2026-12-30) |
 | Documentation of 27 December 2026 | architecture chapters of the project work, evaluation and limits; README and project pages; the folder handed in; navigation and site; the way of the project; drawings; the chapters joined | | #280 `a23dac3b`, #281 `55379a1a`, #283 `0b1e015f`, #284 `09840294`, #285 `65c709c2`, #286 `74fb8285`, #287 `7d48327c`, #289 `34a68a2e` (2026-12-27) |
-| Documentation since | six pictures drawn and checked by scripts; the AI steps first; the new beginning of README.md; corrections after the independent checks; the declaration, the folder's view in GitLab and the console's test tools; two presentations made separately, a last check of the folder and its corrections | | #298 `73e25d14`, #299 `df540ded`, #302 `6ecd452d` (2026-12-29), #311 `02a8c881` (2026-12-31), #312 `27d8a6ca`, #313 |
-| Slides | the final presentation with script, question list and a source for every figure; rebuilt around the AI steps; drawn anew with the appendix | | #282 `529ef646` (2026-12-27), #301 `0f5e724f` (2026-12-29), #313 |
+| Documentation since | six pictures drawn and checked by scripts; the AI steps first; the new beginning of README.md; corrections after the independent checks; the declaration, the folder's view in GitLab and the console's test tools; two presentations made separately, a last check of the folder and its corrections | | #298 `73e25d14`, #299 `df540ded`, #302 `6ecd452d` (2026-12-29), #311 `02a8c881` (2026-12-31), #312 `27d8a6ca`, #313 `b9dcd117` (2027-01-01), #314 |
+| Slides | the final presentation with script, question list and a source for every figure; rebuilt around the AI steps; drawn anew with the appendix | | #282 `529ef646` (2026-12-27), #301 `0f5e724f` (2026-12-29), #313 `b9dcd117` (2027-01-01) |
 
 Preparation and maintenance, not contribution: PR #49 (ADR-020, instruction files), the journal commits and `bb151ff`
 (a pre-registered measurement design) before #50; the agent setup and skills (#59, #71, #76, #81, #85, #107, #109,
