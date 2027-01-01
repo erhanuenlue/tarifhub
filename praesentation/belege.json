@@ -3950,13 +3950,19 @@
    "id": "f67",
    "slide": "F67",
    "derived": {
-    "22": "23 candidates, one written by hand"
+    "22": "Of the 23 candidates, one was drafted with Claude without GEPA. That leaves 22 from the GEPA search."
    },
    "sources": [
     {
      "path": "docs/evidence/2026-12-28-reason-review.md",
      "line": 34,
      "quote": "Of 23 candidates none scored higher on the 12 changes of the group select than the",
+     "sha256": "ca60295ef36f90ac047a9b54c738f003a3811e3ecebfe4e775140d18011ae0b0"
+    },
+    {
+     "path": "docs/evidence/2026-12-28-reason-review.md",
+     "line": 9,
+     "quote": "\"by hand\" on this page means without GEPA; the first instructions of reader and critic came from the claude.ai project, drafted with Claude",
      "sha256": "ca60295ef36f90ac047a9b54c738f003a3811e3ecebfe4e775140d18011ae0b0"
     },
     {
