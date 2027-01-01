@@ -20,7 +20,7 @@ Run the commands **in the folder that holds the project's README.md** (on the un
    curl -LsSf https://astral.sh/uv/install.sh | sh
    ```
 
-2. Fetch what is missing. Before each download it says what comes and how big it is.
+2. Fetch what is missing. First uv loads the Python packages and shows its own progress; then the script says before each further download what comes and how big it is.
 
    ```bash
    uv run --project services/ingestion --frozen --extra ai --with-requirements notebooks/ai-pipeline/requirements.txt python notebooks/ai-pipeline/vorbereiten.py
