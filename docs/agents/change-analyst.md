@@ -45,7 +45,7 @@ The API, the console and the local model run as native processes.
   pdftotext -v
   ```
 
-  The last line has to print `pdftotext version 26.02.0`. The `export` holds for one terminal: use that one for the API. On Linux the file is `linux-64` (x86-64) or `linux-aarch64` (ARM, not tried) in place of `osx-arm64`.
+  The last line has to print `pdftotext version 26.02.0`. `scripts/analyst` finds this folder by itself; the `export` is for the other commands of this terminal. On Linux the file is `linux-64` (x86-64) or `linux-aarch64` (ARM, not tried) in place of `osx-arm64`.
 - The API calls `pdfinfo`, `pdftotext -bbox` and `pdftoppm` and does not check for
   them before it calls them. Without `pdftotext` a brief answers 409 "Brief verweigert" ("pdftotext not found: install
   poppler") and the test suite does not start; without `pdftoppm` a page image answers 503 "Darstellung nicht
