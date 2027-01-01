@@ -19,8 +19,9 @@ const built = (answer: EvidenceAnswer | StoredAnswer) =>
  * Above an evidence answer and never in it: who made it and why, and what the one model of this page decides, where it was
  * asked (`agent`: its facts, "waiting" while it searches, "none" where no decision came, null where it was not asked). The link
  * can be followed once the decision stands. What does not hold keeps its place without being shown, so that the answer below
- * never moves. The tax point is worth one franc in both editions of the list (Analysenliste, chapter 3); no other text of this
- * page says so. The two numbers are those of the comparison page (lib/why-panel.json), never typed here.
+ * never moves. In the mock no model is asked and the decision is test data, which the line says. The tax point is worth one
+ * franc in both editions of the list (Analysenliste, chapter 3); no other text of this page says so. The two numbers are those
+ * of the comparison page (lib/why-panel.json), never typed here.
  */
 export function WhoWrites({
   answer,
@@ -46,7 +47,10 @@ export function WhoWrites({
       </p>
       {agent !== null ? (
         <p className={ready || agent === "waiting" ? undefined : "invisible"} data-testid="model-part">
-          Danach entscheidet ein Sprachmodell, ob und womit im Kommentar des BAG nachgesucht wird. Diese Antwort bleibt gleich.{" "}
+          {answer.mode === "Mock"
+            ? "Danach folgt ein Suchentscheid aus Testdaten, kein LLM wird gefragt."
+            : "Danach entscheidet ein Sprachmodell, ob und womit im Kommentar des BAG nachgesucht wird."}{" "}
+          Diese Antwort bleibt gleich.{" "}
           <a href="#suchentscheid" className={`text-blue underline underline-offset-2 hover:text-navy ${ready ? "" : "invisible"}`}>
             Zum Suchentscheid
           </a>

@@ -50,6 +50,7 @@ test("from the product page to the list and into a run of pair A, one of pair B 
   const facts = page.getByTestId("agent-facts");
   await expect(facts.getByTestId("agent-searched-again")).toContainText("ja, 2 Nachsuchen ausgeführt");
   await expect(facts).toContainText("Hier arbeitet ein Sprachmodell (KI). Es entscheidet, ob und mit welchen Suchwörtern");
+  await expect(page.getByTestId("mock-values")).toHaveCount(0); // a real run, even in the mock console
   await page.getByTestId("evidence-answer").getByTestId("source").first().click();
   await expect(page.getByTestId("viewer")).toBeVisible();
   await page.getByTestId("viewer").getByRole("button", { name: "Schliessen" }).click();

@@ -241,6 +241,8 @@ describe("a stored product run", () => {
     expect(facts.closest(".ai-content")).not.toBeNull();
     expect(facts.textContent).toContain("Hier arbeitet ein Sprachmodell (KI). Es entscheidet, ob und mit welchen Suchwörtern");
     expect(facts.textContent).not.toContain("Das Modell entscheidet nur, ob im Kommentar nachgesucht wird");
+    expect(screen.queryByTestId("mock-values")).toBeNull(); // a real run: its time and cost are those of the day
+    expect(screen.getByTestId("model-part").textContent).toContain("Danach entscheidet ein Sprachmodell");
     expect(screen.getByTestId("order-facts")).toHaveAttribute("data-status", "ordered");
   });
 });

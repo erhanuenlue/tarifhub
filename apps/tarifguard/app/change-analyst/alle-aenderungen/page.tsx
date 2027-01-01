@@ -525,7 +525,7 @@ export default function ChangeAnalystPage() {
         </p>
       ) : null}
       {order ? <OrderView facts={order} /> : null}
-      {facts ? <AgentSearchView facts={facts} /> : null}
+      {facts ? <AgentSearchView facts={facts} mock={facts.answer.mode === "Mock"} /> : null}
       {searchFailure ? (
         <p className="rounded-md bg-warning/10 px-3 py-2 text-sm text-body" data-testid="search-failure" role="alert">
           Suche: {searchFailure}

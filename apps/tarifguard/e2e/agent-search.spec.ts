@@ -95,6 +95,16 @@ test("the agent's search facts and cost fields, each cost its tokens at the rout
     return !!surface && getComputedStyle(surface, "::before").content.includes("AI-generated");
   });
   expect(labelled).toBe(true);
+  // scripted test data: that stands in sight above the first value, and nowhere that a model works here
+  const note = facts.getByTestId("mock-values");
+  await expect(note).toBeVisible();
+  await expect(note).toHaveText("MOCK (Testdaten). Kein LLM-Aufruf, verrechnet wurde nichts. Zeit, Tokens und Kosten sind Beispielwerte.");
+  const [noteBox, routeBox] = [await note.boundingBox(), await facts.getByTestId("agent-route").boundingBox()];
+  expect(noteBox!.y + noteBox!.height).toBeLessThanOrEqual(routeBox!.y);
+  await expect(facts).not.toContainText("Hier arbeitet");
+  await expect(page.getByTestId("model-part")).toHaveText(
+    "Danach folgt ein Suchentscheid aus Testdaten, kein LLM wird gefragt. Diese Antwort bleibt gleich. Zum Suchentscheid",
+  );
   await expect(facts.getByTestId("agent-route")).toHaveText("Claude API");
   await expect(facts.getByTestId("agent-model")).toHaveText("claude-opus-5-5");
   await expect(facts.getByTestId("agent-searched-again")).toHaveText("ja, 2 Nachsuchen ausgeführt");

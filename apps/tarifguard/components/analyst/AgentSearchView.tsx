@@ -11,25 +11,34 @@ import { AGENT_NOT_EVALUATED, type AgentFacts, type AgentStep, costText, ROUTE_L
  * the provider reported, the latency and the cost priced from that usage. No search word, sentence
  * or error text of the model or the provider is in the object, so none can be shown here. What the model
  * decided, its cost and its run stay in sight; the ranked passage IDs of each search are closed under its status.
+ * `mock`: the answer beside it carries the mode "Mock", so the decision is test data; that stands above its first value.
  */
-export function AgentSearchView({ facts }: { facts: AgentFacts }) {
+export function AgentSearchView({ facts, mock = false }: { facts: AgentFacts; mock?: boolean }) {
   return (
     <AiContent className="space-y-4 rounded-lg p-5 text-sm">
       {/* the link above the answer leads here; the margin keeps the surface's AI label in view */}
       <section id="suchentscheid" className="scroll-mt-16" data-testid="agent-facts" data-run-id={facts.run_id} data-outcome={facts.outcome} lang="de">
         <header className="space-y-1">
           <h2 className="text-base font-semibold">Suchentscheid des Agenten</h2>
+          {mock ? (
+            <p className="rounded-md bg-warning/10 px-3 py-2 text-sm text-body" data-testid="mock-values">
+              <span className="font-semibold text-warning">MOCK (Testdaten).</span> Kein LLM-Aufruf, verrechnet wurde nichts. Zeit, Tokens und
+              Kosten sind Beispielwerte.
+            </p>
+          ) : null}
           <p className="text-xs">
             {/* where no model was asked, none works here */}
-            {facts.steps.length ? (
+            {mock ? (
+              "Im echten Betrieb entscheidet ein LLM"
+            ) : facts.steps.length ? (
               <>
-                <span className="font-semibold">Hier arbeitet ein Sprachmodell (KI).</span> Es
+                <span className="font-semibold">Hier arbeitet ein Sprachmodell (KI).</span> Es entscheidet
               </>
             ) : (
-              "Das Modell"
-            )}{" "}
-            entscheidet, ob und mit welchen Suchwörtern im Kommentar nachgesucht wird, auf Wunsch auch in welchen Ausgaben. Es schreibt keinen Satz dieser
-            Seite; die Belegantwort oben steht vor seinem Entscheid fest und bleibt gleich. Alle Angaben hier hat Code gezählt.
+              "Das Modell entscheidet"
+            )}
+            , ob und mit welchen Suchwörtern im Kommentar nachgesucht wird, auf Wunsch auch in welchen Ausgaben. Es schreibt keinen Satz dieser
+            Seite; die Belegantwort oben steht vor seinem Entscheid fest und bleibt gleich.{mock ? "" : " Alle Angaben hier hat Code gezählt."}
           </p>
         </header>
         <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-xs">
