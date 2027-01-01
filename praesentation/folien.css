@@ -192,6 +192,7 @@ th:last-child, td:last-child { padding-right: 0; }
 .anhang[data-nr="A7"] .zeichnung text { fill: white; font-size: 20px; letter-spacing: -.015em; }
 .anhang[data-nr="A7"] .zeichnung .umfang { font-size: 96px; font-weight: 600; letter-spacing: -.04em; }
 .anhang[data-nr="A7"] .zeichnung .vorher { fill: var(--half); }
+.anhang[data-nr="A7"] .zeichnung .statt { font-size: 48px; letter-spacing: 0; }
 .anhang[data-nr="A7"] .aenderungen {
   position: absolute; top: 272px; left: 64px; margin: 0; padding: 0; list-style: none;
   display: grid; grid-template-columns: 388px 332px 344px; column-gap: 44px; row-gap: 28px;

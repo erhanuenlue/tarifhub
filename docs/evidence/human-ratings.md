@@ -51,7 +51,7 @@ Kommentars mit den Änderungen. Am 24. Dezember bestätigte Erhan 3 von 8 als Gr
 
 **An 30 weiteren Änderungen fand ein grösseres Modell die Gründe häufiger.** Am 28. Dezember markierte Erhan zu 56 Änderungen aus zehn Kommentaren die Sätze,
 die den Grund nennen (Eintrag 47). In einem Versuch neben dem Produkt zeigte das grosse Modell bei 23 von 30 Änderungen genau diese Sätze, das kleine bei 7 und das
-kleine mit einem Gegenleser bei 13. Ein Programm, das die Anweisung des Lesers umschreibt, fand keine bessere als die von Hand. Am Produkt ändert sich dadurch
+kleine mit einem Gegenleser bei 13. Ein Programm, das die Anweisung des Lesers umschreibt, fand keine bessere als die erste, die mit Claude entworfen war. Am Produkt ändert sich dadurch
 nichts ([Evidenzseite](2026-12-28-reason-review.md)).
 
 **In den Import eingebaut, zeigte das grosse Modell in 16 neuen Fällen keinen falschen Grund und übersah etwa die Hälfte der richtigen.** Am 29. Dezember fand Erhan

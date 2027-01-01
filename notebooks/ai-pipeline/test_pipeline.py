@@ -466,11 +466,12 @@ def test_the_guard_reads_every_cell_of_the_notebook_by_what_it_shows(cell, store
 
 # --- what is stored ------------------------------------------------------------------------------------
 
-# Corrections of pipeline.py after the stored runs of 28 December 2026, now and then: two sentences for rare cases that
-# did not occur in them, the type every output goes out as, the table the index got later, and the colours that a dark page
-# made unreadable. The tests below hold that nothing else changed and that the notebook shows exactly what this code makes
-# of the stored steps. The next stored run empties this table.
+# Corrections of pipeline.py after the stored runs of 28 December 2026, now and then: the rounding of an earlier cost,
+# two sentences for rare cases that did not occur in them, the type every output goes out as, the table the index got
+# later, and the colours that a dark page made unreadable. The tests below hold that nothing else changed and that the
+# notebook shows exactly what this code makes of the stored steps. The next stored run empties this table.
 CORRECTED_SINCE = (
+    ('COST_SEEN = "0.62"', 'COST_SEEN = "0.63"'),  # the sum is 0.624991
     ('"Code; ein KI-Modell trug diesmal nichts bei"', '"Code; Vektoren und Lesungen waren schon da"'),
     (
         '''    if (why := blocked("6")) is None and chosen not in (None, way):

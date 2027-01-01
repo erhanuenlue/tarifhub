@@ -268,7 +268,7 @@ Quelle: [Versuch mit Leser und Gegenleser](../docs/evidence/2026-12-28-reason-re
 
 ## F67 · Was ist GEPA?
 
-Ein Programm, das eine Anweisung an ein Modell verbessern soll. Es lässt den Leser lesen, sieht die Fehler und lässt ein grosses Modell eine neue Anweisung schreiben. Welche gewinnt, entscheiden andere Übungsfälle. Ob sie wirklich besser ist, zeigen erst Fälle, die dabei niemand verwendet hat. Bei mir schrieb es 38 neue, 22 davon kamen in die Auswahl. Keine schnitt dort besser ab als die von Hand, darum kam keine in die Messung. Das Programm fand nichts Besseres.
+Ein Programm, das eine Anweisung an ein Modell verbessern soll. Es lässt den Leser lesen, sieht die Fehler und lässt ein grosses Modell eine neue Anweisung schreiben. Welche gewinnt, entscheiden andere Übungsfälle. Ob sie wirklich besser ist, zeigen erst Fälle, die dabei niemand verwendet hat. Bei mir schrieb es 38 neue, 22 davon kamen in die Auswahl. Keine schnitt dort besser ab als die erste, die mit Claude entworfen war, darum kam keine in die Messung. Das Programm fand nichts Besseres.
 
 Quelle: [Versuch mit Leser und Gegenleser](../docs/evidence/2026-12-28-reason-review.md)
 
@@ -436,7 +436,7 @@ Quelle: [Spuren der Modelle](../docs/evidence/2026-12-26-model-traces/README.md)
 
 ## F62 · Was macht das lokale Modell, und warum zeigen Sie Claude?
 
-Auf meinem Mac laufen drei Modelle. multilingual-e5-large macht aus Stellen und Suchwörtern Zahlen, auch wenn Claude sucht. Qwen3.5 mit 9 Milliarden Parametern kann alles, was in der Demo Claude macht: weitersuchen und schreiben. So ist die Software voreingestellt. Suchen und Schreiben brauchen dann weder Schlüssel noch Geld, nur die Prüfmodelle laufen in der Cloud. Ohne sie zeigt die Seite nur, was Code selbst bestätigen kann. Qwen3 mit 4 Milliarden liest beim Import den Kommentar und ordnet Sätze den Änderungen zu. Das ist noch schwach, die Zahlen stehen bei F58. Für die Demo wollte ich das stärkere Modell, so habe ich es am 12. Dezember entschieden.
+Auf meinem Mac laufen drei Modelle. multilingual-e5-large macht aus Stellen und Suchwörtern Zahlen, auch wenn Claude sucht. Qwen3.5 mit 9 Milliarden Parametern kann alles, was in der Demo Claude macht: weitersuchen und schreiben. So ist die Software voreingestellt. Suchen und Schreiben brauchen dann weder Schlüssel noch Geld, nur die Prüfmodelle laufen in der Cloud. Ohne sie zeigt die Seite nur, was Code selbst bestätigen kann. Qwen3 mit 4 Milliarden liest beim Import den Kommentar und ordnet Sätze den Änderungen zu. Das ist noch schwach, die Zahlen stehen bei F58. Für die Demo habe ich am 12. Dezember Claude gewählt. Das war meine Wahl, kein Ergebnis einer Messung.
 
 Quelle: [ADR-033](../docs/adr/033-local-models.md), [Wechsel des lokalen Modells](../docs/evidence/2026-12-24-local-model-switch.md)
 

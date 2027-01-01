@@ -59,7 +59,7 @@ READER_MODEL = "qwen3:4b-instruct-2507-q4_K_M"  # reads the sections during an i
 AGENT_MODEL = "qwen3.5:9b-q4_K_M"  # answers in place of Claude
 OLLAMA = "http://127.0.0.1:11434"
 LIMIT_USD = "25"  # a ceiling for one run, not a price
-COST_SEEN = "0.63"  # steps 6 to 8 with Claude and both checks: docs/evidence/2026-12-26-model-traces
+COST_SEEN = "0.62"  # steps 6 to 8 with Claude and both checks: docs/evidence/2026-12-26-model-traces
 WAYS = {"auto": "auto", "claude": "claude", "lokal": "local", "gespeichert": "stored"}
 KEYS = ("ANTHROPIC_API_KEY", "OPENAI_API_KEY")
 

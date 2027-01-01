@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Question | For one change of the Analysenliste and one section of the BAG commentary: which sentences give the reason? A1: does a larger model as the reader help? A2: does a second model, the critic, help? A3: does a program (GEPA) write a better instruction than we did by hand? |
+| Question | For one change of the Analysenliste and one section of the BAG commentary: which sentences give the reason? A1: does a larger model as the reader help? A2: does a second model, the critic, help? A3: does a program (GEPA) write a better instruction than the one by hand? *Added on 1 January 2027:* "by hand" on this page means without GEPA; the first instructions of reader and critic came from the claude.ai project, drafted with Claude |
 | What it is | An experiment beside the product, in [`experiments/reason-review`](../../experiments/reason-review/README.md). The product does not use it and did not change |
 | Material | 30 changes in 19 sections of seven commentaries from 2021 to 2024, none of them used for writing, improving or choosing an instruction |
 | Unit | One change. It is read error-free if the sentences shown as the reason are exactly those the author ticked, in at least two of three passes |

@@ -38,7 +38,7 @@ State on 1 January 2027. This page adds up the cost of the paid model calls that
 | 27 December | [Planted instructions](2026-12-27-planted-instructions.md) | 14.75 |
 | 28 December | [Main page, first runs](2026-12-28-ai-engineering-console.md) | 2.41 |
 | 28 December | [Judge measured again](2026-12-28-judge-remeasure/README.md) | 3.55 |
-| 28 December | [Reader and critic](2026-12-28-reason-review.md) | 6.71 |
+| 28 and 29 December | [Reader and critic](2026-12-28-reason-review.md) | 6.71 |
 | 28 December | [Runs stored for the pipeline notebook](../../notebooks/ai-pipeline/README.md) | 0.91 |
 | 29 December | [Lines of context for the search](2026-12-29-context-search.md) | 2.05 |
 | 29 December | [Position check](2026-12-29-position-check/README.md) | 24.65 |
@@ -53,6 +53,8 @@ State on 1 January 2027. This page adds up the cost of the paid model calls that
 
 *Corrected on 1 January 2027: until then this page said USD 646.52, from 41 records. Missing were the product's own answers and checks in the measurement of 29 December (21.82) and the runs stored for the pipeline notebook (0.91). That made USD 669.26, from 42 records; the cent left over is rounding. The run of 1 January 2027 came after it.*
 
-**How an amount was read.** Where a record names its own total, the row holds that total. Where it names only parts, the row is their sum. The amounts of a limit, a reservation or a forecast are not counted. The records were checked for runs counted twice; none was found.
+**How an amount was read.** Where a record names its own total, the row holds that total. Where it names only parts, the row is their sum. In the record of 16 December the parts are already rounded to cents; its raw logs and its ten live runs, added without rounding, come to USD 394.60, two cents less than the row. The amounts of a limit, a reservation or a forecast are not counted. The records were checked for runs counted twice; none was found.
+
+**Where the amounts of three rows stand.** The USD 6.22 of 2 December are 18 calls of that day, each with its amount, in [`native-analyst-claude-ledger.jsonl`](../../notebooks/z6-change-analyst/daten/books/native-analyst-claude-ledger.jsonl). The USD 0.91 of 28 December are the fields `kosten_usd` of three files in `notebooks/ai-pipeline/gespeichert/`: 0.160740 in `schritt-07.json`, 0.602005 in `schritt-08.json` and 0.148099 in `schritt-08-lokal.json`. Of the USD 43.67 of 29 December the table of that page holds the new answers and the three judges, 21.85. The other 21.82, the product's own answers and checks, stand in its [`results.json`](2026-12-29-judge-more-answers/results.json) under `product`.
 
 **Known only as a sum.** Not every amount can be followed down to the single call. Three examples: On 28 December the first try of one run has no amount of its own; what is left of the total of that page is about USD 0.15. On 27 December the cost of the checking models, USD 6.44 and USD 3.88, was read from run records that are not in the repository. And for the source check the records up to 31 December name number, time and cost per model, but no tokens; the run of 1 January 2027 shows the tokens of every call for one question ([traces, addendum](2026-12-26-model-traces/README.md)).

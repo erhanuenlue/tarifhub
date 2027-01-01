@@ -49,8 +49,8 @@ The two copies end in `.txt` because their relative links lead to pages beside t
   `stored-runs.json`. Section 15 checks the cell table and both judgement tables against the archived `README.md.txt`
   and counts Erhan's ticks in `sheet-erhan.md` using `sheet-key.json`. A repeated unit carries the same judgement.
   Erhan knew the system and was the only rater. The sheet was not blinded.
-  The server calculated USD 1.299791 from reported usage at the prices in `tools/commentary_rag/pricing.json`.
-  The answers record USD 0.379640 for Claude, USD 0 for the local model and USD 0.920151 for checks across both routes.
+  The server calculated USD 1.299791 from reported usage at recorded prices: USD 0.379640 for Claude from `tools/commentary_rag/pricing.json`,
+  USD 0.920151 for the checks of both routes from `claim_verifier.json` and `judge_v2.json` beside it, and USD 0 for the local model.
   The comparison answers include tokens and cost per writing call, but only the elapsed time for the cell.
   The original books, raw run files and screenshots for 20 Dec are outside the submission.
 - `daten/search-ways-2026-12-21/` holds byte copies of `manifest.json` and `counts.json` from
