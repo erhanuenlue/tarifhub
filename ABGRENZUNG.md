@@ -91,30 +91,30 @@ von sieben Dokumenten des BAG und `QUELLE.md` mit ihrer Herkunft; sie sind Fremd
 |---|---|---:|---:|---:|---:|---:|---:|---|
 | `.claude/` | übernommen, angepasst | 4 | 0 | 4 | 0 | 70 | 23 | Agenten-Einrichtung der Entwicklungssitzungen (Vorbereitung und Wartung) |
 | `.github/` | erweitert | 5 | 1 | 1 | 3 | 355 | 30 | CI |
-| `apps/` | erweitert | 288 | 29 | 22 | 237 | 153102 | 1039 | Konsole TarifGuard |
+| `apps/` | erweitert | 288 | 29 | 22 | 237 | 153158 | 1039 | Konsole TarifGuard |
 | `data/` | neu | 8 | 0 | 0 | 8 | 805 | 0 | datierte Manifeste der BAG-Dokumente mit SHA-256 |
 | `db/` | übernommen, angepasst | 3 | 0 | 3 | 0 | 8 | 10 | Datenbankschema |
-| `docs/` | erweitert | 1400 | 4 | 2 | 1394 | 1398496 | 65 | Dokumentation der Projektarbeit: Architektur in zwölf Kapiteln, Entscheide (ADR), Nachweise, Weg des Projekts und sechs Bilder der AI-Schritte |
+| `docs/` | erweitert | 1403 | 4 | 2 | 1397 | 1399147 | 65 | Dokumentation der Projektarbeit: Architektur in zwölf Kapiteln, Entscheide (ADR), Nachweise, Weg des Projekts und sechs Bilder der AI-Schritte |
 | `experiments/` | neu | 89 | 0 | 0 | 89 | 35193 | 0 | Versuch neben dem Produkt: Leser, Gegenleser und Mensch suchen den Grund einer Tarifänderung; ein zweiter Versuch misst die Suche mit einer Kontextzeile |
-| `notebooks/` | neu | 175 | 0 | 0 | 175 | 122712 | 0 | zwei ausgeführte Notebooks: die KI-Pipeline Schritt für Schritt und die Auswertung Z6 mit ihren Eingaben |
-| `praesentation/` | neu | 18 | 0 | 0 | 18 | 11507 | 0 | Folien der Schlusspräsentation (PDF) mit Quelle, Drehbuch, Fragenliste und der Prüfung jeder Zahl; Farben, Schriften und Wortmarke folgen dem Auftritt der Basis, Inhalt und Zeichnungen sind Projektarbeit |
-| `scripts/` | erweitert | 4 | 0 | 3 | 1 | 107 | 8 | Startskripte |
+| `notebooks/` | neu | 175 | 0 | 0 | 175 | 122754 | 0 | zwei ausgeführte Notebooks: die KI-Pipeline Schritt für Schritt und die Auswertung Z6 mit ihren Eingaben |
+| `praesentation/` | neu | 18 | 0 | 0 | 18 | 10601 | 0 | Folien der Schlusspräsentation (PDF) mit Quelle, Drehbuch, Fragenliste und der Prüfung jeder Zahl; Farben, Schriften und Wortmarke folgen dem Auftritt der Basis, Inhalt und Zeichnungen sind Projektarbeit |
+| `scripts/` | erweitert | 4 | 0 | 3 | 1 | 108 | 8 | Startskripte |
 | `services/` | erweitert | 157 | 113 | 31 | 13 | 6725 | 238 | Dienste der Plattform |
-| `tools/` | erweitert | 454 | 2 | 3 | 449 | 286414 | 3 | Werkzeuge; darin der Change Analyst |
-| Dateien im Wurzelverzeichnis | erweitert | 12 | 1 | 6 | 5 | 901 | 148 | README, Lizenz, Arbeitsregeln der Entwicklungssitzungen, Einstellungen von Git und CI |
-| **Summe** | | 2617 | 150 | 75 | 2392 | 2016395 | 1564 | |
+| `tools/` | erweitert | 454 | 2 | 3 | 449 | 286456 | 3 | Werkzeuge; darin der Change Analyst |
+| Dateien im Wurzelverzeichnis | erweitert | 12 | 1 | 6 | 5 | 918 | 148 | README, Lizenz, Arbeitsregeln der Entwicklungssitzungen, Einstellungen von Git und CI |
+| **Summe** | | 2620 | 150 | 75 | 2395 | 2016298 | 1564 | |
 
 ## Module unter `tools/`, `services/` und `apps/`
 
 | Modul | Einordnung | Dateien | übernommen, unverändert | übernommen, geändert | neu | Zeilen hinzu | Zeilen weg | Inhalt |
 |---|---|---:|---:|---:|---:|---:|---:|---|
-| `apps/tarifguard/` | erweitert | 288 | 29 | 22 | 237 | 153102 | 1039 | Konsole; im Projekt die Seiten unter `/change-analyst` |
+| `apps/tarifguard/` | erweitert | 288 | 29 | 22 | 237 | 153158 | 1039 | Konsole; im Projekt die Seiten unter `/change-analyst` |
 | `services/ingestion/` | erweitert | 84 | 52 | 20 | 12 | 5461 | 128 | Import und Einfrieren; im Projekt datierter Import mehrerer Ausgaben und Ausgabenvergleich |
 | `services/intelligence/` | übernommen, angepasst | 29 | 25 | 4 | 0 | 11 | 11 | TarifIQ, Regelprüfungen ohne Sprachmodell |
 | `services/mcp/` | übernommen, angepasst | 10 | 7 | 3 | 0 | 87 | 71 | MCP-Server mit lesenden Werkzeugen |
 | `services/serving/` | erweitert | 34 | 29 | 4 | 1 | 1166 | 28 | Lese-API (REST, FHIR R4) mit der semantischen Suche; übernommen: am Code unter `src/` änderte sich nichts, nur an README, Abhängigkeiten (`pyproject.toml`, `uv.lock`) und zwei Testdateien, eine davon neu |
 | `tools/bench/` | übernommen, angepasst | 1 | 0 | 1 | 0 | 1 | 1 | Messung der Antwortzeit der semantischen Suche |
-| `tools/commentary_rag/` | neu | 424 | 0 | 0 | 424 | 282180 | 0 | Change Analyst: Änderungsbericht, Suche in den BAG-Kommentaren, Belegagent, API, Auswertung |
+| `tools/commentary_rag/` | neu | 424 | 0 | 0 | 424 | 282222 | 0 | Change Analyst: Änderungsbericht, Suche in den BAG-Kommentaren, Belegagent, API, Auswertung |
 | `tools/docs_hook.py` | neu | 1 | 0 | 0 | 1 | 99 | 0 | führt diese Prüfung beim Bau der Dokumentationsseite aus |
 | `tools/docs_navigation.py` | neu | 1 | 0 | 0 | 1 | 499 | 0 | schreibt die Links zwischen den Seiten der Dokumentation und prüft sie |
 | `tools/drawings/` | neu | 17 | 0 | 0 | 17 | 2402 | 0 | zeichnet die sechs Bilder der KI-Schritte und die zwei des Notebooks und vergleicht jede Zahl und jedes Zitat darin mit dem Nachweis; `looked_at.json` hält fest, welche Fassung jemand angesehen hat |

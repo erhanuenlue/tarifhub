@@ -814,7 +814,7 @@ def equal(m):
         e.label(when, f"{curve[0]} of {of}", f"{first[8]} of {of}", f"{first[7]} of {of}", f"agent, {first[0]}")
         named = [f"Agent, {who}" + ", local" * (not who.startswith("Claude")) for who in (first[0], second[0])]
         e.follows(  # the whole panel, from its date to its last row
-            *(when, "50 %", "75 %", "100 %", "10", "15", "20", "24", f"passages read, of {ranked}"),
+            *(when, "50 %", "75 %", "100 %", "10", "15", "20", "24", f"passages fetched, of {ranked}"),
             *(named[0], "simple search", named[1]),
             *("simple search, first ten passages", f"{curve[0]} of {of}"),
             *("simple search, as many as the agent", f"{first[8]} of {of}"),
@@ -831,7 +831,7 @@ def equal(m):
         e.claim(f"{when}: at equal count the simple search beats Qwen3-4B", int(second[8]) > int(second[7]))
         e.sentences.append(f"{second[8]} to {second[7]}")
     e.marks("the points of the plots", lambda svg: readback.plots(svg, wholes), seen)
-    e.label("50 %", "75 %", "100 %", "10", "15", "20", "24", f"passages read, of {ranked}")
+    e.label("50 %", "75 %", "100 %", "10", "15", "20", "24", f"passages fetched, of {ranked}")
     e.says("Six development questions, three runs each", "the agent's 18 runs", "first ten passages")
     return e
 

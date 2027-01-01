@@ -1,0 +1,247 @@
+{
+  "run_id": "ca-20270101T124249Z-4674904c",
+  "commit": "bc9bceff720a4326844311cb5cba86959a265edc",
+  "created_at": "2027-01-01T12:42:49+00:00",
+  "calls": [
+    {
+      "model": "gpt-6.3-astra",
+      "response_id": "chatcmpl-F1WH8lyiZ1kXaATuXvxpNBlzbZ6Ep",
+      "started_utc": "2027-01-01T12:43:56.717546+00:00",
+      "usage": {
+        "prompt_tokens": 6360,
+        "completion_tokens": 596,
+        "total_tokens": 6956,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 6357,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "seconds": 8.481001,
+      "cost_usd": 0.07472
+    },
+    {
+      "model": "gpt-6-luna",
+      "response_id": null,
+      "started_utc": "2027-01-01T12:43:56.717961+00:00",
+      "usage": {
+        "input_tokens": 1779,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1779
+      },
+      "seconds": 1.938391,
+      "cost_usd": 0.000178
+    },
+    {
+      "model": "gpt-6-luna",
+      "response_id": null,
+      "started_utc": "2027-01-01T12:43:56.718196+00:00",
+      "usage": {
+        "input_tokens": 1229,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1229
+      },
+      "seconds": 2.038111,
+      "cost_usd": 0.000123
+    },
+    {
+      "model": "gpt-6-luna",
+      "response_id": null,
+      "started_utc": "2027-01-01T12:43:56.718779+00:00",
+      "usage": {
+        "input_tokens": 1709,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1709
+      },
+      "seconds": 2.024041,
+      "cost_usd": 0.000171
+    },
+    {
+      "model": "gpt-6-luna",
+      "response_id": null,
+      "started_utc": "2027-01-01T12:43:56.719047+00:00",
+      "usage": {
+        "input_tokens": 1360,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1360
+      },
+      "seconds": 2.009145,
+      "cost_usd": 0.000136
+    },
+    {
+      "model": "gpt-6-luna",
+      "response_id": null,
+      "started_utc": "2027-01-01T12:43:56.719242+00:00",
+      "usage": {
+        "input_tokens": 1150,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1150
+      },
+      "seconds": 2.017586,
+      "cost_usd": 0.000115
+    },
+    {
+      "model": "gpt-6-luna",
+      "response_id": null,
+      "started_utc": "2027-01-01T12:43:56.719459+00:00",
+      "usage": {
+        "input_tokens": 1244,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1244
+      },
+      "seconds": 1.840171,
+      "cost_usd": 0.000125
+    },
+    {
+      "model": "gpt-6-luna",
+      "response_id": null,
+      "started_utc": "2027-01-01T12:43:56.719626+00:00",
+      "usage": {
+        "input_tokens": 1046,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1046
+      },
+      "seconds": 1.82109,
+      "cost_usd": 0.000105
+    },
+    {
+      "model": "gpt-6-luna",
+      "response_id": null,
+      "started_utc": "2027-01-01T12:43:56.719808+00:00",
+      "usage": {
+        "input_tokens": 1443,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1443
+      },
+      "seconds": 2.008542,
+      "cost_usd": 0.000145
+    },
+    {
+      "model": "gpt-6-luna",
+      "response_id": null,
+      "started_utc": "2027-01-01T12:43:56.719987+00:00",
+      "usage": {
+        "input_tokens": 1670,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1670
+      },
+      "seconds": 1.624794,
+      "cost_usd": 0.000167
+    },
+    {
+      "model": "gpt-6-luna",
+      "response_id": null,
+      "started_utc": "2027-01-01T12:43:56.720203+00:00",
+      "usage": {
+        "input_tokens": 1029,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1029
+      },
+      "seconds": 1.999688,
+      "cost_usd": 0.000103
+    }
+  ],
+  "by_model": {
+    "gpt-6-luna": {
+      "calls": 10,
+      "cost_usd": 0.001368,
+      "usage": {
+        "input_tokens": 13659,
+        "output_tokens": 0,
+        "total_tokens": 13659
+      }
+    },
+    "gpt-6.3-astra": {
+      "calls": 1,
+      "cost_usd": 0.07472,
+      "usage": {
+        "completion_tokens": 596,
+        "prompt_tokens": 6360,
+        "total_tokens": 6956
+      }
+    }
+  },
+  "cost_usd": {
+    "answer": 0.157304,
+    "source_check": 0.076088,
+    "second_check": 0.471304,
+    "position_check": 0
+  },
+  "total_usd": 0.704696
+}

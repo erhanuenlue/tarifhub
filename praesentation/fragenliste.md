@@ -78,7 +78,7 @@ Vier Dinge. Den Auftrag mit seinen Regeln, auf Englisch. Die Frage. Angaben von 
 
 Wenn jemand fragt, nach welcher Regel Code die ersten fünf wählt: Je Position zuerst Stellen mit Sätzen, die das kleine Modell beim Import mit der Änderung verknüpft hat, dann Stellen, die ihren Tarifschritt, ihre Nummer oder ihre Bezeichnung nennen. Eine Stelle jeder Position und die Stellen mit dem Datum haben Vorrang, freie Plätze füllen weitere solche Stellen und die Rangliste der Suche. Eine falsche Verknüpfung kann dort Gründe verdrängen: Bei der Frage nach 4700.00 allein steht unter diesen fünf keiner der vier Gründe, die ich freigegeben habe. Fragt man jede der 174 geänderten Positionen allein, sind es 188 von 212 Gründen, 132-mal ist das aber derselbe Satz. Am 31. Dezember habe ich einen anderen Anfang gemessen, der alle vier bringt. Weder bei Claude noch beim lokalen Modell zeigten die Entwürfe damit im Mittel mehr Gründe. Darum verwende ich diesen anderen Anfang nicht. Das Modell darf danach selbst weitersuchen, und was es schreibt, wird geprüft.
 
-Zeigen: Kachel «Entwurf», rechts «Was das Modell dafür bekommt», und «Alles im Wortlaut ansehen».
+Zeigen: Kachel «Entwurf», rechts «Was das Modell dafür bekommt», und «Alles im Wortlaut ansehen». Ohne Demo: A5.1.
 
 Quelle: [Auftrag an das Modell](../tools/commentary_rag/generation.py), [product_evidence.py](../tools/commentary_rag/product_evidence.py), [ADR-026](../docs/adr/026-commentary-evidence-search.md), [Messung vom 31. Dezember](../docs/evidence/2026-12-31-own-section-first.md)
 
@@ -160,6 +160,8 @@ Der Grund steht im Zwischenbericht 2: Eine Positionsnummer wie 1368.00 findet di
 
 Wenn jemand fragt, wo Wörter versagen: Eine Frage sagt «Magenbakterium», der Kommentar «Helicobacter pylori». Das ist eine Lesart der Fälle, keine eigene Messung.
 
+Zeigen: A5.1, unten.
+
 Quelle: [Suchfragen](../docs/evidence/2026-12-25-search-questions/README.md), [Suchbibliothek](../docs/evidence/2026-12-23-search-library.md); Zwischenbericht 2, Tabelle 2 (nicht im Repository)
 
 ## F20 · Warum sucht ihr überhaupt, wenn der ganze Kommentar in eine Anfrage passt?
@@ -192,11 +194,11 @@ Dafür gab es einen eigenen Versuch, Contextual Retrieval. Eine einzelne Stelle 
 
 Die Grenzen: Die Arten von Fragen sind so gewählt, dass die heutige Suche Mühe damit hat. Das Ergebnis gilt für diese Mischung, nicht für den Alltag. Die meisten schlug ein Modell vor, 15 schrieb ich selbst. Beurteilt habe nur ich.
 
-Wenn jemand nach dem Beispiel auf A8 fragt: Es ist die mittlere der 25 Fragen, bei denen die Zeile half, nicht die beste. Bei ihr hätte auch die einfache Überschrift genügt, ebenfalls nach drei Stellen.
+Wenn jemand ein Beispiel will: «Was wurde im Juli 2022 bei den Enzymtests und im Januar 2026 bei den Gentests auf seltene Krankheiten angepasst?» Drei Stellen sind nötig. Heute sind alle drei nach 10 Stellen da, mit der Zeile nach 3. Es ist die mittlere der 25 Fragen, bei denen die Zeile half, nicht die beste. Bei ihr hätte auch die einfache Überschrift genügt, ebenfalls nach drei Stellen.
 
 Wenn jemand fragt, warum das nicht im Produkt ist: Die Seite sucht nur im Kommentar der gewählten Fassung, und dort standen bei 73 von 76 leichteren Fragen schon alle Belege unter den ersten fünf. Mit der Zeile ist das dort nicht gemessen. Sie wäre ein neuer Index, und dessen Messungen müsste ich zuerst wiederholen.
 
-Zeigen: A8.
+Zeigen: A4.
 
 Quelle: [Suche mit Kontextzeile](../docs/evidence/2026-12-29-context-search.md), [ADR-031](../docs/adr/031-passage-index.md)
 
@@ -236,15 +238,15 @@ Quelle: [Läufe vom 20. Dezember](../docs/evidence/2026-12-20-agent-live/README.
 
 Beim Finden manchmal, an der gezeigten Antwort ändert er nichts. An vier Fragen, je ein Lauf, lagen dem Modell mit ihm alle 13 nötigen Belege vor, mit zehn festen Stellen elf. In zwei grösseren Messungen mit 19 und 20 Fragen war kein Vorteil zu sehen.
 
-Eine andere Messung, am 21. Dezember, mit einem Agenten, der nur sucht und mit zehn Stellen beginnt, nicht mit dem der Demo: Mit Claude fand er an sechs Fragen, je dreimal gefragt, 112 von 114 Sätzen, die einfache Suche 87. Er bekam aber mehr zu lesen. Mit gleich vielen Stellen findet die einfache Suche 109.
+Eine andere Messung, am 21. Dezember, mit einem Agenten, der nur sucht und mit zehn Stellen beginnt, nicht mit dem der Demo: Mit Claude fand er an sechs Fragen, je dreimal gefragt, 112 von 114 Sätzen, die einfache Suche 87. Er holte aber auch mehr Stellen. Mit gleich vielen Stellen findet die einfache Suche 109.
 
-Wenn jemand nach der Erweiterung fragt: Das Modell musste zuerst aufschreiben, was die Frage verlangt und was davon noch fehlt. Am 29. November löste es so in einem Lauf 18 von 19 Fällen, gleich viele wie ohne diesen Schritt und wie die einfache Suche mit zehn Stellen. Ob es damit seltener unnötig sucht, hat der Lauf nicht geklärt. Darum ist die Erweiterung nicht im Produkt.
+Wenn jemand nach der Erweiterung fragt: Das Modell musste zuerst aufschreiben, was die Frage verlangt und was davon noch fehlt. Am 29. November löste es so in einem Lauf 18 von 19 Fällen, gleich viele wie ohne diesen Schritt und wie die einfache Suche mit zehn Stellen. In diesem Lauf suchte es mit dem zusätzlichen Schritt seltener unnötig. Offen blieb, ob es dafür mehr nützliche Suchen ausliess. Ein Vorteil insgesamt ist damit nicht belegt. Die Erweiterung ist nicht im Produkt.
 
 Wenn jemand sagt «Gleiche Antwort in 36 von 36 Läufen, das ist doch logisch»: Ja, so ist es gebaut, Code setzt die Antwort zusammen. Die Messung prüft, ob es im Betrieb auch stimmt.
 
 Wenn jemand nach dem lokalen Agenten fragt: Am 24. Dezember fand Qwen3.5-9B 153 von 210 Sätzen, die einfache Suche mit gleich vielen Stellen 177. Das ist nachträglich gerechnet, an denselben sechs Entwicklungsfragen.
 
-Quelle: [Vergleich der Suchwege](../docs/evidence/2026-12-21-search-ways/README.md), [Wechsel des lokalen Modells](../docs/evidence/2026-12-24-local-model-switch.md), [Fall-Vergleich vom 21. November](../docs/evidence/2026-11-21-phase3-E-comparison.md), [ADR-027](../docs/adr/027-coverage-decision.md)
+Quelle: [Vergleich der Suchwege](../docs/evidence/2026-12-21-search-ways/README.md), [Wechsel des lokalen Modells](../docs/evidence/2026-12-24-local-model-switch.md), [Fall-Vergleich vom 21. November](../docs/evidence/2026-11-21-phase3-E-comparison.md), [ADR-027](../docs/adr/027-coverage-decision.md), [Vergleich mit und ohne Erweiterung](../docs/architecture/10-quality-and-evaluation.md#phase-4-extension)
 
 ## F66 · Warum läuft das Produkt ohne LangGraph und mit einem einzigen Agenten?
 
@@ -260,13 +262,13 @@ Wenn jemand fragt, ob nach meinem Urteil noch etwas geändert wurde: Ja, die Art
 
 Wenn jemand fragt, ob das wirklich Agenten sind: Im engen Sinn nicht ganz. Jeder hat eine eigene Aufgabe und eine eigene Anweisung, und der Gegenleser entscheidet, was wegfällt. Den Ablauf dazwischen bestimmt aber der Code, nicht das Modell.
 
-Zeigen: A8.
+Zeigen: Folie 10.
 
 Quelle: [Versuch mit Leser und Gegenleser](../docs/evidence/2026-12-28-reason-review.md), [Leser mit Gegenleser im Import](../docs/evidence/2026-12-29-reviewed-reader.md), [Seite des Versuchs](../experiments/reason-review/README.md), [ADR-026](../docs/adr/026-commentary-evidence-search.md), [Entwicklungsversuch mit zwei ergänzten Regeln](../docs/evidence/2026-12-30-reader-history.md)
 
 ## F67 · Was ist GEPA?
 
-Ein Programm, das eine Anweisung an ein Modell verbessern soll. Es lässt den Leser lesen, sieht die Fehler und lässt ein grosses Modell eine neue Anweisung schreiben. Welche gewinnt, entscheiden andere Übungsfälle. Ob sie wirklich besser ist, zeigen erst Fälle, die dabei niemand verwendet hat. Bei mir schrieb es 38 neue, 22 davon kamen in die Auswahl. Keine schnitt dort besser ab als die von Hand, darum kam keine in die Messung. Das Programm fand nichts Besseres.
+Ein Programm, das eine Anweisung an ein Modell verbessern soll. Es lässt den Leser lesen, sieht die Fehler und lässt ein grosses Modell eine neue Anweisung schreiben. Welche gewinnt, entscheiden andere Übungsfälle. Ob sie wirklich besser ist, zeigen erst Fälle, die dabei niemand verwendet hat. Bei mir schrieb es 38 neue, 22 davon kamen in die Auswahl. Keine schnitt dort besser ab als die erste, die mit Claude entworfen war, darum kam keine in die Messung. Das Programm fand nichts Besseres.
 
 Quelle: [Versuch mit Leser und Gegenleser](../docs/evidence/2026-12-28-reason-review.md)
 
@@ -282,7 +284,7 @@ Quelle: [Audit der Agent-Schleifen](../docs/evidence/2026-12-22-harness-audit.md
 
 Geplant waren 30 Fragen in mindestens 8 Familien. Eine Familie sind vier Fragen zum selben Abschnitt eines Kommentars. Nur fünf Familien kamen vorher in keinem aufgezeichneten Modelllauf vor. Text aus zwei der fünf Abschnitte stand allerdings schon vorher im Code. Für mehr hätte ich Text nehmen müssen, der in der Entwicklung schon vorkam. Die Folge: fünf Fallstudien, kein Nachweis eines Unterschieds. Der Text der Kommentare ist öffentlich, ein Modell kann ihn aus dem Training kennen.
 
-Für eine andere Frage, wie gut ein Prüfmodell urteilt, kamen am 29. Dezember neue Antworten dazu, zu 100 anderen Fragen. 79 davon stammen aus meinen Suchfragen vom 24. und 25. Dezember. Auf 21 weitere gibt der Kommentar absichtlich keine Antwort, die hat Claude entworfen, und ich habe sie bestätigt. Das ersetzt die geplanten 30 nicht: Mehr Familien, die kein aufgezeichneter Lauf gesehen hatte, gab es nicht.
+Für eine andere Frage, wie gut ein Prüfmodell urteilt, kamen am 29. Dezember neue Antworten dazu, zu 100 anderen Fragen. 79 davon stammen aus den Suchfragen vom 24. und 25. Dezember: 67 hat Claude entworfen und ich geprüft, 12 sind mit KI formuliert, die Belegstellen habe ich markiert. Auf 21 weitere gibt der Kommentar absichtlich keine Antwort, die hat Claude entworfen, und ich habe sie bestätigt. Das ersetzt die geplanten 30 nicht: Mehr Familien, die kein aufgezeichneter Lauf gesehen hatte, gab es nicht.
 
 Quelle: [Änderungen gegenüber den Zwischenberichten](../docs/method/changes-since-interim-reports.md), [ADR-036](../docs/adr/036-evaluation-data-and-judges.md), [Neue Antworten vom 29. Dezember](../docs/evidence/2026-12-29-judge-more-answers/README.md)
 
@@ -316,7 +318,7 @@ Quelle: [Bewertungen](../docs/evidence/human-ratings.md)
 
 In der Auswertung mit den 20 Fragen stimmte eines von vier Prüfmodellen genug mit mir überein, astra mit Kappa 0.69, verlangt waren 0.6. Gemessen an der Fachperson, die bei 14 von 20 Antworten gleich urteilte wie ich, kommt astra nur auf 0.36. Es stimmt also mit einem bestimmten Leser überein. Geprüft wurde dort am 11. Dezember `gpt-6.2-astra`. Die neuere Version `gpt-6.3-astra` habe ich am 28. Dezember an denselben 20 Antworten nachgemessen, in drei Durchgängen: Kappa 0.83, 0.69 und 0.69. Beide Grenzen, Kappa ab 0.6 und höchstens 4 von 20 eingebauten Fehlern angenommen, hielt sie in drei von drei ein. Von nur fünf weiteren Antworten, die ich falsch fand, nannte sie aber in keinem Durchgang eine falsch. Die ersten Ergebnisse kannte ich da schon. Welche Version besser ist, sagt das nicht, dafür sind 20 Antworten zu wenig.
 
-Darum habe ich am 29. Dezember neue Antworten beurteilt und die neuere Version daran gemessen, wieder in drei Durchgängen. An 100 Antworten kommt sie auf Kappa 0.26, 0.39 und 0.33. Auch mit der Unsicherheit gerechnet liegt sie in allen drei unter 0.6. An den 20 Antworten vom Dezember hielt sie die Grenze, an den neuen nicht. Die Zahlen vom Dezember ersetzt das nicht, es sind andere Fragen. Wie viele falsche Antworten sie nicht erkannte, zeigt A2.5.
+Darum habe ich am 29. Dezember neue Antworten beurteilt und die neuere Version daran gemessen, wieder in drei Durchgängen. An 100 Antworten kommt sie auf Kappa 0.26, 0.39 und 0.33. Auch mit der Unsicherheit gerechnet liegt sie in allen drei unter 0.6. An den 20 Antworten vom Dezember hielt sie die Grenze, an den neuen nicht. Die Zahlen vom Dezember ersetzt das nicht, es sind andere Fragen. Wie viele falsche Antworten sie nicht erkannte, zeigen Folie 7 und A2.3.
 
 Das betrifft die Prüfung im Produkt nicht. Dort lesen `gpt-6-luna` und `gpt-6.3-astra` den Entwurf des Modells, jede Aussage einzeln neben ihrer Textstelle. Das ist eine andere Aufgabe mit eigenen Messungen. Auf die gültige Antwort haben sie keinen Einfluss, die baut Code.
 
@@ -342,8 +344,9 @@ Wenn jemand nach den fünf alten fragt: `gpt-6.2-astra` sagte zu allen fünf «j
 Wenn jemand fragt, ob ich den Massstab geändert habe: Ja, an einer Stelle, am 28. Dezember, bevor es eine der neuen Antworten gab. Bei Fragen ohne Antwort im Kommentar galt im Dezember jede Auskunft als «nein». Neu ist es «teilweise», wenn die Antwort sagt, dass die Auskunft fehlt, und nur Belegtes dazuschreibt. Nach der strengen Lesart sind es 56 falsche, davon nicht erkannt 48, 46 und 46.
 Wenn jemand nach den anderen Prüfmodellen fragt: luna erkannte 13 der 20 nicht, jev 11, je ein Durchgang. Bei den eingebauten Fehlern sagte astra zweimal «teilweise», jev und luna je viermal. carbon gab nur bei 17 ein Urteil ab und nahm keine davon an.
 Wenn jemand fragt, welches Modell die 20 schrieb: alle das lokale, `qwen3.5:9b`. Von Claude waren 61 der 160, keine davon «nein». Ein Vergleich der beiden ist das nicht: Die Reserve ist auf falsche Antworten angelegt.
+Wenn jemand nach dem Beispiel auf Folie 7 fragt: Gefragt war, ab welchem Wert ein Test auf freie Metanephrine auffällig ist. Der Kommentar vom 1. Juli 2022 nennt keinen, und die Antwort sagt das. Sie nennt aber zwei Positionen für diesen Test, und eine davon gehört zu einem anderen. Das Prüfmodell bekam dazu keine Textstelle zu sehen, weil die Antwort keine einzelne Aussage enthält. Mit der einen Regel mehr sagte es dreimal «nein».
 
-Zeigen: A2.4 und A2.5.
+Zeigen: Folie 7 und A2.3.
 
 Quelle: [Auswertung mit 20 Fragen](../docs/evidence/2026-12-11-z4-primary-run.md), [Nachmessung](../docs/evidence/2026-12-28-judge-remeasure/README.md), [Zweite Beurteilung](../docs/evidence/2026-12-26-second-rating/README.md), [Neue Antworten vom 29. Dezember](../docs/evidence/2026-12-29-judge-more-answers/README.md)
 
@@ -351,7 +354,7 @@ Quelle: [Auswertung mit 20 Fragen](../docs/evidence/2026-12-11-z4-primary-run.md
 
 Das betrifft den Entwurf des Modells und den Weg, der ihn prüft. Von 40 Aussagen mit einem falschen Grund oder einer falschen Zuordnung, gebaut für diesen Test, nahm ein einzelnes Modell drei mindestens einmal an, alle Prüfungen zusammen keine. Auch von Sätzen mit umgedrehtem Sinn, je 20 auf dem Weg mit Claude und dem lokalen, kam in drei Durchgängen keiner durch. Dafür hielten sie auch wahre zurück, mit Claude 3, 3 und 5 von 17, lokal 2, 2 und 2 von 15. Bei Sätzen, die wirklich ein Modell schrieb, war es früher schlechter: Am 19. Dezember waren von 71 Sätzen aus sechs Auswahlen, welche die Freigabe durchliess, 35 nicht voll belegt. Darum baut heute Code die gültige Antwort.
 
-Wenn jemand fragt, ob es zehn oder fünf Franken sind: Beides steht im Kommentar. Zehn hat der Runde Tisch für die Auftragstaxe empfohlen, fünf hat das Eidgenössische Departement des Innern beschlossen, kurz EDI. Stellt eine Aussage des Modells die zehn als beschlossen dar, ist sie falsch. Dieser Fehler ist bekannt und offen. Drei Anläufe, ihn mit Code abzufangen, genügten nicht: Beim letzten hielt der Code auch richtige Aussagen zurück, und die Gegenprüfung fand sieben Wege daran vorbei. Darum ist keiner davon eingebaut. Die gültige Antwort trifft der Fehler nicht, dort steht der Wert aus der amtlichen Liste: von 21.6 auf 16.6 Taxpunkte.
+Wenn jemand fragt, ob es zehn oder fünf Franken sind: Beides steht im Kommentar. Zehn hat der Runde Tisch für die Auftragstaxe empfohlen, fünf hat das Eidgenössische Departement des Innern beschlossen, kurz EDI. Stellt eine Aussage des Modells die zehn als beschlossen dar, ist sie falsch. Dieser Fehler ist bekannt und offen. Drei Anläufe, ihn mit Code abzufangen, genügten nicht: Beim letzten hielt der Code auch richtige Aussagen zurück, und die Gegenprüfung fand sieben Wege daran vorbei. Darum ist keiner davon eingebaut. Die gültige Antwort trifft der Fehler nicht, dort steht der Wert aus der amtlichen Liste: von 21.6 auf 16.6 Taxpunkte. Auf Seite 4 empfiehlt der Runde Tisch die zehn mit dem Vorbehalt «etwa mittels», auf Seite 6 steht die Empfehlung ohne ihn. Folie 1 stützt sich auf Seite 6.
 
 Quelle: [Falsche Gründe](../docs/evidence/2026-12-25-causal-judges.md), [Umgedrehter Sinn](../docs/evidence/2026-12-26-reversed-meaning.md), [Bewertungen, Eintrag 14](../docs/evidence/human-ratings.md), [Zwei offene Fehler mit Beträgen](../docs/evidence/2026-12-29-text-and-amounts.md#two-faults-with-amounts-remain-open)
 
@@ -427,11 +430,13 @@ Quelle: [Vergleich lokaler Modelle](../docs/evidence/2026-12-13-local-model-comp
 
 Die gültige Antwort kostet nichts, Code baut sie. Ein Klick auf «Fragen» mit Claude fragt auch die Prüfmodelle. Drei Läufe zur Frage der Demo, am 28. und 29. Dezember, kosteten USD 0.65 bis 0.91, das meiste davon für die Prüfungen. Am 26. Dezember einzeln gemessen: Auf dem Weg «Agent» kostete das Nachsuchen zur Frage der Demo 0.0733 Dollar, auf dem Vergleichsweg mit Claude waren es 0.1656 für das Modell und 0.4594 für die Prüfungen. Das sind einzelne Läufe, aus den Tokens gerechnet, keine Rechnung. Mit dem lokalen Modell kosten nur die Prüfmodelle etwas.
 
-Quelle: [Spuren der Modelle](../docs/evidence/2026-12-26-model-traces/README.md), [Läufe vom 28. Dezember](../docs/evidence/2026-12-28-ai-engineering-console.md), [Läufe vom 29. Dezember](../docs/evidence/2026-12-29-known-faults-repaired.md)
+Wenn jemand nach den Kosten des ganzen Projekts fragt: Die API kostete rund 600 Franken mit Mehrwertsteuer, nach den Abrechnungsseiten der Anbieter für den Dezember und den festgehaltenen Läufen davor. Die Abos für Claude, ChatGPT und Google kosten rund 360 Franken im Monat. Ich nutze sie auch beruflich, darum zähle ich sie nicht dazu. Aus den Tokens der festgehaltenen Läufe gerechnet sind es USD 669.96 ohne Mehrwertsteuer. Mehr als die Hälfte davon, USD 394.62, ging in einen einzigen Vergleich von Prüfmodellen. Geplant waren höchstens USD 300, ohne Abos.
+
+Quelle: [Spuren der Modelle](../docs/evidence/2026-12-26-model-traces/README.md), [Läufe vom 28. Dezember](../docs/evidence/2026-12-28-ai-engineering-console.md), [Läufe vom 29. Dezember](../docs/evidence/2026-12-29-known-faults-repaired.md), [Kosten des Projekts](../docs/architecture/10-quality-and-evaluation.md#what-the-whole-project-cost), [festgehaltene Läufe](../docs/evidence/2026-12-31-recorded-model-cost.md)
 
 ## F62 · Was macht das lokale Modell, und warum zeigen Sie Claude?
 
-Auf meinem Mac laufen drei Modelle. multilingual-e5-large macht aus Stellen und Suchwörtern Zahlen, auch wenn Claude sucht. Qwen3.5 mit 9 Milliarden Parametern kann alles, was in der Demo Claude macht: weitersuchen und schreiben. So ist die Software voreingestellt. Suchen und Schreiben brauchen dann weder Schlüssel noch Geld, nur die Prüfmodelle laufen in der Cloud. Ohne sie zeigt die Seite nur, was Code selbst bestätigen kann. Qwen3 mit 4 Milliarden liest beim Import den Kommentar und ordnet Sätze den Änderungen zu. Das ist noch schwach, die Zahlen stehen bei F58. Für die Demo wollte ich das stärkere Modell, so habe ich es am 12. Dezember entschieden.
+Auf meinem Mac laufen drei Modelle. multilingual-e5-large macht aus Stellen und Suchwörtern Zahlen, auch wenn Claude sucht. Qwen3.5 mit 9 Milliarden Parametern kann alles, was in der Demo Claude macht: weitersuchen und schreiben. So ist die Software voreingestellt. Suchen und Schreiben brauchen dann weder Schlüssel noch Geld, nur die Prüfmodelle laufen in der Cloud. Ohne sie zeigt die Seite nur, was Code selbst bestätigen kann. Qwen3 mit 4 Milliarden liest beim Import den Kommentar und ordnet Sätze den Änderungen zu. Das ist noch schwach, die Zahlen stehen bei F58. Für die Demo habe ich am 12. Dezember Claude gewählt. Das war meine Wahl, kein Ergebnis einer Messung.
 
 Quelle: [ADR-033](../docs/adr/033-local-models.md), [Wechsel des lokalen Modells](../docs/evidence/2026-12-24-local-model-switch.md)
 
@@ -519,7 +524,7 @@ Quelle: [LoRA, V2](../docs/evidence/2026-12-23-z3-dataset-v2.md)
 
 ## F58 · Wie gut ordnet der Import die Gründe den Änderungen zu?
 
-Schwach. Ein lokales Modell verbindet beim Import Sätze des Kommentars mit den Änderungen. Bei zehn Änderungen habe ich am 24. Dezember 3 von 8 Sätzen bestätigt, die es als Grund zeigt. Von meinen 10 Gründen zeigt es 3. Beschreibungen trifft es besser, 7 von 9. Ein Beispiel ist Vitamin D: Als Grund stehen dort zwei Sätze, die von der Auftragstaxe handeln. Die gültige Antwort ist nicht betroffen, sie zeigt nur Sätze, die ich einzeln freigegeben habe. Die Seite für den Import, auf der Hauptseite unter «Neue Ausgabe importieren», sagt darum «Grund laut Modell» und nennt die 3 von 8. Die anderen fünf betreffen 13 Positionen. Dort steht jetzt unter dem Satz: «Vom Autor geprüft: nicht der Grund dieser Änderung». Die Grenze: ein Vergleich, ein Bewerter, nicht verblindet.
+Schwach. Ein lokales Modell verbindet beim Import Sätze des Kommentars mit den Änderungen. Bei zehn Änderungen habe ich am 24. Dezember 3 von 8 Sätzen bestätigt, die es als Grund zeigt. Von meinen 10 Gründen zeigt es 3. Beschreibungen trifft es besser, 7 von 9. Ein Beispiel ist Vitamin D: Als Grund stehen dort zwei Sätze, die von der Auftragstaxe handeln. Die gültige Antwort ist nicht betroffen, sie zeigt nur Sätze, die ich einzeln freigegeben habe. Die Seite für den Import, auf der Hauptseite unter «Vorbereitung» und «Neue Ausgabe importieren», sagt darum «Grund laut Modell» und nennt die 3 von 8. Die anderen fünf betreffen 13 Positionen. Dort steht jetzt unter dem Satz: «Vom Autor geprüft: nicht der Grund dieser Änderung». Die Grenze: ein Vergleich, ein Bewerter, nicht verblindet.
 
 Quelle: [Abschnittsleser](../docs/evidence/2026-12-24-section-reader.md), [Gründe mit Urteil](../docs/evidence/2026-12-29-reason-marks.md)
 

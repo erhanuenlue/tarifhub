@@ -180,7 +180,7 @@ model. They are not Erhan's.
 - **It also searches where nothing is missing**, as the old one does. H1 to H3 are the hypotheses of
   [21 December](2026-12-21-search-ways/README.md).
 - **With the same number of passages the simple search finds more.** *Added on 29 December 2026, counted afterwards from the stored runs
-  ([equal_amount.py](2026-12-21-search-ways/scripts/equal_amount.py)).* The agent received more to read than the ten passages of the simple search.
+  ([equal_amount.py](2026-12-21-search-ways/scripts/equal_amount.py)).* The agent fetched more than the ten passages of the simple search (corrected on 1 January 2027; until then the sentence said that it received more to read).
   Given as many passages as the agent in each run, the simple search closes 48 of the 81 gaps, against 24 for the agent with Qwen3.5-9B. In sentences found:
 
   | Agent, 18 runs each | Passages per run | Simple search, first ten | Agent | Simple search, as many as the agent |

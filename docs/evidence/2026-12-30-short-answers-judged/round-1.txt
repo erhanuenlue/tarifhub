@@ -14,7 +14,7 @@ Bogen Kurzantworten, Runde 1
    "korrekt": "ja",
    "vollstaendig": "ja",
    "brauchbar": "ja",
-   "bemerkung": "KI-Vorprüfung aller sechs Kurzantworten. Bei Frage 1 erklärt der Ausgleich den gemeinsamen Stichtag. Die Auftragstaxe sinkt um 5 TP, das Screening steigt um 5 TP. Bei je einmaliger Verrechnung pro Auftrag bleiben es CHF 81 pro Analyse (BAG, S. 6).",
+   "bemerkung": "Bei Frage 1 erklärt der Ausgleich den gemeinsamen Stichtag. Die Auftragstaxe sinkt um 5 TP, das Screening steigt um 5 TP. Bei je einmaliger Verrechnung pro Auftrag bleiben es CHF 81 pro Analyse (BAG, S. 6).",
    "zeit": "2026-12-30T18:54:47.396Z"
   },
   "pair-b": {

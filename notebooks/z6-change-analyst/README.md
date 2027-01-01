@@ -4,7 +4,7 @@ The executed German notebook `TarifHub_ChangeAnalyst_Z6.ipynb` documents the CAS
 on the inherited base (commit 530f850). All inputs for goal Z6 are in `daten/`. The notebook needs no repository
 code, service, key or network. No cell calls a model.
 
-Section 0 lists the origin of each output. Each **Herkunft:** line identifies recorded model runs, deterministic
+Section 0 lists the origin of each output except that of section 9.1, an addendum that names its own. Each **Herkunft:** line identifies recorded model runs, deterministic
 code, human judgements or replays of saved readings. The notebook marks missing measurements explicitly.
 No output comes from mock mode. The notebook scans every JSON and JSONL data file for a mock flag and finds none.
 
@@ -19,7 +19,7 @@ and the four agent cells, each run once, do not establish an advantage over simp
 Section 16 covers the [repeated search comparison on 21 Dec](../../docs/evidence/2026-12-21-search-ways/README.md).
 The six questions ran three times per route and search way in fixed order. Simple search made no model call.
 The LIVE agent found all supporting passages for more displayed sentences in 9 of 18 Claude runs and 0 of 18
-local runs. It also read more passages: given as many, the simple search closes 22 of the 27 gaps that Claude closed 25 of,
+local runs. It also fetched more passages: given as many, the simple search closes 22 of the 27 gaps that Claude closed 25 of,
 and 12 of them on the local route. All 36 agent runs preserved the answer. Simple search remains the default. Section 17 lists the limits.
 
 **23 Dec 2026.** Section 9.1 adds the comparison of the LoRA adapters on data set V2, corrected by hand, with those on V1
@@ -30,6 +30,13 @@ of all other cells are the ones of 21 Dec, except that section 0 now counts 138 
 The notes clarify the spans, judge calls, missing verdicts and second rating, the search comparison at equal passage counts
 and the measurements since 21 Dec. Sections 0 and 14 show the new names of the two evidence copies.
 After execution the outputs of all other cells are unchanged.
+
+**1 Jan 2027.** Sections 0, 1, 3, 5, 7 and 17 now separate the 37 agent runs of 2 Dec from the 36 that called a model and the 27
+that ended with an answer; one local run was refused before its model call. Section 3 gives the times of all runs and of those
+with an answer. Section 7 says how it counts the 12 runs recorded before the check existed. Sections 8.1 and 8.4 look for duplicates
+in the second and the fourth import; until then only the fourth was checked. The start explains the words used most, and some headings
+and notes on origin are corrected. No recorded value changed, and after execution the outputs of all cells outside sections 0, 1, 2, 3,
+5, 8.1, 8.4 and 13 are unchanged.
 
 The two copies end in `.txt` because their relative links lead to pages beside the originals. To follow the links, open the
 [Z4 record](../../docs/evidence/2026-12-11-z4-primary-run.md) or the [LIVE record](../../docs/evidence/2026-12-20-agent-live/README.md).
@@ -42,8 +49,8 @@ The two copies end in `.txt` because their relative links lead to pages beside t
   `stored-runs.json`. Section 15 checks the cell table and both judgement tables against the archived `README.md.txt`
   and counts Erhan's ticks in `sheet-erhan.md` using `sheet-key.json`. A repeated unit carries the same judgement.
   Erhan knew the system and was the only rater. The sheet was not blinded.
-  The server calculated USD 1.299791 from reported usage at the prices in `tools/commentary_rag/pricing.json`.
-  The answers record USD 0.379640 for Claude, USD 0 for the local model and USD 0.920151 for checks across both routes.
+  The server calculated USD 1.299791 from reported usage at recorded prices: USD 0.379640 for Claude from `tools/commentary_rag/pricing.json`,
+  USD 0.920151 for the checks of both routes from `claim_verifier.json` and `judge_v2.json` beside it, and USD 0 for the local model.
   The comparison answers include tokens and cost per writing call, but only the elapsed time for the cell.
   The original books, raw run files and screenshots for 20 Dec are outside the submission.
 - `daten/search-ways-2026-12-21/` holds byte copies of `manifest.json` and `counts.json` from

@@ -158,7 +158,7 @@ advantage»): Die feste Top-10-Suche bleibt die Vorgabe, der Agent wird nicht al
 ## Kosten
 
 Kosten sind die Berechnung der Anwendung aus der Nutzung, die der Anbieter meldet, zu den Preisen in
-`tools/commentary_rag/pricing.json` (Claude Opus 5.5: USD 4 je Million Eingabe-Tokens, USD 20 je Million Ausgabe-Tokens).
+`tools/commentary_rag/pricing.json` (Claude Opus 5.5: USD 4 je Million Eingabe-Tokens, USD 20 je Million Ausgabe-Tokens), für die Prüfmodelle zu den Preisen in `claim_verifier.json` und `judge_v2.json` im selben Ordner (ergänzt am 1. Januar 2027).
 Sie sind keine Rechnung. Beispiel P03: 2529 × 4 / 10⁶ + 292 × 20 / 10⁶ = USD 0.015956, wie angezeigt.
 
 - **Claude, Produktseite:** P03, P04 und P08, zusammen USD 0.172156. Nach dem Lauf stehen die Bücher der Modellschritte bei

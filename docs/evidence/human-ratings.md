@@ -51,7 +51,7 @@ Kommentars mit den Änderungen. Am 24. Dezember bestätigte Erhan 3 von 8 als Gr
 
 **An 30 weiteren Änderungen fand ein grösseres Modell die Gründe häufiger.** Am 28. Dezember markierte Erhan zu 56 Änderungen aus zehn Kommentaren die Sätze,
 die den Grund nennen (Eintrag 47). In einem Versuch neben dem Produkt zeigte das grosse Modell bei 23 von 30 Änderungen genau diese Sätze, das kleine bei 7 und das
-kleine mit einem Gegenleser bei 13. Ein Programm, das die Anweisung des Lesers umschreibt, fand keine bessere als die von Hand. Am Produkt ändert sich dadurch
+kleine mit einem Gegenleser bei 13. Ein Programm, das die Anweisung des Lesers umschreibt, fand keine bessere als die erste, die mit Claude entworfen war. Am Produkt ändert sich dadurch
 nichts ([Evidenzseite](2026-12-28-reason-review.md)).
 
 **In den Import eingebaut, zeigte das grosse Modell in 16 neuen Fällen keinen falschen Grund und übersah etwa die Hälfte der richtigen.** Am 29. Dezember fand Erhan
@@ -500,7 +500,7 @@ Erhan.
 
 - **Datei:** [ausgefüllter Bogen](2026-12-18-pair-b/label-sheet-erhan.md) und
   [Evidenzseite, «The sheet for Erhan»](2026-12-18-pair-b.md#the-sheet-for-erhan).
-- **Umfang:** 71 Aussagen, die die Freigabe samt zweiter Prüfung durchgelassen hatte. Paar B sind die Positionen 1012.00 und
+- **Umfang:** 71 Aussagen, die die Freigabe durchgelassen hatte: 68 mit beiden Prüfungen durch Modelle, 3 bestätigte Code an den amtlichen Angaben, dort lief die zweite Prüfung nicht. Paar B sind die Positionen 1012.00 und
   1745.00. Die Läufe dieses Tickets stellten auch Fragen zu anderen Positionen.
 - **Kriterien:** belegt, teilweise oder nicht belegt, gemessen an der Frage, den gewählten Positionen und genau den Belegen,
   die die Konsole neben der Aussage zeigte.
@@ -1462,7 +1462,7 @@ Erhan.
 
 ### 51 · Die sechs Kurzantworten der Hauptseite, drei Runden (30. und 31. Dezember 2026)
 
-- **Datei:** seine Exporte, unverändert: [Runde 1](2026-12-30-short-answers-judged/round-1.txt), [Runde 2](2026-12-30-short-answers-judged/round-2.txt) und [Runde 3](2026-12-30-short-answers-judged/round-3.txt), [die Regel](2026-12-30-short-answers-judged/rule.md) und die [Evidenzseite](2026-12-30-short-answers-judged.md). Bögen `kurz1-7dd15b96f740`, `kurz2-ded7b8d969f1` und `kurz3-cbe14a4c8914`.
+- **Datei:** seine Exporte: [Runde 1](2026-12-30-short-answers-judged/round-1.txt), [Runde 2](2026-12-30-short-answers-judged/round-2.txt) und [Runde 3](2026-12-30-short-answers-judged/round-3.txt), [die Regel](2026-12-30-short-answers-judged/rule.md) und die [Evidenzseite](2026-12-30-short-answers-judged.md). Bögen `kurz1-7dd15b96f740`, `kurz2-ded7b8d969f1` und `kurz3-cbe14a4c8914`. Aus der ersten Bemerkung in Runde 1 liess der Autor am 1. Januar 2027 einen Satz entfernen, der laut ihm nicht zutraf; die Urteile und alles Übrige sind unverändert, ebenso die Exporte der Runden 2 und 3.
 - **Umfang:** Runde 1: alle sechs Fragen der Hauptseite, keine Stichprobe, Stand `35653bca`. Runde 2: die vier Kurzantworten, deren Anzeige sich danach geändert hat, Stand `55caba9a`. Runde 3: 4700.00, die einzige Kurzantwort, die sich nach Runde 2 noch geändert hat, Stand `48535a36`.
 - **Kriterien:** korrekt, vollständig für die gestellte Frage, brauchbar. Bestanden heisst dreimal «Ja». Die Regel stand vor dem Bogen fest. Neben jeder Kurzantwort lagen die Originale des BAG.
 - **Ergebnis:** Runde 1: korrekt 6 von 6, vollständig 2 von 6, brauchbar 2 von 6, bestanden 2 von 6. Runde 2: korrekt 4 von 4, vollständig 4 von 4, brauchbar 3 von 4, bestanden 3 von 4. Runde 3: 4700.00 korrekt, vollständig und brauchbar, also bestanden.

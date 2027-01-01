@@ -203,7 +203,7 @@ The [probe and pass totals](2026-12-29-reviewed-reader/run-totals.json) show the
 - One judge, who has read these commentaries for other questions. One language and one kind of document.
 - The new cases hold only changes of a text. No new position and no change of tax points is among them, and they lie in five sections.
 - All open sections with a reason had been used before. The same reader and critic had already seen most of the 30 changes used to assess how many reasons they find
-  in the [experiment of 28 December](2026-12-28-reason-review.md), and the combination was picked after that result was known.
+  in the [experiment of 28 and 29 December](2026-12-28-reason-review.md), and the combination was picked after that result was known.
 - The import of July 2026 asks about four pairs that are no case of the rule, among them the two of the demo question (4700.00 and 1368.00 in section 2.5).
   They are read with the others and stand in `readings/beside-<pass>.json`. Nobody judged the sentences of these pairs as such.
   Their status also appears in `reviewed-<pass>.json` so the check for unread pairs (R) covers every request to the reader.
@@ -221,7 +221,7 @@ All in [docs/evidence/2026-12-29-reviewed-reader/](2026-12-29-reviewed-reader/ru
 | [`describe.py`](2026-12-29-reviewed-reader/describe.py) | hit rates per sentence, wished by the author after he had filled in the sheet and written before his answers were opened here. It decides nothing |
 | [`demo_passages.py`](2026-12-29-reviewed-reader/demo_passages.py), [`same_answers.py`](2026-12-29-reviewed-reader/same_answers.py), [`load_first_pass.py`](2026-12-29-reviewed-reader/load_first_pass.py) | the checks before switching on |
 | [`one_import.py`](2026-12-29-reviewed-reader/one_import.py) | one import through a running API: time, model calls and cost |
-| `tools/commentary_rag/reviewed_reader_instruction.txt`, `tools/commentary_rag/reviewed_critic_instruction.txt` | what the reader and the critic are told, copied unchanged from the trial of 28 December in `experiments/reason-review/data/` |
+| `tools/commentary_rag/reviewed_reader_instruction.txt`, `tools/commentary_rag/reviewed_critic_instruction.txt` | what the reader and the critic are told, copied unchanged from the trial of 28 and 29 December in `experiments/reason-review/data/` |
 
 ```bash
 scripts/analyst python docs/evidence/2026-12-29-reviewed-reader/measure.py plan      # what is asked; no model

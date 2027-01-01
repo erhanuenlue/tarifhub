@@ -26,6 +26,7 @@ sync)
     ;;
 run)
     [[ " $* " == *" --no-sync "* ]]
+    command -v pdftotext > "$HOME/found" || true
     ;;
 *) exit 2 ;;
 esac
@@ -134,3 +135,19 @@ def test_missing_sqlite_database_names_step_two(launch):
     assert result.returncode and "step 2" in result.stderr
     assert len(result.stderr.splitlines()) == 1
     assert not log.exists() or "run" not in log.read_text()
+
+
+def test_the_poppler_of_the_guide_comes_before_any_other(launch, tmp_path):
+    """docs/agents/change-analyst.md and the notebook's preparation put it there; a new terminal does not know that."""
+    invoke, _, _ = launch
+    other = tmp_path / "pdftotext"
+    guide = tmp_path / ".local/share/tarifhub/poppler/env/bin/pdftotext"
+    guide.parent.mkdir(parents=True)
+    for program in (other, guide):
+        program.write_text("#!/bin/bash\n")
+        program.chmod(0o755)
+    assert invoke().returncode == 0
+    assert (tmp_path / "found").read_text().strip() == str(guide)
+    guide.unlink()
+    assert invoke().returncode == 0
+    assert (tmp_path / "found").read_text().strip() == str(other)

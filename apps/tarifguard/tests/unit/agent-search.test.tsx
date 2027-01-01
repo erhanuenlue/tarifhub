@@ -237,10 +237,10 @@ async function next(pending: Pending[], url: RegExp): Promise<Pending> {
   return pending.splice(pending.findIndex((p) => url.test(p.url)), 1)[0];
 }
 
-async function ask(pending: Pending[], selection: string, first: RecordedAnswer) {
+async function ask(pending: Pending[], selection: string, first: RecordedAnswer, mode = "Mock") {
   fireEvent.change(screen.getByLabelText("Frage"), { target: { value: selection } });
   fireEvent.click(screen.getByTestId("ask"));
-  await act(async () => (await next(pending, /evidence-answers$/)).resolve({ ok: true, status: 200, body: { ...clone(first), mode: "Mock" } }));
+  await act(async () => (await next(pending, /evidence-answers$/)).resolve({ ok: true, status: 200, body: { ...clone(first), mode } }));
   await waitFor(() => expect(screen.getByTestId("evidence-answer").getAttribute("data-revision")).toBe("1"));
 }
 
@@ -248,6 +248,13 @@ const CODE =
   "Diese Antwort baut Code, kein Sprachmodell (KI), aus amtlichen Werten und Sätzen des BAG. Ein Taxpunkt (TP) ist ein Franken." +
   "Warum Code? Früher schrieb ein Modell die Antwort. Von 71 Aussagen, die unsere Prüfung durchliess, waren 35 nicht voll belegt " +
   "(sechs Auswahlen von Positionen, Urteil des Autors, 19. Dezember 2026). Zur Messung";
+const DECIDES_MOCK = "Danach folgt ein Suchentscheid aus Testdaten, kein LLM wird gefragt. Diese Antwort bleibt gleich.";
+const MOCK_NOTE = "MOCK (Testdaten). Kein LLM-Aufruf, verrechnet wurde nichts. Zeit, Tokens und Kosten sind Beispielwerte.";
+/** The same decision as the real API sends it. */
+const live = (second: RecordedAnswer): AgentFacts => {
+  const facts = factsFor(second);
+  return { ...facts, answer: { ...facts.answer, mode: "LIVE" } };
+};
 const DECIDES = "Danach entscheidet ein Sprachmodell, ob und womit im Kommentar des BAG nachgesucht wird. Diese Antwort bleibt gleich.";
 
 describe("who works, above the answer", () => {
@@ -260,14 +267,14 @@ describe("who works, above the answer", () => {
   };
   const link = () => screen.getByText("Zum Suchentscheid");
 
-  async function asked(way: "einfach" | "agent") {
+  async function asked(way: "einfach" | "agent", mode = "Mock") {
     const { pending } = api();
     render(<ChangeAnalystPage />);
     await waitFor(() => expect(screen.getByTestId("ask")).toBeEnabled());
     fireEvent.click(screen.getByTestId("way-" + way));
     const [first, second] = FIXTURES["test-pair-a"];
     expect(screen.queryByTestId("who-writes")).toBeNull();
-    await ask(pending, "pair-a", first);
+    await ask(pending, "pair-a", first, mode);
     const reply = await next(pending, way === "agent" ? /\/agent$/ : /\/search$/);
     const done = async (r: Reply) => {
       await act(async () => reply.resolve(r));
@@ -289,20 +296,42 @@ describe("who works, above the answer", () => {
   });
 
   it("«Agent»: what the model decides while it searches, and the link once its decision stands", async () => {
-    const { second, done } = await asked("agent");
+    const { second, done } = await asked("agent", "LIVE");
     expect(said()).toBe(CODE + DECIDES);
     expect(link()).toHaveClass("invisible"); // it keeps its place, so that the answer below does not move when it comes
-    await done({ ok: true, status: 200, body: factsFor(second) });
+    await done({ ok: true, status: 200, body: live(second) });
     expect(said()).toBe(CODE + DECIDES + " Zum Suchentscheid");
     expect(link()).not.toHaveClass("invisible");
     const target = link().getAttribute("href");
     expect(document.querySelector(target!)).toBe(screen.getByTestId("agent-facts"));
+    // a decision a model made carries no word of the mock
+    expect(screen.queryByTestId("mock-values")).toBeNull();
+    expect(screen.getByTestId("agent-facts").textContent).toContain("Hier arbeitet ein Sprachmodell (KI).");
+  });
+
+  it("«Agent» in the mock: test data, no model asked, time and cost only examples", async () => {
+    const { second, done } = await asked("agent");
+    expect(said()).toBe(CODE + DECIDES_MOCK);
+    expect(link()).toHaveClass("invisible");
+    await done({ ok: true, status: 200, body: factsFor(second) });
+    expect(said()).toBe(CODE + DECIDES_MOCK + " Zum Suchentscheid");
+    const facts = screen.getByTestId("agent-facts");
+    const note = within(facts).getByTestId("mock-values");
+    expect(note.textContent).toBe(MOCK_NOTE);
+    // before the first value, on the same surface, and never closed
+    expect(note.compareDocumentPosition(within(facts).getByTestId("agent-route")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(note.closest("details")).toBeNull();
+    expect(facts.textContent).not.toContain("Hier arbeitet");
+    expect(facts.textContent).not.toContain("hat Code gezählt");
+    expect(facts.textContent).toContain("Im echten Betrieb entscheidet ein LLM, ob und mit welchen Suchwörtern im Kommentar nachgesucht wird");
+    // the values themselves stay
+    expect(within(facts).getByTestId("agent-cost").textContent).toBe("USD 0.0274");
   });
 
   it("«Agent» without a decision of a model does not say that one decides", async () => {
-    const { second, done } = await asked("agent");
+    const { second, done } = await asked("agent", "LIVE");
     await done({ ok: true, status: 200, body: {
-      ...factsFor(second), route: null, model: null, searched_again: false, model_searches: 0, model_requests: 0,
+      ...live(second), route: null, model: null, searched_again: false, model_searches: 0, model_requests: 0,
       searches: [factsFor(second).searches[0]], steps: [], outcome: "not_configured", outcome_text: OUTCOMES.not_configured, technical: true, cost_usd: 0,
     } });
     expect(screen.getByTestId("agent-outcome")).toBeInTheDocument();
@@ -312,6 +341,7 @@ describe("who works, above the answer", () => {
     const facts = screen.getByTestId("agent-facts");
     expect(facts.textContent).not.toContain("Hier arbeitet");
     expect(facts.textContent).toContain("Das Modell entscheidet, ob und mit welchen Suchwörtern im Kommentar nachgesucht wird");
+    expect(within(facts).queryByTestId("mock-values")).toBeNull();
     expect(facts.closest(".ai-content")).not.toBeNull();
   });
 

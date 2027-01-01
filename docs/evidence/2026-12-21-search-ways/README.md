@@ -370,7 +370,7 @@ Der Vergleich mit der einfachen Suche stand noch aus. Keine dieser früheren Mes
 
 ## Nachtrag vom 29. Dezember 2026: gleich viele Stellen
 
-Der Agent bekam mehr zu lesen als die einfache Suche: mit Claude je Lauf 13 bis 22 verschiedene Passagen
+Der Agent holte mehr Stellen als die einfache Suche: mit Claude je Lauf 13 bis 22 verschiedene Passagen
 gegen zehn. Dieser Nachtrag gibt der einfachen Suche in jedem Lauf gleich viele Passagen wie dem Agenten.
 
 | Agent, je 18 Läufe | Passagen je Lauf | Einfache Suche, erste zehn | Agent | Einfache Suche, gleich viele | Einfache Suche, zwanzig |
@@ -378,13 +378,17 @@ gegen zehn. Dieser Nachtrag gibt der einfachen Suche in jedem Lauf gleich viele 
 | Claude API, `claude-opus-5-5` | 13 bis 22, Median 17.5 | 87/114 | 112/114 | 109/114 | 114/114 |
 | Lokal, `qwen3:4b-instruct-2507-q4_K_M` | 11 bis 17, Median 13 | 87/114 | 87/114 | 99/114 | 114/114 |
 
+*Berichtigt am 1. Januar 2027: Bis dahin stand hier, der Agent habe mehr zu lesen bekommen.* Gezählt ist, was die Suchen holten. Nach der letzten erlaubten Suche wird das Modell nicht mehr gefragt, deren Treffer sieht es also nicht: mit Claude in 10 von 18 Läufen, lokal in 15 von 18. Vor sich hatte es im Median 15.5 und 12 Passagen. Am Vergleich der Treffer ändert das nichts.
+
+Für diese vier Angaben wurden die Agent-Läufe in `answers/S01.json` bis `answers/S72.json` getrennt nach Route nachgezählt. Pro Lauf zählt jede `passage_id` in `agent.searches` einmal. Bei `agent.outcome = searches_used` fällt für die Zahl der sichtbaren Passagen die letzte Suche weg, weil [der Agent dort aufhört](../../../tools/commentary_rag/agent_search.py).
+
 Der Unterschied zwischen 87 und 112 kommt also zum grössten Teil mit der Menge. Er belegt nicht, dass ein Modell
 besser sucht. H2 bleibt so bestätigt, wie sie festgelegt war, nämlich gegen die ersten zehn. Der Entscheid bleibt,
 er stützt sich auf H1.
 
-Gezählt wurde nachträglich aus den gespeicherten Läufen, ohne neuen Modellaufruf
+Die Zahlen der Tabelle wurden nachträglich aus den gespeicherten Läufen gezählt, ohne neuen Modellaufruf
 ([equal_amount.py](scripts/equal_amount.py)). Es sind dieselben sechs Entwicklungsfragen, dreimal gezählt. Der
-durchsuchte Kommentar hat 31 Passagen, zwanzig sind also rund zwei Drittel davon. Wie viele Passagen der Agent liest,
+durchsuchte Kommentar hat 31 Passagen, zwanzig sind also rund zwei Drittel davon. Wie viele Passagen der Agent holt,
 weiss man erst nach seinem Lauf.
 
 ## Offline nachrechnen

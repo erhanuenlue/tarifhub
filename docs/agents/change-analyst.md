@@ -45,7 +45,7 @@ The API, the console and the local model run as native processes.
   pdftotext -v
   ```
 
-  The last line has to print `pdftotext version 26.02.0`. The `export` holds for one terminal: use that one for the API. On Linux the file is `linux-64` (x86-64) or `linux-aarch64` (ARM, not tried) in place of `osx-arm64`.
+  The last line has to print `pdftotext version 26.02.0`. `scripts/analyst` finds this folder by itself; the `export` is for the other commands of this terminal. On Linux the file is `linux-64` (x86-64) or `linux-aarch64` (ARM, not tried) in place of `osx-arm64`.
 - The API calls `pdfinfo`, `pdftotext -bbox` and `pdftoppm` and does not check for
   them before it calls them. Without `pdftotext` a brief answers 409 "Brief verweigert" ("pdftotext not found: install
   poppler") and the test suite does not start; without `pdftoppm` a page image answers 503 "Darstellung nicht
@@ -342,7 +342,7 @@ The import can let a larger model read the commentary in place of the small loca
 [ADR-035](../adr/035-edition-import-section-reading.md)): `claude-sonnet-5-6` answers for one official change and one section whether each sentence
 gives the reason, and a second request, the critic, can strike a sentence it called a reason. `tools/commentary_rag/import_reader.json` holds the
 decision in its key `decision`: `local`, the small model, or `reviewed`. It stands on `local`. What decides is a rule written before the
-measurement: [2026-12-29](../evidence/2026-12-29-reviewed-reader.md). On 29 December 2026 the [larger reader with a critic](../evidence/2026-12-29-reviewed-reader.md) built into the import passed all five conditions (19 of 30 changes error-free in at least two of three passes, compared with 7 of 30 for the small reader in the 28 December experiment), but it remains switched off because the demo passage check failed. On 30 December 2026 both wordings with two added rules lost a required reason too often and showed more wrong sentences in the [development trial](../evidence/2026-12-30-reader-history.md), so the larger reader stays off on both routes.
+measurement: [2026-12-29](../evidence/2026-12-29-reviewed-reader.md). On 29 December 2026 the [larger reader with a critic](../evidence/2026-12-29-reviewed-reader.md) built into the import passed all five conditions (19 of 30 changes error-free in at least two of three passes, compared with 7 of 30 for the small reader in the experiment of 28 and 29 December), but it remains switched off because the demo passage check failed. On 30 December 2026 both wordings with two added rules lost a required reason too often and showed more wrong sentences in the [development trial](../evidence/2026-12-30-reader-history.md), so the larger reader stays off on both routes.
 
 | Decision | Route the API runs | Who reads at an import |
 | --- | --- | --- |
@@ -528,7 +528,7 @@ Around the answer, never in it ([2026-12-27](../evidence/2026-12-27-plain-consol
 - «Auftragstaxe», «Evaluation», «transAL-2» and «Freigabebogen» are buttons in the page's own texts and headings, each with one sentence under it (`components/analyst/terms.tsx`, with the
   sources). The text itself stays the same character by character. Never put them into a sentence of the BAG that Erhan approved in its exact form. A new word needs a source and his yes.
 - In «Suchentscheid» the passage IDs of each search are closed under the line that gives its status, and durations stand in seconds (the API's fields stay in
-  milliseconds). «Hier arbeitet ein Sprachmodell (KI).» stands only where a model was asked. Result, further searches, cost and run ID are never closed.
+  milliseconds). «Hier arbeitet ein Sprachmodell (KI).» stands only where a model was asked. In the mock, a line above the first value says that this is test data, that no LLM was called and that time, tokens and cost are example values. Result, further searches, cost and run ID are never closed.
 
 A sentence is shown as the original prints it: a hyphen that the stored passage lost at a line break before a capital
 (`Neugeborenen-` / `Screening`) is restored from the page's own lines; spellings are never normalised (the commentary's

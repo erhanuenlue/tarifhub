@@ -15,6 +15,31 @@ records, read-only, for the brief and its provenance; the passage index (`passag
 the Change Analyst's store (`analyst_store.py`) keep their own schemas and touch no tariff table. Generated text never computes, updates or replaces a
 tariff record or billing result, though it may quote tariff numbers the BAG passages state.
 
+## Where to find what
+
+The folder began as the pilot of the search and now holds the AI part of the Change Analyst: 101 modules, 119 test files and
+`conftest.py`, side by side. [Chapter 5 maps them](../../docs/architecture/05-building-block-view.md#map-of-the-commentary-tool),
+one line for each module, in the groups of this table.
+
+| Group | Start with | What the group does |
+|---|---|---|
+| Corpus and search | [`corpus.py`](corpus.py), [`retrieval.py`](retrieval.py), [`product_index.py`](product_index.py) | cuts the commentary PDFs into passages, ranks them and keeps the index of the product |
+| Change brief | [`change_brief.py`](change_brief.py) | says what changed for a position, from the official files and without a language model |
+| Agent | [`evidence_agent.py`](evidence_agent.py), [`evidence_search.py`](evidence_search.py), [`generation.py`](generation.py) | lets a model search again and write cited statements |
+| Evidence answer | [`evidence_answer.py`](evidence_answer.py), [`approval_sheet.py`](approval_sheet.py) | builds the valid answer by code, from checked evidence and approved sentences |
+| Release gate and judges | [`answer_gate.py`](answer_gate.py), [`claim_verifier.py`](claim_verifier.py), [`second_check.py`](second_check.py) | decides which statements of a model a reader may see, and measures the judges |
+| Edition import | [`edition_import.py`](edition_import.py), [`section_reader.py`](section_reader.py) | brings in an approved edition and links its changes to sentences of the commentary |
+| LoRA extractor | [`change_extractor.py`](change_extractor.py), [`extractor_dataset_v2.py`](extractor_dataset_v2.py), [`extractor_mlx.py`](extractor_mlx.py) | the fine-tuning experiment, outside the product |
+| Evaluation and replays | [`evaluation.py`](evaluation.py), [`run_comparison.py`](run_comparison.py), the folder [`z4/`](z4/README.md) | measures search, agent, answers and judges, and replays stored runs |
+| API and traces | [`analyst_api.py`](analyst_api.py), [`analyst_trace.py`](analyst_trace.py) | serves all of this to the console and traces a run |
+| Tests | `test_*.py`, most of them named after their module | run offline, without a model and without a key |
+
+The files lie side by side because the folder grew with the experiments, from November to December 2026. Separate packages for
+search, agent, answer, checks and evaluation would be the next step. It has not been taken yet, because code, tests and evidence
+name the files by their path, and some measurements pin them by checksum.
+
+The section [Files](#files) below describes the files of the pilot in detail; it does not name every module.
+
 ## How to run it
 
 Every command runs from the repository root. In the order a newcomer needs them:

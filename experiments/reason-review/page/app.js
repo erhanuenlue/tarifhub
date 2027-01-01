@@ -341,7 +341,7 @@ function anweisung() {
   const suche = results?.search;
   const kopf = [
     h("h2", {}, "Ein Programm verbessert die Anweisung"),
-    h("p", { class: "einleitung" }, "Der Leser arbeitet nach einer Anweisung, die wir von Hand geschrieben haben. Das Programm GEPA lässt ihn üben, zeigt einem grossen Modell seine Fehler und lässt es eine neue Anweisung schreiben. Die beste behält es."),
+    h("p", { class: "einleitung" }, "Der Leser arbeitet nach einer Anweisung, die mit Claude entworfen wurde. Hier heisst sie «von Hand», weil kein Programm sie optimiert hat. Das Programm GEPA lässt ihn üben, zeigt einem grossen Modell seine Fehler und lässt es eine neue Anweisung schreiben. Die beste behält es."),
   ];
   if (!suche) return zeige(kopf,
     h("p", { class: "jetzt" }, "Das Programm ist noch nicht gelaufen. Hier steht die Anweisung, mit der es beginnt."),

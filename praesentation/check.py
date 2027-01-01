@@ -3,7 +3,7 @@
 Standard library only. From the repository root:
 
     python3 praesentation/check.py                 check slides, script and question list against belege.json
-    python3 praesentation/check.py --final         stricter: chapter links, journey link and the tools of the last slide have to be there
+    python3 praesentation/check.py --final         stricter: chapter links, journey link and the tools of the last page have to be there
     python3 praesentation/check.py --reanchor      find every quoted substring again, write its line and SHA-256
     python3 praesentation/check.py --renew         renew the generated parts of folien.html (the export calls it)
     python3 praesentation/check.py --pages <old>   name the pages whose picture differs from an older PDF
@@ -52,14 +52,17 @@ A_FILE = re.compile(r"\.(?:json|sh|md|py|ya?ml|toml|jinja)$")
 # What a tool of the declaration in README.md did, in German, by the first words that fit. A row that fits none
 # shows the name alone.
 TOOLS = (
-    ("claude code", "Claude Code", "Code, Tests, Doku, Folien"),
-    ("openai codex", "OpenAI Codex", "schrieb an dreizehn Änderungen, prüfte andere"),
+    ("claude code", "Claude Code", "Code, Tests, Doku, frühere Folien"),
+    ("openai codex", "OpenAI Codex", "schrieb an vierzehn Änderungen, zeichnete die Folien, prüfte andere"),
     ("a claude.ai project", "Claude-Projekt auf claude.ai", "Planung, Aufträge, Entwürfe, Skripte"),
     ("other independent reviews", "Weitere Prüfungen und Entwürfe", "ChatGPT, Codex, Gemini, Claude, Perplexity"),
     ("claude, readings", "Weitere Prüfungen und Entwürfe", ""),
     ("proposals and drafts", "Weitere Prüfungen und Entwürfe", ""),
     ("design feedback", "Weitere Prüfungen und Entwürfe", ""),
     ("reading of the slides", "Weitere Prüfungen und Entwürfe", ""),
+    ("presentations made", "Weitere Prüfungen und Entwürfe", ""),
+    ("drawings of the slides", "Weitere Prüfungen und Entwürfe", ""),
+    ("last check of the folder", "Weitere Prüfungen und Entwürfe", ""),
     ("gemini, assessment", "Weitere Prüfungen und Entwürfe", ""),
     ("research on open problems", "Recherche und Ausblick", "ChatGPT, Gemini, Perplexity, NotebookLM"),
     ("notebooklm", "Recherche und Ausblick", ""),
@@ -68,9 +71,10 @@ TOOLS = (
     ("four judges", "Prüfmodelle", "in Messungen und Probelauf"),
     ("diagram-design", "diagram-design, Archify, Eraser", "Zeichnungen"),
     ("eraser", "diagram-design, Archify, Eraser", ""),
-    ("graphify", "Graphify, Context7, OpenRig, security-guidance", "Hilfen"),
-    ("context7", "Graphify, Context7, OpenRig, security-guidance", ""),
-    ("openrig", "Graphify, Context7, OpenRig, security-guidance", ""),
+    ("graphify", "Graphify, Understand-Anything, Context7, OpenRig, security-guidance", "Hilfen"),
+    ("understand-anything", "Graphify, Understand-Anything, Context7, OpenRig, security-guidance", ""),
+    ("context7", "Graphify, Understand-Anything, Context7, OpenRig, security-guidance", ""),
+    ("openrig", "Graphify, Understand-Anything, Context7, OpenRig, security-guidance", ""),
 )
 
 
@@ -571,7 +575,9 @@ def check_script(text: str, slides: list[dict], ledger: dict) -> list[str]:
         if slide and slide["time"] != f"{m.group(2)}-{m.group(3)}":
             found.append(f"drehbuch.md: Folie {nr} runs {m.group(2)} bis {m.group(3)}, folien.html says {slide['time']}")
         if steps := list(STEP.finditer(body)):
-            step_at = begin
+            step_at = seconds(steps[0].group(2))  # words of the slide itself may come before its first step
+            if step_at != begin and not (step_at > begin and re.search(r"^>", body[: steps[0].start()], re.MULTILINE)):
+                found.append(f"drehbuch.md: the Schritte of Folie {nr} start at {steps[0].group(2)}, not at {m.group(2)}, and no spoken line stands before them")
             for s in steps:
                 if seconds(s.group(2)) != step_at:
                     found.append(f"drehbuch.md: Schritt {s.group(1)} of Folie {nr} starts at {s.group(2)}, not at {clock(step_at)}")
@@ -673,10 +679,12 @@ def tools_html(root: Path) -> str:
         if re.search(r"(?i)not recorded|nicht festgehalten", column):
             missing.add(name)
     rows = []
-    for name, (purpose, ids) in groups.items():
-        shown = " ".join(f"<code>{html.escape(i)}</code>" for i in ids)
-        note = " <span>teils ohne ID</span>" if name in missing else ""
-        rows.append(f"<li><b>{html.escape(name)}</b> <span>{html.escape(purpose)}</span> {shown}{note}</li>")
+    for name, (purpose, _) in groups.items():
+        rows.append(f"<li><b>{html.escape(name)}</b> <span>{html.escape(purpose)}</span></li>")
+    every = list(dict.fromkeys(i for _, ids in groups.values() for i in ids))
+    shown = " ".join(f"<code>{html.escape(i)}</code>" for i in every)
+    note = " <span>Teils ohne genaue ID, siehe README.</span>" if missing else ""
+    rows.append(f'<li class="modelle"><b>Modelle</b> {shown}{note}</li>')
     return "\n" + "\n".join(rows) + "\n"
 
 

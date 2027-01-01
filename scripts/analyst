@@ -3,6 +3,7 @@
 set -eu
 cd -P "$(dirname "$0")/.."
 base=$HOME/.local/share/tarifhub
+if [[ -x $base/poppler/env/bin/pdftotext ]]; then export PATH="$base/poppler/env/bin:$PATH"; fi
 root=${TARIFHUB_VENV_ROOT:-$base/venvs}
 fail() { echo "$1" >&2; exit 1; }
 fix="Analyst environment unavailable. Run scripts/analyst repair with uv online."

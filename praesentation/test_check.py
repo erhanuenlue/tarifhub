@@ -301,6 +301,16 @@ def test_final_asks_for_chapter_journey_and_the_declaration(deck, capsys):
     assert run(deck, "--final") == 1
 
 
+def test_words_of_the_slide_may_come_before_its_first_step(deck, capsys):
+    change(deck, "praesentation/drehbuch.md", "### Schritt 1 · 2:00 bis 5:00", "### Schritt 1 · 3:00 bis 5:00")
+    assert run(deck) == 1
+    assert "no spoken line stands before them" in capsys.readouterr().out
+    change(deck, "praesentation/drehbuch.md", "### Schritt 1", "> Zuerst das Bild.\n\n### Schritt 1")
+    assert run(deck) == 0
+    change(deck, "praesentation/drehbuch.md", "3:00 bis 5:00", "1:00 bis 5:00")
+    assert run(deck) == 1
+
+
 def test_the_last_slide_holds_the_ids_of_the_declaration_and_no_other(deck, capsys):
     text = (deck / "praesentation/folien.html").read_text()
     assert "claude-x-1" in text and "claude-x-2" in text and "not-1" not in text and "settings" not in text

@@ -8,7 +8,7 @@
 | Who | Erhan Ünlü, author of the project and its human reference. He approved the sentences himself earlier and knows the answers. |
 | Cases | all six questions of the main page, no sample |
 | Rule | [rule.md](2026-12-30-short-answers-judged/rule.md), in German, fixed before the sheet was handed out and not changed since (sha256 `53f8cc49…`). Passed means three times «Ja» |
-| Round 1 | 30 December 2026, copied from the sheet at 20:14 (Swiss time), console at `35653bca` ([his export, unchanged](2026-12-30-short-answers-judged/round-1.txt)) |
+| Round 1 | 30 December 2026, copied from the sheet at 20:14 (Swiss time), console at `35653bca` ([his export](2026-12-30-short-answers-judged/round-1.txt); on 1 January 2027 the author had one sentence taken out of his first remark, because by his account it was not true; the ratings and everything else are unchanged) |
 | Round 2 | 31 December 2026, copied from the sheet at 08:57 (Swiss time), console at `55caba9a` ([his export, unchanged](2026-12-30-short-answers-judged/round-2.txt)) |
 | Round 3 | 31 December 2026, copied from the sheet at 10:18 (Swiss time), console at `48535a36` ([his export, unchanged](2026-12-30-short-answers-judged/round-3.txt)) |
 
