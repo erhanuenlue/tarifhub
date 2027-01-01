@@ -152,7 +152,7 @@ Zurück zum PDF, Folie 5.
 
 **Zeigen:** bei «nach Wörtern» und «nach Sinn» die zwei Wege, dann die ersten fünf Treffer, ab «Drei Wege» die drei gleich langen Reihen.
 
-> Funktioniert das auch? Was die Suche nicht findet, kann kein Modell belegen. Gesucht wird doppelt: nach Wörtern, gut für Nummern, und nach Sinn, gut für Umschreibungen. Zu 76 Fragen habe ich vorher die Belegsätze markiert. Bei 73 standen alle unter den ersten fünf Treffern. Die Fragen waren aber leicht. Und der Agent? Drei Wege bekamen dieselben 19 Fragen: eine feste Suche mit zehn Stellen, der Agent, und ein erweiterter Agent, der zuerst aufschreibt, was die Frage verlangt. Jeder löste 18. Auch bei 20 anderen Fragen zeigte sich kein Vorteil. Die Antwort, die Code baut, blieb mit einem Agenten in 36 von 36 Läufen gleich, sie kam nur später. Darum ist bei den 174 Änderungen die einfache Suche voreingestellt.
+> Funktioniert das auch? Was die Suche nicht findet, kann kein Modell belegen. Gesucht wird doppelt: nach Wörtern, gut für Nummern, und nach Sinn, gut für Umschreibungen. Zu 76 Fragen habe ich vorher die Belegsätze markiert. Bei 73 standen alle unter den ersten fünf Treffern. Die Fragen waren aber leicht. Und der Agent? Drei Wege bekamen dieselben 19 Fragen: eine feste Suche mit zehn Stellen, der Agent, und ein erweiterter Agent, der zuerst aufschreibt, was die Frage verlangt. Jeder löste 18. Auch bei 20 anderen Fragen zeigte sich kein Vorteil. Die Antwort, die Code baut, blieb mit einem Agenten in 36 von 36 Läufen gleich. Die fertige Ansicht kam im Median später. Darum ist bei den 174 Änderungen die einfache Suche voreingestellt.
 
 ## Folie 7 · 7:50 bis 9:05 · Das Prüfmodell
 
