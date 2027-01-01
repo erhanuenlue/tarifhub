@@ -38,6 +38,7 @@ The table lists every record that a page of this documentation refers to: first 
 | 2026-12-15 | [Change Analyst: passages that match the original](2026-12-15-passages.md) |
 | 2026-12-15 | [Change Analyst: only confirmed statements reach the user](2026-12-15-verify-display.md) |
 | 2026-12-16 | [Change Analyst: facts the code confirms, sections checked against the record](2026-12-16-facts-guard.md) |
+| 2026-12-16 | [Change Analyst: a second, semantic judge, measured only](2026-12-16-judge-v2.md) |
 | 2026-12-16 | [Change Analyst: every shown statement has a checked source place](2026-12-16-source-place.md) |
 | 2026-12-17 | [Change Analyst: the code confirms only what the brief shows, and no entry into force](2026-12-17-confirm-strict.md) |
 | 2026-12-17 | [2026-12-17: an explanation stands only beside the position its section is about (#192)](2026-12-17-foreign-reason.md) |
@@ -95,6 +96,7 @@ The table lists every record that a page of this documentation refers to: first 
 | 2026-12-30 | [The short answer on the main page says why](2026-12-30-short-answer-reasons.md) |
 | 2026-12-30 | [The six short answers of the main page, judged by the author](2026-12-30-short-answers-judged.md) |
 | 2026-12-31 | [Starting from the position's own section: measured and not taken over](2026-12-31-own-section-first.md) |
+| 2026-12-31 | [What the recorded model calls cost](2026-12-31-recorded-model-cost.md) |
 
 <!-- evidence-records:end -->
 

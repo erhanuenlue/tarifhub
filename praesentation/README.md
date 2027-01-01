@@ -51,7 +51,7 @@ uvx pytest -q praesentation/test_check.py
 
 ## After a change of the declaration
 
-Page 12 is generated from the declaration at the top of the root `README.md`. After a change there:
+The last page, A9, is generated from the declaration at the top of the root `README.md`. After a change there:
 
 ```bash
 cp praesentation/4_Uenlue_Erhan_Praesentation.pdf "${TMPDIR:-/tmp}/before.pdf"

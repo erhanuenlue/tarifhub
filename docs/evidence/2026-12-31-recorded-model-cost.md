@@ -1,0 +1,52 @@
+# What the recorded model calls cost
+
+State on 31 December 2026. This page adds up the cost of the paid model calls that the evidence records of this project name. The amounts were calculated from the tokens the provider reported and from recorded prices. One exception: in the evaluation Z4 and in the repetition of 28 December ("Judge measured again") each call of a judge was booked at the dearer of the cost its client library reported and the recorded price. None is an invoice.
+
+**Together USD 646.52, from 41 records.** It is not the bill: trials without a record are missing, and some records count cached input at the full price. Subscriptions are not in it either. One record, the comparison of 16 December, holds USD 394.62 of it, and USD 338.73 of that was for `gemini-4-carbon`.
+
+| Date, 2026 | Record | USD |
+|---|---|---:|
+| 15 November | [First eight answers](2026-11-15-commentary-generation.md) | 1.93 |
+| 20 November | [First agent run](2026-11-20-phase3-d1-agent-run.md) | 0.56 |
+| 21 November | [Fixed search against agent](2026-11-21-phase3-E-comparison.md) | 4.57 |
+| 29 November | [Fixed search, code condition and agent, 19 cases](2026-12-12-commentary-pilot-run-narratives.md) | 11.78 |
+| 2 December | First Change Analyst answers (this record is only in the repository on GitHub) | 6.22 |
+| 8 December | [Z4 smoke run](../adr/036-evaluation-data-and-judges.md) | 0.49 |
+| 9 to 11 December | [Z4 main run and control](2026-12-11-z4-primary-run.md) | 22.74 |
+| 13 December | [Claude runs for the demo](2026-12-13-demo-claude-runs.md) | 5.30 |
+| 14 December | [Calibration of the source check](2026-12-14-claim-verifier-calibration.md) | 0.84 |
+| 14 December | [Input of the local model](2026-12-14-local-answer-input.md) | 7.00 |
+| 15 December | [Whole passages](2026-12-15-passages.md) | 2.58 |
+| 15 December | [Display of the check](2026-12-15-verify-display.md) | 0.65 |
+| 16 December | [Place of the source](2026-12-16-source-place.md) | 0.52 |
+| 16 December | [Facts and guard, 44 runs](2026-12-16-facts-guard.md) | 6.56 |
+| 16 December | [Four variants of a second judge](2026-12-16-judge-v2.md) | 394.62 |
+| 17 December | [Second judge switched on](2026-12-17-judge-v2-evaluation.md) | 2.10 |
+| 17 December | [Entry into force](2026-12-17-confirm-strict.md) | 1.07 |
+| 17 December | [Foreign reason](2026-12-17-foreign-reason.md) | 0.82 |
+| 17 December | [Official date](2026-12-17-official-date.md) | 0.77 |
+| 18 December | [Demo core](2026-12-18-demo-core.md) | 0.85 |
+| 18 December | [Second pair of the demo](2026-12-18-pair-b.md) | 6.33 |
+| 18 December | [True reason](2026-12-18-true-reason.md) | 1.04 |
+| 20 December | [Twelve live runs of the agent](2026-12-20-agent-live/README.md) | 1.30 |
+| 21 December | [Two search ways, with trials](2026-12-21-search-ways/README.md) | 1.37 |
+| 24 December | [Change of the local model](2026-12-24-local-model-switch.md) | 7.98 |
+| 25 December | [False reasons](2026-12-25-causal-judges.md) | 8.30 |
+| 26 December | [Reversed meaning](2026-12-26-reversed-meaning.md) | 10.14 |
+| 26 December | [Traces](2026-12-26-model-traces/README.md) | 1.00 |
+| 26 December | [Order by a model](2026-12-26-model-order/README.md) | 0.06 |
+| 27 December | [Planted instructions](2026-12-27-planted-instructions.md) | 14.75 |
+| 28 December | [Main page, first runs](2026-12-28-ai-engineering-console.md) | 2.41 |
+| 28 December | [Judge measured again](2026-12-28-judge-remeasure/README.md) | 3.55 |
+| 28 December | [Reader and critic](2026-12-28-reason-review.md) | 6.71 |
+| 29 December | [Lines of context for the search](2026-12-29-context-search.md) | 2.05 |
+| 29 December | [Position check](2026-12-29-position-check/README.md) | 24.65 |
+| 29 December | [100 more answers, two judges](2026-12-29-judge-more-answers/README.md) | 21.84 |
+| 29 December | [100 more answers, position check](2026-12-29-judge-more-answers/position/README.md) | 23.57 |
+| 29 December | [Known faults, browser runs](2026-12-29-known-faults-repaired.md) | 1.65 |
+| 29 December | [Reviewed reader](2026-12-29-reviewed-reader.md) | 7.45 |
+| 30 December | [Reader with earlier wording](2026-12-30-reader-history.md) | 14.89 |
+| 31 December | [Own section first](2026-12-31-own-section-first.md) | 13.51 |
+| | **Sum, rounded once at the end** | **646.52** |
+
+**How an amount was read.** Where a record names its own total, the row holds that total. Where it names only parts, the row is their sum. The amounts of a limit, a reservation or a forecast are not counted. The records were checked for runs counted twice; none was found.

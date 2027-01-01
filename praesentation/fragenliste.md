@@ -430,7 +430,9 @@ Quelle: [Vergleich lokaler Modelle](../docs/evidence/2026-12-13-local-model-comp
 
 Die gültige Antwort kostet nichts, Code baut sie. Ein Klick auf «Fragen» mit Claude fragt auch die Prüfmodelle. Drei Läufe zur Frage der Demo, am 28. und 29. Dezember, kosteten USD 0.65 bis 0.91, das meiste davon für die Prüfungen. Am 26. Dezember einzeln gemessen: Auf dem Weg «Agent» kostete das Nachsuchen zur Frage der Demo 0.0733 Dollar, auf dem Vergleichsweg mit Claude waren es 0.1656 für das Modell und 0.4594 für die Prüfungen. Das sind einzelne Läufe, aus den Tokens gerechnet, keine Rechnung. Mit dem lokalen Modell kosten nur die Prüfmodelle etwas.
 
-Quelle: [Spuren der Modelle](../docs/evidence/2026-12-26-model-traces/README.md), [Läufe vom 28. Dezember](../docs/evidence/2026-12-28-ai-engineering-console.md), [Läufe vom 29. Dezember](../docs/evidence/2026-12-29-known-faults-repaired.md)
+Wenn jemand nach den Kosten des ganzen Projekts fragt: Die API kostete rund 600 Franken mit Mehrwertsteuer, nach den Abrechnungsseiten der Anbieter für den Dezember und den festgehaltenen Läufen davor. Die Abos für Claude, ChatGPT und Google kosten rund 360 Franken im Monat. Ich nutze sie auch beruflich, darum zähle ich sie nicht dazu. Aus den Tokens der festgehaltenen Läufe gerechnet sind es USD 646.52 ohne Mehrwertsteuer. Mehr als die Hälfte davon, USD 394.62, ging in einen einzigen Vergleich von Prüfmodellen. Geplant waren höchstens USD 300, ohne Abos.
+
+Quelle: [Spuren der Modelle](../docs/evidence/2026-12-26-model-traces/README.md), [Läufe vom 28. Dezember](../docs/evidence/2026-12-28-ai-engineering-console.md), [Läufe vom 29. Dezember](../docs/evidence/2026-12-29-known-faults-repaired.md), [Kosten des Projekts](../docs/architecture/10-quality-and-evaluation.md#what-the-whole-project-cost), [festgehaltene Läufe](../docs/evidence/2026-12-31-recorded-model-cost.md)
 
 ## F62 · Was macht das lokale Modell, und warum zeigen Sie Claude?
 
@@ -522,7 +524,7 @@ Quelle: [LoRA, V2](../docs/evidence/2026-12-23-z3-dataset-v2.md)
 
 ## F58 · Wie gut ordnet der Import die Gründe den Änderungen zu?
 
-Schwach. Ein lokales Modell verbindet beim Import Sätze des Kommentars mit den Änderungen. Bei zehn Änderungen habe ich am 24. Dezember 3 von 8 Sätzen bestätigt, die es als Grund zeigt. Von meinen 10 Gründen zeigt es 3. Beschreibungen trifft es besser, 7 von 9. Ein Beispiel ist Vitamin D: Als Grund stehen dort zwei Sätze, die von der Auftragstaxe handeln. Die gültige Antwort ist nicht betroffen, sie zeigt nur Sätze, die ich einzeln freigegeben habe. Die Seite für den Import, auf der Hauptseite unter «Neue Ausgabe importieren», sagt darum «Grund laut Modell» und nennt die 3 von 8. Die anderen fünf betreffen 13 Positionen. Dort steht jetzt unter dem Satz: «Vom Autor geprüft: nicht der Grund dieser Änderung». Die Grenze: ein Vergleich, ein Bewerter, nicht verblindet.
+Schwach. Ein lokales Modell verbindet beim Import Sätze des Kommentars mit den Änderungen. Bei zehn Änderungen habe ich am 24. Dezember 3 von 8 Sätzen bestätigt, die es als Grund zeigt. Von meinen 10 Gründen zeigt es 3. Beschreibungen trifft es besser, 7 von 9. Ein Beispiel ist Vitamin D: Als Grund stehen dort zwei Sätze, die von der Auftragstaxe handeln. Die gültige Antwort ist nicht betroffen, sie zeigt nur Sätze, die ich einzeln freigegeben habe. Die Seite für den Import, auf der Hauptseite unter «Vorbereitung» und «Neue Ausgabe importieren», sagt darum «Grund laut Modell» und nennt die 3 von 8. Die anderen fünf betreffen 13 Positionen. Dort steht jetzt unter dem Satz: «Vom Autor geprüft: nicht der Grund dieser Änderung». Die Grenze: ein Vergleich, ein Bewerter, nicht verblindet.
 
 Quelle: [Abschnittsleser](../docs/evidence/2026-12-24-section-reader.md), [Gründe mit Urteil](../docs/evidence/2026-12-29-reason-marks.md)
 

@@ -23,7 +23,7 @@ The chapter then follows that answer on the product page and the model's answer 
 
 The main page `/change-analyst` shows how an answer comes about. Its view «Frage» takes one of six prepared questions, the same as on the product page, with the pair 4700.00 and 1368.00 first; no field takes free text. Two more views stand beside it: «Vorbereitung» shows how a PDF becomes passages, vectors and an index, and «Messung» what each step was measured to do. Both show committed results and ask no model.
 
-One click on «Fragen» starts two requests: the evidence answer, which code builds at once (`POST /api/v1/evidence-answers`), and, with a configured model, one run of the comparison arm's agent over the stored comparison (`POST /api/v1/agent-runs`), on the route the API is set to. The answer does not depend on the run.
+One click on «Fragen» starts two requests: the evidence answer, which code starts building without waiting for the model (`POST /api/v1/evidence-answers`), and, with a configured model, one run of the comparison arm's agent over the stored comparison (`POST /api/v1/agent-runs`), on the route the API is set to. The answer does not depend on the run.
 
 ### The five steps
 

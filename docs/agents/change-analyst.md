@@ -528,7 +528,7 @@ Around the answer, never in it ([2026-12-27](../evidence/2026-12-27-plain-consol
 - «Auftragstaxe», «Evaluation», «transAL-2» and «Freigabebogen» are buttons in the page's own texts and headings, each with one sentence under it (`components/analyst/terms.tsx`, with the
   sources). The text itself stays the same character by character. Never put them into a sentence of the BAG that Erhan approved in its exact form. A new word needs a source and his yes.
 - In «Suchentscheid» the passage IDs of each search are closed under the line that gives its status, and durations stand in seconds (the API's fields stay in
-  milliseconds). «Hier arbeitet ein Sprachmodell (KI).» stands only where a model was asked. Result, further searches, cost and run ID are never closed.
+  milliseconds). «Hier arbeitet ein Sprachmodell (KI).» stands only where a model was asked. In the mock, a line above the first value says that this is test data, that no LLM was called and that time, tokens and cost are example values. Result, further searches, cost and run ID are never closed.
 
 A sentence is shown as the original prints it: a hyphen that the stored passage lost at a line break before a capital
 (`Neugeborenen-` / `Screening`) is restored from the page's own lines; spellings are never normalised (the commentary's

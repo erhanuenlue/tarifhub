@@ -1457,6 +1457,21 @@ The cost figures come from the project's own ledgers, with one exception: the ch
 
 Not every answer has a trace. Each answer a model writes on the comparison arm is one trace, for the comparison page and for the main page, and so is each ad-hoc brief, the summary of the official changes that code builds for chosen positions. The evidence answer of the product page has none, because no model writes it. The search decision of "Agent" and the ordering by a model beside it have one each. Traces are written only when a receiver for them is set. None was set for the runs of 20 and 21 December 2026, and the traces of the Z4 runs are not in the repository. How a trace is built is described in [chapter 8, "Tracing"](08-crosscutting-concepts.md#tracing), and how a spending limit works in [chapter 8, "Books and spending protection"](08-crosscutting-concepts.md#books-and-spending-protection).
 
+### What the whole project cost
+
+| Part | Amount | Where it comes from |
+|---|---:|---|
+| API use up to 31 December 2026 | about CHF 600 including VAT | statement of the author, 1 January 2027, from the providers' billing pages for 3 to 31 December and the recorded runs before |
+| Subscriptions, not added | about CHF 360 a month | statement of the author, 1 January 2027: Claude, ChatGPT and Google together |
+
+The first amount is what was used at Anthropic, OpenAI and Google. Credit that is left is not counted. TypeSafe is not in it; the records name less than USD 0.10 for that provider. The author also uses the subscriptions for his work, so they stand apart.
+
+The recorded runs come to USD 646.52, calculated from tokens and recorded prices, without VAT ([41 records](../evidence/2026-12-31-recorded-model-cost.md)). This is the same use seen from the records and is not added either. The two amounts need not agree: trials without a record are missing from the calculation, and some records count cached input at the full price.
+
+More than half of the calculated amount, USD 394.62, went into one measurement: the comparison of the source check with four variants of a second judge on 16 December 2026. USD 338.73 of that was for `gemini-4-carbon`. Five rules were fixed before the measurement. Three of them could be read that day, and only variant V1b, with `gpt-6.3-astra`, met all three ([record](../evidence/2026-12-16-judge-v2.md)); how it did on the other two stands under [The second check (V1b)](#the-second-check-v1b). It is now the second check of the comparison arm.
+
+Interim report 1 had planned USD 35 to 115, with a ceiling of USD 300 and without the subscriptions. Both amounts are above that ceiling ([changes since the interim reports](../method/changes-since-interim-reports.md)).
+
 ### What these figures do not show
 
 - Each record comes from one machine, and the time on the Claude route also depends on how fast the provider answers on that day.

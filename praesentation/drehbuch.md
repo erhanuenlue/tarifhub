@@ -88,7 +88,7 @@ Stell den Browser in beiden Tabs auf 100 % (⌘ und 0) und das Fenster auf Vollb
 
 **Zeigen:** links die fünf dunklen Striche, bei «Fünf reichen nicht» die Suchwörter und die hellblauen Striche, dann die 15 Aussagen und die drei Stopps. Die unabhängige Antwort steht unten rechts.
 
-> Und das passiert bei einer Frage, hier an einem gespeicherten Lauf. Ein LLM, also ein Sprachmodell wie Claude, ist wie eine junge Hilfskraft: belesen, aber viel zu selbstsicher. Kündigen wollte ich ihr nicht, also bekommt sie eine Mappe mit passenden Stellen. Das heisst RAG. Code legt fünf hinein, hier dunkel. Das Modell entscheidet: Fünf reichen nicht. Es sucht mit eigenen Wörtern weiter und findet fünf neue, hier hellblau. Ein Modell, das so selbst entscheidet, heisst Agent. Dann schreibt es einen Entwurf, 15 Aussagen, und der wird geprüft. Drei werden zurückgehalten.
+> Und das passiert bei einer Frage, hier an einem gespeicherten Lauf. Ein LLM, also ein Sprachmodell wie Claude, ist wie eine junge Hilfskraft: belesen, aber viel zu selbstsicher. Kündigen wollte ich ihr nicht, also bekommt sie eine Mappe mit passenden Stellen. Das heisst RAG. Code legt fünf hinein, hier dunkel. Das Modell entscheidet: Fünf reichen nicht. Es sucht mit eigenen Wörtern weiter und findet fünf neue, hier hellblau. Ein Modell, das so selbst entscheidet, heisst Agent. Dann schreibt es einen Entwurf, 15 Aussagen. Drei hält die Prüfung zurück, zu ihnen speichert der Lauf keinen Beleg.
 
 Dann vom PDF in den ersten Tab der Demo wechseln.
 
