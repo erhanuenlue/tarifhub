@@ -192,7 +192,7 @@ Sie stammen aus dem Protokoll des Laufs. Die Aufrufe einer Prüfung laufen neben
 - **Beim «Agent» haben die Suchen keinen eigenen Schritt.** Die Spur nennt nur ihre Anzahl. Auf der Vergleichsseite haben sie einen.
 - **Die Prüfmodelle stehen in der Spur nur als Summe.** `claim_verifier.check` hält Dauer und Kosten je Prüfung, nicht je Aufruf. Für V1b ergänzt das Protokoll des Laufs die
   einzelnen Aufrufe. Für die Quellenprüfung tut es das nicht: Dort sind je Modell nur Anzahl, Dauer und Kosten festgehalten und keine Tokens. Aus den Summen lässt sich ein einzelner
-  Aufruf nicht nachträglich bestimmen.
+  Aufruf nicht nachträglich bestimmen. Der [Nachtrag vom 1. Januar 2027](#nachtrag-vom-1-januar-2027-tokens-je-aufruf-der-quellenprüfung) zeigt die Aufrufe eines neuen Laufs.
 <!-- recount: gaps -->
 
 - **Das Laden des Suchmodells hat keinen eigenen Schritt.** In Lauf 1 vergingen 32.8 s, bis das Modell zum ersten Mal gefragt wurde, in Lauf 3 10.0 s bis zur ersten Suche. Beide waren die ersten Läufe nach dem Start der API. Die Konsole nennt für Lauf 1 eine Dauer von 6.9 s, weil sie erst nach dem Laden zu zählen beginnt; der ganze Schritt dauerte 39.6 s.
@@ -242,6 +242,29 @@ Die Starts, gemessen mit `scripts/start_probe.py`, jede Zeile in `starts.jsonl`:
   Zeilen stehen auch in der Datei. Der Start mit der Datei von der Platte stammt aus dieser Fassung; seine Zeiten betrifft das nicht.
 - **Zwei Läufe davor zählen nicht:** Die API wurde angehalten, bevor ihre Spur vollständig gesendet war. Die Konsole nannte 23.3 s und 11.3 s.
 - **Grenzen:** Ein Rechner, je ein Lauf. Ein Start gleich nach dem Einschalten des Rechners wurde nicht gemessen. Das Laden hat weiterhin keinen eigenen Schritt in der Spur.
+
+## Nachtrag vom 1. Januar 2027: Tokens je Aufruf der Quellenprüfung
+
+Für einen Lauf mit der Frage zu 4700.00 und 1368.00 von Januar bis Juli 2026 auf dem Vergleichsarm mit Claude hat ein [Skript](scripts/check_calls.py) die Angaben der Anbieter bei jedem Aufruf der Quellenprüfung festgehalten. Dieser Teil ist von Hand geschrieben, seine Zahlen stehen in [claude-check-calls.json](runs/claude-check-calls.json).
+
+| Nr. | Antwort-ID | Modell | Tokens ein / aus | Dauer | Kosten |
+|---:|---|---|---:|---:|---:|
+| 1 | `chatcmpl-F1WH8lyiZ1kXaATuXvxpNBlzbZ6Ep` | `gpt-6.3-astra` | 6360 / 596 | 8.481001 s | USD 0.074720 |
+| 2 | keine | `gpt-6-luna` | 1779 / 0 | 1.938391 s | USD 0.000178 |
+| 3 | keine | `gpt-6-luna` | 1229 / 0 | 2.038111 s | USD 0.000123 |
+| 4 | keine | `gpt-6-luna` | 1709 / 0 | 2.024041 s | USD 0.000171 |
+| 5 | keine | `gpt-6-luna` | 1360 / 0 | 2.009145 s | USD 0.000136 |
+| 6 | keine | `gpt-6-luna` | 1150 / 0 | 2.017586 s | USD 0.000115 |
+| 7 | keine | `gpt-6-luna` | 1244 / 0 | 1.840171 s | USD 0.000125 |
+| 8 | keine | `gpt-6-luna` | 1046 / 0 | 1.82109 s | USD 0.000105 |
+| 9 | keine | `gpt-6-luna` | 1443 / 0 | 2.008542 s | USD 0.000145 |
+| 10 | keine | `gpt-6-luna` | 1670 / 0 | 1.624794 s | USD 0.000167 |
+| 11 | keine | `gpt-6-luna` | 1029 / 0 | 1.999688 s | USD 0.000103 |
+
+- `gpt-6-luna` kam auf 10 Aufrufe mit 13659 / 0 Tokens ein / aus für USD 0.001368.
+- `gpt-6.3-astra` kam auf 1 Aufruf mit 6360 / 596 Tokens ein / aus für USD 0.074720.
+
+Die Zahl der Aufrufe und die Kosten pro Modell stimmen mit dem Laufprotokoll überein. Die Antwort kostete USD 0.157304, die Quellenprüfung USD 0.076088 und die zweite Prüfung USD 0.471304. Der ganze Lauf kostete USD 0.704696. Dieser eine Lauf mit einer Frage sagt nichts über die Qualität aus.
 
 ## Grenzen
 

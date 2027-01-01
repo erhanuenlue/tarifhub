@@ -1466,7 +1466,7 @@ Not every answer has a trace. Each answer a model writes on the comparison arm i
 
 The first amount is what was used at Anthropic, OpenAI and Google. Credit that is left is not counted. TypeSafe is not in it; the records name less than USD 0.10 for that provider. The author also uses the subscriptions for his work, so they stand apart.
 
-The recorded runs come to USD 646.52, calculated from tokens and recorded prices, without VAT ([41 records](../evidence/2026-12-31-recorded-model-cost.md)). This is the same use seen from the records and is not added either. The two amounts need not agree: trials without a record are missing from the calculation, and some records count cached input at the full price.
+The recorded runs, up to 1 January 2027, come to USD 669.96, calculated from tokens and recorded prices, without VAT ([43 records](../evidence/2026-12-31-recorded-model-cost.md)). This is the same use seen from the records and is not added either. The two amounts need not agree: trials without a record are missing from the calculation, and some records count cached input at the full price.
 
 More than half of the calculated amount, USD 394.62, went into one measurement: the comparison of the source check with four variants of a second judge on 16 December 2026. USD 338.73 of that was for `gemini-4-carbon`. Five rules were fixed before the measurement. Three of them could be read that day, and only variant V1b, with `gpt-6.3-astra`, met all three ([record](../evidence/2026-12-16-judge-v2.md)); how it did on the other two stands under [The second check (V1b)](#the-second-check-v1b). It is now the second check of the comparison arm.
 
