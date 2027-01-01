@@ -174,13 +174,13 @@
      "path": "README.md",
      "line": 319,
      "quote": "A Swiss laboratory may bill an analysis only as the **Analysenliste** allows.",
-     "sha256": "b94ecd00f82ce53f783d8089381b747eb6b137087113dc97dabfa8ed2e098c59"
+     "sha256": "58df66fe69e77167f6ba09eebcf824b51554d54d30e827ec73c5dabc15b96af8"
     },
     {
      "path": "README.md",
      "line": 517,
      "quote": "The console is a small demonstration without a login and without patient data. It is no billing system, and an answer is no legal advice.",
-     "sha256": "b94ecd00f82ce53f783d8089381b747eb6b137087113dc97dabfa8ed2e098c59"
+     "sha256": "58df66fe69e77167f6ba09eebcf824b51554d54d30e827ec73c5dabc15b96af8"
     }
    ],
    "reread_after": "phase 2",
@@ -289,13 +289,13 @@
      "path": "ABGRENZUNG.md",
      "line": 9,
      "quote": "- **Übernommene Basis:** der Commit `530f8501a288f8e99cb7480ace326d42bef9a9c8` vom 3. Juli 2026. Was die Kopie",
-     "sha256": "a9f47a6424da8a7b3f73203f685342a11dba474aa2a3efdf6bfc5a893daa1c04"
+     "sha256": "ee20af8d784d5eb90bca4b7aa8501276db149b12a02901dee751f0fe2dc28123"
     },
     {
      "path": "ABGRENZUNG.md",
      "line": 11,
      "quote": "- **Projektarbeit:** die Commits im Bereich `530f850..main`, also alles, was danach hinzukam oder geändert wurde.",
-     "sha256": "a9f47a6424da8a7b3f73203f685342a11dba474aa2a3efdf6bfc5a893daa1c04"
+     "sha256": "ee20af8d784d5eb90bca4b7aa8501276db149b12a02901dee751f0fe2dc28123"
     }
    ],
    "derived": {
@@ -332,13 +332,13 @@
      "path": "README.md",
      "line": 321,
      "quote": "**No language model computes or changes a tariff value.** Values come from the official workbook through plain code.",
-     "sha256": "b94ecd00f82ce53f783d8089381b747eb6b137087113dc97dabfa8ed2e098c59"
+     "sha256": "58df66fe69e77167f6ba09eebcf824b51554d54d30e827ec73c5dabc15b96af8"
     },
     {
      "path": "README.md",
      "line": 393,
      "quote": "A frozen record carries a SHA-256 hash over its content, and each change adds a version. A test in CI fails as soon as code on the path of a value can import a client for a language model.",
-     "sha256": "b94ecd00f82ce53f783d8089381b747eb6b137087113dc97dabfa8ed2e098c59"
+     "sha256": "58df66fe69e77167f6ba09eebcf824b51554d54d30e827ec73c5dabc15b96af8"
     },
     {
      "path": "services/serving/tests/test_serving_boundary.py",
@@ -1115,7 +1115,7 @@
      "path": "README.md",
      "line": 357,
      "quote": "| Second check of the comparison arm, both routes, with `OPENAI_API_KEY` | `gpt-6.3-astra`, effort `high` (variant V1b) |",
-     "sha256": "b94ecd00f82ce53f783d8089381b747eb6b137087113dc97dabfa8ed2e098c59"
+     "sha256": "58df66fe69e77167f6ba09eebcf824b51554d54d30e827ec73c5dabc15b96af8"
     },
     {
      "path": "docs/evidence/human-ratings.md",
@@ -1354,7 +1354,7 @@
      "path": "README.md",
      "line": 369,
      "quote": "The providers called are Anthropic (the Claude API route; in measurements the Z4 answers, answers of the 100 new ones, both experiments, and the second reader of the import with its trial, which sent official changes and sections of the public commentary), OpenAI (both checks of the comparison arm; in measurements the third check and judges of Z4 and of the 100 new answers), TypeSafe (the first check when a setting names it; in measurements a judge of Z4 and of the 100 new answers) and Google (never in the product: a Z4 judge, two variants in the measurements of the second check, a judge in a trial run).",
-     "sha256": "b94ecd00f82ce53f783d8089381b747eb6b137087113dc97dabfa8ed2e098c59"
+     "sha256": "58df66fe69e77167f6ba09eebcf824b51554d54d30e827ec73c5dabc15b96af8"
     },
     {
      "path": "docs/evidence/human-ratings.md",
@@ -1391,19 +1391,19 @@
      "path": "README.md",
      "line": 352,
      "quote": "| Local route (the default): agent, model order and comparison arm | `qwen3.5:9b-q4_K_M` (Qwen3.5-9B through Ollama), since 24 December 2026",
-     "sha256": "b94ecd00f82ce53f783d8089381b747eb6b137087113dc97dabfa8ed2e098c59"
+     "sha256": "58df66fe69e77167f6ba09eebcf824b51554d54d30e827ec73c5dabc15b96af8"
     },
     {
      "path": "README.md",
      "line": 298,
      "quote": "both checks of the comparison arm, on either route; without it that page shows only what code confirms",
-     "sha256": "b94ecd00f82ce53f783d8089381b747eb6b137087113dc97dabfa8ed2e098c59"
+     "sha256": "58df66fe69e77167f6ba09eebcf824b51554d54d30e827ec73c5dabc15b96af8"
     },
     {
      "path": "README.md",
      "line": 369,
      "quote": "On the local route without a key for the checks no question, value or passage leaves the computer, because Ollama runs locally; a console that is online loads two fonts from Google Fonts.",
-     "sha256": "b94ecd00f82ce53f783d8089381b747eb6b137087113dc97dabfa8ed2e098c59"
+     "sha256": "58df66fe69e77167f6ba09eebcf824b51554d54d30e827ec73c5dabc15b96af8"
     }
    ],
    "reread_after": "phase 2"
@@ -1483,7 +1483,7 @@
      "path": "README.md",
      "line": 352,
      "quote": "| Local route (the default): agent, model order and comparison arm | `qwen3.5:9b-q4_K_M` (Qwen3.5-9B through Ollama), since 24 December 2026",
-     "sha256": "b94ecd00f82ce53f783d8089381b747eb6b137087113dc97dabfa8ed2e098c59"
+     "sha256": "58df66fe69e77167f6ba09eebcf824b51554d54d30e827ec73c5dabc15b96af8"
     },
     {
      "path": "docs/evidence/2026-12-24-local-model-switch.md",
@@ -1519,7 +1519,7 @@
      "path": "README.md",
      "line": 352,
      "quote": "| Local route (the default): agent, model order and comparison arm | `qwen3.5:9b-q4_K_M` (Qwen3.5-9B through Ollama), since 24 December 2026",
-     "sha256": "b94ecd00f82ce53f783d8089381b747eb6b137087113dc97dabfa8ed2e098c59"
+     "sha256": "58df66fe69e77167f6ba09eebcf824b51554d54d30e827ec73c5dabc15b96af8"
     }
    ],
    "reread_after": "phase 2"
@@ -1847,7 +1847,7 @@
      "path": "README.md",
      "line": 517,
      "quote": "The console is a small demonstration without a login and without patient data. It is no billing system, and an answer is no legal advice.",
-     "sha256": "b94ecd00f82ce53f783d8089381b747eb6b137087113dc97dabfa8ed2e098c59"
+     "sha256": "58df66fe69e77167f6ba09eebcf824b51554d54d30e827ec73c5dabc15b96af8"
     }
    ],
    "reread_after": "phase 2"
@@ -4366,7 +4366,7 @@
   {
    "id": "s7-zwanzig",
    "slide": "7",
-   "text": "20 falsche oder irreführende Antworten, nicht erkannt:",
+   "text": "20-mal «nein» von mir. Wie oft «ja» oder «teilweise»?",
    "sources": [
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
@@ -4379,6 +4379,12 @@
      "line": 1420,
      "quote": "### 49 · 160 neue Antworten und die Aussagen dazu (29. Dezember 2026)",
      "sha256": "50974963cd0482809aadf1d6d2ebdb311d284fa526f6a67f706144fb0bf01307"
+    },
+    {
+     "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
+     "line": 20,
+     "quote": "False acceptance counts a `nein` of the author that the judge gave a `ja` or a `teilweise`; a full `ja` it gave to 3, 3 and 3 of the 20.",
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     }
    ],
    "reread_after": "freeze"
@@ -4451,6 +4457,20 @@
      "quote": "| false acceptance at most 0.2, over the 20 answers rated `nein` | 14 of 20: 0.70 (0.46 to 0.88) | 12 of 20: 0.60 (0.36 to 0.81) | 12 of 20: 0.60 (0.36 to 0.81) | **clearly missed** |",
      "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
     },
+    {
+     "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
+     "line": 20,
+     "quote": "False acceptance counts a `nein` of the author that the judge gave a `ja` or a `teilweise`; a full `ja` it gave to 3, 3 and 3 of the 20.",
+     "sha256": "f88baa94c2b882f350805199168c9e78a8218d1ada459efc0eae30b7463c1b8d"
+    }
+   ],
+   "reread_after": "freeze"
+  },
+  {
+   "id": "s7-voll",
+   "slide": "7",
+   "text": "davon je 3 mit «ja»",
+   "sources": [
     {
      "path": "docs/evidence/2026-12-29-judge-more-answers/README.md",
      "line": 20,
@@ -6348,7 +6368,7 @@
      "path": "README.md",
      "line": 355,
      "quote": "| Embedding of the commentary passages | `intfloat/multilingual-e5-large`, revision",
-     "sha256": "b94ecd00f82ce53f783d8089381b747eb6b137087113dc97dabfa8ed2e098c59"
+     "sha256": "58df66fe69e77167f6ba09eebcf824b51554d54d30e827ec73c5dabc15b96af8"
     }
    ],
    "reread_after": "phase 2"
@@ -6362,7 +6382,7 @@
      "path": "README.md",
      "line": 352,
      "quote": "| Local route (the default): agent, model order and comparison arm | `qwen3.5:9b-q4_K_M` (Qwen3.5-9B through Ollama), since 24 December 2026",
-     "sha256": "b94ecd00f82ce53f783d8089381b747eb6b137087113dc97dabfa8ed2e098c59"
+     "sha256": "58df66fe69e77167f6ba09eebcf824b51554d54d30e827ec73c5dabc15b96af8"
     }
    ],
    "reread_after": "phase 2"
@@ -6376,7 +6396,7 @@
      "path": "README.md",
      "line": 354,
      "quote": "| Section reading of every import, on both routes | `qwen3:4b-instruct-2507-q4_K_M` | reads the commentary section by section (ADR-035) | `analyst_api.py`, `_reader`; `local_provider.py`, `DEFAULT_MODEL` |",
-     "sha256": "b94ecd00f82ce53f783d8089381b747eb6b137087113dc97dabfa8ed2e098c59"
+     "sha256": "58df66fe69e77167f6ba09eebcf824b51554d54d30e827ec73c5dabc15b96af8"
     }
    ],
    "reread_after": "phase 2"
@@ -6390,7 +6410,7 @@
      "path": "README.md",
      "line": 353,
      "quote": "| Claude API route: agent, model order and comparison arm | `claude-opus-5-5` | the same three roles |",
-     "sha256": "b94ecd00f82ce53f783d8089381b747eb6b137087113dc97dabfa8ed2e098c59"
+     "sha256": "58df66fe69e77167f6ba09eebcf824b51554d54d30e827ec73c5dabc15b96af8"
     }
    ],
    "reread_after": "phase 2"
@@ -6404,7 +6424,7 @@
      "path": "README.md",
      "line": 356,
      "quote": "| First check of the comparison arm, the source check, with `OPENAI_API_KEY` | `openai/gpt-6-luna` and `openai/gpt-6.3-astra` by default, `typesafe/jev-1.14.0` on request |",
-     "sha256": "b94ecd00f82ce53f783d8089381b747eb6b137087113dc97dabfa8ed2e098c59"
+     "sha256": "58df66fe69e77167f6ba09eebcf824b51554d54d30e827ec73c5dabc15b96af8"
     },
     {
      "path": "docs/method/changes-since-interim-reports.md",
@@ -6424,7 +6444,7 @@
      "path": "README.md",
      "line": 356,
      "quote": "| First check of the comparison arm, the source check, with `OPENAI_API_KEY` | `openai/gpt-6-luna` and `openai/gpt-6.3-astra` by default, `typesafe/jev-1.14.0` on request |",
-     "sha256": "b94ecd00f82ce53f783d8089381b747eb6b137087113dc97dabfa8ed2e098c59"
+     "sha256": "58df66fe69e77167f6ba09eebcf824b51554d54d30e827ec73c5dabc15b96af8"
     }
    ],
    "reread_after": "phase 2"
@@ -6438,13 +6458,13 @@
      "path": "ABGRENZUNG.md",
      "line": 9,
      "quote": "- **Übernommene Basis:** der Commit `530f8501a288f8e99cb7480ace326d42bef9a9c8` vom 3. Juli 2026. Was die Kopie",
-     "sha256": "a9f47a6424da8a7b3f73203f685342a11dba474aa2a3efdf6bfc5a893daa1c04"
+     "sha256": "ee20af8d784d5eb90bca4b7aa8501276db149b12a02901dee751f0fe2dc28123"
     },
     {
      "path": "ABGRENZUNG.md",
      "line": 3,
      "quote": "Diese Datei trennt die **übernommene Basis (Commit 530f850)** von der **Projektarbeit**.",
-     "sha256": "a9f47a6424da8a7b3f73203f685342a11dba474aa2a3efdf6bfc5a893daa1c04"
+     "sha256": "ee20af8d784d5eb90bca4b7aa8501276db149b12a02901dee751f0fe2dc28123"
     }
    ],
    "reread_after": "phase 2"
@@ -6458,7 +6478,7 @@
      "path": "ABGRENZUNG.md",
      "line": 11,
      "quote": "- **Projektarbeit:** die Commits im Bereich `530f850..main`, also alles, was danach hinzukam oder geändert wurde.",
-     "sha256": "a9f47a6424da8a7b3f73203f685342a11dba474aa2a3efdf6bfc5a893daa1c04"
+     "sha256": "ee20af8d784d5eb90bca4b7aa8501276db149b12a02901dee751f0fe2dc28123"
     }
    ],
    "reread_after": "phase 2"
@@ -6472,7 +6492,7 @@
      "path": "ABGRENZUNG.md",
      "line": 11,
      "quote": "- **Projektarbeit:** die Commits im Bereich `530f850..main`, also alles, was danach hinzukam oder geändert wurde.",
-     "sha256": "a9f47a6424da8a7b3f73203f685342a11dba474aa2a3efdf6bfc5a893daa1c04"
+     "sha256": "ee20af8d784d5eb90bca4b7aa8501276db149b12a02901dee751f0fe2dc28123"
     }
    ],
    "reread_after": "phase 2"
@@ -6602,7 +6622,7 @@
      "path": "README.md",
      "line": 111,
      "quote": "The documentation and literature behind a decision are cited in its ADR",
-     "sha256": "b94ecd00f82ce53f783d8089381b747eb6b137087113dc97dabfa8ed2e098c59"
+     "sha256": "58df66fe69e77167f6ba09eebcf824b51554d54d30e827ec73c5dabc15b96af8"
     }
    ],
    "derived": {

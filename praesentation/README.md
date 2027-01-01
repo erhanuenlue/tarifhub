@@ -45,7 +45,7 @@ uvx pytest -q praesentation/test_check.py
 | Option | What it does |
 |---|---|
 | `--reanchor` | looks for the exact words of every entry in its file and writes the new line and SHA-256 where they stand exactly once. It lists every entry it cannot place and never changes the words, a figure or a slide |
-| `--final` | stricter: it also fails when a chapter of the architecture documentation or `docs/journey.md` has no file behind its link or no heading with the anchor the link names, when the last page, A9, does not agree with the declaration in the root `README.md`, or when a place for the amount of the costs is still open |
+| `--final` | stricter: it also fails when a chapter of the architecture documentation or `docs/journey.md` has no file behind its link or no heading with the anchor the link names, or when the last page, A9, does not agree with the declaration in the root `README.md` |
 | `--pages <older PDF>` | renders both PDFs and prints the numbers of the pages whose picture differs |
 | `--renew` | renews the generated parts of `folien.html`; the export calls it |
 
