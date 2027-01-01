@@ -334,6 +334,7 @@ jobs:
       # mkdocs 2.x rejects this config's docs_dir layout: pin the majors the site is built against
       - run: pip install "mkdocs<2" "mkdocs-material>=9,<10" "mkdocs-enumerate-headings-plugin<1"
       - run: mkdocs build -f docs/mkdocs.yml --strict
+      - run: python3 -m unittest tools/test_docs_navigation.py tools/test_docs_hook.py
 
   # Structural-completeness ratchet: the definition-of-done floor must never regress (tools/cas_check.py).
   structure-floor:

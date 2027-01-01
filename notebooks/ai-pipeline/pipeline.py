@@ -1161,12 +1161,23 @@ def show_machine() -> None:
         text("Es fehlt etwas. Dieser Befehl holt es, im Ordner mit der README.md des Projekts:", PREPARE)
 
 
+def who_works(key: str) -> str:
+    """Who will work in a step of this run, or who worked in the stored one it will show."""
+    if blocked(key):
+        return stored(key, _stored_way(key)).data.get("wer") or STEPS[key][1]
+    if key == "4" and READER_MODEL in (STATE.machine.ollama or []):
+        return who_imported(["e5", READER_MODEL])
+    if key == "8" and not STATE.machine.keys.get("OPENAI_API_KEY"):
+        return "nur Code; die beiden KI-Prüfungen sind ausgeschaltet"
+    return STEPS[key][1]
+
+
 def show_plan() -> None:
-    """Per step whether it will be computed, and what a run with a key costs."""
+    """Per step who works, whether it will be computed, and what a run with a key costs."""
     rows = []
-    for key, (title, worked) in STEPS.items():
+    for key, (title, _) in STEPS.items():
         why = blocked(key)
-        rows.append((key, title, worked, f"aus dem Speicher, denn: {why}" if why else "wird jetzt gerechnet"))
+        rows.append((key, title, who_works(key), f"aus dem Speicher, denn: {why}" if why else "wird jetzt gerechnet"))
     table(rows, ("Schritt", "Name", "Wer arbeitet", "In diesem Lauf"), "Was dieser Lauf tun wird")
     paid = {"claude": "Claude (kostet etwas)", "local": f"das lokale Modell {AGENT_MODEL} (kostenlos)", None: "niemand; gezeigt wird der gespeicherte Lauf"}
     way = None if blocked("6") else route()[0]

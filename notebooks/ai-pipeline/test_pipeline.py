@@ -361,6 +361,31 @@ def test_no_paid_run_is_announced_when_the_steps_come_from_store(shown):
     assert "antwortet niemand" in shown[-1] and "kostet etwas" not in shown[-1]
 
 
+LOCAL_TOO = "Code, das Suchmodell und das kleine lokale Sprachmodell"
+
+
+@pytest.mark.parametrize(("changes", "four", "eight"), [
+    ({}, LOCAL_TOO, "Code und zwei KI-Prüfungen"),
+    ({"keys": {"ANTHROPIC_API_KEY": True, "OPENAI_API_KEY": False}}, LOCAL_TOO, "nur Code; die beiden KI-Prüfungen sind ausgeschaltet"),
+    ({"ollama": None}, "Code und das Suchmodell", "Code und zwei KI-Prüfungen"),
+    # steps 4 and 8 come from store here, and both models and both checks worked in that run
+    ({"e5": False, "ollama": None, "keys": {"ANTHROPIC_API_KEY": False, "OPENAI_API_KEY": False}}, LOCAL_TOO, "Code und zwei KI-Prüfungen"),
+])
+def test_the_plan_names_who_works_on_this_machine(shown, changes, four, eight):
+    p.STATE.machine = machine(**changes)
+    p.show_plan()
+    who = {row[0]: row[2] for row in (line.split(" | ") for line in shown[0].splitlines()) if len(row) == 4}
+    assert (who["4"], who["8"]) == (four, eight)
+    assert who["1"] == p.STEPS["1"][1]
+
+
+def test_the_plan_of_the_notebook_is_the_one_of_its_run(shown):
+    """Cell "was-da-ist" was made with everything there; its plan is text, so this code has to say the same."""
+    p.show_plan()
+    saved = next(c for c in CODE if c["id"] == "was-da-ist")["outputs"][-2]["data"]
+    assert "".join(saved["text/plain"]) == shown[0]
+
+
 def test_who_imported_names_only_what_has_just_worked():
     assert p.who_imported(["intfloat/x", p.READER_MODEL]) == "Code, das Suchmodell und das kleine lokale Sprachmodell"
     assert p.who_imported(["intfloat/x"]) == p.STEPS["4"][1]
@@ -468,8 +493,8 @@ def test_the_guard_reads_every_cell_of_the_notebook_by_what_it_shows(cell, store
 
 # Corrections of pipeline.py after the stored runs of 28 December 2026, now and then: the rounding of an earlier cost,
 # two sentences for rare cases that did not occur in them, the type every output goes out as, the table the index got
-# later, and the colours that a dark page made unreadable. The tests below hold that nothing else changed and that the
-# notebook shows exactly what this code makes of the stored steps. The next stored run empties this table.
+# later, the colours that a dark page made unreadable, and who works in a step of the plan. The tests below hold that nothing
+# else changed and that the notebook shows exactly what this code makes of the stored steps. The next stored run empties this table.
 CORRECTED_SINCE = (
     ('COST_SEEN = "0.62"', 'COST_SEEN = "0.63"'),  # the sum is 0.624991
     ('"Code; ein KI-Modell trug diesmal nichts bei"', '"Code; Vektoren und Lesungen waren schon da"'),
@@ -525,6 +550,31 @@ _LATER = {f"{_INDEX}stated_date": "jedes Datum, das je für ein Dokument angegeb
     ('<code style="background:{GROUND};color:{NAVY};font-weight:600">', '<code style="color:{NAVY};font-weight:600">'),
     ('f"<em>{text}</em>"', """f'<span style="color:{SLATE}"><em>{text}</em></span>'"""),
     ("background:{GROUND};color:{SLATE};border:1px", "background:{GROUND};border:1px"),
+    (
+        '''def who_works(key: str) -> str:
+    """Who will work in a step of this run, or who worked in the stored one it will show."""
+    if blocked(key):
+        return stored(key, _stored_way(key)).data.get("wer") or STEPS[key][1]
+    if key == "4" and READER_MODEL in (STATE.machine.ollama or []):
+        return who_imported(["e5", READER_MODEL])
+    if key == "8" and not STATE.machine.keys.get("OPENAI_API_KEY"):
+        return "nur Code; die beiden KI-Prüfungen sind ausgeschaltet"
+    return STEPS[key][1]
+
+
+def show_plan() -> None:
+    """Per step who works, whether it will be computed, and what a run with a key costs."""
+    rows = []
+    for key, (title, _) in STEPS.items():
+        why = blocked(key)
+        rows.append((key, title, who_works(key), f"aus''',
+        '''def show_plan() -> None:
+    """Per step whether it will be computed, and what a run with a key costs."""
+    rows = []
+    for key, (title, worked) in STEPS.items():
+        why = blocked(key)
+        rows.append((key, title, worked, f"aus''',
+    ),
 )
 
 

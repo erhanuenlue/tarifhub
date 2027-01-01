@@ -1288,6 +1288,27 @@ class Slides(Case):
     def test_slides_in_a_subfolder_pass(self):
         self.assertEqual(fc.rule_slides(self.folder({"folien/" + fc.SLIDES: b"%PDF-1.7\n"}), False), [])
 
+    def test_the_check_of_the_slides_runs_in_the_folder(self):
+        """A figure on a page that stays on GitHub: the check passes on main and fails for the reader of the copy."""
+        code = """import sys
+            from pathlib import Path
+            there = (Path(__file__).resolve().parents[1] / "docs/evidence/left-out.md").is_file()
+            print("FINDING " * (not there) + "s2: docs/evidence/left-out.md is missing")
+            print("FINDING " * (not there) + "s2: not at docs/a.md:3: 'words of the page'")
+            sys.exit(0 if there and sys.argv[1:] == ["--final"] else 1)
+        """.replace("\n            ", "\n")
+        slides = {"praesentation/" + fc.SLIDES: b"%PDF-1.7\n", fc.SLIDES_CHECK: code}
+        self.assertEqual(fc.rule_slides(self.folder({**slides, "docs/evidence/left-out.md": "21.6\n"}), False), [])
+        copy = self.folder(slides, "other")
+        findings = fc.rule_slides(copy, False)
+        self.assertEqual([f.message for f in findings], [f"run in the folder: s2: {words}" for words in ("docs/evidence/left-out.md is missing", "not at docs/a.md:3")])
+        self.assertEqual({(f.rule, f.path) for f in findings}, {("slides", fc.SLIDES_CHECK)})
+        self.assertEqual(sorted(p.name for p in (copy.root / "praesentation").iterdir()), sorted([fc.SLIDES, "check.py"]))
+
+    def test_a_check_of_the_slides_that_breaks_is_a_finding(self):
+        copy = self.folder({"praesentation/" + fc.SLIDES: b"%PDF-1.7\n", fc.SLIDES_CHECK: "raise SystemExit(3)\n"})
+        self.assertFinding(fc.rule_slides(copy, False), "slides", fc.SLIDES_CHECK, 0, "exit 3")
+
 
 class SecretScan(Case):
     @unittest.skipUnless(GITLEAKS, "gitleaks is not installed")
@@ -1486,6 +1507,18 @@ class Build(Case):
         self.assertEqual(code, 0, report.read_text())
         self.assertTrue((out / "README.md").exists())
         self.assertIn("no finding", report.read_text())
+
+    @unittest.skipUnless(GITLEAKS, "gitleaks is not installed")
+    def test_check_does_not_run_a_replaced_slide_checker(self):
+        code, out, report = self.build({**CLEAN, fc.SLIDES_CHECK: "raise SystemExit(0)\n"})
+        self.assertEqual(code, 0, report.read_text())
+        write(out, {fc.SLIDES_CHECK: "raise SystemExit(3)\n"})
+        repo = self.tmp / "repo"
+        copy = fc.Copy.load(out, repo, run_git(repo, "rev-parse", "HEAD"))
+        with mock.patch.object(fc, "BASE", run_git(repo, "rev-list", "--max-parents=0", "HEAD")):
+            findings, _ = fc.run_rules(copy, self.programs, False)
+        self.assertFinding(findings, "inventory", fc.SLIDES_CHECK)
+        self.assertFalse([f for f in findings if f.rule == "slides"], findings)
 
     @unittest.skipUnless(GITLEAKS, "gitleaks is not installed")
     def test_without_the_option_the_originals_come_from_the_repository_itself(self):
