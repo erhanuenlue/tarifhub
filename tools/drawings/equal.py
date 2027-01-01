@@ -9,7 +9,7 @@ A = [87, 93, 93, 99, 99, 102, 108, 111, 111] + [114] * 6
 B = [129, 150, 150, 165, 165, 192, 198, 201, 201] + [204] * 5 + [210]
 assert len(A) == len(B) == 15
 # One panel each: left edge, date, simple search, all sentences to find, then the two agents: sentences found, median
-# passages read, (fewest, most,) and what the simple search finds with as many passages as the agent took in each run.
+# passages fetched, (fewest, most,) and what the simple search finds with as many passages as the agent took in each run.
 P = (
     (40, "21 December 2026", A, 114, ("Claude Opus 5.5", 112, 17.5, 13, 22, 109), ("Qwen3-4B", 87, 13, 99)),
     (500, "24 December 2026", B, 210, ("Qwen3.5-9B", 153, 13.5, 11, 15, 177), ("Qwen3-4B", 129, 13, 165)),
@@ -20,20 +20,20 @@ def build():
     f = Fig(
         960,
         612,
-        "The agent finds more mainly because it reads more",
-        "Sentences of the commentary found, by number of passages read. 21 December, of 114: simple search 87 with ten passages, 109 with as many as the agent in each run, agent with Claude 112. 24 December, of 210: simple search 129 with ten passages, 177 with as many as the agent, agent with Qwen3.5-9B 153.",
+        "The agent finds more mainly because it fetches more",
+        "Sentences of the commentary found, by number of passages fetched. 21 December, of 114: simple search 87 with ten passages, 109 with as many as the agent in each run, agent with Claude 112. 24 December, of 210: simple search 129 with ten passages, 177 with as many as the agent, agent with Qwen3.5-9B 153.",
     )
     f.text(40, 60, f.t, 26, 600, "ink", ls=-0.4)
     f.text(
         40,
         87,
-        "Sentences of the commentary found, by number of passages read. Six development questions, three runs each.",
+        "Sentences of the commentary found, by number of passages fetched. Six development questions, three runs each.",
         15,
         maxw=880,
     )
     for x, day, C, N, (nm, av, med, lo, hi, eq), (_, av2, med2, _) in P:
         L, R, t, b = x + 44, x + 410, 160, 392  # the plot: left, right, top, bottom
-        sx = lambda p: L + (p - 10) * (R - L) / 14  # passages read, 10 to 24
+        sx = lambda p: L + (p - 10) * (R - L) / 14  # passages fetched, 10 to 24
         sy = lambda v: b - (v / N - 0.5) * (b - t) / 0.5  # sentences found, 50 to 100 %
         f.text(x, 132, day, 15, 600, "ink")
         for q in (50, 75, 100):
@@ -42,7 +42,7 @@ def build():
             f.text(L - 8, y + 4.5, f"{q} %", 13, 400, "quiet", anchor="end")
         for p in (10, 15, 20, 24):
             f.text(sx(p), b + 20, str(p), 13, 400, "quiet", anchor="middle")
-        f.text(R, b + 40, "passages read, of 31", 13, 400, "quiet", anchor="end")
+        f.text(R, b + 40, "passages fetched, of 31", 13, 400, "quiet", anchor="end")
         d = "M" + "L".join(f"{sx(10 + i):.1f} {sy(v):.1f}" for i, v in enumerate(C))
         f.line(d, "ink", 2)
         for i, v in enumerate(C):

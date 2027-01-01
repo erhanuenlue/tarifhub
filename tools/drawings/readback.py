@@ -29,7 +29,7 @@ def scale(ticks):
 
 
 def plots(svg, wholes):
-    """agent-equal-passages, one plot after the other: (passages read, sentences found) of the line, of its dots and of both agents."""
+    """agent-equal-passages, one plot after the other: (passages fetched, sentences found) of the line, of its dots and of both agents."""
     every, out = parts(svg), []
     starts = [i - 1 for i, (*_, words) in enumerate(every) if words == "50 %"]
     for whole, start, end in zip(wholes, starts, [*starts[1:], None]):

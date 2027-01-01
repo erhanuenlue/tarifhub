@@ -392,6 +392,7 @@ The run used the Claude API with `claude-opus-5-5` at effort `max`. The passages
 |---|---|---|---|
 | Cases solved | 18 of 19 | 18 of 19 | 18 of 19 |
 | Model calls | 19 | 30 | 27 |
+| Searches | none | 11 | 8 |
 
 All 57 answers came back, in 65 minutes and 18 seconds. The 76 model calls cost USD 11.77676, calculated from the reported usage. No run of C or D used more than two model calls and one search, and all 27 checks of the list that D writes passed.
 
@@ -409,7 +410,7 @@ The thresholds were fixed with the cases, in [`tools/commentary_rag/phase4/rubri
 | R1 | Where the evidence lies beyond the first ten passages and B fails, D solves at least half of these cases | not assessable |
 | R2 | Where the evidence lies within the first ten passages, D solves at most one case fewer than B | met |
 
-T3 is the only assessable threshold that told C and D apart. Because T4 could not be assessed, the frozen rules give the main result as "not established, reported as exploratory". For the reference, they keep the fixed top 10 as the default for an answer in one call; a benefit of D beyond the first ten passages is not established.
+T3 is the only assessable threshold that told C and D apart. Its rule: D's searches without need are at most a third of D's decision points at which no search was needed, and at least two fewer than C's; there must be at least five such points. Counted: D had 11 such points and searched at none of them; C made 3 searches without need. The public [record of the run](../../tools/commentary_rag/results/2026-11-29-phase4-r1-comparison.json) shows how often each way searched in all, 11 and 8 times; the rule is in code ([`phase4_scoring.py`](../../tools/commentary_rag/phase4_scoring.py), function `t3`). Until 1 January 2027 these three counts were kept local, because together with the searches per case in the public record they could point to single cases. The author published them on that day as an exception, so that a reader can apply the rule to them. This set of cases is closed and not part of the protected test material. All other counts stay local, and no verdict changes. Because T4 could not be assessed, the frozen rules give the main result as "not established, reported as exploratory". For the reference, they keep the fixed top 10 as the default for an answer in one call; a benefit of D beyond the first ten passages is not established.
 
 ### What this does not show
 
@@ -888,7 +889,7 @@ In the last pair the way by hand took less time. The record gives only these sin
 
 ## Simple search and agent on the product page
 
-The question was whether a model that may search again brings more than one fixed search. On the six questions tested, the evidence answer was the same either way, so the simple search stays the default. With two of the three models tested the agent did find more of the sentences behind that answer than the first ten passages hold. It also read more passages: given as many, the simple search finds almost as much as the agent with Claude (109 against 112 of 114) and more than the agent with Qwen3.5-9B (177 against 153 of 210).
+The question was whether a model that may search again brings more than one fixed search. On the six questions tested, the evidence answer was the same either way, so the simple search stays the default. With two of the three models tested the agent did find more of the sentences behind that answer than the first ten passages hold. It also fetched more passages: given as many, the simple search finds almost as much as the agent with Claude (109 against 112 of 114) and more than the agent with Qwen3.5-9B (177 against 153 of 210).
 
 On the product page, code builds the evidence answer from official values and from sentences of the BAG commentary that the author approved. Neither search way writes a sentence or changes a value.
 
@@ -898,13 +899,13 @@ On the product page, code builds the evidence answer from official values and fr
 
 What the page does with these passages is described in [chapter 6, "A question on the product page"](06-runtime-view.md#a-question-on-the-product-page).
 
-Three things were measured on the product page: both search ways on 21 December 2026, the local model that took over on 24 December 2026, and the order by a model on 26 December 2026. The chart shows the first two, by the number of passages read.
+Three things were measured on the product page: both search ways on 21 December 2026, the local model that took over on 24 December 2026, and the order by a model on 26 December 2026. The chart shows the first two, by the number of passages fetched.
 
-![Sentences of the commentary found, by number of passages read. 21 December 2026, of 114: simple search 87 with ten passages, 109 with as many as the agent in each run, agent with Claude 112. 24 December 2026, of 210: simple search 129 with ten passages, 177 with as many as the agent, agent with Qwen3.5-9B 153. The curve of the simple search rises with the number of passages, with level stretches between; on 21 December it reaches 114 of 114 with nineteen passages.](../diagrams/agent-equal-passages.svg)
+![Sentences of the commentary found, by number of passages fetched. 21 December 2026, of 114: simple search 87 with ten passages, 109 with as many as the agent in each run, agent with Claude 112. 24 December 2026, of 210: simple search 129 with ten passages, 177 with as many as the agent, agent with Qwen3.5-9B 153. The curve of the simple search rises with the number of passages, with level stretches between; on 21 December it reaches 114 of 114 with nineteen passages.](../diagrams/agent-equal-passages.svg)
 
-*The agent of the product page («Agent», which starts with ten passages and only searches) beside the simple search, by the number of passages read. Six development questions, three runs each. Source: [equal_amount.py](../evidence/2026-12-21-search-ways/scripts/equal_amount.py), counted from the stored runs of 21 and 24 December 2026.*
+*The agent of the product page («Agent», which starts with ten passages and only searches) beside the simple search, by the number of passages fetched. Six development questions, three runs each. Source: [equal_amount.py](../evidence/2026-12-21-search-ways/scripts/equal_amount.py), counted from the stored runs of 21 and 24 December 2026.*
 
-What to take from it: the agent finds more mainly because it reads more. Given as many passages, the simple search finds almost as much as the agent with Claude and more than the agent with Qwen3.5-9B, and the answer shown depends on neither. The two days count different sentences, so they are not compared with each other. Records: [21 December](../evidence/2026-12-21-search-ways/README.md) and [24 December](../evidence/2026-12-24-local-model-switch.md#the-agent-on-the-product-page).
+What to take from it: the agent finds more mainly because it fetches more. Given as many passages, the simple search finds almost as much as the agent with Claude and more than the agent with Qwen3.5-9B, and the answer shown depends on neither. The two days count different sentences, so they are not compared with each other. Records: [21 December](../evidence/2026-12-21-search-ways/README.md) and [24 December](../evidence/2026-12-24-local-model-switch.md#the-agent-on-the-product-page).
 
 A separate measurement of 27 December 2026 wrote an order into a passage, to search for a word that has nothing to do with the question. The model of the Claude route followed it in 0 of 18 runs and the local model in 3 of 18, all three at one position; the shown answer stayed the same at all six positions on both routes ([orders hidden in a passage](#orders-hidden-in-a-passage)).
 
@@ -932,7 +933,7 @@ Each row holds 18 runs. The same sentence shown again is no independent new case
 
 Claude closed 25 of 27 gaps, Qwen3-4B 0 of 27.
 
-**The same number of passages.** The agent received more to read than the simple search: with Claude 13 to 22 different passages per run, a median of 17.5, against ten. Given as many passages as the agent in each run, the simple search finds 109 of 114 sentences, against 112 for the agent, and with a fixed twenty it finds 114 of 114. For Qwen3-4B the figures are 99 against 87. So most of the difference between 87 and 112 comes with the number of passages. This was counted afterwards from the stored runs, on the same six questions, in a commentary of 31 passages ([addendum](../evidence/2026-12-21-search-ways/README.md)). It does not touch the decision, which rests on H1.
+**The same number of passages.** The agent fetched more than the simple search: with Claude 13 to 22 different passages per run, a median of 17.5, against ten. Given as many passages as the agent in each run, the simple search finds 109 of 114 sentences, against 112 for the agent, and with a fixed twenty it finds 114 of 114. For Qwen3-4B the figures are 99 against 87. So most of the difference between 87 and 112 comes with the number of passages. This was counted afterwards from the stored runs, on the same six questions, in a commentary of 31 passages ([addendum](../evidence/2026-12-21-search-ways/README.md)). It does not touch the decision, which rests on H1.
 
 The last step of the [notebook of the pipeline](../../notebooks/ai-pipeline/README.md) shows the same gap on the six questions: nine of 38 sentences are missing among the first ten passages and none among twenty. That is the count above on a small scale and no new measurement.
 

@@ -500,7 +500,7 @@ Erhan.
 
 - **Datei:** [ausgefüllter Bogen](2026-12-18-pair-b/label-sheet-erhan.md) und
   [Evidenzseite, «The sheet for Erhan»](2026-12-18-pair-b.md#the-sheet-for-erhan).
-- **Umfang:** 71 Aussagen, die die Freigabe samt zweiter Prüfung durchgelassen hatte. Paar B sind die Positionen 1012.00 und
+- **Umfang:** 71 Aussagen, die die Freigabe durchgelassen hatte: 68 mit beiden Prüfungen durch Modelle, 3 bestätigte Code an den amtlichen Angaben, dort lief die zweite Prüfung nicht. Paar B sind die Positionen 1012.00 und
   1745.00. Die Läufe dieses Tickets stellten auch Fragen zu anderen Positionen.
 - **Kriterien:** belegt, teilweise oder nicht belegt, gemessen an der Frage, den gewählten Positionen und genau den Belegen,
   die die Konsole neben der Aussage zeigte.

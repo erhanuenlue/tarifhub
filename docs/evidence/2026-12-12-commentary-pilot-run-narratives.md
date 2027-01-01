@@ -119,7 +119,7 @@ pipeline (`run_generation.py`, Generation above) still sends the top 5, as ADR-0
 Erhan closed
 Phase 4 for this case set on
 2026-11-29: ADR-027 stays proposed, and no further runs or budget go to D. Aggregates only; the
-rating tallies, the search-measure counts and the case-level results stay local. Details under
+rating tallies, the search-measure counts and the case-level results stay local. *Note of 1 January 2027: the three counts behind T3 are published as an exception ([chapter 10](../architecture/10-quality-and-evaluation.md#phase-4-extension)).* Details under
 "Phase 4" below and in
 [chapter 10 of the architecture documentation](../architecture/10-quality-and-evaluation.md#phase-4-extension).
 

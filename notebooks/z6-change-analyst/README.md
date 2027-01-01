@@ -4,7 +4,7 @@ The executed German notebook `TarifHub_ChangeAnalyst_Z6.ipynb` documents the CAS
 on the inherited base (commit 530f850). All inputs for goal Z6 are in `daten/`. The notebook needs no repository
 code, service, key or network. No cell calls a model.
 
-Section 0 lists the origin of each output. Each **Herkunft:** line identifies recorded model runs, deterministic
+Section 0 lists the origin of each output except that of section 9.1, an addendum that names its own. Each **Herkunft:** line identifies recorded model runs, deterministic
 code, human judgements or replays of saved readings. The notebook marks missing measurements explicitly.
 No output comes from mock mode. The notebook scans every JSON and JSONL data file for a mock flag and finds none.
 
@@ -19,7 +19,7 @@ and the four agent cells, each run once, do not establish an advantage over simp
 Section 16 covers the [repeated search comparison on 21 Dec](../../docs/evidence/2026-12-21-search-ways/README.md).
 The six questions ran three times per route and search way in fixed order. Simple search made no model call.
 The LIVE agent found all supporting passages for more displayed sentences in 9 of 18 Claude runs and 0 of 18
-local runs. It also read more passages: given as many, the simple search closes 22 of the 27 gaps that Claude closed 25 of,
+local runs. It also fetched more passages: given as many, the simple search closes 22 of the 27 gaps that Claude closed 25 of,
 and 12 of them on the local route. All 36 agent runs preserved the answer. Simple search remains the default. Section 17 lists the limits.
 
 **23 Dec 2026.** Section 9.1 adds the comparison of the LoRA adapters on data set V2, corrected by hand, with those on V1

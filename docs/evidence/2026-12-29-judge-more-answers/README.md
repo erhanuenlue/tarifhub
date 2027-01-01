@@ -135,7 +135,7 @@ The tables of three by three verdicts, for each generator and for each kind of q
 
 ## How the answers were written
 
-100 questions, each used once: 79 search questions the author wrote or chose and marked on 24 and 25 December, and 21 the asked commentary does not answer. One lot decided which of two generators answers which question, `claude-opus-5-5` or the product's local model `qwen3.5:9b-q4_K_M`. The reserve holds 61 further answers by the generator that did not have the question. Route, instruction and settings are those of December's variant A.
+100 questions, each used once: 79 search questions of 24 and 25 December, 67 drafted by Claude and checked by the author, 12 worded with AI, the passages marked by the author, and 21 the asked commentary does not answer. One lot decided which of two generators answers which question, `claude-opus-5-5` or the product's local model `qwen3.5:9b-q4_K_M`. The reserve holds 61 further answers by the generator that did not have the question. Route, instruction and settings are those of December's variant A.
 
 <!-- table: written -->
 | Generator | Part of | Asked | no reply after one repeat | cut at the output limit | not the asked form | a citation outside the passages supplied |
@@ -258,6 +258,7 @@ One call got no judgement: in pass 2 of V0 the provider's content filter refused
 - **The search questions have no stored brief,** so the release gate checked their statements without the official values of the position.
 - **The checks on 22 answers were made twice.** The first time the section title lacked the heading «Abgelehnte Anträge» for 14 passages. The rows were set aside unread and the checks made again, before the sheet was built.
 - **The answer to a selection that ends in a protocol error is a result** and was not asked again: one of 36.
+- **The rule is not exact on where the questions come from.** Its section 2 says the author wrote, chose and marked the 79 search questions. In fact Claude drafted 67 of them, 12 were worded with AI, and the author checked the drafts and marked the passages ([plan of that measurement](../2026-12-25-search-questions/plan.md)). The rule stays as it was frozen; no figure depends on it. Noted on 1 January 2027; until that day the section on the questions of this page said the same.
 
 ## Limits
 
