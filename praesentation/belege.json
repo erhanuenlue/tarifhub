@@ -289,13 +289,13 @@
      "path": "ABGRENZUNG.md",
      "line": 9,
      "quote": "- **Übernommene Basis:** der Commit `530f8501a288f8e99cb7480ace326d42bef9a9c8` vom 3. Juli 2026. Was die Kopie",
-     "sha256": "0a5f31e54f19b244f8cbcdc18862416e198a835a9ead15542bc8e34f860a06a1"
+     "sha256": "a9a768fbf7a83a18870ebe0ad62089ebe287e0cdb84a6d245f70d7fd7654b377"
     },
     {
      "path": "ABGRENZUNG.md",
      "line": 11,
      "quote": "- **Projektarbeit:** die Commits im Bereich `530f850..main`, also alles, was danach hinzukam oder geändert wurde.",
-     "sha256": "0a5f31e54f19b244f8cbcdc18862416e198a835a9ead15542bc8e34f860a06a1"
+     "sha256": "a9a768fbf7a83a18870ebe0ad62089ebe287e0cdb84a6d245f70d7fd7654b377"
     }
    ],
    "derived": {
@@ -6487,13 +6487,13 @@
      "path": "ABGRENZUNG.md",
      "line": 9,
      "quote": "- **Übernommene Basis:** der Commit `530f8501a288f8e99cb7480ace326d42bef9a9c8` vom 3. Juli 2026. Was die Kopie",
-     "sha256": "0a5f31e54f19b244f8cbcdc18862416e198a835a9ead15542bc8e34f860a06a1"
+     "sha256": "a9a768fbf7a83a18870ebe0ad62089ebe287e0cdb84a6d245f70d7fd7654b377"
     },
     {
      "path": "ABGRENZUNG.md",
      "line": 3,
      "quote": "Diese Datei trennt die **übernommene Basis (Commit 530f850)** von der **Projektarbeit**.",
-     "sha256": "0a5f31e54f19b244f8cbcdc18862416e198a835a9ead15542bc8e34f860a06a1"
+     "sha256": "a9a768fbf7a83a18870ebe0ad62089ebe287e0cdb84a6d245f70d7fd7654b377"
     }
    ],
    "reread_after": "phase 2"
@@ -6507,7 +6507,7 @@
      "path": "ABGRENZUNG.md",
      "line": 11,
      "quote": "- **Projektarbeit:** die Commits im Bereich `530f850..main`, also alles, was danach hinzukam oder geändert wurde.",
-     "sha256": "0a5f31e54f19b244f8cbcdc18862416e198a835a9ead15542bc8e34f860a06a1"
+     "sha256": "a9a768fbf7a83a18870ebe0ad62089ebe287e0cdb84a6d245f70d7fd7654b377"
     }
    ],
    "reread_after": "phase 2"
@@ -6521,7 +6521,7 @@
      "path": "ABGRENZUNG.md",
      "line": 11,
      "quote": "- **Projektarbeit:** die Commits im Bereich `530f850..main`, also alles, was danach hinzukam oder geändert wurde.",
-     "sha256": "0a5f31e54f19b244f8cbcdc18862416e198a835a9ead15542bc8e34f860a06a1"
+     "sha256": "a9a768fbf7a83a18870ebe0ad62089ebe287e0cdb84a6d245f70d7fd7654b377"
     }
    ],
    "reread_after": "phase 2"
